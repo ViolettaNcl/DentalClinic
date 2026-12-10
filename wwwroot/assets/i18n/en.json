@@ -1107,5 +1107,12 @@
   "ph_faq_consult": "Can I request an initial consultation?",
   "ph_faq_consult_a": "Use the contact page to enquire about availability. This site is a portfolio demonstration.",
   "ph_prev": "Previous reviews",
-  "ph_next": "Next reviews"
+  "ph_next": "Next reviews",
+  "ph_demo_portrait": "Illustrative portrait",
+  "ph_reviews_label": "PATIENT FEEDBACK",
+  "ph_faq_change": "Can I change or cancel a booking?",
+  "ph_faq_change_a": "Use your account to manage your request, or contact the clinic if you need help.",
+  "ph_faq_privacy": "How is my account data handled?",
+  "ph_faq_privacy_a": "See the privacy center for account data controls. Do not enter real medical or personal information in this demonstration.",
+  "ph_privacy_link": "Privacy center"
 }

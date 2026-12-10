@@ -1107,5 +1107,12 @@
   "ph_faq_consult": "Puis-je demander une première consultation ?",
   "ph_faq_consult_a": "Renseignez-vous sur la disponibilité via la page de contact. Ce site est une démonstration de portfolio.",
   "ph_prev": "Avis précédents",
-  "ph_next": "Avis suivants"
+  "ph_next": "Avis suivants",
+  "ph_demo_portrait": "Portrait illustratif",
+  "ph_reviews_label": "AVIS DES PATIENTS",
+  "ph_faq_change": "Puis-je modifier ou annuler un rendez-vous ?",
+  "ph_faq_change_a": "Gérez votre demande dans votre compte ou contactez la clinique si nécessaire.",
+  "ph_faq_privacy": "Comment les données de mon compte sont-elles traitées ?",
+  "ph_faq_privacy_a": "Consultez le centre de confidentialité. Ne saisissez pas de données médicales ou personnelles réelles dans cette démonstration.",
+  "ph_privacy_link": "Centre de confidentialité"
 }
