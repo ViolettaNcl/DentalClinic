@@ -401,6 +401,7 @@ class PublicReviewsManager {
     _paintRating(value) {
         this.ratingPicker?.querySelectorAll('.star').forEach(star => {
             star.classList.toggle('filled', Number(star.dataset.value) <= value);
+            star.setAttribute('aria-pressed', String(Number(star.dataset.value) === this.selectedRating));
         });
         if (this.ratingHint) this.ratingHint.textContent = value ? this.ratingHints[value] : t('rating_hint_default', 'Выберите оценку');
     }

@@ -27,3 +27,14 @@ test('new remote HTML scripts/styles are not silently introduced',()=>{
 test('all eight price pages and catalogue disclose demo pricing',()=>{
  for(const p of ["wwwroot/pages/services/bridges.html","wwwroot/pages/services/cosmetic-treatments.html","wwwroot/pages/services/crowns.html","wwwroot/pages/services/extractions.html","wwwroot/pages/services/fillings.html","wwwroot/pages/services/implants.html","wwwroot/pages/services/prosthetics.html","wwwroot/pages/services/root-canal.html","wwwroot/pages/services.html"])assert.match(read(p),/class="dc-price-disclosure"/,p);
 });
+
+import {readPublicPrice} from '../../wwwroot/assets/js/managers/public/priceValue.js';
+import {formatStartingPrice} from '../../wwwroot/assets/js/managers/public/servicePriceSummary.js';
+import {formatDetailServicePriceParts} from '../../wwwroot/assets/js/managers/public/serviceDetailPricing.js';
+test('unknown amounts never become zero and invalid upper bounds are rejected',()=>{
+ for(const v of [null,undefined,'',' ',false,true,{},[],NaN,Infinity,-1,'abc']){assert.equal(readPublicPrice(v),null);assert.equal(formatStartingPrice(v),'');assert.equal(formatDetailServicePriceParts({priceFrom:v}),null);}
+ assert.equal(readPublicPrice(0),0);assert.equal(readPublicPrice('1250.50'),1250.5);assert.equal(formatDetailServicePriceParts({priceFrom:10,priceTo:false}),null);
+});
+test('all five locales translate pricing disclosures',()=>{
+ for(const l of ['ru','en','fr','el','ar']){const d=json('wwwroot/assets/i18n/'+l+'.json');for(const k of ["compliance_price_title","compliance_price_notice","compliance_price_terms","compliance_price_missing"])assert.ok(d[k]?.trim(),l+' '+k);}
+});

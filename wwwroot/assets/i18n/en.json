@@ -1063,5 +1063,9 @@
   "patient_overview_active": "Active appointments",
   "patient_overview_next": "Next visit",
   "patient_overview_completed": "Completed visits",
-  "auth_logout_retry_error": "Could not end the session. Check your connection and try again."
+  "auth_logout_retry_error": "Could not end the session. Check your connection and try again.",
+    "compliance_price_title": "Illustrative prices",
+    "compliance_price_notice": "Prices are shown in Russian rubles for demonstration only; they are not final quotes. Online payment is not available. Before actual treatment, agree the full cost, including additional services and fees.",
+    "compliance_price_terms": "Payment and refund terms",
+    "compliance_price_missing": "Price not listed"
 }

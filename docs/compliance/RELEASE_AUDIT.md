@@ -4,3 +4,5 @@ Five previously missing main landmarks added, native keyboard-operable review ra
 Source registry of known vendors plus a static remote-script/style allowlist check. Chart.js is still remote and must be self-hosted or integrity-verified. Runtime network and storage audit, SDK/transitive vulnerability audit, provider contracts and hosting location remain unresolved.
 All eight treatment pages and service catalogue disclose illustrative RUB prices, no online payment, and the need for a full quote including fees. Clinical fee verification, taxes and approved refund conditions remain operator tasks.
 No verified legal operator, clinical license, actual refund terms, image releases or patient consent established by these changes. Public deployment remains a demo.
+
+Missing/invalid numeric amounts are not converted to zero. Once a valid live catalogue is loaded, missing slots show a localized unavailable price instead of a stale amount; on network failure the explicitly illustrative static examples remain. Pricing disclosures translated in all five locales.
