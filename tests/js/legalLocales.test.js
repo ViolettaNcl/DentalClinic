@@ -19,3 +19,5 @@ test('footer and consent labels are translated in all supported locales',()=>{
 });
 
 test('compact footer and overview copy exist in five languages',()=>{for(const [lang,d] of Object.entries(LEGAL_LOCALES))for(const key of ["footerLegalShort","footerPrivacyShort","footerCookieShort","overviewTitle","overviewPrivacy","overviewTerms","overviewCookies","overviewRights","overviewGo"])assert.ok(d[key]?.trim(),lang+':'+key);});
+
+test('approved reference labels are localized',()=>{for(const [lang,d] of Object.entries(LEGAL_LOCALES))for(const k of ["footerClinicLabel","footerTrust","footerDataContact","readMore","readLess"])assert.ok(d[k]?.trim(),lang+':'+k);});

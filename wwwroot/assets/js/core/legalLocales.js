@@ -626,4 +626,42 @@ const compactCopy = {
   }
 };
 for(const [lang,copy] of Object.entries(compactCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
+const approvedDesignCopy = {
+  "ru": {
+    "footerClinicLabel": "Стоматологическая платформа",
+    "footerTrust": "Конфиденциальность и защита данных",
+    "footerDataContact": "Запрос по персональным данным",
+    "readMore": "Подробнее",
+    "readLess": "Свернуть"
+  },
+  "en": {
+    "footerClinicLabel": "Dental care platform",
+    "footerTrust": "Privacy and data protection",
+    "footerDataContact": "Personal data request",
+    "readMore": "Read more",
+    "readLess": "Show less"
+  },
+  "fr": {
+    "footerClinicLabel": "Plateforme de soins dentaires",
+    "footerTrust": "Confidentialité et protection des données",
+    "footerDataContact": "Demande relative aux données",
+    "readMore": "En savoir plus",
+    "readLess": "Réduire"
+  },
+  "el": {
+    "footerClinicLabel": "Οδοντιατρική πλατφόρμα",
+    "footerTrust": "Απόρρητο και προστασία δεδομένων",
+    "footerDataContact": "Αίτημα προσωπικών δεδομένων",
+    "readMore": "Περισσότερα",
+    "readLess": "Σύμπτυξη"
+  },
+  "ar": {
+    "footerClinicLabel": "منصة لخدمات الأسنان",
+    "footerTrust": "الخصوصية وحماية البيانات",
+    "footerDataContact": "طلب بشأن البيانات الشخصية",
+    "readMore": "المزيد",
+    "readLess": "طيّ التفاصيل"
+  }
+};
+for(const [lang,copy] of Object.entries(approvedDesignCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
 export const legalLocale = code => LEGAL_LOCALES[code] || LEGAL_LOCALES.ru;
