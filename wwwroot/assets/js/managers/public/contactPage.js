@@ -6,7 +6,8 @@
  * after the visitor explicitly provides/permits a starting point.
  */
 import { preferences } from '../../core/privacyPreferences.js';
-import { t, onLanguageChange } from '../../core/i18n.js';
+import { legalLocale } from '../../core/legalLocales.js';
+import { t, getLang, onLanguageChange } from '../../core/i18n.js';
 import { getPublicClinicProfile } from '../../core/publicClinicProfile.js';
 import {
     buildClinicDirectionsEmbedUrl,
@@ -364,7 +365,10 @@ async function initContactPage() {
         } else {
             const prompt = document.createElement('div');
             prompt.className = 'dc-legal-notice';
-            prompt.innerHTML = '<p>Yandex Maps / Яндекс Карты — optional external service.</p><button class="dc-legal-action" type="button">Cookie settings / Настройки cookies</button>';
+            prompt.classList.add('dc-map-privacy');
+            prompt.innerHTML = '<p></p><button class="dc-legal-action" type="button"></button>';
+            const refreshPrompt=()=>{const d=legalLocale(getLang());prompt.querySelector('p').textContent=d.mapNotice;prompt.querySelector('button').textContent=d.settings;};
+            refreshPrompt();onLanguageChange(refreshPrompt);
             section.before(prompt);
             prompt.querySelector('button').addEventListener('click', () => document.dispatchEvent(new CustomEvent('dc:privacy-open')));
             document.addEventListener('dc:privacy-change', e => {

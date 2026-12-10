@@ -392,4 +392,97 @@ export const LEGAL_LOCALES = {
     }
   }
 };
+const additionalCopy = {
+  "ru": {
+    "adminTitle": "Запросы о персональных данных",
+    "adminBack": "В кабинет администратора",
+    "adminIntro": "Только для суперадминистратора. Закрывайте запрос лишь после проверки личности, сроков хранения, фактического исполнения и уведомления. Данные не удаляются автоматически.",
+    "refresh": "Обновить",
+    "previous": "Назад",
+    "next": "Далее",
+    "patientId": "ID пациента",
+    "resolution": "Решение",
+    "verify": "Личность, сроки хранения, исполнение и уведомление проверены.",
+    "closeRequest": "Закрыть запрос",
+    "accessDenied": "Доступ запрещён.",
+    "closeError": "Не удалось закрыть запрос.",
+    "mapNotice": "Яндекс Карты — необязательный внешний сервис. Разрешите его в настройках cookies, чтобы открыть карту.",
+    "pageOffset": "Смещение",
+    "adminLink": "Запросы о данных",
+    "footerTitle": "Правовая информация"
+  },
+  "en": {
+    "adminTitle": "Personal data requests",
+    "adminBack": "Back to admin dashboard",
+    "adminIntro": "Super-admin only. Close requests only after checking identity, retention, actual fulfillment and notification. No data is deleted automatically.",
+    "refresh": "Refresh",
+    "previous": "Previous",
+    "next": "Next",
+    "patientId": "Patient ID",
+    "resolution": "Resolution",
+    "verify": "Identity, retention, fulfillment and notification have been checked.",
+    "closeRequest": "Close request",
+    "accessDenied": "Access denied.",
+    "closeError": "Could not close the request.",
+    "mapNotice": "Yandex Maps is an optional external service. Enable it in cookie settings to open the map.",
+    "pageOffset": "Offset",
+    "adminLink": "Data requests",
+    "footerTitle": "Legal center"
+  },
+  "fr": {
+    "adminTitle": "Demandes relatives aux données personnelles",
+    "adminBack": "Retour au tableau de bord",
+    "adminIntro": "Réservé au superadministrateur. Clôturez une demande uniquement après vérification de l’identité, de la conservation, du traitement effectif et de la notification. Aucune donnée n’est supprimée automatiquement.",
+    "refresh": "Actualiser",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "patientId": "ID patient",
+    "resolution": "Décision",
+    "verify": "L’identité, la conservation, le traitement effectif et la notification ont été vérifiés.",
+    "closeRequest": "Clôturer la demande",
+    "accessDenied": "Accès refusé.",
+    "closeError": "Impossible de clôturer la demande.",
+    "mapNotice": "Yandex Maps est un service externe facultatif. Autorisez-le dans les paramètres des cookies pour afficher la carte.",
+    "pageOffset": "Décalage",
+    "adminLink": "Demandes de données",
+    "footerTitle": "Centre juridique"
+  },
+  "el": {
+    "adminTitle": "Αιτήματα προσωπικών δεδομένων",
+    "adminBack": "Επιστροφή στον πίνακα διαχείρισης",
+    "adminIntro": "Μόνο για υπερδιαχειριστές. Κλείστε αίτημα μόνο μετά τον έλεγχο ταυτότητας, διατήρησης, πραγματικής διεκπεραίωσης και ενημέρωσης. Δεν διαγράφονται αυτόματα δεδομένα.",
+    "refresh": "Ανανέωση",
+    "previous": "Προηγούμενο",
+    "next": "Επόμενο",
+    "patientId": "ID ασθενούς",
+    "resolution": "Απόφαση",
+    "verify": "Ελέγχθηκαν η ταυτότητα, η διατήρηση, η διεκπεραίωση και η ενημέρωση.",
+    "closeRequest": "Κλείσιμο αιτήματος",
+    "accessDenied": "Δεν επιτρέπεται η πρόσβαση.",
+    "closeError": "Αδυναμία κλεισίματος του αιτήματος.",
+    "mapNotice": "Οι χάρτες Yandex είναι προαιρετική εξωτερική υπηρεσία. Ενεργοποιήστε την στις ρυθμίσεις cookies για να εμφανιστεί ο χάρτης.",
+    "pageOffset": "Μετατόπιση",
+    "adminLink": "Αιτήματα δεδομένων",
+    "footerTitle": "Νομικό κέντρο"
+  },
+  "ar": {
+    "adminTitle": "طلبات البيانات الشخصية",
+    "adminBack": "العودة إلى لوحة الإدارة",
+    "adminIntro": "للمسؤول الأعلى فقط. لا تغلق الطلب إلا بعد التحقق من الهوية ومدة الاحتفاظ والتنفيذ الفعلي والإخطار. لا تُحذف البيانات تلقائيًا.",
+    "refresh": "تحديث",
+    "previous": "السابق",
+    "next": "التالي",
+    "patientId": "معرّف المريض",
+    "resolution": "القرار",
+    "verify": "تم التحقق من الهوية والاحتفاظ والتنفيذ والإخطار.",
+    "closeRequest": "إغلاق الطلب",
+    "accessDenied": "الوصول مرفوض.",
+    "closeError": "تعذر إغلاق الطلب.",
+    "mapNotice": "خرائط ياندكس خدمة خارجية اختيارية. اسمح بها في إعدادات ملفات الارتباط لعرض الخريطة.",
+    "pageOffset": "الإزاحة",
+    "adminLink": "طلبات البيانات",
+    "footerTitle": "المركز القانوني"
+  }
+};
+for(const [lang,copy] of Object.entries(additionalCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
 export const legalLocale = code => LEGAL_LOCALES[code] || LEGAL_LOCALES.ru;
