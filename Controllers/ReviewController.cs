@@ -218,6 +218,10 @@ public class ReviewController : ControllerBase
         var approved = _context.Reviews
             .AsNoTracking()
             .Where(r => r.Status == "approved");
+        if (_config.GetValue<bool>("Compliance:RequireCompletedVisitForPublicReviews"))
+            approved = approved.Where(r => _context.AppointmentRequests.Any(a =>
+                a.PatientId == r.PatientId && a.Status == AppointmentStatuses.Completed
+                && a.AppointmentDate.HasValue && a.AppointmentDate.Value <= r.CreatedAt));
 
         var stats = await approved
             .GroupBy(_ => 1)
@@ -241,7 +245,10 @@ public class ReviewController : ControllerBase
                     r.Rating,
                     r.Text,
                     r.CreatedAt,
-                    PatientName = p.FirstName
+                    PatientName = p.FirstName,
+                    HasCompletedVisit = _context.AppointmentRequests.Any(a =>
+                        a.PatientId == r.PatientId && a.Status == AppointmentStatuses.Completed
+                        && a.AppointmentDate.HasValue && a.AppointmentDate.Value <= r.CreatedAt)
                 })
             .ToListAsync(cancellationToken);
 

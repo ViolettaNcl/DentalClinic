@@ -1,6 +1,7 @@
 import { apiFetch } from '../../services/apiClient.js';
 import { showSuccess, showError } from '../../services/ui.js';
 import { getLang } from '../../core/i18n.js';
+import { VERSION } from '../../core/privacyPreferences.js';
 import { localizedFeedback } from '../../core/localizedFeedback.js';
 
 const APPOINTMENT_MESSAGE_KEYS = Object.freeze({
@@ -51,7 +52,9 @@ class AppointmentForm {
         if (!this.form.elements.bookingNotice?.checked || !this.form.elements.bookingAdult?.checked) { this.form.reportValidity(); return; }
 
         const formData = {
-            PatientId: this.patientId ? parseInt(this.patientId) : null,
+            TermsAccepted: this.form.elements.bookingNotice.checked,
+            AdultConfirmed: this.form.elements.bookingAdult.checked,
+            LegalVersion: VERSION,
             FirstName:
                 document.getElementById('form-name')?.value.trim() ||
                 sessionStorage.getItem('patientName') ||

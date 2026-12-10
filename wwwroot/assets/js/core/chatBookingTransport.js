@@ -1,3 +1,5 @@
+import { VERSION } from './privacyPreferences.js';
+import { legalLocale } from './legalLocales.js';
 export function buildChatAppointmentPayload(booking, { parsedDate, noComment, viaChatTag } = {}) {
     const rawComment = booking?.comment ?? '';
     const meaningfulComment = rawComment
@@ -7,7 +9,9 @@ export function buildChatAppointmentPayload(booking, { parsedDate, noComment, vi
         firstName: booking?.name ?? '',
         phone: booking?.phone ?? '',
         appointmentDate: parsedDate ?? null,
-        comment: meaningfulComment ? `${rawComment} ${viaChatTag}` : viaChatTag
+        comment: (meaningfulComment ? `${rawComment} ${viaChatTag ?? ''}` : (viaChatTag ?? '')).slice(0,200),
+        ...(booking?.termsAccepted === true && booking?.adultConfirmed === true
+            ? { termsAccepted: true, adultConfirmed: true, legalVersion: VERSION } : {})
     };
 }
 
@@ -55,6 +59,7 @@ export function installChatBookingCookieTransport(ChatBotClass) {
             ? ''
             : escapeChatBookingHtml(this._tr('chat_booking_date_tbc', ' (уточним при звонке)'));
 
+        const d = legalLocale(this.lang);
         const card = document.createElement('div');
         card.className = 'chat-booking-card';
         card.innerHTML = `
@@ -63,6 +68,10 @@ export function installChatBookingCookieTransport(ChatBotClass) {
       <div class="chat-booking-row"><span>${this._tr('chat_booking_label_phone', 'Телефон:')}</span><strong>${safePhone}</strong></div>
       <div class="chat-booking-row"><span>${this._tr('chat_booking_label_date', 'Дата:')}</span><strong>${safeDate}${dateSuffix}</strong></div>
       <div class="chat-booking-row"><span>${this._tr('chat_booking_label_comment', 'Комментарий:')}</span><strong>${safeComment}</strong></div>
+      <p class="dc-legal-notice">${escapeChatBookingHtml(d.notice)}</p>
+      <label class="dc-consent"><input type="checkbox" name="chatTerms"><span>${escapeChatBookingHtml(d.chatTerms)} <a href="/pages/legal.html" target="_blank" rel="noopener">${escapeChatBookingHtml(d.title)}</a></span></label>
+      <label class="dc-consent"><input type="checkbox" name="chatAdult"><span>${escapeChatBookingHtml(d.chatAdult)}</span></label>
+      <p class="chat-consent-error" role="status" hidden>${escapeChatBookingHtml(d.chatConsentError)}</p>
       <div class="chat-booking-actions">
         <button class="chat-booking-confirm" id="book-yes">${this._tr('chat_booking_btn_confirm', '✅ Данные верны, отправить')}</button>
         <button class="chat-booking-cancel" id="book-no">${this._tr('chat_booking_btn_edit', '✏️ Изменить данные')}</button>
@@ -72,6 +81,13 @@ export function installChatBookingCookieTransport(ChatBotClass) {
         messages.scrollTop = messages.scrollHeight;
 
         card.querySelector('#book-yes')?.addEventListener('click', () => {
+            booking.termsAccepted = card.querySelector('[name=chatTerms]').checked;
+            booking.adultConfirmed = card.querySelector('[name=chatAdult]').checked;
+            if (!booking.termsAccepted || !booking.adultConfirmed) {
+                card.querySelector('.chat-consent-error').hidden = false;
+                card.querySelector(!booking.termsAccepted ? '[name=chatTerms]' : '[name=chatAdult]').focus();
+                return;
+            }
             card.remove();
             this._submitBooking();
         });
@@ -91,6 +107,10 @@ export function installChatBookingCookieTransport(ChatBotClass) {
     };
 
     ChatBotClass.prototype._submitBooking = async function () {
+        if (this.booking?.termsAccepted !== true || this.booking?.adultConfirmed !== true) {
+            this._showBookingConfirmation();
+            return;
+        }
         this._addBotMessage(
             this._tr('chat_booking_sending', 'Отправляю заявку...⏳'),
             [],

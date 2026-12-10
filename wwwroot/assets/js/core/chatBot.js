@@ -925,11 +925,11 @@ class ChatBot {
         } else if (step === 'ask_date') {
             this.booking.date = text || this._tr('chat_booking_date_empty', 'Не указано');
             this.booking.step = 'ask_comment';
-            this._addBotMessage(this._tr('chat_booking_comment_ask', 'Что вас беспокоит или какую процедуру хотите? (необязательно — можно написать "не знаю")'), [], []);
+            this._addBotMessage(this._tr('chat_booking_comment_ask', 'Укажите только пожелания по времени визита, без медицинских данных (необязательно).'), [], []);
             document.getElementById('chat-input').placeholder = this._tr('chat_booking_comment_placeholder', 'Опишите кратко...');
 
         } else if (step === 'ask_comment') {
-            this.booking.comment = text;
+            this.booking.comment = text.slice(0, 160);
             this.booking.step = 'confirm';
             this._showBookingConfirmation();
         }

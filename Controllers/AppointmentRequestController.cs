@@ -20,6 +20,7 @@ public class AppointmentRequestController : ControllerBase
     private readonly NotificationService _notifications;
     private readonly AppointmentSchedulingService _scheduling;
     private readonly PublicClinicProfile _clinicProfile;
+    private readonly IConfiguration _configuration;
 
     public AppointmentRequestController(
         ApplicationDbContext context,
@@ -33,6 +34,7 @@ public class AppointmentRequestController : ControllerBase
         _notifications = notifications;
         _scheduling = scheduling;
         _clinicProfile = PublicClinicProfile.FromConfiguration(configuration);
+        _configuration = configuration;
     }
 
     // Заявки конкретного пациента — только сам пациент (по токену) или админ.
@@ -170,6 +172,12 @@ public class AppointmentRequestController : ControllerBase
         [FromBody] CreateAppointmentRequest dto,
         CancellationToken cancellationToken)
     {
+        var accepted = LegalAcknowledgmentPolicy.IsAccepted(dto.TermsAccepted, dto.AdultConfirmed, dto.LegalVersion);
+        if (_configuration.GetValue<bool>("Compliance:RequireBookingAcknowledgment") && !accepted)
+            return BadRequest(new { message = "Current terms acknowledgment and adult confirmation required." });
+        if (accepted && (dto.Comment?.Trim().Length ?? 0) > 200)
+            return BadRequest(new { message = "Scheduling note must not exceed 200 characters." });
+
         var appointmentDate = dto.AppointmentDate.HasValue
             ? _scheduling.Normalize(dto.AppointmentDate.Value)
             : (DateTime?)null;
@@ -195,6 +203,9 @@ public class AppointmentRequestController : ControllerBase
             Phone = dto.Phone.Trim(),
             AppointmentDate = appointmentDate,
             Comment = dto.Comment?.Trim(),
+            LegalVersion = accepted ? LegalAcknowledgmentPolicy.CurrentVersion : null,
+            LegalAcceptedAt = accepted ? DateTime.UtcNow : null,
+            AdultConfirmed = accepted ? true : null,
             DoctorId = dto.DoctorId,
             CreatedAt = DateTime.UtcNow,
             Status = AppointmentStatuses.Pending,

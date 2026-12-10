@@ -22,4 +22,7 @@ public sealed class CreateAppointmentRequest
     public string? Comment { get; set; }
 
     public int? DoctorId { get; set; }
+    public bool TermsAccepted { get; set; }
+    public bool AdultConfirmed { get; set; }
+    [StringLength(40)] public string? LegalVersion { get; set; }
 }
