@@ -25,7 +25,7 @@ Status: draft engineering foundation; NOT a legal opinion, certification, or aut
 | Integration | Exposure / mitigation |
 |---|---|
 | Yandex Maps | Contact iframe and route origin; optional consent gate; withdraw removes frame. External link is a separate navigation. |
-| Google Fonts | External stylesheet on public pages; self-host licensed fonts or remove network request before production. |
+| Google Fonts | External font stylesheets removed from public HTML; audit CSS and network for remaining dependencies. |
 | Chart.js/jsDelivr | Admin dashboard CDN; vendor locally or pin and integrity-check; no unreviewed script in patient/admin contexts. |
 | Gemini / configured Denta AI provider | Server requests may contain user prompts/translation; approve vendor agreement and disable real health data until verified. |
 | Browser Web Speech / server TTS | Voice may be sent to platform/vendor; separate explicit notice/permission, verify storage and transfers. |
@@ -36,3 +36,5 @@ Status: draft engineering foundation; NOT a legal opinion, certification, or aut
 - GDPR https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/ (if applicable).
 - WCAG 2.2 https://www.w3.org/TR/WCAG22/.
 - European Commission privacy guidance https://commission.europa.eu/digital-life/protecting-your-data-and-privacy_en.
+
+- Public HTML pages no longer load Google Fonts; system font fallback is used. Verify visual regression before merge.
