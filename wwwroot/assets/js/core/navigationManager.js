@@ -78,7 +78,10 @@ class NavigationManager {
         if (!servicesMenu || !servicesDropdown) return;
         const toggle = show => window.innerWidth > 992 && servicesDropdown.classList.toggle('active', show);
         servicesMenu.addEventListener('mouseenter', () => toggle(true));
-        servicesMenu.addEventListener('mouseleave', () => toggle(false));
+        servicesMenu.addEventListener('mouseleave', () => { if (!servicesMenu.contains(document.activeElement)) toggle(false); });
+        servicesMenu.addEventListener('focusin', () => toggle(true));
+        servicesMenu.addEventListener('focusout', e => { if (!servicesMenu.contains(e.relatedTarget)) toggle(false); });
+        servicesMenu.addEventListener('keydown', e => { if (e.key === 'Escape') { toggle(false); servicesMenu.querySelector('a')?.focus(); } });
         document.addEventListener('click', e => {
             if (!servicesMenu.contains(e.target)) servicesDropdown.classList.remove('active');
         });

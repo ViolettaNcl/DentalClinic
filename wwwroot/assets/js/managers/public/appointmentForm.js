@@ -48,11 +48,13 @@ class AppointmentForm {
     async submit(e) {
         e.preventDefault();
 
+        if (!this.form.elements.bookingNotice?.checked || !this.form.elements.bookingAdult?.checked) { this.form.reportValidity(); return; }
+
         const formData = {
             PatientId: this.patientId ? parseInt(this.patientId) : null,
             FirstName:
                 document.getElementById('form-name')?.value.trim() ||
-                localStorage.getItem('patientName') ||
+                sessionStorage.getItem('patientName') ||
                 '',
             Phone: document.getElementById('form-phone')?.value.trim(),
             Comment: document.getElementById('form-comment')?.value.trim() || '',

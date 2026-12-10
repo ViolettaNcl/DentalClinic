@@ -55,6 +55,13 @@ namespace DentalClinic.Controllers
             if (!PasswordPolicy.IsValid(req.Password))
                 return BadRequest(new { message = PasswordRequirementsMessage });
 
+            // Existing API clients remain compatible in demo mode. Real deployment
+            // must enable Compliance:RequireRegistrationAcknowledgment.
+            var compliance = ControllerContext.HttpContext?.RequestServices?.GetService<IConfiguration>();
+            var accepted = req.TermsAccepted && req.AdultConfirmed && req.LegalVersion == "2026-12-10-v1";
+            if (compliance?.GetValue<bool>("Compliance:RequireRegistrationAcknowledgment") == true && !accepted)
+                return BadRequest(new { message = "Current terms acknowledgment and adult confirmation required." });
+
             var email = NormalizeEmail(req.Email);
             var patient = await IdentityEmailGuard.ExecuteSerializedAsync(_db, async () =>
             {
@@ -66,7 +73,10 @@ namespace DentalClinic.Controllers
                 {
                     FirstName = req.FirstName.Trim(),
                     Email = email,
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(req.Password)
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(req.Password),
+                    LegalVersion = accepted ? req.LegalVersion : null,
+                    LegalAcceptedAt = accepted ? DateTime.UtcNow : null,
+                    AdultConfirmed = accepted ? true : null
                 };
 
                 _db.Patients.Add(candidate);

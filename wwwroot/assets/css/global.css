@@ -5162,3 +5162,7 @@ body {
         overflow-x: clip;
     }
 }
+
+/* Accessible primary action colors; retain the brand teal. */
+.btn-primary, .btn-primary:hover, .btn-primary:focus-visible { background: #08695b; color: #fff; }
+.btn-primary::before { display:none; }

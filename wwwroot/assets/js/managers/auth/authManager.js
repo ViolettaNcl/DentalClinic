@@ -1,3 +1,4 @@
+import { VERSION } from '../../core/privacyPreferences.js';
 import { apiFetch } from '../../services/apiClient.js';
 import { showSuccess, showError, showConfirm, queueToast } from '../../services/ui.js';
 import { t, onLanguageChange, getLang } from '../../core/i18n.js';
@@ -79,6 +80,17 @@ class AuthManager {
             if (e.target.closest('.btn-logout')) this.logout();
         });
 
+        document.addEventListener('keydown', e => {
+            const modal = Object.values(this.modals).find(m => m?.style.display === 'block');
+            if (!modal) return;
+            if (e.key === 'Escape') { e.preventDefault(); this.closeAll(); this._previousFocus?.focus(); }
+            if (e.key === 'Tab') {
+                const controls = [...modal.querySelectorAll('button,a[href],input,select,textarea')].filter(n => !n.disabled && n.getClientRects().length);
+                const first = controls[0], last = controls.at(-1);
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+            }
+        });
         Object.entries(this.modals).forEach(([key, modal]) => {
             modal?.querySelector('form')?.addEventListener('submit', e => this.submitForm(e, key));
         });
@@ -86,7 +98,7 @@ class AuthManager {
 
     async submitForm(e, type) {
         e.preventDefault();
-        const inputs = Array.from(e.target.querySelectorAll('input'));
+        const inputs = Array.from(e.target.querySelectorAll('input:not([type=checkbox])'));
 
         if (!inputs.every(i => i.value.trim())) {
             showError(t('auth_fill_all_fields', 'Заполните все поля!'));
@@ -97,12 +109,17 @@ class AuthManager {
             ? {
                 firstName: inputs[0].value.trim(),
                 email: inputs[1].value.trim(),
-                password: inputs[2].value.trim()
+                password: inputs[2].value.trim(),
+                termsAccepted: e.target.elements.termsAccepted?.checked === true,
+                adultConfirmed: e.target.elements.adultConfirmed?.checked === true,
+                legalVersion: VERSION
             }
             : {
                 email: inputs[0].value.trim(),
                 password: inputs[1].value.trim()
             };
+
+        if (type === 'signup' && (!data.termsAccepted || !data.adultConfirmed)) { e.target.reportValidity(); return; }
 
         // Login remains intentionally backward-compatible with accounts created
         // before the stronger policy. Only new credentials are held to the current
@@ -170,7 +187,7 @@ class AuthManager {
 
     showModal(modal) {
         this.closeAll();
-        if (modal) modal.style.display = 'block';
+        if (modal) { this._previousFocus = document.activeElement; modal.style.display = 'block'; modal.querySelector('input')?.focus(); }
     }
 
     closeAll() {

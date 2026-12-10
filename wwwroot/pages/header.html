@@ -74,13 +74,13 @@
 </div>
 
 <!-- Login Modal -->
-<div id="login-modal" class="modal">
+<div id="login-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dc-login-title">
     <div class="modal-content">
-        <span class="close">&times;</span>
-        <h2 data-i18n="modal_login_title">Вход</h2>
+        <button type="button" class="close" aria-label="Close / Закрыть">&times;</button>
+        <h2 id="dc-login-title" data-i18n="modal_login_title">Вход</h2>
         <form id="loginForm">
-            <input type="email" placeholder="Email" required data-i18n-placeholder="placeholder_email">
-            <input type="password" placeholder="Пароль" required data-i18n-placeholder="placeholder_password" autocomplete="current-password">
+            <input type="email" placeholder="Email" aria-label="Email" required data-i18n-placeholder="placeholder_email">
+            <input type="password" placeholder="Пароль" aria-label="Password / Пароль" required data-i18n-placeholder="placeholder_password" autocomplete="current-password">
             <button type="submit" class="btn-primary btn-modal" data-i18n="btn_login">Войти</button>
         </form>
         <div class="modal-extra">
@@ -93,14 +93,16 @@
 </div>
 
 <!-- Signup Modal -->
-<div id="signup-modal" class="modal">
+<div id="signup-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dc-signup-title">
     <div class="modal-content">
-        <span class="close">&times;</span>
-        <h2 data-i18n="modal_signup_title">Регистрация</h2>
+        <button type="button" class="close" aria-label="Close / Закрыть">&times;</button>
+        <h2 id="dc-signup-title" data-i18n="modal_signup_title">Регистрация</h2>
         <form id="signupForm">
-            <input type="text" placeholder="Имя" required data-i18n-placeholder="placeholder_name" autocomplete="name">
-            <input type="email" placeholder="Email" required data-i18n-placeholder="placeholder_email" autocomplete="email">
-            <input type="password" placeholder="Пароль" required minlength="8" autocomplete="new-password" data-i18n-placeholder="placeholder_password">
+            <input type="text" placeholder="Имя" aria-label="Name / Имя" required data-i18n-placeholder="placeholder_name" autocomplete="name">
+            <input type="email" placeholder="Email" aria-label="Email" required data-i18n-placeholder="placeholder_email" autocomplete="email">
+            <input type="password" placeholder="Пароль" aria-label="Password / Пароль" required minlength="8" autocomplete="new-password" data-i18n-placeholder="placeholder_password">
+            <label class="dc-consent"><input type="checkbox" name="termsAccepted" required><span><span data-privacy-text="8">Я принимаю условия.</span> <a href="/pages/legal.html" target="_blank" rel="noopener">Privacy / Terms</a></span></label>
+            <label class="dc-consent"><input type="checkbox" name="adultConfirmed" required><span data-privacy-text="9">Мне 18 лет или больше.</span></label><p class="dc-legal-notice" data-privacy-text="10"></p>
             <button type="submit" class="btn-primary btn-modal" data-i18n="btn_signup">Зарегистрироваться</button>
         </form>
         <div class="modal-extra">

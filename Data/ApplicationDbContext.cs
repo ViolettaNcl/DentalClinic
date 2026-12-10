@@ -11,6 +11,7 @@ namespace DentalClinic.Data
         }
 
         public DbSet<Patient> Patients { get; set; }
+        public DbSet<PrivacyRequest> PrivacyRequests { get; set; }
         public DbSet<AppointmentRequest> AppointmentRequests { get; set; }
         public DbSet<Doctor> Doctors { get; set; }
         public DbSet<Admin> Admins { get; set; }
@@ -24,6 +25,9 @@ namespace DentalClinic.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<PrivacyRequest>().HasIndex(r => new { r.PatientId, r.Kind }).IsUnique().HasFilter("[ClosedAt] IS NULL");
+            modelBuilder.Entity<PrivacyRequest>().HasIndex(r => new { r.ClosedAt, r.CreatedAt });
+            modelBuilder.Entity<PrivacyRequest>().Property(r => r.ClosedAt).IsConcurrencyToken();
 
             modelBuilder.Entity<Patient>()
                 .Property(p => p.Email)
