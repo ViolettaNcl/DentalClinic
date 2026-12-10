@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using DentalClinic.Services;
 using DentalClinic.Data;
 using DentalClinic.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -76,8 +78,10 @@ public class ClinicKnowledgeController : ControllerBase
         item.SortOrder = request.SortOrder;
         item.IsActive = request.IsActive;
         item.UpdatedAt = DateTime.UtcNow;
-
-        await _db.SaveChangesAsync(cancellationToken);
+        KnowledgeReviewPolicy.Invalidate(item);
+        if(int.TryParse(User?.FindFirstValue(ClaimTypes.NameIdentifier),out var actor)) AdminAudit.Record(_db,actor,"knowledge.update","knowledge",item.Id);
+        try { await _db.SaveChangesAsync(cancellationToken); }
+        catch(DbUpdateConcurrencyException) { return Conflict(); }
         return Ok(item);
     }
 
@@ -89,7 +93,10 @@ public class ClinicKnowledgeController : ControllerBase
 
         item.IsActive = false;
         item.UpdatedAt = DateTime.UtcNow;
-        await _db.SaveChangesAsync(cancellationToken);
+        KnowledgeReviewPolicy.Invalidate(item);
+        if(int.TryParse(User?.FindFirstValue(ClaimTypes.NameIdentifier),out var actor)) AdminAudit.Record(_db,actor,"knowledge.deactivate","knowledge",item.Id);
+        try { await _db.SaveChangesAsync(cancellationToken); }
+        catch(DbUpdateConcurrencyException) { return Conflict(); }
         return Ok(item);
     }
 

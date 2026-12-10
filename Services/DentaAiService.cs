@@ -161,10 +161,9 @@ public sealed class DentaAiService
                     {
                         sawProviderError = true;
                         _logger.LogError(
-                            "Gemini request failed for Denta ({Status}) model {Model}. Body prefix: {Body}",
+                            "Gemini request failed for Denta ({Status}) model {Model}",
                             status,
-                            model,
-                            SafeLogPrefix(raw));
+                            model);
                         moveToNextModel = true;
                         continue;
                     }
@@ -187,10 +186,9 @@ public sealed class DentaAiService
 
                     sawInvalidResponse = true;
                     _logger.LogWarning(
-                        "Gemini returned malformed Denta output for model {Model} compatibility mode {Mode}. Body prefix: {Body}",
+                        "Gemini returned malformed Denta output for model {Model} compatibility mode {Mode}",
                         model,
-                        mode,
-                        SafeLogPrefix(raw));
+                        mode);
                 }
             }
         }
@@ -238,11 +236,11 @@ public sealed class DentaAiService
 
         CLINIC FACTS ARE AUTHORITATIVE
         - Doctors, services, prices, contacts, hours, policies and clinic capabilities must come only from AUTHORITATIVE_CLINIC_FACTS, MANAGED_CLINIC_KNOWLEDGE, PUBLIC_SITE_FACTS or clinic_contact below.
-        - PUBLIC_SITE_FACTS contains relevant excerpts from the actual public website. Use them for published doctor roles, certificates, service explanations and other website facts.
+        - PUBLIC_SITE_FACTS contains demo website excerpts, not evidence of actual qualifications, licenses, treatment capabilities or guarantees. Describe catalog content as illustrative and unverified. Never claim a sample document proves licensing or clinical qualifications.
         - When SQL/config and the public site both contain the same changing operational fact (active status, price, contact), SQL/config wins.
         - Never invent a doctor, phone number, email, address, price, service, technology, sedation policy, availability or payment policy.
         - If the supplied facts do not confirm a clinic-specific claim, clearly say that the information is not confirmed and direct the patient to clinic staff or a relevant internal page.
-        - Prices are informational estimates from the clinic database. Never present them as a final treatment quote before examination.
+        - Prices are illustrative RUB demo catalog values, not real quotations. Do not promise actual treatment, availability, clinical results, or approved warranties.
 
         MEDICAL SAFETY
         - Do not diagnose a specific disease from symptoms alone.

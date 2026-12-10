@@ -168,6 +168,7 @@ IF @lockResult < 0
             }
 
             target.IsSuperAdmin = isSuperAdmin;
+            AdminAudit.Record(_db,actorAdminId,"admin.role","admin",target.Id,isSuperAdmin?"super-admin":"admin");
             target.TokenVersion = checked(target.TokenVersion + 1);
             await _db.SaveChangesAsync(cancellationToken);
             _tokenVersionCache?.Set("Admin", target.Id, target.TokenVersion);
@@ -191,6 +192,7 @@ IF @lockResult < 0
             if (target == null)
                 return new AdminAccessOperation(AdminAccessError.NotFound);
 
+            AdminAudit.Record(_db,actorAdminId,"admin.password-reset","admin",target.Id);
             target.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword);
             target.TokenVersion = checked(target.TokenVersion + 1);
             await _db.SaveChangesAsync(cancellationToken);
@@ -227,6 +229,7 @@ IF @lockResult < 0
             }
 
             var summary = ToSummary(target);
+            AdminAudit.Record(_db,actorAdminId,"admin.delete","admin",target.Id);
             _db.Admins.Remove(target);
             await _db.SaveChangesAsync(cancellationToken);
             _tokenVersionCache?.Remove("Admin", target.Id);

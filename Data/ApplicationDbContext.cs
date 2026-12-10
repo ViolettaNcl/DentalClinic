@@ -12,6 +12,7 @@ namespace DentalClinic.Data
 
         public DbSet<Patient> Patients { get; set; }
         public DbSet<PrivacyRequest> PrivacyRequests { get; set; }
+        public DbSet<AdminAuditEvent> AdminAuditEvents { get; set; }
         public DbSet<MarketingPreferenceEvent> MarketingPreferenceEvents { get; set; }
         public DbSet<AppointmentRequest> AppointmentRequests { get; set; }
         public DbSet<Doctor> Doctors { get; set; }
@@ -29,6 +30,8 @@ namespace DentalClinic.Data
             modelBuilder.Entity<PrivacyRequest>().HasIndex(r => new { r.PatientId, r.Kind }).IsUnique().HasFilter("[ClosedAt] IS NULL");
             modelBuilder.Entity<PrivacyRequest>().HasIndex(r => new { r.ClosedAt, r.CreatedAt });
             modelBuilder.Entity<PrivacyRequest>().Property(r => r.ClosedAt).IsConcurrencyToken();
+            modelBuilder.Entity<AdminAuditEvent>().HasIndex(r=>r.CreatedAt);
+            modelBuilder.Entity<ClinicKnowledgeItem>().Property(r=>r.UpdatedAt).IsConcurrencyToken();
             modelBuilder.Entity<MarketingPreferenceEvent>().HasIndex(r => new { r.PatientId, r.Id });
 
             modelBuilder.Entity<Patient>()

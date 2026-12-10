@@ -387,8 +387,7 @@ namespace DentalClinic.Controllers
 
             if (!upstreamResp.IsSuccessStatusCode)
             {
-                var errBody = await upstreamResp.Content.ReadAsStringAsync(HttpContext.RequestAborted);
-                _logger.LogWarning("Ошибка ElevenLabs TTS ({Status}): {Body}", (int)upstreamResp.StatusCode, errBody);
+                _logger.LogWarning("Ошибка ElevenLabs TTS ({Status})", (int)upstreamResp.StatusCode);
                 Response.StatusCode = 502;
                 return;
             }
