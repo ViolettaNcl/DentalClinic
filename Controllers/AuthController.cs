@@ -57,9 +57,9 @@ namespace DentalClinic.Controllers
 
             // Existing API clients remain compatible in demo mode. Real deployment
             // must enable Compliance:RequireRegistrationAcknowledgment.
-            var compliance = HttpContext.RequestServices.GetRequiredService<IConfiguration>();
+            var compliance = ControllerContext.HttpContext?.RequestServices?.GetService<IConfiguration>();
             var accepted = req.TermsAccepted && req.AdultConfirmed && req.LegalVersion == "2026-12-10-v1";
-            if (compliance.GetValue<bool>("Compliance:RequireRegistrationAcknowledgment") && !accepted)
+            if (compliance?.GetValue<bool>("Compliance:RequireRegistrationAcknowledgment") == true && !accepted)
                 return BadRequest(new { message = "Current terms acknowledgment and adult confirmation required." });
 
             var email = NormalizeEmail(req.Email);

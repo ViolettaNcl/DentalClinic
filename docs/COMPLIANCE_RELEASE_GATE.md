@@ -7,12 +7,12 @@ Status: draft engineering foundation; NOT a legal opinion, certification, or aut
 - Registration acknowledgment and self-declared 18+ checkbox with version and UTC receipt on the patient row. Server enforcement switch: Compliance__RequireRegistrationAcknowledgment=true (mandatory before real use). Legacy records remain null; do not infer consent.
 - Guest booking UI acknowledgment, adult self-declaration and minimized scheduling-note prompt. API/AI booking paths need equivalent enforcement.
 - AI privacy warning, visible focus, skip link, improved primary button contrast, desktop submenu keyboard interaction, auth modal keyboard handling.
-- Data-rights page honestly indicates unverified contact; no false success or automatic deletion.
+- Authenticated data-rights request queue with own history, super-admin review and explicit external review before closure. Guest contact remains unverified. No automatic deletion.
 
 ## Launch blockers — verify with operator and qualified counsel
 1. Identify jurisdiction, controller/processor, legal name, registration, license, address, actual privacy contact and complaints route. Determine applicable local medical, consumer, privacy, advertising and accessibility rules. EU GDPR references are design guidance only, not a jurisdiction finding.
 2. Approve privacy notice: purpose and lawful basis per field, health-data condition (if applicable), recipients, transfers, safeguards, retention for database/backups/logs, rights, authority contact. Do not equate accepting terms with health/marketing consent. Separate optional consent, timestamp and withdrawal.
-3. Build authenticated request queue for export/correction/deletion/restriction, staff approval, identity verification, deadlines, audit, retention/legal-hold checks, backup expiration and revocation. No blind hard-delete of medical records. Establish verified contact for guests. 
+3. Queue implemented; complete actual processing of access/deletion/correction requests, verified identity, deadlines, secure delivery, detailed audit, retention/legal-hold checks, backup expiration and revocation. No blind hard-delete of medical records. Establish verified contact for guests. 
 4. Implement server-side guest/AI booking consent and guardian workflow, clarify age/jurisdiction, avoid collecting DOB unless required. Adult self-attestation is not verified identity.
 5. No payment flow should be enabled until approved cancellation/refund policy, currency, full amount, taxes/fees and receipts are implemented. Catalog price verification and quote acceptance are required.
 6. Verify all clinical claims, treatment outcomes, credentials, testimonials and pricing. Moderation alone does not establish a completed visit; require verified encounter before labeling reviews verified. Remove fabricated reviews, claims and sample business facts from public real-clinic deployment.

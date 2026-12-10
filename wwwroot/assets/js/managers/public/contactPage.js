@@ -203,6 +203,7 @@ function initRouteBuilder(profile, target) {
     };
 
     const renderRouteOnMap = origin => {
+        if (preferences()?.maps !== true) return;
         const routeUrl = buildClinicDirectionsEmbedUrl(target, origin, selectedMode);
         if (!routeUrl) {
             renderRouteResult(resultEl, t('route_origin_required', 'Укажите стартовый адрес или разрешите геолокацию.'), 'warning');
@@ -253,6 +254,7 @@ function initRouteBuilder(profile, target) {
     };
 
     const requestLocation = (buildImmediately = false) => {
+        if (preferences()?.maps !== true) return;
         if (!navigator.geolocation) {
             renderRouteResult(resultEl, t('route_no_geolocation', 'Геолокация не поддерживается вашим браузером.'), 'warning');
             originInput?.focus();
@@ -315,6 +317,7 @@ function initRouteBuilder(profile, target) {
     });
 
     resetButton?.addEventListener('click', () => {
+        if (preferences()?.maps !== true) return;
         iframe.src = buildClinicMapEmbedUrl(target);
         iframe.dataset.mapView = 'clinic';
         iframe.title = profile.address ? `Dental Clinic — ${profile.address}` : 'Dental Clinic location';
@@ -365,7 +368,7 @@ async function initContactPage() {
             section.before(prompt);
             prompt.querySelector('button').addEventListener('click', () => document.dispatchEvent(new CustomEvent('dc:privacy-open')));
             document.addEventListener('dc:privacy-change', e => {
-                if (e.detail.maps === true) location.reload();
+                if (e.detail.maps === true && prompt.isConnected) { prompt.remove(); configureMap(profile); initRouteBuilder(profile, target); }
             });
         }
         document.addEventListener('dc:privacy-change', e => {
