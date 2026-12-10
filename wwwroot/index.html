@@ -35,7 +35,7 @@
     </script>
 </head>
 <body>
-    <div id="app-container">
+    <main id="app-container">
         <section class="hero">
             <span class="hero-orb"></span>
             <span class="hero-orb"></span>
@@ -116,7 +116,7 @@
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Модалка: гостю нужно войти, чтобы оставить отзыв -->
     <div id="review-login-required" class="modal">
@@ -165,11 +165,11 @@
             <form id="review-form">
                 <div class="review-rating-picker" id="review-rating-picker">
                     <span class="star-rating interactive">
-                        <span class="star" data-value="1">★</span>
-                        <span class="star" data-value="2">★</span>
-                        <span class="star" data-value="3">★</span>
-                        <span class="star" data-value="4">★</span>
-                        <span class="star" data-value="5">★</span>
+                        <button type="button" class="star" data-value="1" aria-label="1 / 5" aria-pressed="false">★</button>
+                        <button type="button" class="star" data-value="2" aria-label="2 / 5" aria-pressed="false">★</button>
+                        <button type="button" class="star" data-value="3" aria-label="3 / 5" aria-pressed="false">★</button>
+                        <button type="button" class="star" data-value="4" aria-label="4 / 5" aria-pressed="false">★</button>
+                        <button type="button" class="star" data-value="5" aria-label="5 / 5" aria-pressed="false">★</button>
                     </span>
                     <span class="rating-hint" id="review-rating-hint" data-i18n="rating_hint_default">Выберите оценку</span>
                 </div>

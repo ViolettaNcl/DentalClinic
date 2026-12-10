@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "Known integrations from repository source; runtime, vendor contracts and transitive dependencies still require review",
+  "integrations": [
+    {
+      "name": "Chart.js",
+      "origin": "https://cdn.jsdelivr.net",
+      "version": "4.4.4",
+      "purpose": "Admin charts",
+      "status": "review-required",
+      "required": "Self-host or verify SRI; confirm license and vulnerability status"
+    },
+    {
+      "name": "Yandex Maps",
+      "purpose": "Optional map and routing",
+      "status": "review-required",
+      "required": "Verify network consent and transfers"
+    },
+    {
+      "name": "Configured AI / Gemini",
+      "purpose": "Assistant and review translation",
+      "status": "review-required",
+      "required": "Vendor contract, retention and processing location"
+    },
+    {
+      "name": "Web Speech / TTS",
+      "purpose": "Voice input/output",
+      "status": "review-required",
+      "required": "Explicit notice and vendor inventory"
+    },
+    {
+      "name": "Render / Vercel / SQL provider",
+      "purpose": "Hosting and persistence",
+      "status": "review-required",
+      "required": "Hosting region, backups, logs, agreements"
+    }
+  ],
+  "allowedHtmlRemoteResources": [
+    "https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"
+  ]
+}

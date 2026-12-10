@@ -5143,3 +5143,9 @@ body {
 /* Accessible primary action colors; retain the brand teal. */
 .btn-primary, .btn-primary:hover, .btn-primary:focus-visible { background: #08695b; color: #fff; }
 .btn-primary::before { display:none; }
+
+/* Accessible review rating and price disclosure; no changes to the approved legal design. */
+.star-rating.interactive button.star{background:transparent;border:0;padding:0;min-width:36px;min-height:44px;cursor:pointer}
+.dc-price-disclosure{max-width:1180px;margin:16px auto 24px;padding:14px 18px;border:1px solid #87bdb2;border-radius:12px;background:#eff8f5;color:#173c37;text-align:start}
+.dc-price-disclosure strong{font-weight:700;color:#153f36}.dc-price-disclosure p{margin:5px 0 7px;font-size:.92rem;line-height:1.55;color:#294f46}
+.dc-price-disclosure a{color:#075b50;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.86rem}

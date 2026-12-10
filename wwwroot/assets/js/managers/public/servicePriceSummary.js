@@ -1,3 +1,4 @@
+import { readPublicPrice } from './priceValue.js';
 // Pure helpers for rendering live service pricing on the public catalogue.
 // No DOM/browser dependencies: these functions are covered by Node tests.
 
@@ -27,8 +28,8 @@ export function buildStartingPricesByPage(services = []) {
         if (!pageUrl.startsWith('/pages/') || pageUrl.includes('..') || pageUrl.includes('\\') || pageUrl.includes('//'))
             continue;
 
-        const price = Number(service.priceFrom);
-        if (!Number.isFinite(price) || price < 0) continue;
+        const price = readPublicPrice(service.priceFrom);
+        if (price === null) continue;
 
         if (!(pageUrl in result) || price < result[pageUrl]) {
             result[pageUrl] = price;
@@ -39,8 +40,8 @@ export function buildStartingPricesByPage(services = []) {
 }
 
 export function formatStartingPrice(amount, lang = 'ru') {
-    const price = Number(amount);
-    if (!Number.isFinite(price) || price < 0) return '';
+    const price = readPublicPrice(amount);
+    if (price === null) return '';
 
     const normalizedLang = Object.hasOwn(LOCALES, lang) ? lang : 'ru';
     const formatted = new Intl.NumberFormat(LOCALES[normalizedLang], {

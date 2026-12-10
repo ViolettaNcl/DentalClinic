@@ -1,3 +1,4 @@
+import { readPublicPrice } from './priceValue.js';
 // Pure helpers for synchronizing service-detail price cards with the public DB catalogue.
 // No DOM/browser dependencies: covered directly by Node tests.
 
@@ -35,8 +36,8 @@ export function buildDetailPriceSlots(services = [], pageUrl = '', maxSlots = Nu
         if (!service || service.isActive === false) continue;
         if (normalizeLocalServicePage(service.pageUrl) !== page) continue;
 
-        const priceFrom = Number(service.priceFrom);
-        if (!Number.isFinite(priceFrom) || priceFrom < 0) continue;
+        const priceFrom = readPublicPrice(service.priceFrom);
+        if (priceFrom === null) continue;
 
         const sortOrder = Number(service.sortOrder);
         if (!Number.isInteger(sortOrder) || sortOrder < 1) continue;
@@ -53,11 +54,13 @@ export function buildDetailPriceSlots(services = [], pageUrl = '', maxSlots = Nu
 }
 
 export function formatDetailServicePriceParts(service = {}, lang = 'ru') {
-    const priceFrom = Number(service.priceFrom);
-    if (!Number.isFinite(priceFrom) || priceFrom < 0) return null;
+    const priceFrom = readPublicPrice(service.priceFrom);
+    if (priceFrom === null) return null;
 
     const rawTo = service.priceTo;
-    const priceTo = rawTo === null || rawTo === undefined || rawTo === '' ? null : Number(rawTo);
+    const hasTo = rawTo !== null && rawTo !== undefined && rawTo !== '';
+    const priceTo = hasTo ? readPublicPrice(rawTo) : null;
+    if (hasTo && priceTo === null) return null;
     if (priceTo !== null && (!Number.isFinite(priceTo) || priceTo < priceFrom)) return null;
 
     const normalizedLang = Object.hasOwn(LOCALES, lang) ? lang : 'ru';
