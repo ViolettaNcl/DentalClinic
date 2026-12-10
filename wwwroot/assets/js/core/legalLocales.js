@@ -485,4 +485,87 @@ const additionalCopy = {
   }
 };
 for(const [lang,copy] of Object.entries(additionalCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
+const footerCopy = {
+  "ru": {
+    "footerBrandText": "Платформа для записи на приём и управления стоматологическими услугами.",
+    "footerDocuments": "Документы",
+    "footerPrivacy": "Конфиденциальность",
+    "footerPreferences": "Ваши настройки",
+    "footerPreferencesText": "Управляйте разрешениями на внешние сервисы в любое время.",
+    "footerOpen": "Открыть правовой центр",
+    "footerDemo": "Демо-версия. Не вводите реальные медицинские и персональные данные.",
+    "footerCopyright": "Все права защищены.",
+    "footerMapOn": "Внешние карты разрешены",
+    "footerMapOff": "Внешние карты отключены",
+    "footerMapUnset": "Разрешение не предоставлено",
+    "cookieDetails": "Подробнее о cookies",
+    "cookieAlways": "Всегда активно",
+    "cookieUnselected": "Выбор не сделан"
+  },
+  "en": {
+    "footerBrandText": "A platform for dental appointment booking and service management.",
+    "footerDocuments": "Documents",
+    "footerPrivacy": "Privacy",
+    "footerPreferences": "Your preferences",
+    "footerPreferencesText": "Manage permissions for external services at any time.",
+    "footerOpen": "Open legal center",
+    "footerDemo": "Demo version. Do not enter real medical or personal data.",
+    "footerCopyright": "All rights reserved.",
+    "footerMapOn": "External maps allowed",
+    "footerMapOff": "External maps disabled",
+    "footerMapUnset": "Permission not granted",
+    "cookieDetails": "About cookies",
+    "cookieAlways": "Always active",
+    "cookieUnselected": "No choice yet"
+  },
+  "fr": {
+    "footerBrandText": "Une plateforme de prise de rendez-vous et de gestion des services dentaires.",
+    "footerDocuments": "Documents",
+    "footerPrivacy": "Confidentialité",
+    "footerPreferences": "Vos préférences",
+    "footerPreferencesText": "Gérez à tout moment les autorisations des services externes.",
+    "footerOpen": "Ouvrir le centre juridique",
+    "footerDemo": "Version de démonstration. Ne saisissez pas de données médicales ou personnelles réelles.",
+    "footerCopyright": "Tous droits réservés.",
+    "footerMapOn": "Cartes externes autorisées",
+    "footerMapOff": "Cartes externes désactivées",
+    "footerMapUnset": "Autorisation non accordée",
+    "cookieDetails": "À propos des cookies",
+    "cookieAlways": "Toujours actif",
+    "cookieUnselected": "Aucun choix effectué"
+  },
+  "el": {
+    "footerBrandText": "Πλατφόρμα για οδοντιατρικά ραντεβού και διαχείριση υπηρεσιών.",
+    "footerDocuments": "Έγγραφα",
+    "footerPrivacy": "Απόρρητο",
+    "footerPreferences": "Οι προτιμήσεις σας",
+    "footerPreferencesText": "Διαχειριστείτε ανά πάσα στιγμή τις άδειες εξωτερικών υπηρεσιών.",
+    "footerOpen": "Άνοιγμα νομικού κέντρου",
+    "footerDemo": "Δοκιμαστική έκδοση. Μην εισάγετε πραγματικά ιατρικά ή προσωπικά δεδομένα.",
+    "footerCopyright": "Με επιφύλαξη παντός δικαιώματος.",
+    "footerMapOn": "Εξωτερικοί χάρτες επιτρέπονται",
+    "footerMapOff": "Εξωτερικοί χάρτες απενεργοποιημένοι",
+    "footerMapUnset": "Δεν έχει δοθεί άδεια",
+    "cookieDetails": "Σχετικά με τα cookies",
+    "cookieAlways": "Πάντα ενεργό",
+    "cookieUnselected": "Δεν έχει γίνει επιλογή"
+  },
+  "ar": {
+    "footerBrandText": "منصة لحجز مواعيد الأسنان وإدارة الخدمات.",
+    "footerDocuments": "الوثائق",
+    "footerPrivacy": "الخصوصية",
+    "footerPreferences": "تفضيلاتك",
+    "footerPreferencesText": "تحكّم في أذونات الخدمات الخارجية في أي وقت.",
+    "footerOpen": "فتح المركز القانوني",
+    "footerDemo": "نسخة تجريبية. لا تدخل بيانات طبية أو شخصية حقيقية.",
+    "footerCopyright": "جميع الحقوق محفوظة.",
+    "footerMapOn": "الخرائط الخارجية مسموحة",
+    "footerMapOff": "الخرائط الخارجية معطّلة",
+    "footerMapUnset": "لم يُمنح الإذن",
+    "cookieDetails": "حول ملفات الارتباط",
+    "cookieAlways": "نشط دائمًا",
+    "cookieUnselected": "لم يتم الاختيار بعد"
+  }
+};
+for(const [lang,copy] of Object.entries(footerCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
 export const legalLocale = code => LEGAL_LOCALES[code] || LEGAL_LOCALES.ru;

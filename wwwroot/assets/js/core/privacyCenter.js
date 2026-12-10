@@ -1,6 +1,6 @@
 import { preferences, choosePreferences, VERSION } from './privacyPreferences.js';
 import { getLang, onLanguageChange } from './i18n.js';
-import { legalLocale, LEGAL_SECTIONS } from './legalLocales.js';
+import { legalLocale } from './legalLocales.js';
 const strings = {
  ru: ['Настройки конфиденциальности','Необходимое хранилище обеспечивает вход и настройки языка. Внешняя карта Яндекс загружается только с разрешения. При её открытии сервис может получить IP-адрес, а при построении маршрута — выбранный адрес или координаты.','Только необходимые','Разрешить карту','Настройки cookies','Правовая информация','Перейти к содержанию','Демонстрационный проект: не вводите реальные медицинские или персональные данные.','Я ознакомился(-ась) с политикой конфиденциальности и принимаю условия использования.','Мне 18 лет или больше.','Для записи ребёнка обращайтесь через законного представителя.','Для записи используйте только вымышленные данные. Не указывайте симптомы, диагнозы или документы.','Не вводите медицинские и персональные данные в AI-чат. Внешний AI и голосовые сервисы могут обрабатывать запросы.'],
  en: ['Privacy preferences','Essential storage supports sign-in and language settings. Yandex Maps loads only with permission. The provider may receive your IP address and, when routing, the chosen address or coordinates.','Essential only','Allow maps','Cookie settings','Legal information','Skip to content','Demonstration project: do not enter real personal or medical data.','I have read the privacy notice and accept the terms of use.','I am 18 or older.','A legal guardian must arrange appointments for children.','Use fictional booking details only. Do not enter symptoms, diagnoses or documents.','Do not enter personal or medical information in AI chat. External AI and speech services may process requests.'],
@@ -21,7 +21,9 @@ export function installPrivacyCenter() {
     const banner = document.createElement('section');
     banner.id = 'dc-privacy-banner'; banner.className = 'dc-privacy'; banner.hidden = !!preferences();
     banner.setAttribute('role','region'); banner.setAttribute('aria-labelledby','dc-privacy-heading');
-    banner.innerHTML = '<div class="dc-privacy-head"><span class="dc-privacy-icon" aria-hidden="true">◆</span><h2 id="dc-privacy-heading" data-privacy-text="0"></h2><button class="dc-privacy-close" type="button" data-legal-ui="close" aria-label="Close" hidden>×</button></div><p data-privacy-text="1"></p><a href="'+legal+'#cookies" data-legal-ui="cookies"></a><div class="dc-privacy-actions"><button type="button" data-choice="essential" data-privacy-text="2"></button><button type="button" data-choice="maps" data-privacy-text="3"></button></div>';
+    const shield = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg>';
+    const arrow = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 10h11m-5-5 5 5-5 5"/></svg>';
+    banner.innerHTML = '<div class="dc-privacy-head"><span class="dc-privacy-icon">'+shield+'</span><h2 id="dc-privacy-heading" data-privacy-text="0"></h2><button class="dc-privacy-close" type="button" data-legal-ui="close" aria-label="Close" hidden>×</button></div><p data-privacy-text="1"></p><div class="dc-cookie-summary"><div><span data-legal-ui="essential"></span><strong data-legal-ui="cookieAlways"></strong></div><div><span data-legal-ui="optional"></span><strong data-cookie-state></strong></div></div><div class="dc-privacy-actions"><button type="button" data-choice="essential" data-privacy-text="2"></button><button type="button" data-choice="maps" data-privacy-text="3"></button></div><a class="dc-cookie-details" href="'+legal+'#cookies" data-legal-ui="cookieDetails"></a>';
     document.body.append(banner);
     const footer = document.querySelector('footer');
     const container = footer || document.body;
@@ -35,7 +37,12 @@ export function installPrivacyCenter() {
         }
     }
     const links = document.createElement('div'); links.className = 'dc-legal-links';
-    links.innerHTML = '<div class="dc-footer-main"><div class="dc-footer-policies" role="navigation" data-legal-ui-aria="policyLinks"><a class="dc-footer-title" href="'+legal+'" data-legal-ui="footerTitle"></a>'+LEGAL_SECTIONS.map(s=>'<a href="'+legal+'#'+s+'" data-legal-ui="'+s+'"></a>').join('')+'</div><button class="dc-footer-settings" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg><span data-privacy-text="4"></span></button></div><div class="dc-footer-note"><span class="dc-footer-dot" aria-hidden="true"></span><span data-privacy-text="7"></span></div>';
+    const group = (title, items) => '<div class="dc-footer-column" role="navigation" data-legal-ui-aria="'+title+'"><h2 data-legal-ui="'+title+'"></h2><ul>'+items.map(s=>'<li><a href="'+legal+'#'+s+'" data-legal-ui="'+s+'"></a></li>').join('')+'</ul></div>';
+    links.innerHTML = '<div class="dc-footer-main"><div class="dc-footer-brand-block"><a class="dc-footer-brand" href="/"><img src="/assets/images/logo.jpg" alt="" width="44" height="44" decoding="async"><span>DentalClinic</span></a><p data-legal-ui="footerBrandText"></p><a class="dc-footer-center-link" href="'+legal+'"><span data-legal-ui="footerOpen"></span>'+arrow+'</a></div>'+group('footerDocuments',['terms','refunds','business','accessibility'])+group('footerPrivacy',['privacy','cookies','rights'])+'<div class="dc-footer-preferences"><div class="dc-footer-pref-title">'+shield+'<h2 data-legal-ui="footerPreferences"></h2></div><p data-legal-ui="footerPreferencesText"></p><button class="dc-footer-settings" type="button"><span data-privacy-text="4"></span>'+arrow+'</button><span class="dc-footer-state" data-footer-state></span></div></div><div class="dc-footer-bottom"><p class="dc-footer-copyright">© 2026 DentalClinic. <span data-legal-ui="footerCopyright"></span></p><p class="dc-footer-note"><span class="dc-footer-dot" aria-hidden="true"></span><span data-legal-ui="footerDemo"></span></p></div>';
+    if (footer) {
+        const old = footer.querySelector(':scope > .footer-container');
+        if (old && old.children.length === 1 && old.firstElementChild.tagName === 'P') old.remove();
+    }
     container.append(links);
     let trigger = null;
     const close = banner.querySelector('.dc-privacy-close');
@@ -49,6 +56,12 @@ export function installPrivacyCenter() {
         const choice = e.target.closest('button[data-choice]'); if (!choice) return;
         choosePreferences(choice.dataset.choice === 'maps'); hide();
     });
+    const refreshStates = () => {
+        const d=legalLocale(getLang()), p=preferences();
+        banner.querySelector('[data-cookie-state]').textContent=p===null?d.cookieUnselected:p.maps?d.selected:d.notSelected;
+        links.querySelector('[data-footer-state]').textContent=p===null?d.footerMapUnset:p.maps?d.footerMapOn:d.footerMapOff;
+    };
+    document.addEventListener('dc:privacy-change',refreshStates);
     const refresh = () => {
         const text = labels();
         document.querySelectorAll('[data-privacy-text]').forEach(n => { n.textContent = text[Number(n.dataset.privacyText)] || ''; });
@@ -57,6 +70,7 @@ export function installPrivacyCenter() {
         document.querySelectorAll('[data-legal-ui-aria]').forEach(n=>n.setAttribute('aria-label',d[n.dataset.legalUiAria]));
         banner.dir = getLang() === 'ar' ? 'rtl' : 'ltr';
         links.dir = banner.dir;
+        refreshStates();
     };
     refresh(); onLanguageChange(refresh);
     document.addEventListener('dc:privacy-refresh', refresh);
