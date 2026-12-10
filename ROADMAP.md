@@ -1,44 +1,19 @@
-# DentalClinic roadmap
+# DentalClinic maintenance policy
 
-This roadmap communicates direction, not a delivery commitment. Priorities may change based on clinic needs, security findings, provider constraints, and contributor capacity.
+[README](README.md) · [Final acceptance](docs/FINAL_RELEASE.md) · [Commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md)
 
-[README](README.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
+## Portfolio 1.0: feature scope frozen (2026-12-10)
 
-## Shipped foundations
+The existing public website, booking, patient/admin workspaces, scheduling, reviews, notifications, Denta AI, privacy and operational diagnostics constitute the portfolio product. Do not expand scope to odontograms, payments, PWA, new AI workflows or more dashboards just to increase feature count.
 
-- Public multilingual clinic website with responsive service and doctor pages
-- Guest and registered-patient appointment workflows
-- Patient and administrator dashboards
-- Doctor schedules, collision checks, configurable clinic hours, and reporting
-- Review moderation and realtime patient notifications
-- Multiple administrator accounts with super-admin safeguards
-- Database-backed services, doctor profiles, and Denta knowledge management
-- Structured Gemini assistant with bounded clinic links and healthcare-safety rules
-- Durable avatar/doctor image storage, reminders, follow-ups, cleanup, and retention jobs
-- CI, CodeQL, Docker builds, production smoke tests, and Playwright accessibility coverage
+## Remaining acceptance, not new development
 
-## Near-term priorities
+- Verify the deployed revision and the public desktop/mobile visual layout (including legal page, footer, five locales, RTL, photos and 3D assets).
+- Run browser acceptance with synthetic accounts: registration, login, booking, patient history, admin workflow and Denta. Fix only reproducible release-blocking defects.
+- Update showcase screenshots if they are outdated. Verify production CI, smoke and E2E; record evidence.
 
-- Multilingual authoring/translation workflow for administrator-managed clinic knowledge
-- Password recovery and stronger account-security options such as MFA for administrators
-- Expanded analytics with clearly defined operational KPIs
-- Improved notification preferences and delivery channels
-- Explicit production backup/restore runbooks and recovery exercises
-- Broader accessibility review across authenticated dashboards and complex widgets
+## Maintenance only
 
-## Candidate product work
+After acceptance, address reported defects, security updates, and broken integrations. Any feature expansion requires an explicit new project goal. Commercial use is a separate decision and is blocked by the documented operator/legal/clinical checks; do not treat demo feature completeness as commercial readiness.
 
-- Dental chart / odontogram workflows
-- Payment and invoice integrations
-- Patient communication templates and appointment wait-list workflows
-- Mobile/PWA experience after the web workflows and offline requirements are validated
-- Additional AI-assisted clinic workflows only where deterministic validation and human review are available
-
-## Technical investments
-
-- Evaluate asymmetric token signing or a managed identity provider as the deployment footprint grows
-- Add observability for latency, provider failures, quota pressure, and background-job outcomes without storing sensitive content
-- Continue reducing mutable infrastructure assumptions and documenting controlled release procedures
-- Add performance budgets and repeatable load tests for public catalogue and booking paths
-
-Suggestions are welcome through [GitHub Issues](https://github.com/ViolettaNcl/DentalClinic/issues). Security reports must follow [SECURITY.md](SECURITY.md), not a public issue.
+Report issues via [GitHub Issues](https://github.com/ViolettaNcl/DentalClinic/issues) and security reports via [SECURITY.md](SECURITY.md).

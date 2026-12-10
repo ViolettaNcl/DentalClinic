@@ -4,6 +4,25 @@ All notable changes to DentalClinic are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by release date because
 the project ships continuously from `main`. Russian summary is provided for each release.
 
+## 2026-12-10 — Portfolio 1.0 scope freeze
+
+### Added
+- Five-language legal center, shared branded footer, cookie preferences and accessible legal navigation.
+- Versioned registration/booking acknowledgment, patient data requests and password-confirmed bounded account export.
+- Marketing preference history (no campaign delivery), scoped administrative audit and managed Denta knowledge review.
+- Read-only system health and fourteen database integrity signals, asset provenance and vendor registers.
+
+### Changed
+- Public image visibility, illustrative pricing disclosures, conditional completed-visit review badges, clinical claim wording and keyboard navigation.
+- Privacy-aware chat retention, sensitive API cache protection and targeted provider-log minimization.
+- Documentation now distinguishes portfolio demonstration from commercial clinic readiness.
+
+### Release verification
+- Feature packages through PR #199 merged. Its pull-request CI and CodeQL passed; production smoke on merge commit `c122b15f51bbee29833aeb4b4f1d02bfa14a16b4` passed.
+- Final browser/visual acceptance and deployed-version verification remain separate; no claim of complete acceptance or an issued GitHub release tag.
+
+> **RU:** Функциональность портфолио зафиксирована: правовой центр, экспорт данных, согласия, аудит, мониторинг, улучшения публичного интерфейса и защиты. Новые модули не планируются; финальная визуальная приёмка отдельно.
+
 ## 2026-11-12 — Free Render hosting option
 
 ### Added

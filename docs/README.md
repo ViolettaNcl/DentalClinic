@@ -4,6 +4,10 @@
 
 This page is the entry point for project documentation. Documents under `docs/en/` describe the current implementation; operational snapshots and historical notes are listed separately so they are not mistaken for the source of truth.
 
+## Portfolio acceptance
+
+[Final release scope and evidence](FINAL_RELEASE.md) · [Commercial gate](COMPLIANCE_RELEASE_GATE.md)
+
 ## Product and operations
 
 | Document | Audience | Purpose |

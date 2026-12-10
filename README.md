@@ -3,7 +3,7 @@
 <img src="docs/assets/readme-hero.svg" alt="DentalClinic — production-grade dental clinic platform" width="100%">
 
 <p>
-  <strong>A dental clinic platform engineered like a product, not a demo.</strong><br>
+  <strong>A portfolio dental clinic platform with product-style engineering.</strong><br>
   <sub>Online booking · appointment CRM · realtime notifications · secure sessions · in-page routes · AI assistant · 5 languages</sub>
 </p>
 
@@ -50,7 +50,11 @@
   <img src="docs/assets/readme-showcase.svg" alt="Animated showcase of the DentalClinic home, services, doctors and contact pages with a phone preview" width="100%">
 </p>
 
-<p align="center"><sub>Real screens from the current build: home, service catalogue, doctor profiles and a route built inside the contact page — with the mobile layout alongside.</sub></p>
+<p align="center"><sub>Screens from an earlier documented build: home, service catalogue, doctor profiles and a route built inside the contact page — with the mobile layout alongside.</sub></p>
+
+## Portfolio release — feature complete
+
+Development is frozen at the existing product scope. The live site is a demonstration; do not enter real personal or medical information. Privacy, legal and operational tooling are implemented as engineering foundations, not proof of clinical or legal readiness. See [final acceptance and limitations](docs/FINAL_RELEASE.md) and [commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md).
 
 <a id="features"></a>
 ## ✨ What you get
