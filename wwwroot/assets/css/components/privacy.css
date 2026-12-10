@@ -75,3 +75,9 @@ footer.dc-footer-enhanced::before{inset:0 0 auto!important;height:1px!important;
 .dc-cookie-summary{border:1px solid #d5e5df;border-radius:10px;overflow:hidden;margin:16px 0}
 .dc-cookie-summary>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;background:#f5faf8;font-size:.84rem}.dc-cookie-summary>div+div{border-top:1px solid #d5e5df}.dc-cookie-summary strong{font-size:.78rem;color:#3b6258;text-align:end}
 .dc-cookie-details{display:inline-block;margin-top:12px}.dc-privacy-actions button{min-height:44px}
+
+body:not(.legal-page) footer.dc-footer-enhanced{padding:0!important}
+.dc-legal-links .dc-footer-bottom p{flex-basis:auto}
+.dc-footer-in-view #chat-widget .chat-toggle{animation:none}
+.dc-footer-enhanced .dc-footer-settings{flex-shrink:1}
+@media(max-width:480px){.dc-privacy{max-height:calc(100dvh - 16px)}}

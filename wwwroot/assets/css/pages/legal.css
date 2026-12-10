@@ -9,3 +9,22 @@
 @media(max-width:520px){.legal-wrap,.legal-top-inner{width:calc(100% - 28px)}.legal-top-inner{flex-wrap:wrap;padding-block:12px}.legal-top-actions{width:100%;justify-content:space-between;gap:8px}.legal-language{font-size:.8rem}.legal-hero-inner{padding-block:30px;gap:8px}.legal-hero-mark{display:none}.legal-body{padding-block:18px 28px}.legal-nav{grid-template-columns:1fr}.legal-sidebar{padding:12px}.legal-doc{padding:18px}.legal-demo{padding:14px}.legal-request{padding:12px}.legal-form-row button{width:100%}}
 @media(prefers-reduced-motion:no-preference){html:has(.legal-page){scroll-behavior:smooth}}
 .legal-admin-wrap{max-width:1000px;padding-block:32px}.legal-admin-wrap h1{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.2;margin:0 0 16px}.legal-admin-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.legal-admin-rows{display:grid;gap:14px;margin-top:18px}.legal-admin-rows h2{margin-bottom:12px}.legal-admin-rows .dc-consent{display:flex;align-items:flex-start;font-weight:400}.legal-admin-rows .legal-request select{margin-inline:8px;max-width:100%}
+
+/* Editorial legal layout: a continuous reading surface and restrained hierarchy. */
+.legal-page{background:#f5f8f6}
+.legal-hero{background:radial-gradient(ellipse at 86% 30%,#24584b 0,transparent 58%),linear-gradient(115deg,#102d28,#123e35);border-block-end:1px solid #4d897a}
+.legal-hero-inner{padding-block:52px 48px}.legal-hero-mark{color:#a5e0ce}
+.legal-body{gap:32px;padding-block:38px 56px}
+.legal-sidebar{border-radius:12px;box-shadow:none;padding:18px 14px}
+.legal-nav a{min-height:44px;align-items:center;border-inline-start:2px solid transparent;border-radius:6px}.legal-nav a[aria-current]{border-inline-start-color:#087a65;background:#e7f2ed}
+.legal-content{gap:0;background:#fff;border:1px solid #d9e7e2;border-radius:14px;overflow:clip;box-shadow:0 8px 28px #153d3008}
+.legal-content .legal-demo{margin:24px 28px 8px;border-radius:9px;background:#eef5f1;border-color:#d8e6df}
+.legal-content .legal-doc{border:0;border-radius:0;box-shadow:none;padding:30px 32px;scroll-margin-top:20px}
+.legal-content .legal-doc+.legal-doc{border-block-start:1px solid #e0ebe5}
+.legal-content .legal-doc-head{gap:14px;margin-bottom:18px}.legal-content .legal-doc-num{width:34px;height:34px;border-radius:8px;font-size:.78rem}
+.legal-content .legal-doc p{max-width:80ch;line-height:1.78;color:#344d46;font-size:.98rem}
+.legal-page .legal-footer.dc-footer-enhanced{padding:0!important}
+.legal-page .legal-footer.dc-footer-enhanced .dc-footer-brand-block p{margin:14px 0 12px}
+@media(max-width:850px){.legal-body{gap:18px;padding-block:24px 36px}.legal-hero-inner{padding-block:36px}.legal-content .legal-doc{padding:24px}.legal-content .legal-demo{margin:18px 20px 4px}}
+@media(max-width:520px){.legal-content .legal-doc{padding:20px 16px}.legal-content .legal-demo{margin:14px 14px 0}.legal-content .legal-doc p{font-size:.94rem}.legal-content .legal-doc h2{font-size:1.22rem}}
+@media print{.legal-page .legal-top,.legal-sidebar,.legal-footer,.dc-privacy,.dc-skip,.legal-request,.legal-cookie-summary,[data-open-privacy]{display:none!important}.legal-page,.legal-hero{background:#fff!important;color:#000!important}.legal-hero *{color:#000!important}.legal-body{display:block;width:100%}.legal-content{border:0;box-shadow:none}.legal-doc{break-inside:avoid}.legal-hero-mark{display:none}}
