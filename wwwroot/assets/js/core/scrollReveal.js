@@ -23,7 +23,7 @@
     }
 
     function init() {
-        if (prefersReducedMotion()) return;
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
 
         const found = new Set();
         AUTO_SELECTORS.forEach(sel => {

@@ -232,41 +232,19 @@ html {
     }
 
 /* ===== СКРОЛЛ-РЕВИЛ АНИМАЦИИ (универсальные) ===== */
-[data-reveal] {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity .8s var(--ease-smooth), transform .8s var(--ease-smooth);
-    will-change: opacity, transform;
+/* Content remains visible even if JavaScript or scroll observers fail. */
+[data-reveal] { --reveal-x:0px; --reveal-y:16px; --reveal-scale:1; }
+[data-reveal="left"] { --reveal-x:-24px; --reveal-y:0px; }
+[data-reveal="right"] { --reveal-x:24px; --reveal-y:0px; }
+[data-reveal="zoom"] { --reveal-y:0px; --reveal-scale:.97; }
+@media (prefers-reduced-motion: no-preference) {
+    [data-reveal].reveal-visible { animation: dcContentReveal .55s var(--ease-smooth,ease); }
+}
+@keyframes dcContentReveal {
+    from { opacity:.65; transform:translate(var(--reveal-x),var(--reveal-y)) scale(var(--reveal-scale)); }
+    to { opacity:1; transform:none; }
 }
 
-    [data-reveal].reveal-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-[data-reveal="zoom"] {
-    transform: scale(.92);
-}
-
-    [data-reveal="zoom"].reveal-visible {
-        transform: scale(1);
-    }
-
-[data-reveal="left"] {
-    transform: translateX(-40px);
-}
-
-    [data-reveal="left"].reveal-visible {
-        transform: translateX(0);
-    }
-
-[data-reveal="right"] {
-    transform: translateX(40px);
-}
-
-    [data-reveal="right"].reveal-visible {
-        transform: translateX(0);
-    }
 
 
 /* ===== layout/header.css ===== */
@@ -4960,17 +4938,16 @@ body.chat-is-open:has(#chat-widget[dir="rtl"]) .scroll-to-top {
 
 /* кинематографичное появление галереи при скролле */
 .service-detail-page .gallery-item {
-    opacity: 0;
-    transform: translateY(36px) scale(.94);
+    opacity: 1;
     clip-path: inset(0 0 0 0 round 12px);
 }
 
 .service-detail-page .gallery-item.wow-in-view {
-    animation: galleryReveal .75s var(--ease-smooth) forwards;
+    animation: galleryReveal .75s var(--ease-smooth);
 }
 
 @keyframes galleryReveal {
-    0% { opacity: 0; transform: translateY(36px) scale(.94); }
+    0% { opacity: .7; transform: translateY(12px) scale(.98); }
     60% { opacity: 1; }
     100% { opacity: 1; transform: translateY(0) scale(1); }
 }

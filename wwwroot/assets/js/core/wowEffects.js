@@ -79,7 +79,7 @@
         const galleryItems = page.querySelectorAll('.gallery-item');
         const priceCards = page.querySelectorAll('.card--pricing');
 
-        if (!('IntersectionObserver' in window)) {
+        if (reduceMotion || !('IntersectionObserver' in window)) {
             galleryItems.forEach(el => el.classList.add('wow-in-view'));
             priceCards.forEach(el => el.classList.add('wow-counted'));
             return;

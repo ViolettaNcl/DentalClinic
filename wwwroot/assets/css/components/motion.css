@@ -184,11 +184,7 @@ body.motion-ready .contact-hero {
 }
 
 /* ---------- 8. Альтернативные варианты появления ---------- */
-[data-reveal="blur"] {
-    filter: blur(10px);
-    transform: translateY(24px) scale(.98);
-    transition: opacity .9s var(--ease-smooth), transform .9s var(--ease-smooth), filter .9s var(--ease-smooth);
-}
+[data-reveal="blur"] { --reveal-y:12px; --reveal-scale:.99; }
 
 [data-reveal="blur"].reveal-visible {
     filter: blur(0);
@@ -379,14 +375,12 @@ body.motion-ready > header {
 }
 
 /* ---------- 16. Фото: появление «шторкой» и приближение при наведении ---------- */
-.motion-img-reveal {
-    clip-path: inset(0 0 100% 0 round 18px);
-    transition: clip-path 1.1s var(--ease-smooth, ease);
+/* A late or failed observer must not make photographs disappear. */
+.motion-img-reveal { clip-path: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .motion-img-reveal.is-revealed { animation: dcPhotoReveal .6s var(--ease-smooth,ease); }
 }
-
-.motion-img-reveal.is-revealed {
-    clip-path: inset(0 0 0 0 round 0);
-}
+@keyframes dcPhotoReveal { from { opacity:.75; } to { opacity:1; } }
 
 .doctor-card__photo,
 .philosophy-image,

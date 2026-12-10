@@ -119,13 +119,36 @@ function hydrateStaticStats(stats, doctor, language) {
     if (doctor.stat3Value) update(2, doctor.stat3Value, doctor.stat3Label || null);
 }
 
+// Restore the original portrait for the same matched doctor if its database URL fails.
+function setDoctorPhoto(img, requested, fallback = '') {
+    const safeLocal = value => {
+        if (!value) return '';
+        try {
+            const url = new URL(value, location.origin);
+            return url.origin === location.origin && /^https?:$/.test(url.protocol)
+                ? url.pathname + url.search : '';
+        } catch { return ''; }
+    };
+    const original = safeLocal(fallback), candidate = safeLocal(requested);
+    const source = candidate && candidate !== img.dataset.failedPhoto ? candidate : original;
+    if (!source) return false;
+    img.onerror = () => {
+        img.dataset.failedPhoto = source;
+        if (original && source !== original) { img.onerror = null; img.src = original; }
+        else { img.onerror = null; img.hidden = true; }
+    };
+    img.hidden = false;
+    if (img.getAttribute('src') !== source) img.src = source;
+    return true;
+}
 function hydrateStaticCard(card, doctor, language) {
     card.hidden = false;
     card.dataset.doctorId = String(doctor.id ?? '');
 
     const image = card.querySelector('.doctor-card__photo img');
-    if (doctor.photoUrl && image) {
-        image.src = doctor.photoUrl;
+    if (image) {
+        image.dataset.originalPhoto ||= image.getAttribute('src') || '';
+        setDoctorPhoto(image, doctor.photoUrl, image.dataset.originalPhoto);
         image.removeAttribute('data-i18n-src');
     }
     if (image) image.alt = card.querySelector('.doctor-card__name')?.textContent?.trim() || doctor.fullName;
@@ -155,12 +178,13 @@ function createDynamicCard(doctor, language, reverse) {
 
     const aside = document.createElement('aside'); aside.className = 'doctor-card__aside';
     const photo = document.createElement('div'); photo.className = 'doctor-card__photo';
-    if (doctor.photoUrl) {
-        const img = document.createElement('img'); img.loading = 'lazy'; img.src = doctor.photoUrl; img.alt = localizedDoctorName(doctor, language); photo.append(img);
-    } else {
+    const showInitials = () => {
         photo.classList.add('doctor-card__photo--fallback');
-        const initials = document.createElement('span'); initials.className = 'doctor-card__initials'; initials.textContent = doctorInitials(doctor, language); photo.append(initials);
-    }
+        const initials = document.createElement('span'); initials.className = 'doctor-card__initials'; initials.textContent = doctorInitials(doctor, language); photo.replaceChildren(initials);
+    };
+    const img = document.createElement('img'); img.loading = 'lazy'; img.alt = localizedDoctorName(doctor, language);
+    if (setDoctorPhoto(img, doctor.photoUrl)) { img.onerror = showInitials; photo.append(img); }
+    else showInitials();
     aside.append(photo);
 
     const stats = document.createElement('div'); stats.className = 'doctor-card__stats';
