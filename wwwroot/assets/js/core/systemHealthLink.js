@@ -1,0 +1,1 @@
+import {getLang,onLanguageChange} from './i18n.js';import {healthLocale} from './systemHealthLocales.js';function render(){document.querySelector('[data-health-link]').textContent=healthLocale(getLang()).title;}render();onLanguageChange(render);

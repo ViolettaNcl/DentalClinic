@@ -135,6 +135,8 @@ IF @lockResult < 0
                     throw;
                 }
 
+                AdminAudit.Record(_db,actorAdminId,"admin.create","admin",admin.Id,isSuperAdmin?"super-admin":"admin");
+                await _db.SaveChangesAsync(cancellationToken);
                 return new AdminAccessOperation(AdminAccessError.None, ToSummary(admin));
             }, cancellationToken);
         }, cancellationToken);

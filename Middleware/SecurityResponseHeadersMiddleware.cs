@@ -31,7 +31,8 @@ public sealed class SecurityResponseHeadersMiddleware
             var api=path.StartsWithSegments("/api");
             var sensitive=path.StartsWithSegments("/api/auth") || path.StartsWithSegments("/api/privacy-requests")
                 || path.StartsWithSegments("/api/privacy-export") || path.StartsWithSegments("/api/marketing-preferences")
-                || path.StartsWithSegments("/api/compliance-overview") || path.StartsWithSegments("/api/maintenance");
+                || path.StartsWithSegments("/api/compliance-overview") || path.StartsWithSegments("/api/maintenance")
+                || path.StartsWithSegments("/api/compliance-audit") || path.StartsWithSegments("/api/system-health");
             if (api && (context.User.Identity?.IsAuthenticated == true || sensitive
                 || (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method))))
             {
@@ -39,7 +40,7 @@ public sealed class SecurityResponseHeadersMiddleware
                 headers["Pragma"] = "no-cache";
             }
 
-            if (sensitive || path.Equals(new PathString("/pages/legal.html")) || path.Equals(new PathString("/pages/privacy-admin.html")))
+            if (sensitive || path.Equals(new PathString("/pages/legal.html")) || path.Equals(new PathString("/pages/privacy-admin.html")) || path.Equals(new PathString("/pages/system-health.html")))
                 headers["Referrer-Policy"] = "no-referrer";
 
             return Task.CompletedTask;
