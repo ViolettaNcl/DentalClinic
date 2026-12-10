@@ -548,6 +548,8 @@ public class ReviewController : ControllerBase
             review.RejectionReason = rejectionReason;
             review.ModeratedAt = DateTime.UtcNow;
             review.IsNotificationRead = false;
+            if(int.TryParse(User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier),out var actor))
+                DentalClinic.Services.AdminAudit.Record(_context,actor,"review.moderate","review",review.Id,status);
 
             await _context.SaveChangesAsync(cancellationToken);
 

@@ -47,3 +47,6 @@ See [marketing and retention](compliance/MARKETING_AND_RETENTION.md). Account-le
 
 ## Targeted clinical claims and retention safeguards
 See [medical claim register](compliance/medical-claim-register.json) and [security and retention review](compliance/CLINICAL_SECURITY_RETENTION.md). A targeted set of original claims is replaced in the five locales, Russian HTML and matching FAQ metadata. This is not clinical review. Account-linked expired chat text is temporarily preserved when a relevant privacy request is pending; network pseudonyms still follow the existing short retention window. No medical records or account deletion automation added.
+
+## Operational monitoring
+See [System health](compliance/SYSTEM_HEALTH.md) and [Admin audit and knowledge](compliance/ADMIN_AUDIT_KNOWLEDGE.md). The super-admin dashboard now provides read-only aggregate integrity diagnostics. No repair, backups, verified scheduler execution or legal clearance are implied.
