@@ -50,6 +50,20 @@ public class SecurityResponseHeadersTests : IClassFixture<CustomWebApplicationFa
         Assert.Equal("no-cache", Header(profile, "Pragma"));
     }
 
+    [Theory]
+    [InlineData("/api/privacy-requests/mine")]
+    [InlineData("/api/marketing-preferences")]
+    [InlineData("/api/compliance-overview")]
+    [InlineData("/api/maintenance/chat-retention")]
+    public async Task SensitiveUnauthenticatedResponsesAreNotCacheable(string url)
+    {
+        using var client=_factory.CreateClient();
+        var response=await client.GetAsync(url);
+        Assert.Equal(HttpStatusCode.Unauthorized,response.StatusCode);
+        Assert.Contains("no-store",Header(response,"Cache-Control"),StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("no-referrer",Header(response,"Referrer-Policy"));
+    }
+
     private static string Header(HttpResponseMessage response, string name)
     {
         Assert.True(response.Headers.TryGetValues(name, out var values), $"Missing response header: {name}");

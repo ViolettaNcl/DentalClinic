@@ -170,4 +170,27 @@ export const COMPLIANCE_LOCALES = {
     "no": "معطّل"
   }
 };
+const retentionCopy={
+  "ru": {
+    "eligible": "Сообщения, доступные для плановой очистки",
+    "protected": "Сообщения, временно сохранённые по запросам"
+  },
+  "en": {
+    "eligible": "Messages eligible for routine cleanup",
+    "protected": "Messages temporarily preserved for requests"
+  },
+  "fr": {
+    "eligible": "Messages éligibles au nettoyage",
+    "protected": "Messages temporairement préservés pour les demandes"
+  },
+  "el": {
+    "eligible": "Μηνύματα προς τακτική εκκαθάριση",
+    "protected": "Μηνύματα σε προσωρινή διατήρηση λόγω αιτημάτων"
+  },
+  "ar": {
+    "eligible": "رسائل مؤهلة للتنظيف الدوري",
+    "protected": "رسائل محفوظة مؤقتًا بسبب الطلبات"
+  }
+};
+for(const [lang,copy] of Object.entries(retentionCopy))Object.assign(COMPLIANCE_LOCALES[lang],copy);
 export const complianceLocale = lang => COMPLIANCE_LOCALES[lang] || COMPLIANCE_LOCALES.ru;
