@@ -55,20 +55,25 @@ class LanguageSwitcher {
             li.className = 'lang-option' + (lang.code === this.currentLang ? ' lang-option--active' : '');
             li.textContent = lang.full;
             li.dataset.lang = lang.code;
+            li.tabIndex = 0;
+            li.setAttribute('role','button');
+            li.setAttribute('aria-pressed',String(lang.code===this.currentLang));
+            li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this._select(lang.code,wrapper,btn,dropdown);btn.focus();}});
             li.addEventListener('click', () => this._select(lang.code, wrapper, btn, dropdown));
             dropdown.appendChild(li);
         });
 
         btn.addEventListener('click', () => {
-            wrapper.classList.toggle('lang-switcher--open');
+            const open=wrapper.classList.toggle('lang-switcher--open');btn.setAttribute('aria-expanded',String(open));
         });
 
         document.addEventListener('click', (e) => {
             if (!wrapper.contains(e.target)) {
-                wrapper.classList.remove('lang-switcher--open');
+                wrapper.classList.remove('lang-switcher--open');btn.setAttribute('aria-expanded','false');
             }
         });
 
+        wrapper.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrapper.classList.contains('lang-switcher--open')){e.stopPropagation();wrapper.classList.remove('lang-switcher--open');btn.setAttribute('aria-expanded','false');btn.focus();}});
         this._btn = btn;
     }
 
@@ -82,9 +87,10 @@ class LanguageSwitcher {
 
         dropdown.querySelectorAll('.lang-option').forEach(li => {
             li.classList.toggle('lang-option--active', li.dataset.lang === code);
+            li.setAttribute('aria-pressed',String(li.dataset.lang===code));
         });
 
-        wrapper.classList.remove('lang-switcher--open');
+        wrapper.classList.remove('lang-switcher--open');btn.setAttribute('aria-expanded','false');
 
         await this._apply(code);
     }

@@ -5265,3 +5265,15 @@ body.dc-premium-shell:not(.legal-page) .hero-section{padding-top:clamp(34px,5vw,
 @media(max-width:359px){.dc-premium-header .logo-text::before{font-size:.88rem;letter-spacing:1.3px}.dc-premium-header .logo-text::after{letter-spacing:2.5px}.dc-premium-header .header-buttons .dc-outline svg{display:none}.dc-premium-header .header-buttons .dc-outline{font-size:.73rem;padding:7px}.dc-premium-header .logo img{width:34px;height:34px}}
 @media(prefers-reduced-motion:no-preference){.dc-premium-header.dc-menu-open #nav-menu{animation:dcMenuReveal .24s ease-out}@keyframes dcMenuReveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}}
 @media print{body.dc-premium-shell:not(.legal-page){padding-top:0}.dc-premium-header{display:none!important}}
+
+/* Header integration: old mobile rules must not reposition the new controls. */
+.dc-premium-header{z-index:1000}
+.dc-premium-header .header-container{direction:inherit}
+.dc-premium-header .lang-dropdown{background:#071d19;border-color:#328f7e;min-width:146px;max-width:calc(100vw - 24px)}
+.dc-premium-header .lang-option{color:#d7eee7;padding:11px 15px;min-height:42px}
+.dc-premium-header .lang-option--active{color:#9dfbe5;pointer-events:auto}
+.dc-premium-header .dc-arrow{flex-shrink:0}
+[dir=rtl] .dc-premium-header .dc-arrow{transform:scaleX(-1)}
+.dc-premium-header .dc-outline.btn-login{background:linear-gradient(150deg,#123b3277,#071914)}
+@media(max-width:1279px){.dc-premium-header #nav-menu>ul{flex-direction:column}.dc-premium-header #nav-menu .dc-nav-link{direction:inherit}.dc-premium-header .header-buttons .dc-outline{background:linear-gradient(150deg,#157a69,#08463a);border-color:#5ce6d0}.dc-premium-header.dc-menu-open .header-buttons{display:none}.dc-premium-header.dc-menu-open .header-actions{margin-inline-start:auto}.dc-premium-header .lang-switcher{margin:0;inset:auto}.dc-premium-header .dc-nav-chevron{transform:none}[dir=rtl] .dc-premium-header .dc-nav-chevron{transform:scaleX(-1)}}
+@media(max-width:359px){.dc-premium-header .header-buttons .dc-outline{font-size:.72rem}.dc-premium-header .logo-text::before{font-size:.83rem}}

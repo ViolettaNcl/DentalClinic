@@ -10,7 +10,7 @@ export function installPremiumHeader(){
  const header=document.querySelector('.dc-premium-header');if(!header)return;
  document.body.classList.add('dc-premium-shell');
  const measure=()=>{const height=Math.ceil(header.getBoundingClientRect().height);document.documentElement.style.setProperty('--dc-header-height',height+'px');};
- measure();if('ResizeObserver'in window)new ResizeObserver(measure).observe(header);else window.addEventListener('resize',measure);
+ measure();if(location.hash==='#appointment-form')requestAnimationFrame(()=>document.getElementById('appointment-form')?.scrollIntoView({block:'start',behavior:'instant'}));if('ResizeObserver'in window)new ResizeObserver(measure).observe(header);else window.addEventListener('resize',measure);
  getPublicClinicProfile().then(profile=>{
   for(const key of ['address','phone','hours']){
    const value=profile[key];if(!value)continue;

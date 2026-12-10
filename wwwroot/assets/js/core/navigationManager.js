@@ -47,10 +47,10 @@ class NavigationManager {
             if(restore&&wasOpen)hamburger.focus();
         };
         hamburger.addEventListener('click',()=>applyState(!header.classList.contains('dc-menu-open'),true));
-        header.addEventListener('click',e=>{if(e.target.closest('#nav-menu a,.btn-login,.btn-signup,.btn-logout,.dc-book'))applyState(false);});
+        header.addEventListener('click',e=>{if(e.target.closest('#nav-menu a,.btn-login,.btn-signup,.btn-logout,.dc-book'))applyState(false,!!e.target.closest('#nav-menu .btn-login,#nav-menu .btn-signup,#nav-menu .btn-logout'));});
         document.addEventListener('keydown',e=>{
             if(!header.classList.contains('dc-menu-open'))return;
-            if(e.key==='Escape'){e.preventDefault();applyState(false,true);}
+            if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();applyState(false,true);}
             if(e.key==='Tab'){
                 const controls=[...header.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden');
                 if(!controls.length)return;
