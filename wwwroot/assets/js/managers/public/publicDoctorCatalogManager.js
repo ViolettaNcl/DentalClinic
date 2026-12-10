@@ -182,7 +182,7 @@ function createDynamicCard(doctor, language, reverse) {
         photo.classList.add('doctor-card__photo--fallback');
         const initials = document.createElement('span'); initials.className = 'doctor-card__initials'; initials.textContent = doctorInitials(doctor, language); photo.replaceChildren(initials);
     };
-    const img = document.createElement('img'); img.loading = 'lazy'; img.alt = localizedDoctorName(doctor, language);
+    const img = document.createElement('img'); img.loading = 'lazy'; img.decoding = 'async'; img.classList.add('dc-reserve-portrait'); img.alt = localizedDoctorName(doctor, language);
     if (setDoctorPhoto(img, doctor.photoUrl)) { img.onerror = showInitials; photo.append(img); }
     else showInitials();
     aside.append(photo);
