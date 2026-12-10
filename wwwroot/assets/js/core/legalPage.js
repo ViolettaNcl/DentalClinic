@@ -36,6 +36,15 @@ function markSection(){
  document.querySelectorAll('.legal-nav a').forEach(a=>{if(a.hash==='#'+target)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
 }
 markSection();window.addEventListener('hashchange',markSection);
+if ('IntersectionObserver' in window) {
+ const sections=[...document.querySelectorAll('.legal-content .legal-doc')];
+ const observer=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];
+  if(!visible)return;
+  document.querySelectorAll('.legal-nav a').forEach(a=>{if(a.hash==='#'+visible.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+ },{rootMargin:'-10% 0px -65% 0px',threshold:0});
+ sections.forEach(section=>observer.observe(section));
+}
 const errorKey=err=>[401,403].includes(err.status)?'signIn':'error';
 $('privacy-request-form').addEventListener('submit',async e=>{
  e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;message={key:'loading'};renderStatus();

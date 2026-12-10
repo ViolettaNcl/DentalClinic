@@ -11,3 +11,9 @@ test('all five legal locales have complete matching copy and paragraphs',()=>{
  }
  assert.equal(legalLocale('invalid'),LEGAL_LOCALES.ru);
 });
+
+test('footer and consent labels are translated in all supported locales',()=>{
+ for(const [lang,d] of Object.entries(LEGAL_LOCALES)){
+  for(const key of ['footerBrandText','footerDocuments','footerPrivacy','footerPreferences','footerPreferencesText','footerOpen','footerDemo','footerCopyright','footerMapOn','footerMapOff','footerMapUnset','cookieDetails','cookieAlways','cookieUnselected'])assert.ok(d[key]?.trim(),lang+':'+key);
+ }
+});
