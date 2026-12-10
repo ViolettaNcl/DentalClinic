@@ -11,6 +11,5 @@ IF COL_LENGTH('dbo.AppointmentRequests', 'LegalVersion') IS NULL ALTER TABLE [db
 IF COL_LENGTH('dbo.AppointmentRequests', 'LegalAcceptedAt') IS NULL ALTER TABLE [dbo].[AppointmentRequests] ADD [LegalAcceptedAt] datetime2 NULL;
 IF COL_LENGTH('dbo.AppointmentRequests', 'AdultConfirmed') IS NULL ALTER TABLE [dbo].[AppointmentRequests] ADD [AdultConfirmed] bit NULL;
 """);
-    }
     protected override void Down(MigrationBuilder migrationBuilder) { /* preserve evidence */ }
 }
