@@ -1064,8 +1064,13 @@
   "patient_overview_next": "Prochaine visite",
   "patient_overview_completed": "Visites terminées",
   "auth_logout_retry_error": "Impossible de fermer la session. Vérifiez votre connexion et réessayez.",
-    "compliance_price_title": "Tarifs indicatifs",
-    "compliance_price_notice": "Les prix sont affichés en roubles russes à titre de démonstration ; ils ne constituent pas un devis définitif. Le paiement en ligne n’est pas disponible. Avant tout soin réel, convenez du coût total, y compris les prestations et frais supplémentaires.",
-    "compliance_price_terms": "Conditions de paiement et de remboursement",
-    "compliance_price_missing": "Prix non indiqué"
+  "compliance_price_title": "Tarifs indicatifs",
+  "compliance_price_notice": "Les prix sont affichés en roubles russes à titre de démonstration ; ils ne constituent pas un devis définitif. Le paiement en ligne n’est pas disponible. Avant tout soin réel, convenez du coût total, y compris les prestations et frais supplémentaires.",
+  "compliance_price_terms": "Conditions de paiement et de remboursement",
+  "compliance_price_missing": "Prix non indiqué",
+  "header_contact_action": "Nous contacter",
+  "header_book_short": "Prendre rendez-vous",
+  "header_menu": "Menu",
+  "header_navigation": "Navigation",
+  "header_language": "Langue"
 }

@@ -203,20 +203,24 @@ class AuthManager {
         const headerBtns = document.getElementById('header-buttons');
 
         if (!cabinet || !headerBtns) return;
-        if (this._guestHeaderHtml === undefined) this._guestHeaderHtml = headerBtns.innerHTML;
-
-        if (name) {
-            cabinet.href = role === 'admin'
-                ? '/pages/admin-dashboard.html'
-                : '/pages/patient-dashboard.html';
-            cabinet.style.display = 'block';
-            headerBtns.innerHTML =
-                `<button class="btn-primary btn-logout">${t('auth_logout_btn', 'Выход')}</button>`;
-        } else if (headerBtns.querySelector('.btn-logout')) {
-            // Stale browser metadata turned out to be an expired session: bring the
-            // "Вход / Регистрация" buttons back instead of leaving a dead logout button.
-            cabinet.style.display = 'none';
-            headerBtns.innerHTML = this._guestHeaderHtml;
+        const mobile=document.getElementById('dc-mobile-auth');
+        const cabinetAnchor=cabinet.querySelector('a');
+        if(this._guestHeaderHtml===undefined){this._guestHeaderHtml=headerBtns.innerHTML;this._guestMobileHtml=mobile?.innerHTML;}
+        const target=role==='admin'?'/pages/admin-dashboard.html':'/pages/patient-dashboard.html';
+        if(name){
+            if(cabinetAnchor)cabinetAnchor.href=target;
+            cabinet.style.display='block';
+            const account=document.createElement('a');account.className='dc-outline dc-account';account.href=target;account.textContent=t('nav_cabinet','Личный кабинет');
+            const logout=document.createElement('button');logout.type='button';logout.className='btn-logout dc-outline';logout.textContent=t('auth_logout_btn','Выход');
+            headerBtns.replaceChildren(account,logout);
+            if(mobile)mobile.replaceChildren(logout.cloneNode(true));
+        }else{
+            cabinet.style.display='none';
+            if(headerBtns.querySelector('.btn-logout'))headerBtns.innerHTML=this._guestHeaderHtml;
+            if(mobile&&mobile.querySelector('.btn-logout'))mobile.innerHTML=this._guestMobileHtml;
+            for(const button of document.querySelectorAll('.dc-premium-header [data-i18n]')){
+                const key=button.dataset.i18n;if(key==='btn_login'||key==='btn_signup')button.textContent=t(key,button.textContent);
+            }
         }
     }
 

@@ -5,9 +5,9 @@
 class NavigationManager {
     constructor() {
         this.hamburger = document.querySelector('.hamburger');
-        this.navMenu = document.querySelector('nav ul');
+        this.navMenu = document.querySelector('#nav-menu > ul');
         this.headerButtons = document.querySelector('.header-buttons');
-        this.servicesMenu = document.querySelector('.services-menu');
+        this.servicesMenu = document.querySelector('#nav-menu .services-menu');
         this.servicesDropdown = this.servicesMenu?.querySelector('.dropdown');
     }
 
@@ -28,55 +28,57 @@ class NavigationManager {
     }
 
     initHamburger() {
-        const { hamburger, navMenu, headerButtons } = this;
-        if (!hamburger || !navMenu) return;
-
-        const applyState = isOpen => {
-            navMenu.classList.toggle('active', isOpen);
-            hamburger.classList.toggle('open', isOpen);
-            hamburger.setAttribute('aria-expanded', String(isOpen));
-            headerButtons?.classList.toggle('active', isOpen);
-            document.documentElement.classList.toggle('mobile-menu-open', isOpen);
-            document.documentElement.style.overflow = isOpen ? 'hidden' : '';
+        const { hamburger, navMenu } = this;
+        const header=hamburger?.closest('header'),panel=document.getElementById('nav-menu');
+        if(!hamburger||!navMenu||!header||!panel)return;
+        const mobile=matchMedia('(max-width: 1279px)');
+        let previousOverflow='';
+        const applyState=(open,restore=false)=>{
+            if(open&&!mobile.matches)return;
+            const wasOpen=header.classList.contains('dc-menu-open');
+            if(open&&!wasOpen)previousOverflow=document.documentElement.style.overflow;
+            header.classList.toggle('dc-menu-open',open);
+            navMenu.classList.toggle('active',open);
+            hamburger.classList.toggle('open',open);
+            hamburger.setAttribute('aria-expanded',String(open));
+            document.documentElement.classList.toggle('mobile-menu-open',open);
+            if(open)document.documentElement.style.overflow='hidden';else if(wasOpen)document.documentElement.style.overflow=previousOverflow;
+            if(open&&!wasOpen)panel.querySelector('.dc-nav-link')?.focus();
+            if(restore&&wasOpen)hamburger.focus();
         };
-
-        hamburger.setAttribute('role', 'button');
-        hamburger.setAttribute('tabindex', '0');
-        hamburger.setAttribute('aria-label', 'Меню');
-        hamburger.setAttribute('aria-expanded', 'false');
-
-        const toggle = () => applyState(!navMenu.classList.contains('active'));
-        hamburger.addEventListener('click', toggle);
-        hamburger.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
+        hamburger.addEventListener('click',()=>applyState(!header.classList.contains('dc-menu-open'),true));
+        header.addEventListener('click',e=>{if(e.target.closest('#nav-menu a,.btn-login,.btn-signup,.btn-logout,.dc-book'))applyState(false);});
+        document.addEventListener('keydown',e=>{
+            if(!header.classList.contains('dc-menu-open'))return;
+            if(e.key==='Escape'){e.preventDefault();applyState(false,true);}
+            if(e.key==='Tab'){
+                const controls=[...header.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden');
+                if(!controls.length)return;
+                const first=controls[0],last=controls.at(-1);
+                if(e.shiftKey&&(document.activeElement===first||!header.contains(document.activeElement))){e.preventDefault();last.focus();}
+                else if(!e.shiftKey&&(document.activeElement===last||!header.contains(document.activeElement))){e.preventDefault();first.focus();}
+            }
         });
-
-        navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => applyState(false)));
-        headerButtons?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => applyState(false)));
-
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && navMenu.classList.contains('active')) applyState(false);
-        });
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 992 && navMenu.classList.contains('active')) applyState(false);
-        }, { passive: true });
+        mobile.addEventListener('change',()=>{if(!mobile.matches)applyState(false);});
     }
 
     initActiveLinks() {
-        const links = document.querySelectorAll('nav a');
+        const links = document.querySelectorAll('#nav-menu a[href]');
         if (!links.length) return;
         const currentPage = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
         links.forEach(a => {
             const href = (a.getAttribute('href') || '').split('/').pop().toLowerCase();
-            a.classList.toggle('active', href === currentPage);
+            const active=href === currentPage;
+            a.classList.toggle('active', active);
+            if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+            if(a.closest('.services-menu')&&active)a.closest('.services-menu').querySelector('.dc-nav-link')?.classList.add('active');
         });
     }
 
     initServicesDropdown() {
         const { servicesMenu, servicesDropdown } = this;
         if (!servicesMenu || !servicesDropdown) return;
-        const toggle = show => window.innerWidth > 992 && servicesDropdown.classList.toggle('active', show);
+        const toggle = show => window.innerWidth >= 1280 && servicesDropdown.classList.toggle('active', show);
         servicesMenu.addEventListener('mouseenter', () => toggle(true));
         servicesMenu.addEventListener('mouseleave', () => { if (!servicesMenu.contains(document.activeElement)) toggle(false); });
         servicesMenu.addEventListener('focusin', () => toggle(true));

@@ -1,20 +1,18 @@
-<header>
+<header class="dc-premium-header"><div class="dc-utility"><div class="dc-utility-inner"><a class="dc-contact-item dc-profile-address" href="/pages/contact.html" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-profile="address"></span></a><a class="dc-contact-item dc-profile-phone" href="/pages/contact.html" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17.4v2a2 2 0 0 1-2.2 2 18 18 0 0 1-8-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.5 3h2a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1 1a14 14 0 0 0 5.5 5.5l1-1a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 2.1 2.3Z"/></svg><bdi data-profile="phone"></bdi></a><span class="dc-contact-item dc-profile-hours" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span data-profile="hours"></span></span><a class="dc-contact-item dc-profile-fallback" href="/pages/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="nav_contact">Контакты</span></a><a class="dc-utility-write" href="/pages/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/><path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.8"/></svg><span data-i18n="header_contact_action">Связаться с нами</span> <svg class="dc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
     <div class="container header-container">
-        <div class="logo">
+        <a class="logo" href="/" aria-label="Dental Clinic">
             <img src="/assets/images/logo.jpg" alt="Dental Clinic Logo">
-            <span class="logo-text"></span>
-        </div>
+            <span class="logo-text" aria-hidden="true"></span>
+        </a>
 
-        <div class="hamburger" id="hamburger">
-            <span></span><span></span><span></span>
-        </div>
+        <button type="button" class="hamburger" id="hamburger" aria-controls="nav-menu" aria-expanded="false" aria-label="Меню" data-i18n-aria-label="header_menu"><span></span><span></span><span></span></button>
 
-        <nav id="nav-menu">
+        <nav id="nav-menu" aria-label="Навигация" data-i18n-aria-label="header_navigation">
             <ul>
-                <li><a href="/index.html" data-i18n="nav_home">Главная</a></li>
-                <li><a href="/pages/about.html" data-i18n="nav_about">О клинике</a></li>
+                <li><a href="/index.html" class="dc-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg><span data-i18n="nav_home">Главная</span><span class="dc-nav-chevron" aria-hidden="true">›</span></a></li>
+                <li><a href="/pages/about.html" class="dc-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01" stroke-width="2.2"/></svg><span data-i18n="nav_about">О клинике</span><span class="dc-nav-chevron" aria-hidden="true">›</span></a></li>
                 <li class="services-menu">
-                    <a href="/pages/services.html" data-i18n="nav_services">Услуги</a>
+                    <a href="/pages/services.html" class="dc-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-3-9-3-9 4 0 4 2 7 3 11 1 3 3 2 4-2l1-4c.5-1.6 1.5-1.6 2 0l1 4c1 4 3 5 4 2 1-4 3-7 3-11 0-7-6-7-9-4Z"/></svg><span data-i18n="nav_services">Услуги</span><span class="dc-nav-chevron" aria-hidden="true">⌄</span></a>
                     <ul class="dropdown">
                         <li><a href="/pages/services/cosmetic-treatments.html" data-i18n="svc_cosmetic">Косметические процедуры</a></li>
                         <li><a href="/pages/services/fillings.html" data-i18n="svc_fillings">Пломбы</a></li>
@@ -26,17 +24,18 @@
                         <li><a href="/pages/services/prosthetics.html" data-i18n="svc_prosthetics">Съёмные протезы</a></li>
                     </ul>
                 </li>
-                <li><a href="/pages/doctors.html" data-i18n="nav_doctors">Врачи</a></li>
-                <li><a href="/pages/contact.html" data-i18n="nav_contact">Контакты</a></li>
+                <li><a href="/pages/doctors.html" class="dc-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3M12 14v6m-3-3h6"/></svg><span data-i18n="nav_doctors">Врачи</span><span class="dc-nav-chevron" aria-hidden="true">›</span></a></li>
+                <li><a href="/pages/contact.html" class="dc-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="nav_contact">Контакты</span><span class="dc-nav-chevron" aria-hidden="true">›</span></a></li>
                 <li id="cabinet-link" class="cabinet-link-hidden">
-                    <a href="/pages/patient-dashboard.html" data-i18n="nav_cabinet">Личный кабинет</a>
+                    <a href="/pages/patient-dashboard.html" class="dc-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span data-i18n="nav_cabinet">Личный кабинет</span></a>
                 </li>
             </ul>
+            <div class="dc-menu-extras"><div class="dc-menu-wave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-3-9-3-9 4 0 4 2 7 3 11 1 3 3 2 4-2l1-4c.5-1.6 1.5-1.6 2 0l1 4c1 4 3 5 4 2 1-4 3-7 3-11 0-7-6-7-9-4Z"/></svg></div><div class="dc-menu-actions"><a href="/pages/contact.html#appointment-form" class="dc-menu-book dc-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-i18n="header_book_short">Записаться</span><svg class="dc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><div id="dc-mobile-auth"><a href="#" class="btn-login dc-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span data-i18n="btn_login">Войти</span></a><a href="#" class="btn-signup dc-register"><span data-i18n="btn_signup">Зарегистрироваться</span></a></div></div><div class="dc-menu-contact"><a class="dc-contact-item dc-profile-address" href="/pages/contact.html" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-profile="address"></span></a><a class="dc-contact-item dc-profile-phone" href="/pages/contact.html" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17.4v2a2 2 0 0 1-2.2 2 18 18 0 0 1-8-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.5 3h2a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1 1a14 14 0 0 0 5.5 5.5l1-1a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 2.1 2.3Z"/></svg><bdi data-profile="phone"></bdi></a><span class="dc-contact-item dc-profile-hours" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span data-profile="hours"></span></span><a class="dc-contact-item dc-profile-fallback" href="/pages/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="nav_contact">Контакты</span></a></div></div>
         </nav>
 
         <div class="header-actions">
             <div class="lang-switcher" id="lang-switcher">
-                <button type="button" class="lang-btn" id="lang-btn">
+                <button type="button" class="lang-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-dropdown" aria-label="Язык" data-i18n-aria-label="header_language">
                     <span class="lang-btn__label">РУ</span>
                     <svg class="lang-btn__chevron" width="9" height="9" viewBox="0 0 10 10">
                         <path d="M2 3.5 L5 6.5 L8 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" />
@@ -45,10 +44,7 @@
                 <ul class="lang-dropdown" id="lang-dropdown"></ul>
             </div>
 
-            <div class="header-buttons" id="header-buttons">
-                <a href="#" class="btn-primary btn-login" data-i18n="btn_login">Войти</a>
-                <a href="#" class="btn-primary btn-signup" data-i18n="btn_signup">Зарегистрироваться</a>
-            </div>
+            <div class="header-buttons" id="header-buttons"><a href="#" class="btn-login dc-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span data-i18n="btn_login">Войти</span></a></div><a href="/pages/contact.html#appointment-form" class="dc-desktop-book dc-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-i18n="hero_btn">Записаться на приём</span><svg class="dc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
         </div>
     </div>
 </header>
