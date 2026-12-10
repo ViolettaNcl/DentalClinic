@@ -37,8 +37,8 @@ export function installPrivacyCenter() {
         }
     }
     const links = document.createElement('div'); links.className = 'dc-legal-links';
-    const group = (title, items) => '<div class="dc-footer-column" role="navigation" data-legal-ui-aria="'+title+'"><h2 data-legal-ui="'+title+'"></h2><ul>'+items.map(s=>'<li><a href="'+legal+'#'+s+'" data-legal-ui="'+s+'"></a></li>').join('')+'</ul></div>';
-    links.innerHTML = '<div class="dc-footer-main"><div class="dc-footer-brand-block"><a class="dc-footer-brand" href="/"><img src="/assets/images/logo.jpg" alt="" width="44" height="44" decoding="async"><span>DentalClinic</span></a><p data-legal-ui="footerBrandText"></p><a class="dc-footer-center-link" href="'+legal+'"><span data-legal-ui="footerOpen"></span>'+arrow+'</a></div>'+group('footerDocuments',['terms','refunds','business','accessibility'])+group('footerPrivacy',['privacy','cookies','rights'])+'<div class="dc-footer-preferences"><div class="dc-footer-pref-title">'+shield+'<h2 data-legal-ui="footerPreferences"></h2></div><p data-legal-ui="footerPreferencesText"></p><button class="dc-footer-settings" type="button"><span data-privacy-text="4"></span>'+arrow+'</button><span class="dc-footer-state" data-footer-state></span></div></div><div class="dc-footer-bottom"><p class="dc-footer-copyright">© 2026 DentalClinic. <span data-legal-ui="footerCopyright"></span></p><p class="dc-footer-note"><span class="dc-footer-dot" aria-hidden="true"></span><span data-legal-ui="footerDemo"></span></p></div>';
+    // Three permanent entry points; all seven documents remain inside the legal center.
+    links.innerHTML = '<div class="dc-footer-main dc-footer-compact"><div class="dc-footer-brand-block"><a class="dc-footer-brand" href="/"><img src="/assets/images/logo.jpg" alt="" width="44" height="44" decoding="async"><span class="dc-footer-wordmark"><strong>Dental</strong><small>Clinic</small></span></a><p data-legal-ui="footerBrandText"></p></div><div class="dc-footer-actions" role="navigation" data-legal-ui-aria="policyLinks"><a class="dc-footer-link" href="'+legal+'"><span data-legal-ui="footerLegalShort"></span>'+arrow+'</a><a class="dc-footer-link" href="'+legal+'#privacy"><span data-legal-ui="footerPrivacyShort"></span>'+arrow+'</a><button class="dc-footer-settings" type="button">'+shield+'<span data-legal-ui="footerCookieShort"></span></button></div></div><div class="dc-footer-bottom"><p class="dc-footer-copyright">© 2026 DentalClinic. <span data-legal-ui="footerCopyright"></span></p><p class="dc-footer-note"><span class="dc-footer-dot" aria-hidden="true"></span><span data-legal-ui="footerDemo"></span></p></div>';
     if (footer) {
         const old = footer.querySelector(':scope > .footer-container');
         if (old && old.children.length === 1 && old.firstElementChild.tagName === 'P') old.remove();
@@ -59,7 +59,7 @@ export function installPrivacyCenter() {
     const refreshStates = () => {
         const d=legalLocale(getLang()), p=preferences();
         banner.querySelector('[data-cookie-state]').textContent=p===null?d.cookieUnselected:p.maps?d.selected:d.notSelected;
-        links.querySelector('[data-footer-state]').textContent=p===null?d.footerMapUnset:p.maps?d.footerMapOn:d.footerMapOff;
+        // Consent state is shown in the settings window, not as a separate footer widget.
     };
     document.addEventListener('dc:privacy-change',refreshStates);
     const refresh = () => {

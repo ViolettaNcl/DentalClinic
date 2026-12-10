@@ -17,3 +17,5 @@ test('footer and consent labels are translated in all supported locales',()=>{
   for(const key of ['footerBrandText','footerDocuments','footerPrivacy','footerPreferences','footerPreferencesText','footerOpen','footerDemo','footerCopyright','footerMapOn','footerMapOff','footerMapUnset','cookieDetails','cookieAlways','cookieUnselected'])assert.ok(d[key]?.trim(),lang+':'+key);
  }
 });
+
+test('compact footer and overview copy exist in five languages',()=>{for(const [lang,d] of Object.entries(LEGAL_LOCALES))for(const key of ["footerLegalShort","footerPrivacyShort","footerCookieShort","overviewTitle","overviewPrivacy","overviewTerms","overviewCookies","overviewRights","overviewGo"])assert.ok(d[key]?.trim(),lang+':'+key);});

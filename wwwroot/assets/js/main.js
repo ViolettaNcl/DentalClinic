@@ -30,6 +30,7 @@ PublicReviewsManager.prototype._escape = escapeHtmlAttribute;
 async function initializePage() {
     try {
         const response = await fetch('/pages/header.html');
+        if (!response.ok) throw new Error('Shared site shell unavailable: '+response.status);
         const html = await response.text();
         const doc = new DOMParser().parseFromString(html, 'text/html');
 
@@ -39,7 +40,16 @@ async function initializePage() {
         const footerHTML = doc.querySelector('footer').outerHTML;
 
         document.body.insertAdjacentHTML('afterbegin', headerHTML + bellHTML + modalsHTML);
-        document.body.insertAdjacentHTML('beforeend', footerHTML);
+        const fallbackFooter = document.querySelector('footer[data-shell-fallback]');
+        if (fallbackFooter) fallbackFooter.outerHTML = footerHTML;
+        else document.body.insertAdjacentHTML('beforeend', footerHTML);
+        if (document.body.classList.contains('legal-page')) {
+            const header = document.querySelector('body > header');
+            const measure = () => document.documentElement.style.setProperty('--legal-header-height', header.offsetHeight+'px');
+            measure();
+            if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+            else window.addEventListener('resize',measure);
+        }
         installPrivacyCenter();
 
         // Header controls must work the moment they are visible. They used to be
@@ -63,6 +73,7 @@ async function initializePage() {
         document.dispatchEvent(new Event('dc:privacy-refresh'));
     } catch (err) {
         console.error('Ошибка загрузки header:', err);
+        if (document.body.classList.contains('legal-page')) installPrivacyCenter();
     }
 }
 
