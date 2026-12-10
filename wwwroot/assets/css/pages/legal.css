@@ -129,3 +129,5 @@
 #privacy-export-status:empty{display:none}
 
 #marketing-allow[hidden]{display:none!important}.compliance-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}.compliance-metrics>div{border:1px solid #d5e5df;background:#f4faf7;border-radius:10px;padding:12px;min-width:0}.compliance-metrics dt{font-size:.84rem;color:#43635d}.compliance-metrics dd{margin:5px 0 0;font-weight:700;color:#173c37;overflow-wrap:anywhere}#compliance-overview{margin-top:16px}@media(max-width:520px){.compliance-metrics{grid-template-columns:1fr}}
+
+.audit-panel{margin-top:16px}.audit-panel ul{padding-inline-start:20px}.audit-entry{border:1px solid #d5e5df;background:#f7fbf9;border-radius:10px;padding:13px;margin:10px 0;overflow-wrap:anywhere}.audit-entry h3{margin:0 0 8px;font-size:1rem}.audit-entry p{white-space:pre-wrap}.audit-entry .dc-consent{font-size:.84rem}.audit-entry button:disabled{opacity:.55}
