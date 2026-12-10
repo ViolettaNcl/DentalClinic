@@ -1,3 +1,4 @@
+import { installPremiumHeader } from '/assets/js/core/premiumHeader.js';
 import { installPrivacyCenter } from '/assets/js/core/privacyCenter.js';
 import { AuthManager } from '/assets/js/managers/auth/authManager.js';
 import { NavigationManager } from '/assets/js/core/navigationManager.js';
@@ -50,6 +51,7 @@ async function initializePage() {
             if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
             else window.addEventListener('resize',measure);
         }
+        installPremiumHeader();
         installPrivacyCenter();
 
         // Header controls must work the moment they are visible. They used to be
