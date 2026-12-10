@@ -119,3 +119,11 @@
 @keyframes legalGlassFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes legalOrbitPulse{0%,100%{opacity:1}50%{opacity:.65}}
 @media(prefers-reduced-motion:reduce){.legal-page *{scroll-behavior:auto!important}.legal-more-chevron{transition:none}}
 @media print{.legal-hero-art,.legal-more summary{display:none!important}.legal-more:not([open]) .legal-more-body{display:block!important}.legal-page .legal-content .legal-doc{padding:12px;border:0;box-shadow:none}.legal-page .legal-doc-num{display:none!important}}
+
+/* Account self-service integrates with the existing legal cards. */
+.legal-export{margin-top:16px}
+.legal-export .legal-form-row input{flex:1 1 200px;min-width:0;max-width:100%;min-height:44px;background:#fff;color:#163f38;border:1px solid #9dbdb5;border-radius:10px;padding:8px 12px;font:inherit}
+.legal-page .legal-export .legal-export-warning{font-size:.84rem;padding:10px 12px;border-inline-start:3px solid #378d79;background:#e8f4ef;border-radius:5px}
+.legal-withdraw{background:transparent;border:1px solid #6c9e90;border-radius:7px;color:#075b50;font:inherit;min-height:40px;padding:6px 12px;cursor:pointer}
+.legal-withdraw:hover{background:#e5f4ee}.legal-withdraw:disabled{opacity:.6;cursor:wait}
+#privacy-export-status:empty{display:none}
