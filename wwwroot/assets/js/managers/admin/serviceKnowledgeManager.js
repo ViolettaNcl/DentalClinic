@@ -1,3 +1,4 @@
+import { optimisticUpdate } from '../../services/optimisticUpdate.js';
 import { apiFetch } from '../../services/apiClient.js';
 import { showSuccess, showError, escapeHtml } from '../../services/ui.js';
 import {
@@ -265,21 +266,26 @@ class ServiceKnowledgeManager {
     }
 
     async _toggle(service) {
-        if (!service) return;
+        if (!service || this._togglePending) return;
         const next = !service.isActive;
         if (!confirm(next
             ? `Активировать «${service.name}» на сайте и в базе Денты?`
             : `Отключить «${service.name}» на сайте и в базе Денты?`)) return;
 
+        this._togglePending=true;
         try {
-            await apiFetch(`/service/${service.id}`, {
-                method: 'PUT',
-                body: JSON.stringify({ isActive: next }),
+            await optimisticUpdate({
+                apply:()=>{const before=service.isActive;service.isActive=next;this._render();this.tbody.setAttribute('aria-busy','true');return before;},
+                request:()=>apiFetch(`/service/${service.id}`,{method:'PUT',body:JSON.stringify({ isActive: next })}),
+                rollback:before=>{service.isActive=before;this._render();}
             });
             showSuccess(next ? 'Услуга активирована' : 'Услуга отключена');
+        }catch(error){
+            showError(error?.message||'Не удалось изменить статус услуги');
+        }finally{
+            this._togglePending=false;this.tbody.removeAttribute('aria-busy');
             await this.loadAll();
-        } catch (error) {
-            showError(error.message || 'Не удалось изменить статус услуги');
+            
         }
     }
 

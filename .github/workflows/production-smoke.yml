@@ -19,11 +19,12 @@ concurrency:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     env:
       PRODUCTION_ORIGIN: https://dental-clinic-vjux.onrender.com
       PRODUCTION_HTTP_ORIGIN: http://dental-clinic-vjux.onrender.com
     steps:
+      - uses: actions/checkout@v4
       - name: Wait for healthy production and current canonical domain
         shell: bash
         run: |
@@ -42,6 +43,26 @@ jobs:
             sleep 15
           done
           echo "Production did not become healthy/current before timeout." >&2
+          exit 1
+
+      - name: Verify deployed homepage and header match this revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          paths=(index.html pages/header.html assets/css/pages/home-premium.css assets/css/global.css assets/images/Page_index/home-implants.webp assets/images/Page_index/home-technology.webp)
+          for attempt in $(seq 1 36); do
+            ok=1
+            for path in "${paths[@]}"; do
+              tmp="$(mktemp)"
+              if ! curl --silent --show-error --fail --compressed --max-time 15 -H 'Cache-Control: no-cache' "${PRODUCTION_ORIGIN}/${path}?verify=${GITHUB_SHA}" -o "$tmp" || ! cmp -s "wwwroot/$path" "$tmp"; then
+                echo "Deployed content differs: $path"; ok=0
+              fi
+              rm -f "$tmp"
+            done
+            if [ "$ok" = 1 ]; then echo "Deployed files match revision ${GITHUB_SHA}"; exit 0; fi
+            sleep 15
+          done
+          echo "Render still serves a different version or deployment failed. Inspect Render deployment events." >&2
           exit 1
 
       - name: Verify all primary page shells and service pages

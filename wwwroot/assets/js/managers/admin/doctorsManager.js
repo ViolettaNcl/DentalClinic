@@ -1,3 +1,4 @@
+import { optimisticUpdate } from '../../services/optimisticUpdate.js';
 import { apiFetch } from '../../services/apiClient.js';
 import { showSuccess, showError, escapeHtml } from '../../services/ui.js';
 import { installDoctorCalendarAvailability } from './doctorCalendarAvailability.js';
@@ -346,19 +347,26 @@ class DoctorsManager {
     }
 
     async _toggleActive(doctor) {
-        if (!doctor) return;
+        if (!doctor || this._togglePending) return;
         const willActivate = !doctor.isActive;
         if (!confirm(willActivate
             ? `Снова показывать врача "${doctor.fullName}" в записи, на сайте и в базе Денты?`
             : `Скрыть врача "${doctor.fullName}" из записи, сайта и базы Денты? История приёмов сохранится.`)) return;
 
+        this._togglePending=true;
         try {
-            await apiFetch(`/doctor/${doctor.id}`, { method: 'PUT', body: JSON.stringify({ isActive: willActivate }) });
+            await optimisticUpdate({
+                apply:()=>{const before=doctor.isActive;doctor.isActive=willActivate;this._render(Object.values(this._cache));this.tbody.setAttribute('aria-busy','true');return before;},
+                request:()=>apiFetch(`/doctor/${doctor.id}`,{method:'PUT',body:JSON.stringify({ isActive: willActivate })}),
+                rollback:before=>{doctor.isActive=before;this._render(Object.values(this._cache));}
+            });
             showSuccess(willActivate ? 'Врач снова активен' : 'Врач деактивирован');
+        }catch(error){
+            showError(error?.message||'Не удалось изменить статус врача');
+        }finally{
+            this._togglePending=false;this.tbody.removeAttribute('aria-busy');
             await this.loadAll();
             window.reloadDoctorSelects?.();
-        } catch (err) {
-            showError(err?.message || 'Не удалось изменить статус врача');
         }
     }
 

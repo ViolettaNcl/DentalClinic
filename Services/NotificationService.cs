@@ -174,6 +174,46 @@ public class NotificationService
         return true;
     }
 
+    public sealed record BatchNotification(int PatientId,string Type,string Message,int RelatedId,string Key);
+
+    // Batch the existence probe and durable writes. On a cross-instance unique
+    // key collision the failed relational SaveChanges is rolled back; remove
+    // the attempted inserts and retry only if a competing key is confirmed.
+    public async Task<int> NotifyBatchOnceAsync(IReadOnlyCollection<BatchNotification> batch,CancellationToken ct)
+    {
+        if(batch.Count>100)throw new ArgumentOutOfRangeException(nameof(batch));
+        if(batch.Any(x=>string.IsNullOrWhiteSpace(x.Key)||x.Key.Length>120))throw new ArgumentException("Invalid notification key");
+        var pending=batch.DistinctBy(x=>x.Key).ToList();
+        while(true)
+        {
+            var keys=pending.Select(x=>x.Key).ToArray();
+            var existing=keys.Length==0?new List<string>():await _db.Notifications.AsNoTracking()
+                .Where(n=>n.IdempotencyKey!=null&&keys.Contains(n.IdempotencyKey))
+                .Select(n=>n.IdempotencyKey!).ToListAsync(ct);
+            var known=existing.ToHashSet(StringComparer.Ordinal);
+            pending.RemoveAll(x=>known.Contains(x.Key));
+            var added=pending.Select(x=>CreateNotification(x.PatientId,x.Type,x.Message,x.RelatedId,x.Key)).ToList();
+            _db.Notifications.AddRange(added);
+            try
+            {
+                if(_db.ChangeTracker.HasChanges())await _db.SaveChangesAsync(ct);
+            }
+            catch(DbUpdateException)
+            {
+                foreach(var n in added)_db.Entry(n).State=EntityState.Detached;
+                var attempted=added.Select(x=>x.IdempotencyKey!).ToArray();
+                var collided=await _db.Notifications.AsNoTracking().Where(n=>n.IdempotencyKey!=null&&attempted.Contains(n.IdempotencyKey))
+                    .Select(n=>n.IdempotencyKey!).ToListAsync(ct);
+                if(collided.Count==0)throw;
+                var collidedSet=collided.ToHashSet(StringComparer.Ordinal);
+                pending.RemoveAll(x=>collidedSet.Contains(x.Key));
+                continue;
+            }
+            foreach(var n in added)await DeliverPatientRealtimeBestEffortAsync(n,ct);
+            return added.Count;
+        }
+    }
+
     /// <summary>
     /// Уведомление для всех подключённых администраторов (новая заявка, новый отзыв на
     /// модерацию и т.п.) — не сохраняется в БД, только живой пуш в открытые вкладки админки.

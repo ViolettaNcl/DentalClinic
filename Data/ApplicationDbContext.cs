@@ -27,6 +27,16 @@ namespace DentalClinic.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Doctor>().HasIndex(e => new { e.IsActive, e.FullName }).HasDatabaseName("IX_Doctors_IsActive_FullName");
+            modelBuilder.Entity<Service>().HasIndex(e => new { e.IsActive, e.Category, e.SortOrder, e.Id }).HasDatabaseName("IX_Services_IsActive_Category_SortOrder_Id");
+            modelBuilder.Entity<AppointmentRequest>().HasIndex(e => new { e.PatientId, e.Status, e.CreatedAt }).HasDatabaseName("IX_AppointmentRequests_PatientId_Status_CreatedAt");
+            modelBuilder.Entity<AppointmentRequest>().HasIndex(e => new { e.Status, e.CreatedAt }).HasDatabaseName("IX_AppointmentRequests_Status_CreatedAt");
+            modelBuilder.Entity<AppointmentRequest>().HasIndex(e => new { e.Status, e.AppointmentDate }).HasDatabaseName("IX_AppointmentRequests_Status_AppointmentDate");
+            modelBuilder.Entity<Review>().HasIndex(e => new { e.PatientId, e.CreatedAt }).HasDatabaseName("IX_Reviews_PatientId_CreatedAt");
+            modelBuilder.Entity<Review>().HasIndex(e => new { e.Status, e.CreatedAt }).HasDatabaseName("IX_Reviews_Status_CreatedAt");
+            modelBuilder.Entity<Notification>().HasIndex(e => new { e.PatientId, e.CreatedAt, e.Id }).HasDatabaseName("IX_Notifications_PatientId_CreatedAt_Id");
+            modelBuilder.Entity<Notification>().HasIndex(e => new { e.PatientId, e.Type, e.RelatedId }).HasDatabaseName("IX_Notifications_PatientId_Type_RelatedId");
+            modelBuilder.Entity<PrivacyRequest>().HasIndex(e => new { e.PatientId, e.Id }).HasDatabaseName("IX_PrivacyRequests_PatientId_Id");
             modelBuilder.Entity<PrivacyRequest>().HasIndex(r => new { r.PatientId, r.Kind }).IsUnique().HasFilter("[ClosedAt] IS NULL");
             modelBuilder.Entity<PrivacyRequest>().HasIndex(r => new { r.ClosedAt, r.CreatedAt });
             modelBuilder.Entity<PrivacyRequest>().Property(r => r.ClosedAt).IsConcurrencyToken();
