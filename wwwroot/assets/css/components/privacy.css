@@ -107,3 +107,27 @@ footer.dc-footer-enhanced::before{background:linear-gradient(90deg,transparent,#
 @media(max-width:850px){.dc-legal-links .dc-footer-main.dc-footer-compact{grid-template-columns:minmax(0,1fr);gap:13px}.dc-footer-actions{justify-content:flex-start}.dc-footer-bottom{margin-top:16px}}
 @media(max-width:420px){.dc-footer-actions{gap:3px 15px}.dc-legal-links .dc-footer-actions .dc-footer-settings{margin-block:4px}.dc-legal-links .dc-footer-link{font-size:.82rem}}
 @media(prefers-reduced-motion:no-preference){.dc-footer-link,.dc-footer-actions .dc-footer-settings{transition:background .2s,color .2s,border-color .2s}}
+
+/* Reference footer: black-green brand / privacy statement / single outlined contact action. */
+footer.dc-footer-enhanced{background:radial-gradient(ellipse at 88% 0%,#0d4c403b,transparent 45%),linear-gradient(115deg,#030e0c,#061c18 60%,#04120f)!important}
+footer.dc-footer-enhanced::before{height:1px!important;background:#275a4f!important}
+footer.dc-footer-enhanced .dc-legal-links{width:min(1440px,calc(100% - 64px));max-width:1440px;padding-block:19px 13px}
+.dc-legal-links .dc-footer-main.dc-footer-reference{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.05fr);gap:23px;align-items:center}
+.dc-footer-reference .dc-footer-brand-block{display:flex;align-items:center;gap:14px;min-width:0}
+.dc-footer-reference .dc-footer-brand{flex-shrink:0;gap:8px}
+.dc-footer-reference .dc-footer-wordmark{display:block;text-transform:none;letter-spacing:normal}
+.dc-footer-reference .dc-footer-wordmark strong{font-family:var(--font-heading,system-ui,sans-serif);font-size:1.12rem;letter-spacing:-.025em;color:#fff}
+.dc-footer-brand-label{border-inline-start:1px solid #648c803e;padding-inline-start:14px;font-size:.69rem;color:#b7d1ca;line-height:1.4;max-width:18ch}
+.dc-footer-trust{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.84rem;color:#e0f4ee;line-height:1.5}
+.dc-footer-trust svg,.dc-footer-contact svg{width:22px;height:22px;flex-shrink:0;color:#a6f3df}
+.dc-legal-links .dc-footer-contact{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 15px;min-height:44px;border:1px solid #439a85;border-radius:10px;background:linear-gradient(145deg,#174b3e80,#0a2f2780);color:#f0fff9;font-size:.84rem;font-weight:650;text-align:center;text-decoration:none;box-shadow:inset 0 0 16px #27b89514}
+.dc-legal-links .dc-footer-contact:hover{border-color:#a1e8d6;background:#174b3e}
+.dc-footer-enhanced .dc-footer-bottom{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 20px;align-items:center;margin-top:12px;padding-top:9px}
+.dc-footer-enhanced .dc-footer-bottom .dc-footer-note{grid-column:1/-1;max-width:none;color:#b5cbc5;font-size:.74rem}
+.dc-footer-enhanced .dc-footer-bottom .dc-footer-actions{gap:3px 16px}
+.dc-footer-enhanced .dc-footer-bottom .dc-footer-link,.dc-footer-enhanced .dc-footer-bottom .dc-footer-settings{min-height:40px;padding:5px 0;margin:0;background:transparent;border:0;box-shadow:none;font-size:.78rem;color:#c8e3da;text-decoration:none;font-weight:500}
+.dc-footer-enhanced .dc-footer-bottom .dc-footer-settings:hover,.dc-footer-enhanced .dc-footer-bottom .dc-footer-link:hover{background:none;color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1200px){body:not(.legal-page) footer.dc-footer-enhanced .dc-legal-links{width:min(1440px,calc(100% - 300px))}}
+@media(max-width:1199px){body:not(.legal-page) footer.dc-footer-enhanced .dc-legal-links,body.legal-page footer.dc-footer-enhanced .dc-legal-links{padding-bottom:90px}}
+@media(max-width:1000px){.dc-legal-links .dc-footer-main.dc-footer-reference{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px}.dc-footer-trust{justify-content:flex-end}.dc-footer-contact{grid-column:1/-1}}
+@media(max-width:640px){footer.dc-footer-enhanced .dc-legal-links{width:calc(100% - 36px)}.dc-legal-links .dc-footer-main.dc-footer-reference{grid-template-columns:minmax(0,1fr)}.dc-footer-reference .dc-footer-brand-block{grid-column:auto}.dc-footer-trust{justify-content:flex-start}.dc-footer-enhanced .dc-footer-bottom{grid-template-columns:minmax(0,1fr);gap:3px}.dc-footer-enhanced .dc-footer-bottom .dc-footer-actions{justify-content:flex-start}.dc-footer-brand-label{max-width:none}}

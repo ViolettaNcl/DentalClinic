@@ -36,3 +36,27 @@ test.describe('structured footer and privacy preferences',()=>{
   await expect(page.locator('#privacy')).toBeVisible();
  });
 });
+
+test('approved legal reference layout, expandable documents and footer data action',async({page})=>{
+ await page.setViewportSize({width:1440,height:950});
+ await page.addInitScript(()=>{localStorage.setItem('site_lang','ru');localStorage.setItem('dc_privacy_preferences',JSON.stringify({version:'2026-12-10-v1',maps:false,at:Date.now()}));});
+ await page.goto('/pages/legal.html');
+ await expect(page.locator('.legal-hero .legal-quick-card')).toHaveCount(4);
+ await expect(page.locator('.legal-glass-shield')).toBeVisible();
+ const back=await page.locator('.legal-breadcrumb').boundingBox(),badge=await page.locator('.legal-eyebrow').boundingBox();
+ expect(badge.x-(back.x+back.width)).toBeGreaterThanOrEqual(10);
+ const detail=page.locator('#terms details');
+ await expect(detail).not.toHaveAttribute('open','');
+ await page.locator('.legal-quick-card[href="#terms"]').click();
+ await expect(detail).toHaveAttribute('open','');
+ await page.locator('.dc-footer-contact').click();
+ await expect(page).toHaveURL(/#rights$/);
+ await expect(page.locator('#privacy-request-form')).toBeVisible();
+});
+test('approved layout fits mobile Arabic without clipped content',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(()=>{localStorage.setItem('site_lang','ar');localStorage.setItem('dc_privacy_preferences',JSON.stringify({version:'2026-12-10-v1',maps:false,at:Date.now()}));});
+ await page.goto('/pages/legal.html');await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await expect(page.locator('.dc-footer-contact')).toBeVisible();
+});

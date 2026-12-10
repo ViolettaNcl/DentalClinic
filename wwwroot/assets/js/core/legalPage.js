@@ -29,18 +29,28 @@ function applyLocale(){
 applyLocale();onLanguageChange(applyLocale);
 document.addEventListener('dc:privacy-change',refreshMap);
 document.querySelectorAll('[data-open-privacy]').forEach(b=>b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('dc:privacy-open'))));
-function markSection(){
- const target=location.hash.slice(1)||'privacy';
- document.querySelectorAll('.legal-nav a').forEach(a=>{if(a.hash==='#'+target)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+const sectionIds=['privacy','terms','refunds','cookies','rights','business','accessibility'];
+function markSection(id){
+ const target=sectionIds.includes(id)?id:'privacy';
+ document.querySelectorAll('.legal-nav a,.legal-quick-card').forEach(a=>{if(a.hash==='#'+target)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
 }
-markSection();window.addEventListener('hashchange',markSection);
+function fromHash(){
+ const target=location.hash.slice(1);
+ if(sectionIds.includes(target)){
+  document.getElementById(target)?.querySelector('details.legal-more')?.setAttribute('open','');
+  markSection(target);
+ }else markSection('privacy');
+}
+fromHash();window.addEventListener('hashchange',fromHash);
+document.querySelectorAll('.legal-nav a,.legal-quick-card').forEach(a=>a.addEventListener('click',()=>{
+ const target=a.hash.slice(1);document.getElementById(target)?.querySelector('details.legal-more')?.setAttribute('open','');markSection(target);
+}));
 if ('IntersectionObserver' in window) {
  const sections=[...document.querySelectorAll('.legal-content .legal-doc')];
  const observer=new IntersectionObserver(entries=>{
   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];
-  if(!visible)return;
-  document.querySelectorAll('.legal-nav a').forEach(a=>{if(a.hash==='#'+visible.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
- },{rootMargin:'-10% 0px -65% 0px',threshold:0});
+  if(visible)markSection(visible.target.id);
+ },{rootMargin:'-18% 0px -55% 0px',threshold:0});
  sections.forEach(section=>observer.observe(section));
 }
 const errorKey=err=>[401,403].includes(err.status)?'signIn':'error';
