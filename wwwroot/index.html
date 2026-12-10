@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="home_title">Dental Clinic</title>
-    <meta name="description" content="Стоматологическая клиника: имплантация, лечение, протезирование и косметическая стоматология. Онлайн-запись, опытные врачи, честные цены.">
+    <meta name="description" content="Explore the DentalClinic portfolio demonstration, dental service catalogue, booking and patient feedback.">
     <link rel="canonical" href="https://dental-clinic-vjux.onrender.com/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Dental Clinic — современная стоматологическая клиника">
-    <meta property="og:description" content="Стоматологическая клиника: имплантация, лечение, протезирование и косметическая стоматология. Онлайн-запись, опытные врачи, честные цены.">
-    <meta property="og:image" content="https://dental-clinic-vjux.onrender.com/assets/images/Page_index/dental-hero-banner.jpg">
+    <meta property="og:title" content="DentalClinic — Advanced Dentistry">
+    <meta property="og:description" content="A dental platform portfolio demonstration.">
+    <meta property="og:image" content="https://dental-clinic-vjux.onrender.com/assets/images/Page_index/hero-premium.webp">
     <meta property="og:url" content="https://dental-clinic-vjux.onrender.com/">
-    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Dental Clinic">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo/favicon-32x32.png">
@@ -21,42 +21,27 @@
     <link rel="stylesheet" href="/assets/css/global.css">
     <link rel="stylesheet" href="/assets/css/components/motion.css">
     <link rel="stylesheet" href="/assets/css/pages/home.css">
+    <link rel="stylesheet" href="/assets/css/pages/home-premium.css">
+    <link rel="preload" as="image" href="/assets/images/Page_index/hero-premium.webp" media="(min-width: 581px)">
+    <link rel="preload" as="image" href="/assets/images/Page_index/hero-premium-mobile.webp" media="(max-width: 580px)">
     <link rel="stylesheet" href="/assets/css/components/tooth-chart.css">
 
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "Dentist",
+            "@type": "WebSite",
             "name": "Dental Clinic",
             "image": "https://dental-clinic-vjux.onrender.com/assets/images/logo.jpg",
-            "url": "https://dental-clinic-vjux.onrender.com/",
-            "priceRange": "$$"
+            "url": "https://dental-clinic-vjux.onrender.com/"
         }
     </script>
 </head>
-<body>
+<body class="premium-home">
     <main id="app-container">
-        <section class="hero">
-            <span class="hero-orb"></span>
-            <span class="hero-orb"></span>
-            <span class="hero-orb"></span>
-            <div class="hero-content">
-                <h1 data-i18n="hero_title">Modern Dentistry for Your Smile</h1>
-                <p data-i18n="hero_subtitle">Innovative technology, experienced doctors, and care for every patient</p>
-                <div class="hero-buttons">
-                    <a href="/pages/contact.html#appointment-form" class="btn-primary dc-hero-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span class="btn-text" data-i18n="hero_btn">Book an Appointment</span><svg class="dc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="/pages/about.html" class="dc-hero-about"><span class="dc-hero-about-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 11 6-11 6z" fill="currentColor" stroke="none"/></svg></span><span data-i18n="nav_about">About</span></a>
-                </div>
-            </div>
-            <section class="stats">
-                <div class="stat"><div class="dc-stat-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="7" r="3.5"/><path d="M2 21v-3a7 7 0 0 1 14 0v3m1-17a3.5 3.5 0 0 1 0 7m2 3a6 6 0 0 1 3 5v2"/></svg><h3>150+</h3></div><p data-i18n="stat_patients">satisfied patients</p></div>
-                <div class="stat"><div class="dc-stat-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 3.2 6.5 7.2 1.1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1.1Z"/></svg><h3 id="stat-rating-value">—</h3></div><p data-i18n="stat_rating">average rating</p></div>
-                <div class="stat"><div class="dc-stat-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3M12 14v6m-3-3h6"/></svg><h3>2</h3></div><p data-i18n="stat_specialists">experienced specialists</p></div>
-            </section><div class="dc-hero-wave" aria-hidden="true"><svg viewBox="0 0 1440 92" preserveAspectRatio="none"><defs><linearGradient id="dc-wave-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#0b7062" stop-opacity=".65"/><stop offset="1" stop-color="#021511"/></linearGradient><linearGradient id="dc-wave-stroke"><stop stop-color="#0b796a"/><stop offset=".65" stop-color="#74f6e1"/><stop offset="1" stop-color="#0c7769"/></linearGradient></defs><path d="M0 49C380 114 690 87 1010 28C1180 -4 1310 10 1440 39V92H0Z" fill="url(#dc-wave-fill)" stroke="url(#dc-wave-stroke)" stroke-width="1.5"/></svg></div>
-        </section>
-
+<section class="hero ph-hero" aria-labelledby="ph-title"><div class="ph-wave ph-wave-hero" aria-hidden="true"></div><div class="hero-content ph-container"><p class="ph-eyebrow" data-i18n="ph_brand">DENTAL CLINIC</p><h1 id="ph-title"><span data-i18n="hero_title">Advanced Dentistry.</span><em data-i18n="ph_hero_accent">Exceptional Care.</em></h1><p class="ph-hero-copy" data-i18n="hero_subtitle">Explore modern dental care, treatment options and a personal approach to oral health.</p><div class="hero-buttons"><a href="/pages/contact.html#appointment-form" class="dc-hero-book ph-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-i18n="hero_btn">Book an Appointment</span></a><a href="/pages/services.html" class="ph-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><span data-i18n="ph_explore">Explore Services</span></a></div></div></section><div class="ph-container ph-feature-wrap"><section class="ph-feature-strip" aria-label="Dental Clinic features"><div class="ph-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5C7 1 3 4 3 9c0 3 1 6 3 11 1 3 3 2 4-2l1-4c.5-2 1.5-2 2 0l1 4c1 4 3 5 4 2 2-5 3-8 3-11 0-5-4-8-9-4Z"/></svg><div><strong data-i18n="ph_care">Comprehensive Care</strong><span data-i18n="ph_care_sub">Explore treatment options</span></div></div><div class="ph-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 4-5h10l4 5-9 13zM3 8h18M7 3l5 18 5-18"/></svg><div><strong data-i18n="ph_tech">Modern Technology</strong><span data-i18n="ph_tech_sub">Discover digital tools</span></div></div><div class="ph-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="7" r="3.5"/><path d="M2 21v-3a8 8 0 0 1 16 0v3M17 4a3.5 3.5 0 0 1 0 7m2 3a6 6 0 0 1 3 5v2"/></svg><div><strong data-i18n="ph_team">Dental Team</strong><span data-i18n="ph_team_sub">Meet our demo specialists</span></div></div><div class="ph-feature ph-rating"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 3.2 6.5 7.2 1.1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1.1Z"/></svg><div><strong><span id="stat-rating-value">—</span> <span class="ph-rating-star" aria-hidden="true">★</span></strong><span data-i18n="stat_rating">Average rating</span></div></div></section></div><section class="ph-section ph-services" id="home-services"><div class="ph-container"><div class="ph-heading"><p class="ph-eyebrow" data-i18n="ph_services_label">OUR SERVICES</p><h2 data-i18n="ph_services_title">Comprehensive Dental Services</h2></div><p class="ph-section-intro" data-i18n="ph_services_intro">Discover the treatment options in our dental catalogue.</p><div class="ph-services-grid"><a class="ph-service-card" href="/pages/services/implants.html"><div class="ph-service-image"><img src="/assets/images/Page_services/dental-implant.png" alt="" loading="lazy" decoding="async" width="480" height="260"></div><div class="ph-service-copy"><h3 data-i18n="svc_implants">Implants</h3><p data-i18n="svc_implants_desc">Replacing missing teeth.</p><span class="ph-round-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a><a class="ph-service-card" href="/pages/services/cosmetic-treatments.html"><div class="ph-service-image"><img src="/assets/images/Page_cosmetic-treatments/porcelain-veneers.png" alt="" loading="lazy" decoding="async" width="480" height="260"></div><div class="ph-service-copy"><h3 data-i18n="svc_cosmetic">Cosmetic Treatments</h3><p data-i18n="svc_cosmetic_desc">Whitening, veneers, restorations.</p><span class="ph-round-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a><a class="ph-service-card" href="/pages/services/fillings.html"><div class="ph-service-image"><img src="/assets/images/Page_services/tooth-filling.png" alt="" loading="lazy" decoding="async" width="480" height="260"></div><div class="ph-service-copy"><h3 data-i18n="svc_fillings">Fillings</h3><p data-i18n="svc_fillings_desc">Restoring the shape and color of the tooth.</p><span class="ph-round-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a><a class="ph-service-card" href="/pages/services/crowns.html"><div class="ph-service-image"><img src="/assets/images/Page_services/crown.png" alt="" loading="lazy" decoding="async" width="480" height="260"></div><div class="ph-service-copy"><h3 data-i18n="svc_crowns">Crowns</h3><p data-i18n="svc_crowns_desc">Protecting and restoring the tooth.</p><span class="ph-round-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a></div><div class="ph-center"><a class="ph-link" href="/pages/services.html"><span data-i18n="ph_all_services">View All Services</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></section><section class="ph-technology" id="home-technology"><div class="ph-wave" aria-hidden="true"></div><div class="ph-container ph-tech-grid"><div class="ph-tech-art"><div class="ph-monitor"><div class="ph-monitor-top"><i></i><i></i><i></i></div><img src="/assets/images/Page_services/X-ray.svg" alt="" loading="lazy" decoding="async" width="300" height="180"><div class="ph-scanline" aria-hidden="true"></div></div><span class="ph-monitor-foot"></span></div><div class="ph-tech-copy"><p class="ph-eyebrow" data-i18n="ph_tech_label">MODERN TECHNOLOGY</p><h2 data-i18n="ph_tech_title">Technology for More Precise Care</h2><p data-i18n="ph_tech_intro">Discover digital approaches to dental planning, scanning and diagnostics. Actual equipment and suitability require confirmation.</p></div><div class="ph-tech-badges"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg><span data-i18n="ph_planning">Digital Planning</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 12h10"/></svg><span data-i18n="ph_scanning">3D Scanning</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4m-7-10h3l2-4 3 7 2-3h4"/></svg><span data-i18n="ph_diagnostics">Diagnostics</span></div></div></div></section><section class="ph-section ph-doctors" id="home-doctors"><div class="ph-container"><div class="ph-heading"><p class="ph-eyebrow" data-i18n="ph_doctors_label">OUR DOCTORS</p><h2 data-i18n="ph_doctors_title">Meet Our Dental Team</h2></div><p class="ph-section-intro" data-i18n="ph_doctors_intro">Explore the specialist profiles in this demonstration.</p><div class="ph-doctors-grid"><a class="ph-doctor-card" href="/pages/doctors.html"><img src="/assets/images/Page_doctors/Doctor1.jpg" alt="" loading="lazy" decoding="async" width="580" height="300"><div class="ph-doctor-copy"><h3 data-i18n="doc1_name">Dr. Rais Najib</h3><span data-i18n="ph_view_profile">View profile</span><span class="ph-round-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a><a class="ph-doctor-card" href="/pages/doctors.html"><img src="/assets/images/Page_doctors/Doctor2.jpg" alt="" loading="lazy" decoding="async" width="580" height="300"><div class="ph-doctor-copy"><h3 data-i18n="doc2_name">Dr. Lilith Rayner</h3><span data-i18n="ph_view_profile">View profile</span><span class="ph-round-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a></div></div></section>
         <section class="reviews-section" id="reviews-section">
-            <div class="reviews-inner">
-                <h2 class="section-title" data-i18n="reviews_title">What Our Patients Say</h2>
+            <div class="reviews-inner ph-container ph-reviews-grid"><div class="ph-review-intro">
+                <h2 class="section-title" data-i18n="reviews_title">What Our Patients Say</h2><p data-i18n="ph_reviews_intro">Feedback from published reviews.</p>
 
                 <div class="reviews-summary">
                     <span class="reviews-summary-score" id="reviews-avg-score">—</span>
@@ -65,7 +50,7 @@
                     <span class="reviews-summary-count" id="reviews-count" data-i18n="ui_loading">Loading...</span>
                 </div>
 
-                <div class="reviews-controls">
+                </div><div class="ph-review-content"><div class="reviews-controls">
                     <div class="reviews-sort" id="reviews-sort">
                         <button type="button" class="reviews-sort-toggle" id="reviews-sort-toggle">
                             <svg class="icon-sort" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4" stroke-linecap="round" /></svg>
@@ -98,13 +83,13 @@
                 </div>
 
                 <div class="reviews-carousel">
-                    <button type="button" class="reviews-nav-btn prev" id="reviews-prev" aria-label="Назад">&#8249;</button>
+                    <button type="button" class="reviews-nav-btn prev" id="reviews-prev" aria-label="Previous reviews" data-i18n-aria-label="ph_prev">&#8249;</button>
                     <div class="reviews-track-wrap">
                         <div class="reviews-track" id="reviews-track">
                             <div class="reviews-empty">Загрузка отзывов...</div>
                         </div>
                     </div>
-                    <button type="button" class="reviews-nav-btn next" id="reviews-next" aria-label="Вперёд">&#8250;</button>
+                    <button type="button" class="reviews-nav-btn next" id="reviews-next" aria-label="Next reviews" data-i18n-aria-label="ph_next">&#8250;</button>
                 </div>
                 <div class="reviews-dots" id="reviews-dots"></div>
 
@@ -112,8 +97,9 @@
                     <p data-i18n="reviews_cta_text">Already visited us? Share your experience!</p>
                     <button type="button" class="btn-primary btn-leave-review" data-i18n="reviews_cta_btn">Leave a Review</button>
                 </div>
-            </div>
+            </div></div>
         </section>
+        <section class="ph-section ph-faq" id="home-faq"><div class="ph-container ph-faq-grid"><div class="ph-faq-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 1-12 7l-5 2 1-5a8 8 0 1 1 16-4Z"/><path d="M9 8a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></svg><div><h2 data-i18n="ph_faq_title">Frequently Asked Questions</h2><p data-i18n="ph_faq_intro">Quick answers about booking, payments and consultations.</p></div></div><div class="ph-faq-list"><details><summary data-i18n="ph_faq_book">How can I book an appointment?</summary><div><p data-i18n="ph_faq_book_a">Use the booking form to send a request. A request is not a confirmed appointment.</p><a class="ph-link" href="/pages/contact.html#appointment-form"><span data-i18n="hero_btn">Book an Appointment</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></details><details><summary data-i18n="ph_faq_pay">Which payment methods are accepted?</summary><div><p data-i18n="ph_faq_pay_a">Online payment is not available in this demo. Review the payment and refund information.</p><a class="ph-link" href="/pages/legal.html#refunds"><span data-i18n="ph_payment">Payment and refund terms</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></details><details><summary data-i18n="ph_faq_consult">Can I request an initial consultation?</summary><div><p data-i18n="ph_faq_consult_a">Use the contact page to enquire about availability. This site is a portfolio demonstration.</p><a class="ph-link" href="/pages/contact.html"><span data-i18n="nav_contact">Contact</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></details></div></div></section>
     </main>
 
     <!-- Модалка: гостю нужно войти, чтобы оставить отзыв -->
