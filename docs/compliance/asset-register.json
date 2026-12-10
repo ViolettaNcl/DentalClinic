@@ -1,0 +1,2077 @@
+{
+  "schemaVersion": 1,
+  "scope": "tracked public media and font assets",
+  "note": "Repository ownership or AI generation does not establish commercial usage rights. Unverified is not approved.",
+  "assets": [
+    {
+      "path": "wwwroot/assets/images/Page_about/certificate-cosmetic-dentistry-2025.png",
+      "gitBlobSha": "e8d6a09770f318308526a0003b591bba7f2d0b7a",
+      "bytes": 225111,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/certificate-implantology-2025.png",
+      "gitBlobSha": "521f196f6d76d298a234e18670afd0bfa3f91d30",
+      "bytes": 224085,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/certificate-periodontology-2026.png",
+      "gitBlobSha": "d9538c6e5aa6505f233d6de3c4d6373e184fd801",
+      "bytes": 238214,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/certificate-sedation-license-2026.png",
+      "gitBlobSha": "4ce8e593d2dc30ee193a60a435edf88cc59e0af2",
+      "bytes": 216057,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/certificate-therapeutic-dentistry-2024.png",
+      "gitBlobSha": "6355698cce4a775acb8568620263168064c6f635",
+      "bytes": 225257,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/dentists.jpg",
+      "gitBlobSha": "6511cdb60a9dba2fe904bb411a1ca7a87eba9b74",
+      "bytes": 131461,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/interior.jpg",
+      "gitBlobSha": "1075c48fd8317872e3a139530589b8c4dd5bac3f",
+      "bytes": 124109,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/philosophy.jpg",
+      "gitBlobSha": "9135772ac2891a17f0019dc2f0df7939c13c5582",
+      "bytes": 106039,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_bridges/cantilever-bridge.png",
+      "gitBlobSha": "de9ff0f619c9c8bf18d85f38decf04cf3459ca65",
+      "bytes": 339556,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_bridges/ceramic-bridge.png",
+      "gitBlobSha": "1cc204a478fe8f1f0722be90535af5b26d57cfe7",
+      "bytes": 484978,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_bridges/implant-bridge.png",
+      "gitBlobSha": "9affb20216d7c62c6a7516157cac99dd2decc585",
+      "bytes": 538966,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_bridges/metal-ceramic-bridge.png",
+      "gitBlobSha": "dd7bbd79cd82c53946e27ea81bfc6e68aa5b825c",
+      "bytes": 583187,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_bridges/traditional-bridge.png",
+      "gitBlobSha": "962a01ff4fdb56b3c553472143f3e99b4ca83168",
+      "bytes": 524446,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/cosmetic-before-after-1.png",
+      "gitBlobSha": "7d2ba061b879749d8a707166937a4793f2cca428",
+      "bytes": 923085,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/cosmetic-before-after-2.jpg",
+      "gitBlobSha": "b0a7bef4545664185729ebc4b41381435b8cb52f",
+      "bytes": 71642,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/cosmetic-before-after-3.jpg",
+      "gitBlobSha": "0b11f18ad721e23d18c98fc306e0ad25b41ac991",
+      "bytes": 137778,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/cosmetic-before-after-4.jpg",
+      "gitBlobSha": "844bce61c3932ecaf0d69b3af7fb9d593d246db9",
+      "bytes": 130531,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/porcelain-veneers.png",
+      "gitBlobSha": "ce0fe4af90eaa97a5ecf1a2b671ea81fa960b67d",
+      "bytes": 405111,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-aligned.webp",
+      "gitBlobSha": "a142ae6d5abe33346e595c9638d9695d1b23fb61",
+      "bytes": 109696,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-balanced.webp",
+      "gitBlobSha": "f60a266ca9b4e2038eca6494b8e2eb7daa2e1ce9",
+      "bytes": 110392,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-cream.webp",
+      "gitBlobSha": "42e7f0b967340be0e8e233ea80b7ca426e7285c1",
+      "bytes": 88598,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-crowded-medium.webp",
+      "gitBlobSha": "4d64a55ab0f211985a719eb4e52bfa6f0b78e316",
+      "bytes": 116020,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-crowded-soft.webp",
+      "gitBlobSha": "ce716620a3d8316ee988b416b0021bb3f353b665",
+      "bytes": 136820,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-crowded.webp",
+      "gitBlobSha": "757d103e46f819ec865f0ed9ebf146df8ab60ad3",
+      "bytes": 128326,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-hollywood.webp",
+      "gitBlobSha": "a5948135f351d8f9a596f9a8f8219c1a29038afc",
+      "bytes": 101204,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-ideal.webp",
+      "gitBlobSha": "477f2003a8181019d263a5b6345c274b3f13b03f",
+      "bytes": 105212,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-shape-balanced.webp",
+      "gitBlobSha": "4a196d2dd6746cc2f55cbd92a821b8966866029a",
+      "bytes": 103146,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-shape-ideal.webp",
+      "gitBlobSha": "a142ae6d5abe33346e595c9638d9695d1b23fb61",
+      "bytes": 109696,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-shape-issue.webp",
+      "gitBlobSha": "2ede9e3c3c2589164ce0f909412b9b971fc16190",
+      "bytes": 109380,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-shape-low.webp",
+      "gitBlobSha": "d7ef9f033e64ce9d2a80177b907031debe435d0b",
+      "bytes": 105612,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-shape-medium.webp",
+      "gitBlobSha": "36147a5f633d5ab9fd3c2995eb7ce262ec2f50c6",
+      "bytes": 114776,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-shape-natural.webp",
+      "gitBlobSha": "712ef0d863f2484c5aa969c1c7e444b3b196afd9",
+      "bytes": 114022,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-very-white.webp",
+      "gitBlobSha": "8cf870918a36aa63fbf8d578bd91d4d11aa4a9ba",
+      "bytes": 105320,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-white.webp",
+      "gitBlobSha": "477f2003a8181019d263a5b6345c274b3f13b03f",
+      "bytes": 105212,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-yellow-deep.webp",
+      "gitBlobSha": "9809cf015ac0821e4091346b8c4cff9abd876a50",
+      "bytes": 89910,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-yellow-medium.webp",
+      "gitBlobSha": "db752918c7ccdeb7b91d871e8a2057c9bda89f10",
+      "bytes": 88030,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-front-yellow.webp",
+      "gitBlobSha": "ce48acfc6de11ce6267a52c888e04e74e18a3412",
+      "bytes": 90924,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-lower-crowded-soft.webp",
+      "gitBlobSha": "aed0e052d58d13fc17e70540fa7e1ef84aeeb157",
+      "bytes": 121664,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-lower-crowded.webp",
+      "gitBlobSha": "04dafd72e3fdf76188e9ec38db562003e4d5f22d",
+      "bytes": 101668,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-lower-ideal.webp",
+      "gitBlobSha": "0878f50dcbe37cc125257e949d333f30af5dddef",
+      "bytes": 143368,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-lower-white.webp",
+      "gitBlobSha": "a7e2b1ad37e3d15ef0d4943dc3ad00cca807bd83",
+      "bytes": 101678,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-lower-yellow.webp",
+      "gitBlobSha": "df3fd68952e46acfddc2995f6dd0799e84c25654",
+      "bytes": 119470,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-side-balanced.webp",
+      "gitBlobSha": "1554076cd4c9840996aefe5a2869b98212088ba5",
+      "bytes": 121464,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-side-crowded-medium.webp",
+      "gitBlobSha": "c3b1fbcfa6d3b192073647a5a61360da0b74c0a1",
+      "bytes": 72256,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-side-crowded-severe.webp",
+      "gitBlobSha": "f7311ef003c56337fc466c31342d8efcd3eee849",
+      "bytes": 118352,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-side-crowded-soft.webp",
+      "gitBlobSha": "96c6f23aa3ecd3a9ef9cd8fa8106efc4ea204900",
+      "bytes": 133548,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-side-ideal.webp",
+      "gitBlobSha": "1554076cd4c9840996aefe5a2869b98212088ba5",
+      "bytes": 121464,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-side-white-bright.webp",
+      "gitBlobSha": "027fc16c4c3fdf82410ff367bc61d3762ab68b34",
+      "bytes": 83556,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-side-white.webp",
+      "gitBlobSha": "027fc16c4c3fdf82410ff367bc61d3762ab68b34",
+      "bytes": 83556,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-side-yellow.webp",
+      "gitBlobSha": "3c26f170ae2f4629bc95b238b5590285214ad5cd",
+      "bytes": 114980,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-upper-aligned.webp",
+      "gitBlobSha": "5e87e643ac2ae037181d0c742951e9daedcda530",
+      "bytes": 118926,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-upper-crowded-soft.webp",
+      "gitBlobSha": "c15e629ac0a85b5a2e2fa4b027f54df2550c903e",
+      "bytes": 134886,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-upper-crowded.webp",
+      "gitBlobSha": "179a2403f20ae1bf78372772789ed0414c4edc41",
+      "bytes": 107508,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-upper-ideal.webp",
+      "gitBlobSha": "7156911dcbab2be2f308928faafb76d1f9a8e87f",
+      "bytes": 102194,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-upper-warm-natural.webp",
+      "gitBlobSha": "e0698003a7f28767a49fd1412b2d7020dbd5fc66",
+      "bytes": 139656,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-upper-white.webp",
+      "gitBlobSha": "7f212f721a9375da273afc5a3f8244100c46af55",
+      "bytes": 123420,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-upper-yellow-medium.webp",
+      "gitBlobSha": "c71ff60fb4a4d4c4545e844ec267f13b2062ff02",
+      "bytes": 103852,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/runtime/smile-3d-upper-yellow.webp",
+      "gitBlobSha": "5d46a203c67fc683a579458cd094ca5be838c3b8",
+      "bytes": 132416,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-aligned.png",
+      "gitBlobSha": "3af3ddc45d71afa55e5ecd2c185df068d9ec18d9",
+      "bytes": 2031823,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-balanced.png",
+      "gitBlobSha": "140cbd72b99c2de40a26b8fe1640761e0504be95",
+      "bytes": 2075361,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-cream.png",
+      "gitBlobSha": "1f2301cb6f5001cd6ab6f11c37ed6fbd3f99c0a3",
+      "bytes": 1135692,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-crowded-medium.png",
+      "gitBlobSha": "08494948b889981ee542287a501b5d15d35edc8a",
+      "bytes": 2143582,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-crowded-soft.png",
+      "gitBlobSha": "eadba5d424e00c9e4ddc43e2319775e75d5517f1",
+      "bytes": 1536814,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-crowded.png",
+      "gitBlobSha": "fa4c316c110962ba1e2e0180e5f6e7fbb5f891c5",
+      "bytes": 1812539,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-hollywood.png",
+      "gitBlobSha": "3e3682912d029dece4aa417d1e9a3f2247684087",
+      "bytes": 1900798,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-ideal.png",
+      "gitBlobSha": "874131e7fee73c368ffd9bc4c39f8a71ef5b9165",
+      "bytes": 2007271,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-shape-balanced.png",
+      "gitBlobSha": "05fc17fc771a9b2c12da14abaf318ff7c2e5d42c",
+      "bytes": 2121387,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-shape-ideal.png",
+      "gitBlobSha": "3af3ddc45d71afa55e5ecd2c185df068d9ec18d9",
+      "bytes": 2031823,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-shape-issue.png",
+      "gitBlobSha": "085988c42cb9b2c21232d7c1c3db92e13ac21fcc",
+      "bytes": 1911195,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-shape-low.png",
+      "gitBlobSha": "43253b17fb282fabd1fca01e7f5e4585d8f4a16d",
+      "bytes": 1874956,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-shape-medium.png",
+      "gitBlobSha": "f7c92439296f70884b44c2fc8fe66a83a500a487",
+      "bytes": 1877004,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-shape-natural.png",
+      "gitBlobSha": "2252befa46f6f8741de3f5421b2bb7c12735c381",
+      "bytes": 1844528,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-very-white.png",
+      "gitBlobSha": "459c3e613346f5040f687c749741ff11c64b5e45",
+      "bytes": 1967687,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-white.png",
+      "gitBlobSha": "874131e7fee73c368ffd9bc4c39f8a71ef5b9165",
+      "bytes": 2007271,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-yellow-deep.png",
+      "gitBlobSha": "711fc22e6fc3bf608c09a7f48d311dcb93eaf4e8",
+      "bytes": 1191287,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-yellow-medium.png",
+      "gitBlobSha": "c0d73da7ada90977fc112fb3bbdc6f151e00404d",
+      "bytes": 1140778,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-yellow.png",
+      "gitBlobSha": "378385b0353fe78d8f900608ea998a08b3ef67de",
+      "bytes": 1201993,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-lower-crowded-soft.png",
+      "gitBlobSha": "746ada49253e2d7453cd7a3ba828e509daa6e8f2",
+      "bytes": 2218475,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-lower-crowded.png",
+      "gitBlobSha": "f81f4ef91f03528c58b5a5551b8c24c3b4ee37f0",
+      "bytes": 2279411,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-lower-ideal.png",
+      "gitBlobSha": "e3efbb6620ac242aa3766be282c267a6f362ebd3",
+      "bytes": 2339359,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-lower-white.png",
+      "gitBlobSha": "9b235945fc0b4938360c4048f2f5b4184db08328",
+      "bytes": 2274035,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-lower-yellow.png",
+      "gitBlobSha": "526780413aa6e504104982c2826f03493698dd37",
+      "bytes": 2034827,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-side-balanced.png",
+      "gitBlobSha": "d4fdac2510b259a6ed7717f48ea9da4e65647c07",
+      "bytes": 1645475,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-side-crowded-medium.png",
+      "gitBlobSha": "439cefe0ee8b2f381864682d147b34d096f54f01",
+      "bytes": 897827,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-side-crowded-severe.png",
+      "gitBlobSha": "6691aee078dc028d5888330f137ccdd1ebc605b3",
+      "bytes": 1288557,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-side-crowded-soft.png",
+      "gitBlobSha": "378654f4b575f7245a01bca89cee9b955e0d38c9",
+      "bytes": 2063764,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-side-ideal.png",
+      "gitBlobSha": "d4fdac2510b259a6ed7717f48ea9da4e65647c07",
+      "bytes": 1645475,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-side-white-bright.png",
+      "gitBlobSha": "d28d17cb805e8d826266074a1fcd53a2226e66b8",
+      "bytes": 1089122,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-side-white.png",
+      "gitBlobSha": "d28d17cb805e8d826266074a1fcd53a2226e66b8",
+      "bytes": 1089122,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-side-yellow.png",
+      "gitBlobSha": "ac0bea359854e54a127d82c3a77368d982e3d095",
+      "bytes": 2440918,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-upper-aligned.png",
+      "gitBlobSha": "5a2a9128b2c15e0b9ed505045c3bd75a5d944da0",
+      "bytes": 2349087,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-upper-crowded-soft.png",
+      "gitBlobSha": "4b816b0981561b40118e6f4ff622749e9573c20c",
+      "bytes": 2255783,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-upper-crowded.png",
+      "gitBlobSha": "93e0527c1a9bacfced6470a6f0a9a37cd911589b",
+      "bytes": 2545105,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-upper-ideal.png",
+      "gitBlobSha": "4d5841c848093280d131d77e5a7b6f0023e7f6f6",
+      "bytes": 2478286,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-upper-warm-natural.png",
+      "gitBlobSha": "00c811b441649b3ffae9baa1736d5b6ccde74140",
+      "bytes": 1698713,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-upper-white.png",
+      "gitBlobSha": "3fe3a44a7e873a5ed3ba3b9920caf5ce127a4382",
+      "bytes": 2393745,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-upper-yellow-medium.png",
+      "gitBlobSha": "4e9f23ab9eff4e7a1576b50b99a6e714f57a045b",
+      "bytes": 2096410,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-upper-yellow.png",
+      "gitBlobSha": "03e8dc847a48b26e4ddb88f42bf47f8768cb0f25",
+      "bytes": 2461236,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-ai-assistant.png",
+      "gitBlobSha": "784272994c74c03ed514333698f28f8a65883c5b",
+      "bytes": 1036860,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_000.jpg",
+      "gitBlobSha": "9473a0919daa1aebdbe519aaac113ca3fa7fdbc0",
+      "bytes": 98756,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_001.jpg",
+      "gitBlobSha": "d61390257a83e4e6a5230a01550f9f43bafe35ab",
+      "bytes": 97471,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_010.jpg",
+      "gitBlobSha": "906a440b54b09306624682efdbd2cac6f289dc91",
+      "bytes": 94962,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_011.jpg",
+      "gitBlobSha": "73ccad1825c540193507bbd46ac972b97197d62d",
+      "bytes": 95179,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_100.jpg",
+      "gitBlobSha": "4e0e0f306cd551082b5d83df840431a8a3cfe5cb",
+      "bytes": 96218,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_101.jpg",
+      "gitBlobSha": "300158332918b019c41b205f6f2c2eb6970940f0",
+      "bytes": 99277,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_110.jpg",
+      "gitBlobSha": "c328b009f904362de32d9be10347223b9b787022",
+      "bytes": 96448,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_111.jpg",
+      "gitBlobSha": "66268cbb647eb1d9f1903781279a1983796c9701",
+      "bytes": 52007,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-aligned.webp",
+      "gitBlobSha": "ff8607bf1d4045a5cb26b902c12523c7d3e9fe6a",
+      "bytes": 13500,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-balanced.webp",
+      "gitBlobSha": "f35fce5ee132cd4f6723ebac29f0dc6cc9cffb46",
+      "bytes": 13658,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-cream.webp",
+      "gitBlobSha": "4b51acb4e036ea8e4eec0b12336170890c83a1c3",
+      "bytes": 10646,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-crowded-medium.webp",
+      "gitBlobSha": "ec3cc859ac00c3bb64d2cfc01635437335ca066f",
+      "bytes": 14312,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-crowded-soft.webp",
+      "gitBlobSha": "b38c17c03e6af26e45bd9c7fa40ba3e375439101",
+      "bytes": 15620,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-crowded.webp",
+      "gitBlobSha": "e1fbac8a2f71fe26c0956c4886457710540dc33f",
+      "bytes": 15274,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-hollywood.webp",
+      "gitBlobSha": "c457841b7dcddf327f0ed7de9e3b7dde44853213",
+      "bytes": 13850,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-ideal.webp",
+      "gitBlobSha": "1e028702dee45cd032ac3aa5c162f9410b362fbd",
+      "bytes": 13632,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-shape-balanced.webp",
+      "gitBlobSha": "4214fff096e6e02762257271a1f99a016d62e163",
+      "bytes": 13070,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-shape-ideal.webp",
+      "gitBlobSha": "ff8607bf1d4045a5cb26b902c12523c7d3e9fe6a",
+      "bytes": 13500,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-shape-issue.webp",
+      "gitBlobSha": "63ec897de7abb60e346fac3d2925ffd67b550ec6",
+      "bytes": 13486,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-shape-low.webp",
+      "gitBlobSha": "a328e54e1415cc300d1b202d0d7be21ac54ff492",
+      "bytes": 13058,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-shape-medium.webp",
+      "gitBlobSha": "ffd5cdbd0e48c6aec24ee11dc96d0588c288b550",
+      "bytes": 13938,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-shape-natural.webp",
+      "gitBlobSha": "465acf767d3cec9dabbdbbd2215b9ff8c18edade",
+      "bytes": 14004,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-very-white.webp",
+      "gitBlobSha": "119eca2cb4ec24c06108e4fad00d8a754f418bfe",
+      "bytes": 13698,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-white.webp",
+      "gitBlobSha": "1e028702dee45cd032ac3aa5c162f9410b362fbd",
+      "bytes": 13632,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-yellow-deep.webp",
+      "gitBlobSha": "097d5ed9b4cd97421370d6c398112bd02c3e97b3",
+      "bytes": 11090,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-yellow-medium.webp",
+      "gitBlobSha": "cd29b4656424d64faafc4a18e56c261804e6af3b",
+      "bytes": 10622,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-front-yellow.webp",
+      "gitBlobSha": "e635d79b0ce958bcfa1153c54a503292ef6f7d8a",
+      "bytes": 11222,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-lower-crowded-soft.webp",
+      "gitBlobSha": "5d9f66e230603e6c3e33b90c05602bc7825065a3",
+      "bytes": 14496,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-lower-crowded.webp",
+      "gitBlobSha": "e193290d465aba431b2e01b1d3eb7d42a2e5bb5d",
+      "bytes": 13666,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-lower-ideal.webp",
+      "gitBlobSha": "726d71bc15c2c14b284551e61977104353ad7ca7",
+      "bytes": 14960,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-lower-white.webp",
+      "gitBlobSha": "db5c6c7b2ca77fdd9d3dbc6f417845fa8d0dba83",
+      "bytes": 13736,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-lower-yellow.webp",
+      "gitBlobSha": "b4d02cf58e6f50caf981019bfc139c0b37531707",
+      "bytes": 13040,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-side-balanced.webp",
+      "gitBlobSha": "ee95e64410d846a97ff1f810c4329756c160a2ab",
+      "bytes": 13594,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-side-crowded-medium.webp",
+      "gitBlobSha": "cc553a40c294bfea820cdef2f669bb2acf2d9aa4",
+      "bytes": 8798,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-side-crowded-severe.webp",
+      "gitBlobSha": "dcd52133aaebc9536115d0fe0141bf463362eb9d",
+      "bytes": 12682,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-side-crowded-soft.webp",
+      "gitBlobSha": "64c324d3a270737271e6c2d19ab260661b95e098",
+      "bytes": 14094,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-side-ideal.webp",
+      "gitBlobSha": "ee95e64410d846a97ff1f810c4329756c160a2ab",
+      "bytes": 13594,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-side-white-bright.webp",
+      "gitBlobSha": "5863b5b22125bef941f8085ab5f5b8b7abd9353a",
+      "bytes": 10114,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-side-white.webp",
+      "gitBlobSha": "5863b5b22125bef941f8085ab5f5b8b7abd9353a",
+      "bytes": 10114,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-side-yellow.webp",
+      "gitBlobSha": "713dbce8f8137ee4bcdc3da26a5cf08bcb2f9f76",
+      "bytes": 13548,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-upper-aligned.webp",
+      "gitBlobSha": "540ea8c2223c14fef8ca1e2337fb8143e86fd82c",
+      "bytes": 13530,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-upper-crowded-soft.webp",
+      "gitBlobSha": "db59398912477cec7ee481f9e8ae2fbac8ae3b33",
+      "bytes": 13870,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-upper-crowded.webp",
+      "gitBlobSha": "47d6c8305be925522e20474ae2aedc1b519f6276",
+      "bytes": 12864,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-upper-ideal.webp",
+      "gitBlobSha": "e86d500903226c0b93129f554f08627a140a0fbe",
+      "bytes": 12152,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-upper-warm-natural.webp",
+      "gitBlobSha": "9a4edd7cb36f537dd673fae7f406117ca207102d",
+      "bytes": 13892,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-upper-white.webp",
+      "gitBlobSha": "f61c366445be7dd77dcc9db0198177dc0516b98b",
+      "bytes": 13790,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-upper-yellow-medium.webp",
+      "gitBlobSha": "5dbd90a95795f905243200bb0847f7f22659e4d8",
+      "bytes": 12280,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/thumbs/smile-3d-upper-yellow.webp",
+      "gitBlobSha": "01d51c6ccf65885ff9a937f9fa966c0d515c0a35",
+      "bytes": 14026,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile.jpg",
+      "gitBlobSha": "46ab86176f8244df212231b0eb56f7cdfa1dc3be",
+      "bytes": 346111,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/veneers-smile.jpg",
+      "gitBlobSha": "e64444bfaf4be4c4f08aa4288e48a37c9a58e9a7",
+      "bytes": 65961,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/zoom-whitening-before-after.png",
+      "gitBlobSha": "bb49f4bd12dc3873d3f23ddc1f44c9270d512319",
+      "bytes": 457756,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_crowns/crown.png",
+      "gitBlobSha": "debcfc4bedfbd2856e181b557a26d6bae3d46f6a",
+      "bytes": 1228740,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_crowns/gold-crown.png",
+      "gitBlobSha": "793d439288054c695d63abec45fd63193137cc68",
+      "bytes": 584120,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_crowns/pfm-crown.png",
+      "gitBlobSha": "149b6cd748e5233e35f7e6efbab54b84a25d37d8",
+      "bytes": 525134,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_crowns/temp-crown.png",
+      "gitBlobSha": "ec5164772e7430bf8631b1cf42d5850d928bd98d",
+      "bytes": 525451,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_crowns/zirconia-crown.png",
+      "gitBlobSha": "863f8f33dfdf4e14b29e570896bc002a154285db",
+      "bytes": 516021,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_doctors/Doctor1.jpg",
+      "gitBlobSha": "81571742279852a31a488bcce12586d821e518d4",
+      "bytes": 114566,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_doctors/Doctor2.jpg",
+      "gitBlobSha": "0a8e49a8e0eb31ca624b8eab26a4fc99a4a2f76a",
+      "bytes": 123494,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_doctors/doctor.jpg",
+      "gitBlobSha": "d6b9bcc2d026fbf01887b0a70878071e90648786",
+      "bytes": 106806,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_extractions/anesthesia.jpg",
+      "gitBlobSha": "f07c0993984b831d538a2784aa1d9279b48917f5",
+      "bytes": 82825,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_extractions/healing-result-7-days.png",
+      "gitBlobSha": "7527204144c104949051dfafff5f2933e05b9913",
+      "bytes": 478064,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_extractions/intro.jpg",
+      "gitBlobSha": "0580fa723aef613da9ebb6102fb81fe3d3b91f22",
+      "bytes": 90874,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_extractions/kids_cabinet.jpg",
+      "gitBlobSha": "81dc9d1752485f79c8df833fcd50332cc310847b",
+      "bytes": 474854,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_extractions/tooth-extraction-child.png",
+      "gitBlobSha": "aa2ab16243bdc8cf0ab8f0f9335485af02b17feb",
+      "bytes": 560287,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_extractions/tooth-extraction-complex.png",
+      "gitBlobSha": "ba3e73e0c89fa033e1d82f021114a391d40aeee4",
+      "bytes": 562420,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_extractions/wisdom-tooth-removal.png",
+      "gitBlobSha": "1dbb9dea5fc1a4b8476ac837da29689e333a819f",
+      "bytes": 584401,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_fillings/Aesthetic.png",
+      "gitBlobSha": "e5e4d43144ff1bec81a1407cbcca30cb130648a8",
+      "bytes": 358273,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_fillings/Anterior.png",
+      "gitBlobSha": "3c5d5c33b6bb34fd8c5b9e6fc30b1a5b22876da9",
+      "bytes": 363617,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_fillings/Composite.png",
+      "gitBlobSha": "8a609e06141c3addc23892d49273a336a778d892",
+      "bytes": 359889,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_fillings/Multiple.png",
+      "gitBlobSha": "484e930a8e9e273054835b2a62e95c935630c639",
+      "bytes": 383782,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_fillings/fillings.jpg",
+      "gitBlobSha": "26db4a2ec3c362845568fa818c266350489c152f",
+      "bytes": 121782,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_implants/implant-all-on-4.png",
+      "gitBlobSha": "0a3ca0e046f63c0aa5daaf66bd58c0c8270f9939",
+      "bytes": 399529,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_implants/implant-bridge.png",
+      "gitBlobSha": "87e122d3829232cb78b650b8f804dfbd8a740cca",
+      "bytes": 401715,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_implants/implant-result1.png",
+      "gitBlobSha": "86f665f152c3e9ea4c6b058941a098558416cf53",
+      "bytes": 389250,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_implants/implant-technique.png",
+      "gitBlobSha": "19e8332fb83e74a762d5925db5b4401cbf5a8e01",
+      "bytes": 400224,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_implants/implant.jpg",
+      "gitBlobSha": "6c7e7f554a75fff06373497168d17b590778f866",
+      "bytes": 52958,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/dental-hero-banner.jpg",
+      "gitBlobSha": "b580b2505a9e8c1c8a5737aaa8f4778743b00b4d",
+      "bytes": 127312,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_prosthetics/budget-dentures.png",
+      "gitBlobSha": "93c59fc8577bf487fa3cd81863d298a02427379a",
+      "bytes": 548695,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_prosthetics/dentures-full.png",
+      "gitBlobSha": "87e8009f4cbaea8455ea1533ef5abd57fc8c2621",
+      "bytes": 489965,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_prosthetics/dentures.jpg",
+      "gitBlobSha": "e277ca47177aabd1193c0510da68538619c5f95c",
+      "bytes": 40668,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_prosthetics/flex-dentures.png",
+      "gitBlobSha": "49e1342e4fe9fc48b6a24fd48da085fe152a4f13",
+      "bytes": 504852,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_prosthetics/partial-dentures.png",
+      "gitBlobSha": "e3951bda2488d79ebd4081a5295f797adf02c162",
+      "bytes": 526363,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_root-canal/canal-measurement.png",
+      "gitBlobSha": "f3c8996bef2cbe5aa4ad55657236a531a5f8b671",
+      "bytes": 413924,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_root-canal/filling-material.png",
+      "gitBlobSha": "abedac2fdd0d997777f6c979cfa3c5268a4fcfec",
+      "bytes": 403964,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_root-canal/final-result.png",
+      "gitBlobSha": "0a9a884ca501f80b37787b13b8d2856a0c355a76",
+      "bytes": 333431,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_root-canal/microscope-procedure.png",
+      "gitBlobSha": "4fa06b58a870b5959926029cff4f5e464c3145ef",
+      "bytes": 390338,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_root-canal/root_canal.jpg",
+      "gitBlobSha": "6699e1248baf24333c8c9b7dd8e36edfe080fb59",
+      "bytes": 394767,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/3d.svg",
+      "gitBlobSha": "1f27cc59e620e31607cb74edf74dbd65967a5aa8",
+      "bytes": 1176,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/AI.svg",
+      "gitBlobSha": "b70faae5c013d43218cc584b62b18dca4bca32de",
+      "bytes": 5493,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/X-ray.svg",
+      "gitBlobSha": "d230ec5696600af13b9a38f4069ca2d1d0f7bc5a",
+      "bytes": 2481,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/bridges.png",
+      "gitBlobSha": "7f6e370107343ea2616f778eec8a24a3c3b171d9",
+      "bytes": 6099,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/canals.png",
+      "gitBlobSha": "caff2d60205f4a24811503cceeb846c7722204cd",
+      "bytes": 21282,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/crown.png",
+      "gitBlobSha": "5a299bacc88bda1e7c0d87a250826922ab45dfdd",
+      "bytes": 17090,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/dental-implant.png",
+      "gitBlobSha": "1c05aeeead5668fc832234a7dc5e04503e6e9261",
+      "bytes": 15383,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/dental-prosthesis.png",
+      "gitBlobSha": "8b447ca0a2e6d5a4dce48d76669403d7f2df30d3",
+      "bytes": 18578,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/dentures.png",
+      "gitBlobSha": "80edd5d18d472b2f9e810438e150f9b343fa9c62",
+      "bytes": 16565,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/extraction.png",
+      "gitBlobSha": "626ad9f65398a1fe424d090b29cb80de0b0687f4",
+      "bytes": 24139,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/laser.svg",
+      "gitBlobSha": "43e7e46a9e99fca96f9859ec2e52eb9e5387b4a0",
+      "bytes": 1924,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_services/tooth-filling.png",
+      "gitBlobSha": "11139db7d7a700785d6fd590331f0c672739832b",
+      "bytes": 7534,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/chatbot-dental-logo.svg",
+      "gitBlobSha": "c24b8916dade5f83792784a5c03c70760e1de5eb",
+      "bytes": 1192,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/denta-logo.svg",
+      "gitBlobSha": "4488414b95a7c945f5a5cdf83930e8b58e75bbbd",
+      "bytes": 6777,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/denta-reply-avatar.png",
+      "gitBlobSha": "4123545f3702a56f29b453afba58dd60ca616674",
+      "bytes": 1302232,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo.jpg",
+      "gitBlobSha": "3362fa0d1b21d57f89dd64152b52f7fc4adb14f5",
+      "bytes": 87842,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/apple-touch-icon.png",
+      "gitBlobSha": "6b2a0b0eddf1689add5907a46db955f54eb9cfb6",
+      "bytes": 29204,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/favicon-16x16.png",
+      "gitBlobSha": "0cbe69c479f0a8d1b1d7dcd15d69d71b1eaf4a38",
+      "bytes": 918,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/favicon-32x32.png",
+      "gitBlobSha": "c5131a54dd0a21da80644e160f6f06a34266f9cb",
+      "bytes": 2513,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/favicon-48x48.png",
+      "gitBlobSha": "9db819ed11ddb839dde13c01c10d00b730ec86ad",
+      "bytes": 4737,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/favicon.ico",
+      "gitBlobSha": "b3f224e126c1e7dc3069a3b13c5c257cff0296c7",
+      "bytes": 940,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    }
+  ]
+}
