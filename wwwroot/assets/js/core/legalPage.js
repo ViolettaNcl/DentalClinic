@@ -1,18 +1,49 @@
 import { installPrivacyCenter } from './privacyCenter.js';
-installPrivacyCenter();
-document.getElementById('legal-cookie-settings')?.addEventListener('click', () => document.dispatchEvent(new CustomEvent('dc:privacy-open')));
-// Do not infer a privacy contact from a general clinic address. A verified
-// controller contact must be configured before real deployment.
-
+import { getLang, setLang, onLanguageChange } from './i18n.js';
+import { legalLocale } from './legalLocales.js';
+import { preferences } from './privacyPreferences.js';
 import { apiFetch } from '../services/apiClient.js';
-const status = document.getElementById('privacy-request-status'), list = document.getElementById('privacy-request-results');
-const errorText = err => [401,403].includes(err.status) ? 'Войдите как пациент / Sign in as a patient.' : 'Запрос не выполнен / Request not completed.';
-document.getElementById('privacy-request-form')?.addEventListener('submit',async e=>{
- e.preventDefault(); const b=e.target.querySelector('button'); b.disabled=true;
- try { const r=await apiFetch('/privacy-requests',{method:'POST',body:JSON.stringify({kind:document.getElementById('privacy-kind').value})}); status.textContent='Запрос принят / Request queued: #'+r.id+'. Данные не удалены / No data was deleted.'; }
- catch(err){status.textContent=errorText(err);} finally{b.disabled=false;}
+const $=id=>document.getElementById(id);
+const status=$('privacy-request-status'), list=$('privacy-request-results'), picker=$('legal-language');
+let message=null, results=null;
+function renderStatus() {
+ const d=legalLocale(getLang());
+ status.textContent=message ? d[message.key]+(message.extra!==undefined?' '+message.extra:''):'';
+ list.replaceChildren();
+ if(results) for(const row of results){
+  const li=document.createElement('li'), title=document.createElement('strong'), detail=document.createElement('span');
+  title.textContent='#'+row.id+' · '+(d[row.kind]||d.kind);
+  detail.textContent=(d[row.resolution||'pending']||d.pending)+' · '+new Date(row.createdAt).toLocaleString(getLang());
+  li.append(title,detail);list.append(li);
+ }
+}
+function refreshMap(){const d=legalLocale(getLang());$('legal-map-state').textContent=preferences()?.maps===true?d.selected:d.notSelected;}
+function applyLocale(){
+ const lang=getLang(),d=legalLocale(lang);
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.title='DentalClinic — '+d.title;picker.value=lang;
+ document.querySelectorAll('[data-legal-text]').forEach(n=>{n.textContent=d[n.dataset.legalText];});
+ document.querySelectorAll('[data-legal-aria]').forEach(n=>n.setAttribute('aria-label',d[n.dataset.legalAria]));
+ document.querySelectorAll('[data-legal-section]').forEach(n=>{n.textContent=d.sections[n.dataset.legalSection][Number(n.dataset.paragraph)];});
+ renderStatus();refreshMap();
+}
+applyLocale();installPrivacyCenter();onLanguageChange(applyLocale);
+picker.addEventListener('change',()=>setLang(picker.value));
+document.addEventListener('dc:privacy-change',refreshMap);
+document.querySelectorAll('[data-open-privacy]').forEach(b=>b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('dc:privacy-open'))));
+function markSection(){
+ const target=location.hash.slice(1)||'privacy';
+ document.querySelectorAll('.legal-nav a').forEach(a=>{if(a.hash==='#'+target)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+}
+markSection();window.addEventListener('hashchange',markSection);
+const errorKey=err=>[401,403].includes(err.status)?'signIn':'error';
+$('privacy-request-form').addEventListener('submit',async e=>{
+ e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;message={key:'loading'};renderStatus();
+ try {const r=await apiFetch('/privacy-requests',{method:'POST',body:JSON.stringify({kind:$('privacy-kind').value})});message={key:'queued',extra:'#'+r.id};}
+ catch(err){message={key:errorKey(err)};}finally{b.disabled=false;renderStatus();}
 });
-document.getElementById('privacy-request-list')?.addEventListener('click',async ()=>{
- try { const rows=await apiFetch('/privacy-requests/mine'); list.replaceChildren(); for(const r of rows){const li=document.createElement('li');li.textContent='#'+r.id+' — '+r.kind+' — '+(r.resolution||'pending')+' — '+new Date(r.createdAt).toLocaleString();list.append(li);}status.textContent='Requests / Запросы: '+rows.length; }
- catch(err){list.replaceChildren();status.textContent=errorText(err);}
+$('privacy-request-list').addEventListener('click',async e=>{
+ const b=e.currentTarget;b.disabled=true;message={key:'loading'};renderStatus();
+ try{results=await apiFetch('/privacy-requests/mine',{dedupe:false});message=results.length?{key:'count',extra:results.length}:{key:'empty'};}
+ catch(err){results=null;message={key:errorKey(err)};}finally{b.disabled=false;renderStatus();}
 });

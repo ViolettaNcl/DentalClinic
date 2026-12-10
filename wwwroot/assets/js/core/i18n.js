@@ -15,7 +15,9 @@ const DEFAULT_LANG = 'ru';
 const STORAGE_KEY = 'site_lang';
 const I18N_BASE_URL = '/assets/i18n/';
 
-let currentLang = localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG;
+const supportedLanguages = new Set(['ru','en','fr','el','ar']);
+let currentLang = DEFAULT_LANG;
+try { const stored=localStorage.getItem(STORAGE_KEY); if(supportedLanguages.has(stored))currentLang=stored; } catch { /* storage unavailable */ }
 const cache = {};           // { ru: {...}, en: {...} }
 const listeners = new Set(); // callbacks(lang, dict)
 
@@ -53,9 +55,11 @@ function getLang() {
  * всех подписчиков — они сами решают, что и как перерисовать.
  */
 async function setLang(code) {
+    if (!supportedLanguages.has(code)) code=DEFAULT_LANG;
     currentLang = code;
-    localStorage.setItem(STORAGE_KEY, code);
+    try { localStorage.setItem(STORAGE_KEY, code); } catch { /* in-memory language */ }
     const dict = await loadDictionary(code);
+    if (currentLang !== code) return null;
     listeners.forEach(cb => {
         try { cb(code, dict); } catch (err) { console.error('[i18n] listener error:', err); }
     });

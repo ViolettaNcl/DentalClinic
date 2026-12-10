@@ -11,3 +11,25 @@
 .dc-consent input[type=checkbox]{width:20px!important;height:20px!important;flex:0 0 20px;margin-top:3px;padding:0!important;appearance:auto}
 .dc-legal-notice{padding:.75rem;background:#f0f7f5;color:#123c38;border-radius:8px;margin:.75rem 0;font-size:.95rem}
 @media(max-width:480px){.dc-privacy{inset:auto .5rem .5rem;padding:.75rem}.dc-privacy-actions button{flex-basis:100%}}
+
+/* Unified trust layer: compact footer, restrained consent controls, logical RTL spacing. */
+.dc-footer-enhanced{padding-block:24px 20px!important}
+.dc-footer-enhanced>.footer-container{width:min(1200px,100%);margin-inline:auto;text-align:start}
+.dc-legal-links{box-sizing:border-box;display:block;width:min(1200px,100%);margin:14px auto 0;padding:14px 0 0;background:transparent;border-block-start:1px solid #ffffff24;color:#c5ded7;text-align:start;position:relative;z-index:1}
+.dc-footer-main{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+.dc-footer-policies{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;flex:1 1 520px}
+.dc-legal-links .dc-footer-policies a{color:#cce6df;text-decoration:none;font-size:.83rem;font-weight:500;line-height:1.45;padding:8px 0}
+.dc-legal-links .dc-footer-policies a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.dc-legal-links .dc-footer-settings{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;background:#ffffff09;color:#d7eee8;border:1px solid #629a8e;border-radius:9px;font-size:.83rem;font-weight:600;white-space:normal;flex-shrink:0}
+.dc-footer-settings svg{width:18px;height:18px;flex-shrink:0}.dc-legal-links .dc-footer-settings:hover{background:#1b5047;border-color:#a1dbcc}
+.dc-footer-note{display:flex;align-items:baseline;gap:8px;color:#b5cbc5;font-size:.78rem;line-height:1.55;margin-top:11px}
+.dc-footer-dot{display:inline-block;flex:0 0 6px;height:6px;border-radius:50%;background:#79b9a7;align-self:center}
+body:not(.legal-page) footer.dc-footer-enhanced{padding-right:clamp(20px,8vw,145px)!important}
+body:not(.legal-page) .dc-legal-links:not(footer *){background:#102d2a;padding:14px 24px;color:#c5ded7}
+.dc-privacy{border:1px solid #c1d9d2;border-radius:18px;max-width:580px;padding:20px;box-shadow:0 18px 56px #062d2950;inset:auto 16px 16px;line-height:1.55;text-align:start}
+.dc-privacy-head{display:flex;gap:10px;align-items:center}.dc-privacy-head h2{margin:0;flex:1;font-size:1.15rem;color:#123c38}.dc-privacy-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#e5f4ef;color:#08695b;flex-shrink:0}
+.dc-privacy-close{border:0;background:transparent;color:#315d54;font-size:1.45rem;line-height:1;min-width:40px;min-height:40px;cursor:pointer}.dc-privacy-close[hidden]{display:none}
+.dc-privacy p{font-size:.93rem;color:#38554f;margin:12px 0}.dc-privacy a{font-size:.85rem;text-underline-offset:3px}
+.dc-privacy-actions{margin-top:16px;gap:10px}.dc-privacy-actions button{background:#f5faf8;border:1px solid #3c796c;color:#075b50;font-weight:650;border-radius:10px;font-size:.92rem}.dc-privacy-actions button:hover{background:#e1f1eb}
+.dc-legal-action{border-width:1px;border-radius:10px}.dc-legal-action:hover{background:#e5f4ef;color:#075b50}.dc-legal-action:disabled{opacity:.6;cursor:wait}
+@media(max-width:720px){body:not(.legal-page) footer.dc-footer-enhanced{padding-inline:20px!important;padding-bottom:86px!important}.dc-footer-main{gap:12px}.dc-footer-policies{flex-basis:100%;gap:3px 16px}.dc-legal-links .dc-footer-policies a{padding:10px 0}.dc-footer-note{margin-top:14px}.dc-privacy{padding:16px;inset:auto 8px 8px}}
