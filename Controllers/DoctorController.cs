@@ -18,21 +18,23 @@ public class DoctorController : ControllerBase
     private readonly ApplicationDbContext _db;
     private readonly ClinicClock _clock;
     private readonly ILogger<DoctorController> _logger;
+    private readonly PublicCatalogCache _catalog;
 
     public DoctorController(
         ApplicationDbContext db,
         ClinicClock clock,
-        ILogger<DoctorController> logger)
+        ILogger<DoctorController> logger, PublicCatalogCache? catalog = null)
     {
         _db = db;
         _clock = clock;
         _logger = logger;
+        _catalog = catalog ?? new PublicCatalogCache();
     }
 
     [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
-        var doctors = await _db.Doctors
+        var doctors = await _catalog.GetAsync(PublicCatalogCache.Doctors, () => _db.Doctors
             .AsNoTracking()
             .Where(d => d.IsActive)
             .OrderBy(d => d.FullName)
@@ -56,15 +58,14 @@ public class DoctorController : ControllerBase
                 d.Stat3Label,
                 d.PhotoUrl))
             .Take(PublicDoctorLimit + 1)
-            .ToListAsync(cancellationToken);
+            .ToListAsync(cancellationToken), cancellationToken);
 
         if (doctors.Count > PublicDoctorLimit)
         {
-            doctors.RemoveAt(doctors.Count - 1);
             Response.Headers["X-Result-Truncated"] = "true";
         }
 
-        return Ok(doctors);
+        return Ok(doctors.Take(PublicDoctorLimit).ToArray());
     }
 
     [HttpGet("admin/all")]
@@ -131,6 +132,7 @@ public class DoctorController : ControllerBase
 
         _db.Doctors.Add(doctor);
         await _db.SaveChangesAsync(cancellationToken);
+            _catalog.Invalidate(PublicCatalogCache.Doctors);
 
         _logger.LogInformation("Добавлен новый врач: {FullName} (id={Id})", doctor.FullName, doctor.Id);
         return Ok(ToAdminDto(doctor));
@@ -191,6 +193,7 @@ public class DoctorController : ControllerBase
         if (req.Stat3Label != null) doctor.Stat3Label = NormalizeOptional(req.Stat3Label);
 
         await _db.SaveChangesAsync(cancellationToken);
+            _catalog.Invalidate(PublicCatalogCache.Doctors);
 
         _logger.LogInformation("Обновлён врач id={Id}: {FullName}, активен={IsActive}", doctor.Id, doctor.FullName, doctor.IsActive);
         return Ok(ToAdminDto(doctor));
@@ -229,6 +232,7 @@ public class DoctorController : ControllerBase
         doctor.PhotoContentType = ContentTypeForExtension(extension);
         doctor.PhotoUrl = $"/api/doctor/{doctor.Id}/photo?v={Guid.NewGuid():N}";
         await _db.SaveChangesAsync(cancellationToken);
+            _catalog.Invalidate(PublicCatalogCache.Doctors);
 
         return Ok(new { doctor.PhotoUrl });
     }
@@ -244,6 +248,7 @@ public class DoctorController : ControllerBase
         doctor.PhotoContentType = null;
         doctor.PhotoUrl = null;
         await _db.SaveChangesAsync(cancellationToken);
+            _catalog.Invalidate(PublicCatalogCache.Doctors);
         return Ok(new { message = "Фотография врача удалена" });
     }
 

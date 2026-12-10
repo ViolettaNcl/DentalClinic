@@ -107,6 +107,7 @@ if (trustForwardedHeaders)
 }
 
 builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<PublicCatalogCache>();
 builder.Services.AddSingleton<TokenVersionCache>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ChatKnowledgeService>();

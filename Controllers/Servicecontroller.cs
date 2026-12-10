@@ -21,11 +21,13 @@ public class ServiceController : ControllerBase
 
     private readonly ApplicationDbContext _db;
     private readonly ILogger<ServiceController> _logger;
+    private readonly PublicCatalogCache _catalog;
 
-    public ServiceController(ApplicationDbContext db, ILogger<ServiceController> logger)
+    public ServiceController(ApplicationDbContext db, ILogger<ServiceController> logger, PublicCatalogCache? catalog = null)
     {
         _db = db;
         _logger = logger;
+        _catalog = catalog ?? new PublicCatalogCache();
     }
 
     // Публично: только активные услуги и только поля, необходимые каталогу/ценам.
@@ -34,7 +36,7 @@ public class ServiceController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
-        var services = await _db.Services
+        var services = await _catalog.GetAsync(PublicCatalogCache.Services, () => _db.Services
             .AsNoTracking()
             .Where(s => s.IsActive)
             .OrderBy(s => s.Category).ThenBy(s => s.SortOrder).ThenBy(s => s.Id)
@@ -49,15 +51,14 @@ public class ServiceController : ControllerBase
                 s.PageUrl,
                 s.SortOrder))
             .Take(PublicServiceLimit + 1)
-            .ToListAsync(cancellationToken);
+            .ToListAsync(cancellationToken), cancellationToken);
 
         if (services.Count > PublicServiceLimit)
         {
-            services.RemoveAt(services.Count - 1);
             Response.Headers["X-Result-Truncated"] = "true";
         }
 
-        return Ok(services);
+        return Ok(services.Take(PublicServiceLimit).ToArray());
     }
 
     // Админ: весь прайс, включая деактивированные позиции
@@ -113,6 +114,7 @@ public class ServiceController : ControllerBase
         try
         {
             await _db.SaveChangesAsync(cancellationToken);
+            _catalog.Invalidate(PublicCatalogCache.Services);
         }
         catch (DbUpdateException)
         {
@@ -184,6 +186,7 @@ public class ServiceController : ControllerBase
         try
         {
             await _db.SaveChangesAsync(cancellationToken);
+            _catalog.Invalidate(PublicCatalogCache.Services);
         }
         catch (DbUpdateException)
         {
@@ -212,6 +215,7 @@ public class ServiceController : ControllerBase
 
         service.IsActive = false;
         await _db.SaveChangesAsync(cancellationToken);
+            _catalog.Invalidate(PublicCatalogCache.Services);
 
         return Ok(service);
     }

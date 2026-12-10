@@ -90,28 +90,14 @@ public sealed class AppointmentMaintenanceService
             .ThenBy(request => request.Id)
             .ToListAsync(cancellationToken);
 
-        var createdCount = 0;
-        foreach (var request in due)
+        var createdCount=0;
+        foreach(var chunk in due.Chunk(100))
         {
-            // Mark before the durable notification save. NotifyOnceAsync uses this
-            // same scoped DbContext, so both the winning insert and a duplicate-key
-            // race persist the appointment marker. The marker survives later deletion
-            // of the patient-facing Notification row.
-            request.FollowUpSent = true;
-            if (await _notifications.NotifyOnceAsync(
-                request.PatientId!.Value,
-                AppointmentFollowUpPolicy.NotificationType,
-                AppointmentFollowUpPolicy.BuildMessage(request.AppointmentDate!.Value),
-                request.Id,
-                $"appointment-followup:{request.Id}",
-                cancellationToken))
-            {
-                createdCount++;
-            }
+            foreach(var request in chunk)request.FollowUpSent=true;
+            createdCount+=await _notifications.NotifyBatchOnceAsync(chunk.Select(request=>new NotificationService.BatchNotification(
+                request.PatientId!.Value,AppointmentFollowUpPolicy.NotificationType,
+                AppointmentFollowUpPolicy.BuildMessage(request.AppointmentDate!.Value),request.Id,$"appointment-followup:{request.Id}")).ToArray(),cancellationToken);
         }
-
-        if (due.Count > 0)
-            await _db.SaveChangesAsync(cancellationToken);
 
         _logger.LogInformation(
             "Создано post-visit follow-up уведомлений: {Count}; кандидатов {Candidates}; окно {Start}–{End}",
@@ -142,30 +128,20 @@ public sealed class AppointmentMaintenanceService
             .Where(r => r.Status == AppointmentStatuses.Pending && r.CreatedAt < threshold)
             .ToListAsync(cancellationToken);
 
-        foreach (var request in stale)
+        foreach(var chunk in stale.Chunk(100))
         {
-            request.Status = AppointmentStatuses.Cancelled;
-            request.Comment = string.IsNullOrWhiteSpace(request.Comment)
-                ? "[Автоматически отменена: не обработана администратором]"
-                : request.Comment + " [Автоматически отменена: не обработана администратором]";
-
-            if (request.PatientId.HasValue)
+            var notifications=new List<NotificationService.BatchNotification>();
+            foreach(var request in chunk)
             {
-                // This path can also be invoked by a background worker and by a
-                // maintenance endpoint at the same time. Use a durable key so the
-                // cancellation itself may be replayed but the patient alert is not.
-                await _notifications.NotifyOnceAsync(
-                    request.PatientId.Value,
-                    "appointment_cancelled",
-                    "Ваша заявка на приём была автоматически отменена — она долго ждала подтверждения. Пожалуйста, запишитесь ещё раз или позвоните нам.",
-                    request.Id,
-                    $"appointment-auto-cancel:{request.Id}",
-                    cancellationToken);
+                request.Status=AppointmentStatuses.Cancelled;
+                request.Comment=string.IsNullOrWhiteSpace(request.Comment)
+                    ? "[Автоматически отменена: не обработана администратором]"
+                    : request.Comment+" [Автоматически отменена: не обработана администратором]";
+                if(request.PatientId.HasValue)notifications.Add(new(request.PatientId.Value,"appointment_cancelled",
+                    "Ваша заявка на приём была автоматически отменена — она долго ждала подтверждения. Пожалуйста, запишитесь ещё раз или позвоните нам.",request.Id,$"appointment-auto-cancel:{request.Id}"));
             }
+            await _notifications.NotifyBatchOnceAsync(notifications,cancellationToken);
         }
-
-        if (stale.Count > 0)
-            await _db.SaveChangesAsync(cancellationToken);
 
         _logger.LogInformation("Автоматически отменено необработанных заявок: {Count}", stale.Count);
         return stale.Count;
@@ -185,28 +161,14 @@ public sealed class AppointmentMaintenanceService
             .ThenBy(r => r.Id)
             .ToListAsync(cancellationToken);
 
-        var createdCount = 0;
-        foreach (var request in due)
+        var createdCount=0;
+        foreach(var chunk in due.Chunk(100))
         {
-            // Mark before the durable notification save. NotifyOnceAsync uses this
-            // same scoped DbContext, so either the winning insert or the duplicate
-            // path also persists ReminderSent. The unique key prevents two workers
-            // that selected the row concurrently from creating two notifications.
-            request.ReminderSent = true;
-            if (await _notifications.NotifyOnceAsync(
-                request.PatientId!.Value,
-                "appointment_reminder",
-                AppointmentReminderPolicy.BuildMessage(request.AppointmentDate!.Value),
-                request.Id,
-                $"appointment-reminder:{request.Id}",
-                cancellationToken))
-            {
-                createdCount++;
-            }
+            foreach(var request in chunk)request.ReminderSent=true;
+            createdCount+=await _notifications.NotifyBatchOnceAsync(chunk.Select(request=>new NotificationService.BatchNotification(
+                request.PatientId!.Value,"appointment_reminder",AppointmentReminderPolicy.BuildMessage(request.AppointmentDate!.Value),
+                request.Id,$"appointment-reminder:{request.Id}")).ToArray(),cancellationToken);
         }
-
-        if (due.Count > 0)
-            await _db.SaveChangesAsync(cancellationToken);
 
         _logger.LogInformation(
             "Создано напоминаний о приёме: {Count}; кандидатов {Candidates}; окно {Start}–{End}",
