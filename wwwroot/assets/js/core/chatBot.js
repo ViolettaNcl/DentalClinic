@@ -165,7 +165,7 @@ class ChatBot {
 
         <div class="chat-messages" id="chat-messages"></div>
 
-        <div class="chat-input-area">
+        <p class="dc-legal-notice" data-privacy-text="12">Do not enter personal or medical data.</p><div class="chat-input-area">
           <input type="text" id="chat-input" class="chat-input"
             placeholder="${this._tr('chat_placeholder', 'Напишите вопрос...')}"
             maxlength="500" autocomplete="off"/>

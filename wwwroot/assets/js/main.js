@@ -1,3 +1,4 @@
+import { installPrivacyCenter } from '/assets/js/core/privacyCenter.js';
 import { AuthManager } from '/assets/js/managers/auth/authManager.js';
 import { NavigationManager } from '/assets/js/core/navigationManager.js';
 import { LanguageSwitcher } from '/assets/js/core/languageSwitcher.js';
@@ -39,6 +40,7 @@ async function initializePage() {
 
         document.body.insertAdjacentHTML('afterbegin', headerHTML + bellHTML + modalsHTML);
         document.body.insertAdjacentHTML('beforeend', footerHTML);
+        installPrivacyCenter();
 
         // Header controls must work the moment they are visible. They used to be
         // wired only after i18n + the auth session check, so an early click on the
@@ -58,6 +60,7 @@ async function initializePage() {
         // generated operator portrait and leaves the CSS background as fallback.
         installDentaReplyAvatar();
         const bot = new ChatBot(); bot.init();
+        document.dispatchEvent(new Event('dc:privacy-refresh'));
     } catch (err) {
         console.error('Ошибка загрузки header:', err);
     }

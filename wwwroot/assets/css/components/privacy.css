@@ -1,0 +1,13 @@
+.dc-privacy[hidden]{display:none!important}
+.dc-privacy{position:fixed;inset:auto 1rem 1rem;max-width:680px;margin:auto;background:#fff;color:#123c38;border:2px solid #12695c;border-radius:16px;padding:1rem 1.25rem;box-shadow:0 12px 40px #0005;z-index:11000;max-height:80vh;overflow:auto}
+.dc-privacy h2{font-size:1.2rem;margin:0 0 .4rem}.dc-privacy p{margin:.5rem 0}.dc-privacy a{color:#075b50;text-decoration:underline}
+.dc-privacy-actions,.dc-legal-links{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:center}
+.dc-privacy-actions button,.dc-legal-links button,.dc-legal-action{font:inherit;font-weight:600;min-height:44px;padding:.65rem 1rem;background:#fff;color:#075b50;border:2px solid #075b50;border-radius:8px;cursor:pointer}
+.dc-privacy-actions button{flex:1 1 190px}
+.dc-legal-links{padding:1rem;background:#102d2a;color:#fff}.dc-legal-links a{color:#fff;text-decoration:underline}.dc-legal-links p{flex-basis:100%;text-align:center}
+.dc-skip{position:fixed;top:.5rem;left:.5rem;z-index:12000;background:#fff;color:#123c38;padding:12px;transform:translateY(-200%)}.dc-skip:focus{transform:none}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #12695c!important;outline-offset:3px;box-shadow:0 0 0 5px #fff!important}
+.dc-consent{display:flex;gap:.65rem;align-items:flex-start;text-align:start;font-size:.95rem;line-height:1.5;color:inherit;margin:.75rem 0}
+.dc-consent input[type=checkbox]{width:20px!important;height:20px!important;flex:0 0 20px;margin-top:3px;padding:0!important;appearance:auto}
+.dc-legal-notice{padding:.75rem;background:#f0f7f5;color:#123c38;border-radius:8px;margin:.75rem 0;font-size:.95rem}
+@media(max-width:480px){.dc-privacy{inset:auto .5rem .5rem;padding:.75rem}.dc-privacy-actions button{flex-basis:100%}}

@@ -26,6 +26,11 @@ namespace DentalClinic.Models
         // previously issued token for the patient immediately (logout/password change).
         public int TokenVersion { get; set; } = 0;
 
+        [StringLength(40)]
+        public string? LegalVersion { get; set; }
+        public DateTime? LegalAcceptedAt { get; set; }
+        public bool? AdultConfirmed { get; set; }
+
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }

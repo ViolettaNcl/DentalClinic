@@ -5,6 +5,7 @@
  * provider. The actual route is rendered by the Yandex Maps widget in the existing iframe only
  * after the visitor explicitly provides/permits a starting point.
  */
+import { preferences } from '../../core/privacyPreferences.js';
 import { t, onLanguageChange } from '../../core/i18n.js';
 import { getPublicClinicProfile } from '../../core/publicClinicProfile.js';
 import {
@@ -352,8 +353,28 @@ async function initContactPage() {
     try {
         const profile = await getPublicClinicProfile();
         hydrateContactCards(profile);
-        const target = configureMap(profile);
-        if (target) initRouteBuilder(profile, target);
+        const section = document.querySelector('.location-section');
+        const target = resolveClinicMapTarget(profile);
+        if (!section || !target) { configureMap({ hasCoordinates: false }); return; }
+        if (preferences()?.maps === true) {
+            configureMap(profile); initRouteBuilder(profile, target);
+        } else {
+            const prompt = document.createElement('div');
+            prompt.className = 'dc-legal-notice';
+            prompt.innerHTML = '<p>Yandex Maps / Яндекс Карты — optional external service.</p><button class="dc-legal-action" type="button">Cookie settings / Настройки cookies</button>';
+            section.before(prompt);
+            prompt.querySelector('button').addEventListener('click', () => document.dispatchEvent(new CustomEvent('dc:privacy-open')));
+            document.addEventListener('dc:privacy-change', e => {
+                if (e.detail.maps === true) location.reload();
+            });
+        }
+        document.addEventListener('dc:privacy-change', e => {
+            if (!e.detail.maps) {
+                section.querySelector('iframe')?.removeAttribute('src');
+                section.hidden = true;
+                if (preferences()?.maps === false && !document.querySelector('.dc-legal-notice + .location-section')) location.reload();
+            }
+        });
     } catch (err) {
         console.warn('Не удалось загрузить публичные данные клиники:', err?.message || err);
         configureMap({ hasCoordinates: false });
