@@ -53,3 +53,49 @@
 
 /* Approved generated hero assets: separate mobile composition. */
 @media(max-width:580px){.premium-home .ph-hero::before{background-image:url('/assets/images/Page_index/hero-premium-mobile.webp');background-size:cover;background-position:center top}}
+
+/* Final photo integration: natural framing and unclipped features. */
+.premium-home .ph-hero{padding-block-end:clamp(34px,4vw,60px);min-height:clamp(380px,34vw,570px)}
+.premium-home .ph-feature-wrap{margin-top:0;padding:16px 0 0;z-index:3;isolation:isolate}
+.premium-home .ph-feature-strip{padding:15px 12px;gap:0;align-items:stretch}
+.premium-home .ph-feature{align-items:center;padding:8px clamp(8px,1.3vw,20px)}
+.premium-home .ph-feature>div{min-width:0;overflow-wrap:anywhere}
+.premium-home .ph-feature strong{font-size:clamp(.85rem,1.05vw,1.05rem)}
+.premium-home .ph-feature div>span{line-height:1.45}
+.premium-home .ph-service-image{height:auto;aspect-ratio:4/3;background:#0a322a}
+.premium-home .ph-service-image img{padding:0;object-fit:cover;display:block;width:100%;height:100%}
+.premium-home .ph-service-copy{padding-block:18px 22px}
+.premium-home .ph-technology{padding:clamp(32px,4.2vw,68px) 0}
+.premium-home .ph-tech-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 40px}
+.premium-home .ph-tech-photo{grid-row:1/3;position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px solid #6be4cc88;border-radius:20px;box-shadow:0 12px 35px #001914a0,0 0 25px #36dfbe22;display:block}
+.premium-home .ph-tech-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.premium-home .ph-tech-photo .ph-scanline{inset-inline:6%;opacity:.4;pointer-events:none}
+.premium-home .ph-tech-badges{grid-column:2}
+.premium-home .ph-doctors-grid{max-width:970px;gap:26px}
+.premium-home .ph-doctor-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.premium-home .ph-doctor-portrait{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#285d52,#082f28);aspect-ratio:4/4.4}
+.premium-home .ph-doctor-card .ph-doctor-portrait img{width:100%;height:100%;max-height:460px;object-fit:contain;object-position:center;background:none}
+.premium-home .ph-photo-label{position:absolute;inset:auto 10px 10px auto;inset-inline-end:10px;font-size:.7rem;max-width:calc(100% - 20px);padding:5px 8px;border-radius:6px;color:#fff;background:#052921dc}
+.premium-home .ph-doctor-copy{padding:18px 54px 20px 18px}
+.premium-home .reviews-section{padding:clamp(38px,5vw,76px) 0;background:radial-gradient(ellipse at 100% 0,#e1f1e7,transparent 58%),#f5f2e9}
+.premium-home .ph-review-intro{min-width:0}
+.premium-home .ph-review-intro .ph-eyebrow{margin-bottom:12px}
+.premium-home .reviews-summary{padding:19px;border-radius:17px;box-shadow:0 8px 26px #0e3c2d12}
+.premium-home .reviews-summary-score{font-size:clamp(2rem,4vw,3rem)}
+.premium-home .reviews-carousel{padding-inline:48px}
+.premium-home .reviews-track-wrap{min-width:0;overflow:hidden}
+.premium-home .review-card{min-height:220px;padding:20px;border-radius:16px;border:1px solid #d5e0d5;background:linear-gradient(145deg,#fffefa,#f8fbf6);box-shadow:none}
+.premium-home .review-text{font-size:.94rem;line-height:1.65;overflow-wrap:anywhere}
+.premium-home .reviews-nav-btn{width:40px;height:40px;background:#fffdf6}
+.premium-home .reviews-cta{padding:12px 0;gap:14px}
+.premium-home .ph-faq{background:radial-gradient(ellipse at 0 0,#d9eee2a3,transparent 48%),#f7f5ee;padding-block:clamp(42px,5vw,75px)}
+.premium-home .ph-faq-list{gap:12px}
+.premium-home .ph-faq-list details{border-radius:14px;transition:border-color .22s,box-shadow .22s,background .22s;overflow:hidden}
+.premium-home .ph-faq-list summary{padding:17px 19px;min-height:60px}
+.premium-home .ph-faq-list details[open]{border-color:#5ba997;background:#fffefa;box-shadow:0 8px 24px #0e59401a}
+.premium-home .ph-faq-list details[open] summary{color:#087d6b}
+.premium-home .ph-faq-list details>div{padding:0 19px 16px}
+@media(prefers-reduced-motion:no-preference){.premium-home .ph-faq-list details[open]>div{animation:phFaqReveal .25s ease-out}@keyframes phFaqReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:850px){.premium-home .ph-feature-strip{gap:12px}.premium-home .ph-tech-grid{grid-template-columns:minmax(0,1fr);gap:20px}.premium-home .ph-tech-photo{grid-row:auto;max-width:680px;justify-self:center}.premium-home .ph-tech-badges{grid-column:1}.premium-home .ph-doctor-portrait{aspect-ratio:4/5}}
+@media(max-width:580px){.premium-home .ph-hero{min-height:0;padding-block-start:clamp(175px,45vw,225px);padding-block-end:30px}.premium-home .ph-feature-wrap{padding-top:12px;margin:0 auto}.premium-home .ph-feature-strip{padding:10px;gap:8px}.premium-home .ph-feature{padding:8px 6px;gap:8px;align-items:flex-start}.premium-home .ph-feature svg{width:24px;height:24px}.premium-home .ph-feature strong{font-size:.8rem}.premium-home .ph-service-image{height:auto;aspect-ratio:4/3}.premium-home .ph-service-copy{padding:12px 10px 46px}.premium-home .ph-doctors-grid{gap:20px}.premium-home .ph-doctor-portrait{aspect-ratio:4/4.8}.premium-home .ph-doctor-card .ph-doctor-portrait img{max-height:400px}.premium-home .reviews-carousel{padding-inline:36px}.premium-home .reviews-nav-btn{width:30px;height:40px}.premium-home .review-card{padding:15px;min-height:190px}.premium-home .ph-faq-list summary{padding:14px;min-height:54px}.premium-home .ph-faq-list details>div{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){.premium-home .ph-faq-list details,.premium-home .ph-faq-list details>div,.premium-home .ph-tech-photo .ph-scanline{animation:none!important;transition:none!important}}

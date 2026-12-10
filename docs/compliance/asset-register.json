@@ -1874,6 +1874,76 @@
       "reviewer": null
     },
     {
+      "path": "wwwroot/assets/images/Page_index/home-cosmetic.webp",
+      "gitBlobSha": "77d8ed4af172e4f95d8254d1be01ce350b0caa64",
+      "bytes": 68348,
+      "status": "unverified",
+      "source": "Previously generated AI illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "ChatGPT image generation; commercial rights review pending",
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/home-crowns.webp",
+      "gitBlobSha": "914d98ee65e74442641ba55876fca1427c62b19b",
+      "bytes": 57314,
+      "status": "unverified",
+      "source": "Previously generated AI illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "ChatGPT image generation; commercial rights review pending",
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/home-doctor-female.webp",
+      "gitBlobSha": "dc444f08f2c5bd8dfaae440688d322763ec341fc",
+      "bytes": 36218,
+      "status": "unverified",
+      "source": "Previously generated AI illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "ChatGPT image generation; commercial rights review pending",
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/home-doctor-male.webp",
+      "gitBlobSha": "e0c12a2a3bb3de4a28c5c467d61d3fc60c8571d4",
+      "bytes": 32398,
+      "status": "unverified",
+      "source": "Previously generated AI illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "ChatGPT image generation; commercial rights review pending",
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/home-fillings.webp",
+      "gitBlobSha": "16f7631736f0429985941019cf32bbee59318803",
+      "bytes": 55492,
+      "status": "unverified",
+      "source": "Previously generated AI illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "ChatGPT image generation; commercial rights review pending",
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/home-implants.webp",
+      "gitBlobSha": "ea4185f46992108ad8edeeabfe92cd030d7924c6",
+      "bytes": 62730,
+      "status": "unverified",
+      "source": "Previously generated AI illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "ChatGPT image generation; commercial rights review pending",
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/home-technology.webp",
+      "gitBlobSha": "056bc560fccc0b5022c3bbf111b701461f7f2af7",
+      "bytes": 84292,
+      "status": "unverified",
+      "source": "Previously generated AI illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "ChatGPT image generation; commercial rights review pending",
+      "reviewer": null
+    },
+    {
       "path": "wwwroot/assets/images/Page_prosthetics/budget-dentures.png",
       "gitBlobSha": "93c59fc8577bf487fa3cd81863d298a02427379a",
       "bytes": 548695,
