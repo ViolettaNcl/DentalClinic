@@ -1,5 +1,6 @@
 ﻿import { apiFetch } from '../services/apiClient.js';
-import { escapeHtml, showConfirm } from '../services/ui.js';
+import { escapeHtml, showConfirm, showError } from '../services/ui.js';
+import { optimisticUpdate } from '../services/optimisticUpdate.js';
 import { realtime } from '../services/realtime.js';
 import { t, getLang, onLanguageChange } from './i18n.js';
 
@@ -113,7 +114,7 @@ class NotificationBell {
 
     _onRealtimeNotification(n) {
         // Обновляем бейдж не запросом на сервер, а локально — на 1 больше текущего
-        const current = this.badge?.textContent === '9+' ? 10 : Number(this.badge?.textContent || 0);
+        const current = this._unreadCount || 0;
         this._renderBadge((this.badge?.style.display === 'flex' ? current : 0) + 1);
         this._playArriveAnimation();
 
@@ -145,13 +146,14 @@ class NotificationBell {
     async loadUnreadCount() {
         try {
             const res = await apiFetch('/notification/unread-count');
-            this._renderBadge(res.count || 0);
+            if(!this._readPending)this._renderBadge(res.count || 0);
         } catch (err) {
             console.error('notification unread-count error:', err);
         }
     }
 
     _renderBadge(count) {
+        this._unreadCount=Math.max(0,Number(count)||0);
         if (!this.badge) return;
         if (count > 0) {
             this.badge.textContent = count > 9 ? '9+' : String(count);
@@ -227,29 +229,47 @@ class NotificationBell {
         }
     }
 
-    async markRead(id, el) {
-        el?.classList.remove('unread');
-        try {
-            await apiFetch(`/notification/${id}/read`, { method: 'PUT' });
-            this.loadUnreadCount();
-        } catch (err) {
-            console.error('mark-read error:', err);
+    async _optimisticRead(id) {
+        if(this._readPending)return;
+        const affected=[...(this.list?.querySelectorAll('.notification-item.unread')||[])].filter(el=>id==null||Number(el.dataset.id)===id);
+        const items=(this._lastItems||[]).filter(x=>!x.isRead&&(id==null||Number(x.id)===id));
+        if(id!=null&&!affected.length&&!items.length)return;
+        this._readPending=true;
+        if(this.markAllBtn)this.markAllBtn.disabled=true;
+        try{
+            await optimisticUpdate({
+                apply:()=>{
+                    const previous=this._unreadCount||0;
+                    affected.forEach(el=>el.classList.remove('unread'));
+                    items.forEach(item=>item.isRead=true);
+                    const decrement=id==null?previous:1;
+                    this._renderBadge(Math.max(0,previous-decrement));
+                    return decrement;
+                },
+                request:()=>apiFetch(id==null?'/notification/read-all':`/notification/${id}/read`,{method:'PUT'}),
+                rollback:decrement=>{
+                    affected.forEach(el=>el.classList.add('unread'));
+                    items.forEach(item=>item.isRead=false);
+                    this._renderBadge((this._unreadCount||0)+decrement);
+                }
+            });
+        }catch(error){showError(t('notif_load_error','Не удалось сохранить изменение уведомлений')));}
+        finally{
+            this._readPending=false;
+            if(this.markAllBtn)this.markAllBtn.disabled=false;
+            // Reconcile with server, including realtime arrivals and uncertain timeouts.
+            void this.loadUnreadCount();
+            if(this.wrap?.classList.contains('open'))void this.loadList();
         }
     }
 
-    async markAllRead() {
-        try {
-            await apiFetch('/notification/read-all', { method: 'PUT' });
-            this.list?.querySelectorAll('.notification-item.unread').forEach(el => el.classList.remove('unread'));
-            this._renderBadge(0);
-        } catch (err) {
-            console.error('mark-all-read error:', err);
-        }
-    }
+    async markRead(id, el) { return this._optimisticRead(id); }
+    async markAllRead() { return this._optimisticRead(null); }
 
     // Удаление одного уведомления — обязательно с подтверждением, чтобы случайный
     // клик по корзине рядом с текстом не стирал важное уведомление безвозвратно
     async deleteOne(id, el) {
+        if(this._readPending)return;
         const ok = await showConfirm(t('notif_delete_one_confirm', 'Удалить это уведомление? Это действие нельзя отменить.'), { danger: true, icon: '🗑️' });
         if (!ok) return;
 
@@ -268,6 +288,7 @@ class NotificationBell {
     }
 
     async deleteAll() {
+        if(this._readPending)return;
         const ok = await showConfirm(t('notif_delete_all_confirm', 'Удалить ВСЕ уведомления? Это действие нельзя отменить.'), { danger: true, icon: '🗑️' });
         if (!ok) return;
 

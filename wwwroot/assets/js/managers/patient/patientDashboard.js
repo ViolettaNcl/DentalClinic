@@ -1,3 +1,4 @@
+import { optimisticUpdate } from '../../services/optimisticUpdate.js';
 import { apiFetch } from '../../services/apiClient.js';
 import { showError, showSuccess, showConfirm, escapeHtml } from '../../services/ui.js';
 import { initAvatarUploader, paintAvatarEverywhere } from '../../services/avatarService.js';
@@ -468,21 +469,22 @@ class CabinetManager {
 
             if (!firstName) { showError(t('patient_enter_name', 'Укажите имя')); return; }
 
+            if(this._profileSavePending)return;
+            this._profileSavePending=true;
+            const submit=this.profileForm.querySelector('[type="submit"]');
+            if(submit)submit.disabled=true;
+            const nameEl=document.getElementById('patient-name');
             try {
-                const res = await apiFetch('/auth/profile', {
-                    method: 'PUT',
-                    body: JSON.stringify({ firstName, phone })
+                const res=await optimisticUpdate({
+                    apply:()=>{const previous=nameEl?.textContent;if(nameEl)nameEl.textContent=firstName;return previous;},
+                    request:()=>apiFetch('/auth/profile',{method:'PUT',body:JSON.stringify({firstName,phone})}),
+                    rollback:previous=>{if(nameEl)nameEl.textContent=previous??'';}
                 });
-                showSuccess(t('patient_profile_updated', 'Профиль обновлён'));
-
-                if (res.firstName) {
-                    sessionStorage.setItem('patientName', res.firstName);
-                    const nameEl = document.getElementById('patient-name');
-                    if (nameEl) nameEl.textContent = res.firstName;
-                }
-            } catch (err) {
-                showError(err.message || t('patient_profile_update_error', 'Не удалось обновить профиль'));
-            }
+                if(res?.firstName){sessionStorage.setItem('patientName',res.firstName);if(nameEl)nameEl.textContent=res.firstName;}
+                showSuccess(t('patient_profile_updated','Профиль обновлён'));
+            }catch(err){
+                showError(err.message||t('patient_profile_update_error','Не удалось обновить профиль'));
+            }finally{this._profileSavePending=false;if(submit)submit.disabled=false;}
         });
 
         this.passwordForm?.addEventListener('submit', async e => {

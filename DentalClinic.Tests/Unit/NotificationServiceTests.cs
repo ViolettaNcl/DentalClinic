@@ -13,6 +13,17 @@ namespace DentalClinic.Tests.Unit;
 public class NotificationServiceTests
 {
     [Fact]
+    public async Task BatchPersistsDistinctKeysAndRepeatedBatchDoesNotDuplicate()
+    {
+        await using var db=CreateDb();
+        var service=new NotificationService(db,CreateThrowingHubContext(),NullLogger<NotificationService>.Instance);
+        var batch=Enumerable.Range(1,10).Select(i=>new NotificationService.BatchNotification(42,NotificationTypes.AppointmentConfirmed,"Confirmed",i,$"batch:{i}")).ToArray();
+        Assert.Equal(10,await service.NotifyBatchOnceAsync(batch,default));
+        Assert.Equal(0,await service.NotifyBatchOnceAsync(batch,default));
+        Assert.Equal(10,await db.Notifications.CountAsync());
+    }
+
+    [Fact]
     public async Task NotifyAsync_WhenRealtimeDeliveryFails_PersistsNotificationAndReturnsNormally()
     {
         await using var db = CreateDb();

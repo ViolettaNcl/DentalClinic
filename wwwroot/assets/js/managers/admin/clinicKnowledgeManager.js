@@ -1,3 +1,4 @@
+import { optimisticUpdate } from '../../services/optimisticUpdate.js';
 import { apiFetch } from '../../services/apiClient.js';
 import { showSuccess, showError, escapeHtml } from '../../services/ui.js';
 import { buildClinicKnowledgePayload, CLINIC_KNOWLEDGE_LIMITS } from './clinicKnowledgeUtils.js';
@@ -276,7 +277,7 @@ class ClinicKnowledgeManager {
     }
 
     async _toggle(item) {
-        if (!item) return;
+        if (!item || this._togglePending) return;
         const next = !item.isActive;
         if (!confirm(next
             ? `Активировать «${item.title}» для Denta?`
@@ -288,15 +289,20 @@ class ClinicKnowledgeManager {
             return;
         }
 
+        this._togglePending=true;
         try {
-            await apiFetch(`/clinic-knowledge/${item.id}`, {
-                method: 'PUT',
-                body: JSON.stringify(result.payload),
+            await optimisticUpdate({
+                apply:()=>{const before=item.isActive;item.isActive=next;this._render();this.tbody.setAttribute('aria-busy','true');return before;},
+                request:()=>apiFetch(`/clinic-knowledge/${item.id}`,{method:'PUT',body:JSON.stringify(result.payload)}),
+                rollback:before=>{item.isActive=before;this._render();}
             });
             showSuccess(next ? 'Факт активирован для Denta' : 'Факт отключён');
+        }catch(error){
+            showError(error?.message||'Не удалось изменить статус факта');
+        }finally{
+            this._togglePending=false;this.tbody.removeAttribute('aria-busy');
             await this.loadAll();
-        } catch (error) {
-            showError(error.message || 'Не удалось изменить статус факта');
+            
         }
     }
 
