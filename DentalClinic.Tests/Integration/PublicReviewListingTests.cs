@@ -71,6 +71,7 @@ public class PublicReviewListingTests : IClassFixture<CustomWebApplicationFactor
 
         var reviews = root.GetProperty("reviews");
         Assert.Equal(100, reviews.GetArrayLength());
+        Assert.All(reviews.EnumerateArray(), review => Assert.False(review.GetProperty("hasCompletedVisit").GetBoolean()));
         Assert.Equal("approved-review-124", reviews[0].GetProperty("text").GetString());
         Assert.Equal("approved-review-025", reviews[99].GetProperty("text").GetString());
         Assert.DoesNotContain(

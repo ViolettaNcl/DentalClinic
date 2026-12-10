@@ -1,0 +1,7 @@
+# Compliance engineering update
+- Booking terms/age acknowledgments now reach the API from the guest form and Denta chat. A shared version policy validates both flags and the current version. SQL migration adds nullable evidence fields; no fabricated historical consent. Strict enforcement is controlled by Compliance:RequireBookingAcknowledgment (enable for real use). Staff phone bookings and guardian workflow need separate verified procedures.
+- Review badges now mean a completed visit exists in the records and the appointment date is no later than the review date. They do not authenticate the content or prove the actual completion timestamp. Strict mode filters anonymous lists, rating aggregates, and direct translation access. Existing deployment settings were not changed.
+- Public scheduling hints no longer solicit symptoms in any of the five languages; notes have a 200-character bound in acknowledged flows. Free text can still contain sensitive data; this is not automated redaction.
+- Cookie preferences no longer reuse a persisted choice from memory after expiration/removal. If storage cannot be written, the explicit in-memory choice is bounded by the same expiry.
+- Regression tests cover policy version, strict booking API, timestamps, review badges, multilingual chat consent and cookie expiry. CI and deployed runtime checks must pass before release.
+- Remaining: verified legal/operator details, medical and guardian consent, actual data rights fulfillment, marketing suppression, vendor/license audits and independent accessibility/security review.

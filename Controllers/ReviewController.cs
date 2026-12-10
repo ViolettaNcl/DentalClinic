@@ -97,6 +97,14 @@ public class ReviewController : ControllerBase
             return Forbid();
         }
 
+        // A direct translation request must not bypass strict public review visibility.
+        if (_config.GetValue<bool>("Compliance:RequireCompletedVisitForPublicReviews")
+            && !IsOwnerOrAdmin(review.PatientId)
+            && !await _context.AppointmentRequests.AnyAsync(a =>
+                a.PatientId == review.PatientId && a.Status == AppointmentStatuses.Completed
+                && a.AppointmentDate.HasValue && a.AppointmentDate.Value <= review.CreatedAt, cancellationToken))
+            return Forbid();
+
         var originalText = review.Text ?? string.Empty;
 
         if (lang == "ru" || string.IsNullOrWhiteSpace(originalText))

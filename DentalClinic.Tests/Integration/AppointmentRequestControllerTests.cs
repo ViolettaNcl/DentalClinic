@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using DentalClinic.Data;
 using DentalClinic.Models;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using Xunit;
 
 namespace DentalClinic.Tests.Integration;
@@ -44,6 +45,28 @@ public class AppointmentRequestControllerTests : IClassFixture<CustomWebApplicat
         Assert.False(saved.ReminderSent);
         Assert.Null(saved.PatientId);
         Assert.True(saved.CreatedAt > DateTime.UtcNow.AddMinutes(-1));
+    }
+
+    [Fact]
+    public async Task Create_StrictModeRejectsMissingAcknowledgmentAndRecordsCurrentVersion()
+    {
+        using var strict = _factory.WithWebHostBuilder(builder => builder.ConfigureAppConfiguration((_, config) =>
+            config.AddInMemoryCollection(new Dictionary<string, string?> { ["Compliance:RequireBookingAcknowledgment"] = "true" })));
+        var client = strict.CreateClient();
+        var phone = UniquePhone();
+        var rejected = await client.PostAsJsonAsync("/api/AppointmentRequest", new { firstName = "Demo", phone });
+        Assert.Equal(HttpStatusCode.BadRequest, rejected.StatusCode);
+        var accepted = await client.PostAsJsonAsync("/api/AppointmentRequest", new {
+            firstName = "Demo", phone, termsAccepted = true, adultConfirmed = true,
+            legalVersion = "2026-12-10-v1", legalAcceptedAt = new DateTime(2000,1,1)
+        });
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        using var scope = strict.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var saved = db.AppointmentRequests.Single(x => x.Phone == phone);
+        Assert.Equal("2026-12-10-v1", saved.LegalVersion);
+        Assert.True(saved.AdultConfirmed == true);
+        Assert.True(saved.LegalAcceptedAt > DateTime.UtcNow.AddMinutes(-2));
     }
 
     [Fact]
