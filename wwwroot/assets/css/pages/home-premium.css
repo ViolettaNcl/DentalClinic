@@ -2,7 +2,7 @@
 .premium-home{--ph-ink:#102c27;--ph-muted:#4a625c;--ph-ivory:#f6f3eb;--ph-green:#087d6b;--ph-aqua:#81f5df;background:var(--ph-ivory);color:var(--ph-ink)}
 .premium-home .ph-container{width:min(100% - 64px,1360px);margin-inline:auto}
 .premium-home .ph-hero{position:relative;display:flex;align-items:center;min-height:clamp(410px,37vw,610px);padding:56px 0 98px;overflow:hidden;background:#041e19}
-.premium-home .ph-hero::before{background-image:url('/assets/images/Page_index/dental-hero-banner.jpg');background-position:center 49%;background-size:cover;opacity:1;animation:phZoom 20s ease-in-out infinite alternate}
+.premium-home .ph-hero::before{background-image:url('/assets/images/Page_index/hero-premium.webp');background-position:center 49%;background-size:cover;opacity:1;animation:phZoom 20s ease-in-out infinite alternate}
 .premium-home .ph-hero::after{background:linear-gradient(90deg,#021611f5 0%,#021b17d4 29%,#05292145 60%,#03201b08 100%),linear-gradient(0deg,#03231ccc,transparent 35%)}
 .premium-home .ph-hero .hero-content{max-width:none;align-self:center;z-index:3;grid-column:auto;grid-row:auto;position:relative;text-align:start}
 .premium-home .ph-hero .hero-content h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.6rem,4.35vw,5.25rem);max-width:760px;line-height:1.04;font-weight:600;letter-spacing:-.035em;color:#fff;text-shadow:0 3px 20px #0005;margin:12px 0 18px}
@@ -50,3 +50,6 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.premium-home .ph-service-card:hover,.premium-home .ph-doctor-card:hover{transform:translateY(-4px);box-shadow:0 15px 30px #17372d20}.premium-home .ph-service-card:hover img{transform:scale(1.05)}.premium-home .ph-cta:hover,.premium-home .ph-secondary:hover,.premium-home .ph-link:hover{box-shadow:0 6px 18px #3cdaba38;transform:translateY(-2px)}}
 @keyframes phScan{0%,100%{top:12%;opacity:.25}50%{top:88%;opacity:.9}}@keyframes phZoom{from{transform:scale(1)}to{transform:scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.premium-home .ph-hero::before,.premium-home .ph-scanline{animation:none!important}.premium-home .reviews-track,.premium-home .ph-service-card,.premium-home .ph-doctor-card{transition:none!important}}
+
+/* Approved generated hero assets: separate mobile composition. */
+@media(max-width:580px){.premium-home .ph-hero::before{background-image:url('/assets/images/Page_index/hero-premium-mobile.webp');background-size:cover;background-position:center top}}

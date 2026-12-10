@@ -4,6 +4,96 @@
   "note": "Repository ownership or AI generation does not establish commercial usage rights. Unverified is not approved.",
   "assets": [
     {
+      "path": "wwwroot/assets/images/chatbot-dental-logo.svg",
+      "gitBlobSha": "c24b8916dade5f83792784a5c03c70760e1de5eb",
+      "bytes": 1192,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/denta-logo.svg",
+      "gitBlobSha": "4488414b95a7c945f5a5cdf83930e8b58e75bbbd",
+      "bytes": 6777,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/denta-reply-avatar.png",
+      "gitBlobSha": "4123545f3702a56f29b453afba58dd60ca616674",
+      "bytes": 1302232,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo.jpg",
+      "gitBlobSha": "3362fa0d1b21d57f89dd64152b52f7fc4adb14f5",
+      "bytes": 87842,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/apple-touch-icon.png",
+      "gitBlobSha": "6b2a0b0eddf1689add5907a46db955f54eb9cfb6",
+      "bytes": 29204,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/favicon-16x16.png",
+      "gitBlobSha": "0cbe69c479f0a8d1b1d7dcd15d69d71b1eaf4a38",
+      "bytes": 918,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/favicon-32x32.png",
+      "gitBlobSha": "c5131a54dd0a21da80644e160f6f06a34266f9cb",
+      "bytes": 2513,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/favicon-48x48.png",
+      "gitBlobSha": "9db819ed11ddb839dde13c01c10d00b730ec86ad",
+      "bytes": 4737,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/logo/favicon.ico",
+      "gitBlobSha": "b3f224e126c1e7dc3069a3b13c5c257cff0296c7",
+      "bytes": 940,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
       "path": "wwwroot/assets/images/Page_about/certificate-cosmetic-dentistry-2025.png",
       "gitBlobSha": "e8d6a09770f318308526a0003b591bba7f2d0b7a",
       "bytes": 225111,
@@ -584,6 +674,86 @@
       "reviewer": null
     },
     {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_000.jpg",
+      "gitBlobSha": "9473a0919daa1aebdbe519aaac113ca3fa7fdbc0",
+      "bytes": 98756,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_001.jpg",
+      "gitBlobSha": "d61390257a83e4e6a5230a01550f9f43bafe35ab",
+      "bytes": 97471,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_010.jpg",
+      "gitBlobSha": "906a440b54b09306624682efdbd2cac6f289dc91",
+      "bytes": 94962,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_011.jpg",
+      "gitBlobSha": "73ccad1825c540193507bbd46ac972b97197d62d",
+      "bytes": 95179,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_100.jpg",
+      "gitBlobSha": "4e0e0f306cd551082b5d83df840431a8a3cfe5cb",
+      "bytes": 96218,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_101.jpg",
+      "gitBlobSha": "300158332918b019c41b205f6f2c2eb6970940f0",
+      "bytes": 99277,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_110.jpg",
+      "gitBlobSha": "c328b009f904362de32d9be10347223b9b787022",
+      "bytes": 96448,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_111.jpg",
+      "gitBlobSha": "66268cbb647eb1d9f1903781279a1983796c9701",
+      "bytes": 52007,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
       "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-3d-front-aligned.png",
       "gitBlobSha": "3af3ddc45d71afa55e5ecd2c185df068d9ec18d9",
       "bytes": 2031823,
@@ -987,86 +1157,6 @@
       "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile-ai-assistant.png",
       "gitBlobSha": "784272994c74c03ed514333698f28f8a65883c5b",
       "bytes": 1036860,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_000.jpg",
-      "gitBlobSha": "9473a0919daa1aebdbe519aaac113ca3fa7fdbc0",
-      "bytes": 98756,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_001.jpg",
-      "gitBlobSha": "d61390257a83e4e6a5230a01550f9f43bafe35ab",
-      "bytes": 97471,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_010.jpg",
-      "gitBlobSha": "906a440b54b09306624682efdbd2cac6f289dc91",
-      "bytes": 94962,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_011.jpg",
-      "gitBlobSha": "73ccad1825c540193507bbd46ac972b97197d62d",
-      "bytes": 95179,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_100.jpg",
-      "gitBlobSha": "4e0e0f306cd551082b5d83df840431a8a3cfe5cb",
-      "bytes": 96218,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_101.jpg",
-      "gitBlobSha": "300158332918b019c41b205f6f2c2eb6970940f0",
-      "bytes": 99277,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_110.jpg",
-      "gitBlobSha": "c328b009f904362de32d9be10347223b9b787022",
-      "bytes": 96448,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_cosmetic-treatments/smile-meter/smile_111.jpg",
-      "gitBlobSha": "66268cbb647eb1d9f1903781279a1983796c9701",
-      "bytes": 52007,
       "status": "unverified",
       "source": null,
       "license": null,
@@ -1554,6 +1644,16 @@
       "reviewer": null
     },
     {
+      "path": "wwwroot/assets/images/Page_doctors/doctor.jpg",
+      "gitBlobSha": "d6b9bcc2d026fbf01887b0a70878071e90648786",
+      "bytes": 106806,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
       "path": "wwwroot/assets/images/Page_doctors/Doctor1.jpg",
       "gitBlobSha": "81571742279852a31a488bcce12586d821e518d4",
       "bytes": 114566,
@@ -1567,16 +1667,6 @@
       "path": "wwwroot/assets/images/Page_doctors/Doctor2.jpg",
       "gitBlobSha": "0a8e49a8e0eb31ca624b8eab26a4fc99a4a2f76a",
       "bytes": 123494,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/Page_doctors/doctor.jpg",
-      "gitBlobSha": "d6b9bcc2d026fbf01887b0a70878071e90648786",
-      "bytes": 106806,
       "status": "unverified",
       "source": null,
       "license": null,
@@ -1684,9 +1774,9 @@
       "reviewer": null
     },
     {
-      "path": "wwwroot/assets/images/Page_fillings/Multiple.png",
-      "gitBlobSha": "484e930a8e9e273054835b2a62e95c935630c639",
-      "bytes": 383782,
+      "path": "wwwroot/assets/images/Page_fillings/fillings.jpg",
+      "gitBlobSha": "26db4a2ec3c362845568fa818c266350489c152f",
+      "bytes": 121782,
       "status": "unverified",
       "source": null,
       "license": null,
@@ -1694,9 +1784,9 @@
       "reviewer": null
     },
     {
-      "path": "wwwroot/assets/images/Page_fillings/fillings.jpg",
-      "gitBlobSha": "26db4a2ec3c362845568fa818c266350489c152f",
-      "bytes": 121782,
+      "path": "wwwroot/assets/images/Page_fillings/Multiple.png",
+      "gitBlobSha": "484e930a8e9e273054835b2a62e95c935630c639",
+      "bytes": 383782,
       "status": "unverified",
       "source": null,
       "license": null,
@@ -1761,6 +1851,26 @@
       "source": null,
       "license": null,
       "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/hero-premium-mobile.webp",
+      "gitBlobSha": "743e89726d1e8b8f39df648fc0deb4040dceeb04",
+      "bytes": 77694,
+      "status": "unverified",
+      "source": "AI-generated illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "Generated in ChatGPT; commercial usage review pending",
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_index/hero-premium.webp",
+      "gitBlobSha": "d579c24e593b7ce9b702039f908b82b03e602071",
+      "bytes": 103110,
+      "status": "unverified",
+      "source": "AI-generated illustration for DentalClinic portfolio",
+      "license": null,
+      "evidence": "Generated in ChatGPT; commercial usage review pending",
       "reviewer": null
     },
     {
@@ -1884,16 +1994,6 @@
       "reviewer": null
     },
     {
-      "path": "wwwroot/assets/images/Page_services/X-ray.svg",
-      "gitBlobSha": "d230ec5696600af13b9a38f4069ca2d1d0f7bc5a",
-      "bytes": 2481,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
       "path": "wwwroot/assets/images/Page_services/bridges.png",
       "gitBlobSha": "7f6e370107343ea2616f778eec8a24a3c3b171d9",
       "bytes": 6099,
@@ -1984,89 +2084,9 @@
       "reviewer": null
     },
     {
-      "path": "wwwroot/assets/images/chatbot-dental-logo.svg",
-      "gitBlobSha": "c24b8916dade5f83792784a5c03c70760e1de5eb",
-      "bytes": 1192,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/denta-logo.svg",
-      "gitBlobSha": "4488414b95a7c945f5a5cdf83930e8b58e75bbbd",
-      "bytes": 6777,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/denta-reply-avatar.png",
-      "gitBlobSha": "4123545f3702a56f29b453afba58dd60ca616674",
-      "bytes": 1302232,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/logo.jpg",
-      "gitBlobSha": "3362fa0d1b21d57f89dd64152b52f7fc4adb14f5",
-      "bytes": 87842,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/logo/apple-touch-icon.png",
-      "gitBlobSha": "6b2a0b0eddf1689add5907a46db955f54eb9cfb6",
-      "bytes": 29204,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/logo/favicon-16x16.png",
-      "gitBlobSha": "0cbe69c479f0a8d1b1d7dcd15d69d71b1eaf4a38",
-      "bytes": 918,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/logo/favicon-32x32.png",
-      "gitBlobSha": "c5131a54dd0a21da80644e160f6f06a34266f9cb",
-      "bytes": 2513,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/logo/favicon-48x48.png",
-      "gitBlobSha": "9db819ed11ddb839dde13c01c10d00b730ec86ad",
-      "bytes": 4737,
-      "status": "unverified",
-      "source": null,
-      "license": null,
-      "evidence": null,
-      "reviewer": null
-    },
-    {
-      "path": "wwwroot/assets/images/logo/favicon.ico",
-      "gitBlobSha": "b3f224e126c1e7dc3069a3b13c5c257cff0296c7",
-      "bytes": 940,
+      "path": "wwwroot/assets/images/Page_services/X-ray.svg",
+      "gitBlobSha": "d230ec5696600af13b9a38f4069ca2d1d0f7bc5a",
+      "bytes": 2481,
       "status": "unverified",
       "source": null,
       "license": null,
