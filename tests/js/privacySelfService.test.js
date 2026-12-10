@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {PRIVACY_SELF_SERVICE_LOCALES,privacySelfServiceLocale} from '../../wwwroot/assets/js/core/privacySelfServiceLocales.js';
+test('all self-service messages translated',()=>{assert.deepEqual(Object.keys(PRIVACY_SELF_SERVICE_LOCALES).sort(),['ar','el','en','fr','ru']);for(const d of Object.values(PRIVACY_SELF_SERVICE_LOCALES)){assert.deepEqual(Object.keys(d),Object.keys(PRIVACY_SELF_SERVICE_LOCALES.ru));assert.ok(Object.values(d).every(v=>v.trim()));}assert.equal(privacySelfServiceLocale('unknown'),PRIVACY_SELF_SERVICE_LOCALES.ru);});

@@ -43,6 +43,22 @@ public sealed class PrivacyRequestsController(ApplicationDbContext db, AdminAcce
         }
         return Ok(Receipt(row));
     }
+    // Withdrawing a pending administrative request does not restore marketing
+    // consent or cancel a restriction/consent withdrawal instruction.
+    [HttpPost("{id:int}/withdraw"), Authorize(Roles = "Patient"), EnableRateLimiting("auth")]
+    public async Task<IActionResult> Withdraw(int id, CancellationToken ct)
+    {
+        var row = await db.PrivacyRequests.SingleOrDefaultAsync(r => r.Id == id && r.PatientId == Actor, ct);
+        if (row == null) return NotFound();
+        if (row.ClosedAt != null || row.Kind is not ("access" or "correction" or "deletion"))
+            return Conflict(new { message = "Request cannot be withdrawn." });
+        row.ClosedAt = DateTime.UtcNow;
+        row.Resolution = "withdrawn";
+        row.ClosedByAdminId = null;
+        try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateConcurrencyException) { return Conflict(new { message = "Request already updated." }); }
+        return NoContent();
+    }
     [HttpGet("admin"), Authorize(Roles = "Admin")]
     public async Task<IActionResult> Queue([FromQuery] int offset = 0, CancellationToken ct = default)
     {
