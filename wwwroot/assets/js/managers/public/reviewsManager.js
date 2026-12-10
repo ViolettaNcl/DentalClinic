@@ -47,7 +47,12 @@ class PublicReviewsManager {
 
         this._buildRatingHints();
 
-        this._resizeHandler = () => this._slideTo(this.page, false);
+        this._resizeHandler = () => {
+            if (!this.trackEl || !this._totalPages) return;
+            this._totalPages = Math.max(1, Math.ceil(this.trackEl.querySelectorAll('.review-card').length / this._cardsPerView()));
+            this.page = Math.min(this.page, this._totalPages - 1);
+            this._renderDots(); this._updateNavButtons(); this._slideTo(this.page, false);
+        };
     }
 
     _buildRatingHints() {
@@ -319,8 +324,16 @@ class PublicReviewsManager {
         this.page = ((page % this._totalPages) + this._totalPages) % this._totalPages;
 
         this.trackEl.style.transition = animate ? '' : 'none';
-        const width = this.trackWrap.clientWidth;
-        this.trackEl.style.transform = `translateX(-${this.page * width}px)`;
+        const cards = [...this.trackEl.querySelectorAll('.review-card')];
+        const perView = this._cardsPerView();
+        const first = cards[0], target = cards[this.page * perView];
+        const offset = first && target ? target.offsetLeft - first.offsetLeft : 0;
+        this.trackEl.style.transform = `translateX(${-offset}px)`;
+        cards.forEach((card, index) => {
+            const visible = index >= this.page * perView && index < (this.page + 1) * perView;
+            card.inert = !visible;
+            card.setAttribute('aria-hidden', String(!visible));
+        });
         if (!animate) {
             // форсируем применение стиля без анимации, затем возвращаем transition обратно
             void this.trackEl.offsetHeight;
