@@ -146,9 +146,7 @@ public sealed class DentaClinicRouter
 
     private async Task<DentaResponse> SedationAnswerAsync(string lang, CancellationToken cancellationToken)
     {
-        var items = await _db.ClinicKnowledgeItems
-            .AsNoTracking()
-            .Where(k => k.IsActive)
+        var items = await KnowledgeReviewPolicy.Eligible(_db.ClinicKnowledgeItems.AsNoTracking(),_config)
             .OrderBy(k => k.SortOrder)
             .ThenBy(k => k.Id)
             .Take(200)

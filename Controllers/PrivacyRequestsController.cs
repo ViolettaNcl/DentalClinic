@@ -78,6 +78,7 @@ public sealed class PrivacyRequestsController(ApplicationDbContext db, AdminAcce
         if (row == null) return NotFound();
         if (row.ClosedAt != null) return Conflict(new { message = "Request already closed." });
         row.ClosedAt = DateTime.UtcNow; row.ClosedByAdminId = Actor; row.Resolution = request.Resolution;
+        AdminAudit.Record(db,Actor,"privacy.close","privacy-request",row.Id,row.Resolution);
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateConcurrencyException) { return Conflict(new { message = "Request already updated." }); }
         return NoContent();

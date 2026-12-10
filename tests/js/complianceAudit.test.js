@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {AUDIT_LOCALES} from '../../wwwroot/assets/js/core/complianceAuditLocales.js';
+test('audit controls are localized and render untrusted text as text',()=>{for(const d of Object.values(AUDIT_LOCALES)){assert.deepEqual(Object.keys(d),Object.keys(AUDIT_LOCALES.ru));assert.ok(Object.values(d).every(x=>x.trim()));}const js=fs.readFileSync('wwwroot/assets/js/core/complianceAudit.js','utf8');assert.doesNotMatch(js,/\.innerHTML\s*=/);assert.match(js,/updatedAt:item.updatedAt/);});

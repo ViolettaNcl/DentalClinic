@@ -27,4 +27,6 @@ public class ClinicKnowledgeItem
     public bool IsActive { get; set; } = true;
 
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? ReviewedAt {get;set;}
+    public int? ReviewedByAdminId {get;set;}
 }
