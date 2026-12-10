@@ -81,3 +81,29 @@ body:not(.legal-page) footer.dc-footer-enhanced{padding:0!important}
 .dc-footer-in-view #chat-widget .chat-toggle{animation:none}
 .dc-footer-enhanced .dc-footer-settings{flex-shrink:1}
 @media(max-width:480px){.dc-privacy{max-height:calc(100dvh - 16px)}}
+
+/* Compact dark footer: a single brand band and three actions, no settings card. */
+footer.dc-footer-enhanced{background:radial-gradient(ellipse at 12% 0%,#12443b70,transparent 52%),radial-gradient(ellipse at 92% 100%,#0a60504d,transparent 52%),linear-gradient(112deg,#030908 0%,#071513 56%,#0a2420 100%)!important}
+footer.dc-footer-enhanced::before{background:linear-gradient(90deg,transparent,#1ba88e 42%,#4bb7a6 62%,transparent)!important;height:2px!important}
+.dc-footer-enhanced .dc-legal-links{padding-top:27px;padding-bottom:19px}
+.dc-legal-links .dc-footer-main.dc-footer-compact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:center}
+.dc-legal-links .dc-footer-brand{gap:12px}
+.dc-footer-brand img{border-radius:50%;border:1px solid #67b9aa;box-shadow:0 0 0 3px #68c5b518}
+.dc-footer-wordmark{display:grid;gap:2px;line-height:1;text-align:center;text-transform:uppercase;direction:ltr}
+.dc-footer-wordmark strong{font-family:var(--font-heading,system-ui,sans-serif);font-size:1.04rem;letter-spacing:.16em;color:#eaf9f5;font-weight:750}
+.dc-footer-wordmark small{font-size:.64rem;letter-spacing:.35em;color:#a6e2d4}
+.dc-legal-links .dc-footer-brand-block p{margin:8px 0 0;max-width:48ch;color:#aecac3;font-size:.81rem}
+.dc-footer-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 18px}
+.dc-legal-links .dc-footer-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.87rem;font-weight:550;color:#d4ebe4;text-decoration:none}
+.dc-footer-link svg{width:16px;height:16px;color:#76c8b7;flex-shrink:0}
+.dc-legal-links .dc-footer-link:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.dc-legal-links .dc-footer-actions .dc-footer-settings{width:auto;margin:0;justify-content:center;gap:8px;padding:10px 15px;min-height:44px;color:#def5ee;background:linear-gradient(135deg,#164137,#102d28);border:1px solid #4b8c7c;border-radius:9px;font-size:.84rem;box-shadow:inset 0 1px 0 #ffffff0f}
+.dc-legal-links .dc-footer-actions .dc-footer-settings:hover{background:linear-gradient(135deg,#225b4d,#163e35);border-color:#9bd8c8}
+.dc-footer-actions .dc-footer-settings svg{transform:none}
+[dir=rtl] .dc-footer-link svg{transform:scaleX(-1)}
+.dc-footer-bottom{margin-top:21px;padding-top:14px}
+@media(min-width:1200px){body:not(.legal-page) footer.dc-footer-enhanced .dc-legal-links{width:min(1240px,calc(100% - 336px))}}
+@media(max-width:1199px){body:not(.legal-page) footer.dc-footer-enhanced .dc-legal-links{padding-bottom:96px}}
+@media(max-width:850px){.dc-legal-links .dc-footer-main.dc-footer-compact{grid-template-columns:minmax(0,1fr);gap:13px}.dc-footer-actions{justify-content:flex-start}.dc-footer-bottom{margin-top:16px}}
+@media(max-width:420px){.dc-footer-actions{gap:3px 15px}.dc-legal-links .dc-footer-actions .dc-footer-settings{margin-block:4px}.dc-legal-links .dc-footer-link{font-size:.82rem}}
+@media(prefers-reduced-motion:no-preference){.dc-footer-link,.dc-footer-actions .dc-footer-settings{transition:background .2s,color .2s,border-color .2s}}

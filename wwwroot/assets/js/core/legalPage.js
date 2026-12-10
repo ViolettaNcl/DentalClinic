@@ -1,10 +1,9 @@
-import { installPrivacyCenter } from './privacyCenter.js';
-import { getLang, setLang, onLanguageChange } from './i18n.js';
+import { getLang, onLanguageChange } from './i18n.js';
 import { legalLocale } from './legalLocales.js';
 import { preferences } from './privacyPreferences.js';
 import { apiFetch } from '../services/apiClient.js';
 const $=id=>document.getElementById(id);
-const status=$('privacy-request-status'), list=$('privacy-request-results'), picker=$('legal-language');
+const status=$('privacy-request-status'), list=$('privacy-request-results');
 let message=null, results=null;
 function renderStatus() {
  const d=legalLocale(getLang());
@@ -21,14 +20,13 @@ function refreshMap(){const d=legalLocale(getLang());$('legal-map-state').textCo
 function applyLocale(){
  const lang=getLang(),d=legalLocale(lang);
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- document.title='DentalClinic — '+d.title;picker.value=lang;
+ document.title='DentalClinic — '+d.title;
  document.querySelectorAll('[data-legal-text]').forEach(n=>{n.textContent=d[n.dataset.legalText];});
  document.querySelectorAll('[data-legal-aria]').forEach(n=>n.setAttribute('aria-label',d[n.dataset.legalAria]));
  document.querySelectorAll('[data-legal-section]').forEach(n=>{n.textContent=d.sections[n.dataset.legalSection][Number(n.dataset.paragraph)];});
  renderStatus();refreshMap();
 }
-applyLocale();installPrivacyCenter();onLanguageChange(applyLocale);
-picker.addEventListener('change',()=>setLang(picker.value));
+applyLocale();onLanguageChange(applyLocale);
 document.addEventListener('dc:privacy-change',refreshMap);
 document.querySelectorAll('[data-open-privacy]').forEach(b=>b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('dc:privacy-open'))));
 function markSection(){

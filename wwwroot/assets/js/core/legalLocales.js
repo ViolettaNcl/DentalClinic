@@ -568,4 +568,62 @@ const footerCopy = {
   }
 };
 for(const [lang,copy] of Object.entries(footerCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
+const compactCopy = {
+  "ru": {
+    "footerLegalShort": "Правовой центр",
+    "footerPrivacyShort": "Конфиденциальность",
+    "footerCookieShort": "Настроить cookies",
+    "overviewTitle": "Документы и права",
+    "overviewPrivacy": "Обработка и защита данных",
+    "overviewTerms": "Правила пользования платформой",
+    "overviewCookies": "Управление внешними сервисами",
+    "overviewRights": "Запросы на доступ и удаление",
+    "overviewGo": "Перейти к разделу"
+  },
+  "en": {
+    "footerLegalShort": "Legal center",
+    "footerPrivacyShort": "Privacy",
+    "footerCookieShort": "Cookie settings",
+    "overviewTitle": "Documents and rights",
+    "overviewPrivacy": "Data processing and protection",
+    "overviewTerms": "Platform usage rules",
+    "overviewCookies": "Manage external services",
+    "overviewRights": "Access and erasure requests",
+    "overviewGo": "Go to section"
+  },
+  "fr": {
+    "footerLegalShort": "Centre juridique",
+    "footerPrivacyShort": "Confidentialité",
+    "footerCookieShort": "Paramètres des cookies",
+    "overviewTitle": "Documents et droits",
+    "overviewPrivacy": "Traitement et protection des données",
+    "overviewTerms": "Règles d’utilisation de la plateforme",
+    "overviewCookies": "Gérer les services externes",
+    "overviewRights": "Demandes d’accès et d’effacement",
+    "overviewGo": "Accéder à la rubrique"
+  },
+  "el": {
+    "footerLegalShort": "Νομικό κέντρο",
+    "footerPrivacyShort": "Απόρρητο",
+    "footerCookieShort": "Ρυθμίσεις cookies",
+    "overviewTitle": "Έγγραφα και δικαιώματα",
+    "overviewPrivacy": "Επεξεργασία και προστασία δεδομένων",
+    "overviewTerms": "Κανόνες χρήσης πλατφόρμας",
+    "overviewCookies": "Διαχείριση εξωτερικών υπηρεσιών",
+    "overviewRights": "Αιτήματα πρόσβασης και διαγραφής",
+    "overviewGo": "Μετάβαση στην ενότητα"
+  },
+  "ar": {
+    "footerLegalShort": "المركز القانوني",
+    "footerPrivacyShort": "الخصوصية",
+    "footerCookieShort": "إعدادات ملفات الارتباط",
+    "overviewTitle": "الوثائق والحقوق",
+    "overviewPrivacy": "معالجة البيانات وحمايتها",
+    "overviewTerms": "قواعد استخدام المنصة",
+    "overviewCookies": "إدارة الخدمات الخارجية",
+    "overviewRights": "طلبات الوصول والحذف",
+    "overviewGo": "الانتقال إلى القسم"
+  }
+};
+for(const [lang,copy] of Object.entries(compactCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
 export const legalLocale = code => LEGAL_LOCALES[code] || LEGAL_LOCALES.ru;
