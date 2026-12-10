@@ -5280,3 +5280,49 @@ body.dc-premium-shell:not(.legal-page) .hero-section{padding-top:clamp(34px,5vw,
 
 /* Very narrow phones retain a visible, named account control. */
 @media(max-width:380px){.dc-premium-header .header-buttons .btn-login{width:44px;min-width:44px;padding:8px;justify-content:center}.dc-premium-header .header-buttons .btn-login svg{display:block;width:21px;height:21px}.dc-premium-header .header-buttons .btn-login span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dc-premium-header .header-buttons .btn-logout{font-size:.72rem;max-width:76px;white-space:normal}.dc-premium-header .lang-btn{min-width:44px}}
+
+
+/* Fluid desktop navigation: give the five destinations the entire middle track. */
+@media(min-width:1280px){
+ .dc-premium-header .header-container,.dc-premium-header.scrolled .header-container{
+  width:100%;max-width:none;min-height:88px;
+  padding-inline:clamp(20px,2.1vw,48px);gap:clamp(12px,1.3vw,26px);
+  grid-template-columns:max-content minmax(0,1fr) max-content;
+ }
+ .dc-utility-inner{width:100%;max-width:none;padding-inline:clamp(20px,2.1vw,48px)}
+ .dc-premium-header #nav-menu{width:100%;justify-content:stretch;align-self:stretch}
+ .dc-premium-header #nav-menu>ul{
+  width:100%;min-width:0;justify-content:space-between;
+  align-items:center;gap:clamp(4px,.55vw,12px);
+ }
+ .dc-premium-header #nav-menu>ul>li:not(#cabinet-link){flex:1 1 auto;min-width:0}
+ .dc-premium-header #nav-menu>ul>li>.dc-nav-link{
+  width:100%;min-height:52px;padding:10px clamp(5px,.6vw,14px);
+  font-size:clamp(1rem,1.06vw,1.3rem);font-weight:650;line-height:1.2;
+  gap:6px;white-space:normal;text-align:center;overflow-wrap:normal;
+ }
+ .dc-premium-header #nav-menu>ul>li>.dc-nav-link>span[data-i18n]{min-width:0}
+ .dc-premium-header #nav-menu>ul>li>.dc-nav-link .dc-nav-chevron{flex-shrink:0}
+ .dc-premium-header .header-actions{gap:clamp(8px,.65vw,14px);padding-inline-start:clamp(10px,1vw,20px)}
+ .dc-premium-header .header-actions .dc-outline,.dc-premium-header .header-actions .dc-book{
+  min-height:50px;font-size:clamp(.9rem,.9vw,1.05rem);padding-inline:clamp(11px,.9vw,20px)
+ }
+ .dc-premium-header .lang-btn{min-height:48px;font-size:clamp(.9rem,.9vw,1.05rem)}
+}
+@media(min-width:1280px) and (max-width:1519px){
+ .dc-premium-header .header-container,.dc-premium-header.scrolled .header-container{gap:12px;padding-inline:20px}
+ .dc-premium-header .logo{gap:8px}
+ .dc-premium-header .logo img{width:47px;height:47px}
+ .dc-premium-header .logo-text::before{font-size:1.2rem;letter-spacing:2.4px}
+ .dc-premium-header .logo-text::after{font-size:.61rem;letter-spacing:3.8px}
+ .dc-premium-header .header-actions{gap:7px;padding-inline-start:9px}
+ .dc-premium-header .header-actions .dc-outline,.dc-premium-header .header-actions .dc-book{font-size:.88rem;padding-inline:10px;gap:6px}
+ .dc-premium-header .header-actions .dc-book{max-width:210px;white-space:normal;text-align:center}
+ .dc-premium-header #nav-menu>ul>li>.dc-nav-link{font-size:1rem;padding-inline:5px}
+}
+@media(min-width:1520px){
+ .dc-premium-header #nav-menu>ul>li>.dc-nav-link{min-height:56px}
+}
+@media(max-width:1279px){
+ .dc-premium-header #nav-menu>ul>li>.dc-nav-link{font-size:clamp(1.12rem,2.3vw,1.3rem);min-height:60px}
+}
