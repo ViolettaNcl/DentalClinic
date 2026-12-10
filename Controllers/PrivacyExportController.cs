@@ -40,8 +40,10 @@ public sealed class PrivacyExportController(ApplicationDbContext db) : Controlle
         var notifications = await db.Notifications.AsNoTracking().Where(x => x.PatientId == actor)
             .OrderBy(x => x.Id).Take(Limit + 1)
             .Select(x => new { x.Id, x.Type, x.Message, x.IsRead, x.CreatedAt }).ToListAsync(ct);
+        var marketing = await db.MarketingPreferenceEvents.AsNoTracking().Where(x => x.PatientId == actor)
+            .OrderBy(x => x.Id).Take(Limit + 1).Select(x => new { x.Id, x.Allowed, x.Version, x.CreatedAt }).ToListAsync(ct);
         return Ok(new {
-            schemaVersion = 1, generatedAt = DateTime.UtcNow, scope = "account-linked-records",
+            schemaVersion = 2, generatedAt = DateTime.UtcNow, scope = "account-linked-records",
             completeDataAccessResponse = false, maxRecordsPerCategory = Limit,
             excludedCategories = new[] { "avatar-bytes", "chat-history", "guest-records", "provider-records", "technical-logs", "backups" },
             profile = new { patient.Id, patient.FirstName, patient.Email, patient.Phone, patient.CreatedAt,
@@ -50,8 +52,9 @@ public sealed class PrivacyExportController(ApplicationDbContext db) : Controlle
             reviews = reviews.Take(Limit),
             privacyRequests = requests.Take(Limit),
             notifications = notifications.Take(Limit),
+            marketingPreferences = marketing.Take(Limit),
             truncated = new { appointments = appointments.Count > Limit, reviews = reviews.Count > Limit,
-                privacyRequests = requests.Count > Limit, notifications = notifications.Count > Limit }
+                privacyRequests = requests.Count > Limit, notifications = notifications.Count > Limit, marketingPreferences = marketing.Count > Limit }
         });
     }
 }

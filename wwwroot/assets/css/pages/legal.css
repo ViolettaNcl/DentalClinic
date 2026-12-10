@@ -127,3 +127,5 @@
 .legal-withdraw{background:transparent;border:1px solid #6c9e90;border-radius:7px;color:#075b50;font:inherit;min-height:40px;padding:6px 12px;cursor:pointer}
 .legal-withdraw:hover{background:#e5f4ee}.legal-withdraw:disabled{opacity:.6;cursor:wait}
 #privacy-export-status:empty{display:none}
+
+#marketing-allow[hidden]{display:none!important}.compliance-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}.compliance-metrics>div{border:1px solid #d5e5df;background:#f4faf7;border-radius:10px;padding:12px;min-width:0}.compliance-metrics dt{font-size:.84rem;color:#43635d}.compliance-metrics dd{margin:5px 0 0;font-weight:700;color:#173c37;overflow-wrap:anywhere}#compliance-overview{margin-top:16px}@media(max-width:520px){.compliance-metrics{grid-template-columns:1fr}}

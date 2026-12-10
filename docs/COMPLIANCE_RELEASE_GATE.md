@@ -41,3 +41,6 @@ Status: draft engineering foundation; NOT a legal opinion, certification, or aut
 
 ## Booking and review integrity
 Enable Compliance__RequireBookingAcknowledgment=true and Compliance__RequireRegistrationAcknowledgment=true before real use. Public review badges now require a recorded completed appointment dated before the review; enable Compliance__RequireCompletedVisitForPublicReviews=true to also filter public reviews and aggregates. This is not proof of authenticity of review text. These settings are shown in the example configuration; existing deployed settings are unchanged. The clinical consent and guardian workflow remain unresolved.
+
+## Marketing and retention readiness update
+See [marketing and retention](compliance/MARKETING_AND_RETENTION.md). Account-level refusal and versioned preference history are implemented; opt-in is disabled by default, no email sender or signed public unsubscribe token is implemented. Super-admin aggregate overview exposes configured retention limits and dry-run counts only. No commercial clearance or medical-record deletion is implied.
