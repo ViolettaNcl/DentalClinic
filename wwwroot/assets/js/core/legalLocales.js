@@ -664,4 +664,37 @@ const approvedDesignCopy = {
   }
 };
 for(const [lang,copy] of Object.entries(approvedDesignCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
+const bookingCopy = {
+  "ru": {
+    "chatTerms": "Я ознакомился(-ась) с политикой конфиденциальности и принимаю условия использования.",
+    "chatAdult": "Мне 18 лет или больше.",
+    "chatConsentError": "Подтвердите оба пункта перед отправкой.",
+    "completedVisit": "Есть завершённый визит"
+  },
+  "en": {
+    "chatTerms": "I have read the privacy policy and accept the terms of use.",
+    "chatAdult": "I am 18 or older.",
+    "chatConsentError": "Confirm both items before submitting.",
+    "completedVisit": "Completed visit on record"
+  },
+  "fr": {
+    "chatTerms": "J’ai lu la politique de confidentialité et j’accepte les conditions d’utilisation.",
+    "chatAdult": "J’ai au moins 18 ans.",
+    "chatConsentError": "Confirmez les deux points avant l’envoi.",
+    "completedVisit": "Visite terminée enregistrée"
+  },
+  "el": {
+    "chatTerms": "Διάβασα την πολιτική απορρήτου και αποδέχομαι τους όρους χρήσης.",
+    "chatAdult": "Είμαι τουλάχιστον 18 ετών.",
+    "chatConsentError": "Επιβεβαιώστε και τα δύο σημεία πριν την υποβολή.",
+    "completedVisit": "Καταγεγραμμένη ολοκληρωμένη επίσκεψη"
+  },
+  "ar": {
+    "chatTerms": "قرأت سياسة الخصوصية وأوافق على شروط الاستخدام.",
+    "chatAdult": "عمري 18 سنة أو أكثر.",
+    "chatConsentError": "أكد النقطتين قبل الإرسال.",
+    "completedVisit": "زيارة مكتملة مسجلة"
+  }
+};
+for(const [lang,copy] of Object.entries(bookingCopy)) Object.assign(LEGAL_LOCALES[lang],copy);
 export const legalLocale = code => LEGAL_LOCALES[code] || LEGAL_LOCALES.ru;

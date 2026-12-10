@@ -31,6 +31,10 @@ public class AppointmentRequest
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public int? DoctorId { get; set; }
+    // Null for historical and staff-created rows.
+    [StringLength(40)] public string? LegalVersion { get; set; }
+    public DateTime? LegalAcceptedAt { get; set; }
+    public bool? AdultConfirmed { get; set; }
 
     // Напоминание за день до приёма уже отправлено (чтобы фоновая служба не дублировала)
     public bool ReminderSent { get; set; } = false;

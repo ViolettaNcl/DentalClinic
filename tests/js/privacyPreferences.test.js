@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readPreferences, savePreferences, KEY, VERSION, MAX_AGE } from '../../wwwroot/assets/js/core/privacyPreferences.js';
+import { readPreferences, savePreferences, validPreferences, KEY, VERSION, MAX_AGE } from '../../wwwroot/assets/js/core/privacyPreferences.js';
 const memory = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k,v) => m.set(k,v) }; };
 test('optional maps default to denied for absent or invalid storage', () => {
  const s=memory(); assert.equal(readPreferences(s,100),null);
@@ -15,4 +15,10 @@ test('allow and reject have equal persistence and expiry', () => {
 test('unavailable storage is fail closed', () => {
  const s={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};
  assert.equal(readPreferences(s),null); assert.equal(savePreferences(s,false).maps,false);
+});
+
+test('expired and future-dated in-memory decisions never grant permission',()=>{
+ assert.equal(validPreferences({version:VERSION,maps:true,at:1},1+MAX_AGE),null);
+ assert.equal(validPreferences({version:VERSION,maps:true,at:10},9),null);
+ assert.equal(validPreferences({version:VERSION,maps:true,at:10},11).maps,true);
 });

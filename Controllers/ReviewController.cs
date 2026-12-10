@@ -97,6 +97,14 @@ public class ReviewController : ControllerBase
             return Forbid();
         }
 
+        // A direct translation request must not bypass strict public review visibility.
+        if (_config.GetValue<bool>("Compliance:RequireCompletedVisitForPublicReviews")
+            && !IsOwnerOrAdmin(review.PatientId)
+            && !await _context.AppointmentRequests.AnyAsync(a =>
+                a.PatientId == review.PatientId && a.Status == AppointmentStatuses.Completed
+                && a.AppointmentDate.HasValue && a.AppointmentDate.Value <= review.CreatedAt, cancellationToken))
+            return Forbid();
+
         var originalText = review.Text ?? string.Empty;
 
         if (lang == "ru" || string.IsNullOrWhiteSpace(originalText))
@@ -218,6 +226,10 @@ public class ReviewController : ControllerBase
         var approved = _context.Reviews
             .AsNoTracking()
             .Where(r => r.Status == "approved");
+        if (_config.GetValue<bool>("Compliance:RequireCompletedVisitForPublicReviews"))
+            approved = approved.Where(r => _context.AppointmentRequests.Any(a =>
+                a.PatientId == r.PatientId && a.Status == AppointmentStatuses.Completed
+                && a.AppointmentDate.HasValue && a.AppointmentDate.Value <= r.CreatedAt));
 
         var stats = await approved
             .GroupBy(_ => 1)
@@ -241,7 +253,10 @@ public class ReviewController : ControllerBase
                     r.Rating,
                     r.Text,
                     r.CreatedAt,
-                    PatientName = p.FirstName
+                    PatientName = p.FirstName,
+                    HasCompletedVisit = _context.AppointmentRequests.Any(a =>
+                        a.PatientId == r.PatientId && a.Status == AppointmentStatuses.Completed
+                        && a.AppointmentDate.HasValue && a.AppointmentDate.Value <= r.CreatedAt)
                 })
             .ToListAsync(cancellationToken);
 

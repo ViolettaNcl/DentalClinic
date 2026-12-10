@@ -1,3 +1,4 @@
+import { legalLocale } from '../../core/legalLocales.js';
 import { apiFetch } from '../../services/apiClient.js';
 import { showSuccess, showError } from '../../services/ui.js';
 import { formatDate } from '../../services/dateUtils.js';
@@ -232,7 +233,7 @@ class PublicReviewsManager {
                 <div class="review-card-header">
                     <div class="review-avatar">${this._escape(initial)}</div>
                     <div class="review-name-wrap">
-                        <span class="review-name">${this._escape(name)}<span class="review-verified" title="${this._escape(t('reviews_verified_patient', 'Подтверждённый пациент'))}">✓</span></span>
+                        <span class="review-name">${this._escape(name)}${r.hasCompletedVisit === true ? `<span class="review-verified" title="${this._escape(legalLocale(getLang()).completedVisit)}" aria-label="${this._escape(legalLocale(getLang()).completedVisit)}">✓</span>` : ''}</span>
                         <div class="review-meta-row">
                             <span class="star-rating">${stars}</span>
                             <span class="review-date">${formatDate(r.createdAt)}</span>

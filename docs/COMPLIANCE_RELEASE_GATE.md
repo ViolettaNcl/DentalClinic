@@ -3,9 +3,9 @@
 Status: draft engineering foundation; NOT a legal opinion, certification, or authorization to accept real patients. The public deployment is described as a live demo in README. Do not collect real personal/health data until the gates below are verified. No fake registration details or medical license numbers.
 
 ## Implemented in this branch
-- Legal center in RU/EN, footer links, optional Yandex Maps preference, symmetric controls and withdrawal, versioned choice with expiry. Optional analytics/advertising are not added.
+- Legal center in RU/EN/FR/EL/AR, footer links, optional Yandex Maps preference, symmetric controls and withdrawal, versioned choice with expiry. Optional analytics/advertising are not added.
 - Registration acknowledgment and self-declared 18+ checkbox with version and UTC receipt on the patient row. Server enforcement switch: Compliance__RequireRegistrationAcknowledgment=true (mandatory before real use). Legacy records remain null; do not infer consent.
-- Guest booking UI acknowledgment, adult self-declaration and minimized scheduling-note prompt. API/AI booking paths need equivalent enforcement.
+- Guest and chat booking acknowledgment with adult self-declaration, versioned server receipt, optional strict server enforcement and shortened scheduling-note prompt. Staff/legacy records remain null; real guardian workflow is still required.
 - AI privacy warning, visible focus, skip link, improved primary button contrast, desktop submenu keyboard interaction, auth modal keyboard handling.
 - Authenticated data-rights request queue with own history, super-admin review and explicit external review before closure. Guest contact remains unverified. No automatic deletion.
 
@@ -38,3 +38,6 @@ Status: draft engineering foundation; NOT a legal opinion, certification, or aut
 - European Commission privacy guidance https://commission.europa.eu/digital-life/protecting-your-data-and-privacy_en.
 
 - Public HTML pages no longer load Google Fonts; system font fallback is used. Verify visual regression before merge.
+
+## Booking and review integrity
+Enable Compliance__RequireBookingAcknowledgment=true and Compliance__RequireRegistrationAcknowledgment=true before real use. Public review badges now require a recorded completed appointment dated before the review; enable Compliance__RequireCompletedVisitForPublicReviews=true to also filter public reviews and aggregates. This is not proof of authenticity of review text. These settings are shown in the example configuration; existing deployed settings are unchanged. The clinical consent and guardian workflow remain unresolved.
