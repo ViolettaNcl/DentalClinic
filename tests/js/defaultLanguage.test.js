@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+test('new visitors default to English without overwriting saved locale',()=>{const s=fs.readFileSync('wwwroot/assets/js/core/i18n.js','utf8');assert.match(s,/const DEFAULT_LANG = 'en'/);assert.match(s,/if\(supportedLanguages.has\(stored\)\)currentLang=stored/);});
+test('hero rating keeps actual average and no duplicated star glyph',()=>{const s=fs.readFileSync('wwwroot/assets/js/managers/public/reviewsManager.js','utf8');assert.match(s,/this\.statRatingEl\.textContent = count > 0 \? average\.toFixed\(1\) : '—'/);});

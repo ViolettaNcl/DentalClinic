@@ -117,7 +117,7 @@ class PublicReviewsManager {
         }
 
         if (this.statRatingEl) {
-            this.statRatingEl.textContent = count > 0 ? `${average.toFixed(1)}★` : '—★';
+            this.statRatingEl.textContent = count > 0 ? average.toFixed(1) : '—';
         }
     }
 

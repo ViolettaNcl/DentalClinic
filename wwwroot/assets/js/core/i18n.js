@@ -11,7 +11,7 @@
 
 import { applyTranslationQualityOverrides } from './translationQualityOverrides.js';
 
-const DEFAULT_LANG = 'ru';
+const DEFAULT_LANG = 'en';
 const STORAGE_KEY = 'site_lang';
 const I18N_BASE_URL = '/assets/i18n/';
 
