@@ -21,6 +21,15 @@ public class PrivacySelfServiceTests : IClassFixture<CustomWebApplicationFactory
         var registered=await client.PostAsJsonAsync("/api/auth/register",new RegisterRequest {
             FirstName="Privacy tester",Email=email,Password="Password123!" });
         Assert.Equal(HttpStatusCode.OK,registered.StatusCode);
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var other = new Patient { FirstName="OtherPrivacyMarker", Email=$"other-export-{Guid.NewGuid():N}@example.com", PasswordHash="not-used" };
+            db.Patients.Add(other);
+            await db.SaveChangesAsync();
+            db.Reviews.Add(new Review { PatientId=other.Id, Rating=5, Text="OtherPatientPrivateReviewMarker", Status="pending" });
+            await db.SaveChangesAsync();
+        }
         var bad=await client.PostAsJsonAsync("/api/privacy-export",new {password="WrongPassword123!"});
         Assert.Equal(HttpStatusCode.Forbidden,bad.StatusCode);
         var good=await client.PostAsJsonAsync("/api/privacy-export",new {password="Password123!"});
@@ -32,6 +41,8 @@ public class PrivacySelfServiceTests : IClassFixture<CustomWebApplicationFactory
         Assert.False(doc.RootElement.GetProperty("completeDataAccessResponse").GetBoolean());
         Assert.DoesNotContain("passwordHash",json,StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("tokenVersion",json,StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("OtherPatientPrivateReviewMarker",json);
+        Assert.DoesNotContain("OtherPrivacyMarker",json);
     }
     [Fact]
     public async Task PendingDeletionRequestCanBeWithdrawnOnlyByOwner()
