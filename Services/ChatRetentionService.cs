@@ -16,43 +16,36 @@ public sealed class ChatRetentionService
 
     public async Task<ChatRetentionResult> CleanupAsync(CancellationToken cancellationToken = default)
     {
-        var now = DateTime.UtcNow;
-        var messageDays = Math.Clamp(_configuration.GetValue<int?>("Chat:MessageRetentionDays") ?? 30, 1, 365);
-        var ipHours = Math.Clamp(_configuration.GetValue<int?>("Chat:IpRetentionHours") ?? 24, 1, 168);
-
-        var ipCutoff = now.AddHours(-ipHours);
-        var messageCutoff = now.AddDays(-messageDays);
-
+        var window = ChatRetentionPolicy.Window(_configuration,DateTime.UtcNow);
+        var ipHours=window.IpHours;
+        var messageDays=window.MessageDays;
+        var protectedCount=await ChatRetentionPolicy.ProtectedMessages(_db,window.MessageCutoff).CountAsync(cancellationToken);
         int ipsCleared;
         int messagesDeleted;
 
         if (_db.Database.IsRelational())
         {
-            ipsCleared = await _db.ChatMessageLogs
-                .Where(x => x.CreatedAt < ipCutoff && x.ClientIp != null)
+            ipsCleared = await ChatRetentionPolicy.ExpiredPseudonyms(_db,window.IpCutoff)
                 .ExecuteUpdateAsync(setters => setters.SetProperty(x => x.ClientIp, (string?)null), cancellationToken);
 
-            messagesDeleted = await _db.ChatMessageLogs
-                .Where(x => x.CreatedAt < messageCutoff)
+            messagesDeleted = await ChatRetentionPolicy.DeletableMessages(_db,window.MessageCutoff)
                 .ExecuteDeleteAsync(cancellationToken);
         }
         else
         {
-            var oldIpRows = await _db.ChatMessageLogs
-                .Where(x => x.CreatedAt < ipCutoff && x.ClientIp != null)
+            var oldIpRows = await ChatRetentionPolicy.ExpiredPseudonyms(_db,window.IpCutoff)
                 .ToListAsync(cancellationToken);
             foreach (var row in oldIpRows) row.ClientIp = null;
             ipsCleared = oldIpRows.Count;
 
-            var oldMessages = await _db.ChatMessageLogs
-                .Where(x => x.CreatedAt < messageCutoff)
+            var oldMessages = await ChatRetentionPolicy.DeletableMessages(_db,window.MessageCutoff)
                 .ToListAsync(cancellationToken);
             _db.ChatMessageLogs.RemoveRange(oldMessages);
             messagesDeleted = oldMessages.Count;
             await _db.SaveChangesAsync(cancellationToken);
         }
 
-        return new ChatRetentionResult(ipsCleared, messagesDeleted, ipHours, messageDays);
+        return new ChatRetentionResult(ipsCleared, messagesDeleted, ipHours, messageDays) { MessagesProtectedByPendingRequests=protectedCount };
     }
 }
 
@@ -60,4 +53,7 @@ public sealed record ChatRetentionResult(
     int IpPseudonymsCleared,
     int MessagesDeleted,
     int IpRetentionHours,
-    int MessageRetentionDays);
+    int MessageRetentionDays)
+{
+    public int MessagesProtectedByPendingRequests { get; init; }
+}

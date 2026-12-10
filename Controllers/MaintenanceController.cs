@@ -8,6 +8,7 @@ namespace DentalClinic.Controllers;
 
 [ApiController]
 [ApiExplorerSettings(IgnoreApi = true)]
+[ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
 [Route("api/maintenance")]
 public sealed class MaintenanceController : ControllerBase
 {

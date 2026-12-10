@@ -27,12 +27,20 @@ public sealed class SecurityResponseHeadersMiddleware
             // Authenticated API data (CRM, profile, admin analytics, etc.) must
             // not be stored in a shared/proxy/browser HTTP cache. Static assets
             // remain cacheable and public API responses keep their normal policy.
-            if (context.User.Identity?.IsAuthenticated == true
-                && context.Request.Path.StartsWithSegments("/api"))
+            var path=context.Request.Path;
+            var api=path.StartsWithSegments("/api");
+            var sensitive=path.StartsWithSegments("/api/auth") || path.StartsWithSegments("/api/privacy-requests")
+                || path.StartsWithSegments("/api/privacy-export") || path.StartsWithSegments("/api/marketing-preferences")
+                || path.StartsWithSegments("/api/compliance-overview") || path.StartsWithSegments("/api/maintenance");
+            if (api && (context.User.Identity?.IsAuthenticated == true || sensitive
+                || (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method))))
             {
                 headers["Cache-Control"] = "no-store";
                 headers["Pragma"] = "no-cache";
             }
+
+            if (sensitive || path.Equals(new PathString("/pages/legal.html")) || path.Equals(new PathString("/pages/privacy-admin.html")))
+                headers["Referrer-Policy"] = "no-referrer";
 
             return Task.CompletedTask;
         });
