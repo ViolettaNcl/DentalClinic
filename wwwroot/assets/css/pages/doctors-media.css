@@ -25,7 +25,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
-  padding: clamp(20px, 3vw, 36px) 5% clamp(40px, 6vw, 74px);
+  padding: clamp(20px, 3vw, 36px) clamp(24px, 4.5vw, 58px) clamp(40px, 6vw, 74px);
 }
 .dc-doctors-premium .dc-doctors-finale {
   margin-block: 0 24px;
@@ -35,7 +35,7 @@
   align-items: start;
   align-content: center;
   gap: 12px 3%;
-  padding: clamp(20px, 3vw, 36px) 5% clamp(40px, 6vw, 74px);
+  padding: clamp(20px, 3vw, 36px) clamp(24px, 4.5vw, 58px) clamp(40px, 6vw, 74px);
 }
 .dc-doctors-premium .dc-doctors-hero-media,
 [dir=rtl] .dc-doctors-premium .dc-doctors-hero-media,
@@ -115,7 +115,6 @@
 .dc-doctors-premium .dc-doctors-finale-btn {
   box-sizing: border-box;
   grid-area: button;
-  grid-column: auto;
   justify-self: start;
   width: fit-content;
   max-width: 100%;
