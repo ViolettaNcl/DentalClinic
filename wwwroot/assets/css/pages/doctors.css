@@ -799,3 +799,81 @@
  .dc-doctors-premium .doctor-card__stats::after,.dc-doctors-premium .skill-item,.dc-doctors-premium .doctor-card__photo::after{animation:none!important;transition:none!important}
  .dc-doctors-premium .skill-item{opacity:1!important;transform:none!important}
 }
+
+
+/* Final approved Doctors composition: layered champagne lighting, exact
+   localized headlines, original full-bleed portraits and booking actions. */
+.dc-doctors-premium .dc-doctors-hero{min-height:clamp(245px,27vw,400px);padding:34px 0 55px}
+.dc-doctors-premium .dc-doctors-hero-media{inset:0 0 0 30%;background-image:var(--dc-doctors-hero-art);background-position:center 45%;background-size:cover}
+.dc-doctors-premium .dc-doctors-hero-copy{width:min(calc(100% - 64px),1360px)}
+.dc-doctors-premium .dc-doctors-hero h1{max-width:65%;margin:0 0 13px;color:#fff;font-size:clamp(3rem,6.1vw,5.75rem);letter-spacing:-.045em}
+.dc-doctors-premium .dc-doctors-hero h1 em,.dc-doctors-premium .dc-doctors-finale h2 em{font-style:italic;color:#f5d99b;text-shadow:0 2px 18px #b9924840}
+.dc-doctors-premium .dc-doctors-hero-desc{max-width:430px;color:#fff6e5;font-size:clamp(.95rem,1.3vw,1.15rem);line-height:1.55;margin:0}
+.dc-doctors-premium .dc-doctors-ribbons{position:absolute;inset:auto 0 0;z-index:1;pointer-events:none;height:clamp(58px,9vw,138px);background:url('/assets/images/Page_doctors/gold-ribbons.svg') center bottom/100% 100% no-repeat}
+.dc-doctors-premium .doctor-card{background:linear-gradient(125deg,#fffdf8,#f2e7d6);border:1px solid #fff9e9;box-shadow:0 7px 21px #5b411b22,inset 0 0 0 1px #d5bd9666}
+.dc-doctors-premium .doctor-card__photo{background:#102c27;border:1px solid #f7d58d;box-shadow:0 0 0 1px #c99d55,0 5px 16px #95682b45;min-height:0}
+.dc-doctors-premium .doctor-card__photo img{object-fit:cover;object-position:50% 30%;width:100%;height:100%;transform:none!important}
+.dc-doctors-premium .doctor-card--reverse .doctor-card__photo img{object-position:46% 28%}
+.dc-doctors-premium .dc-portrait-ribbons{position:absolute;inset:0;pointer-events:none;z-index:2;background:url('/assets/images/Page_doctors/portrait-gold-ribbons.svg') center/100% 100% no-repeat}
+.dc-doctors-premium .doctor-card__photo::after{border:1px solid #ffe6af;box-shadow:inset 0 0 10px #e6b35388, inset 0 0 2px #fff3d3;z-index:3}
+.dc-doctors-premium .doctor-card__quote{background-image:url('/assets/images/Page_doctors/gold-tooth.svg'),linear-gradient(145deg,#fff9eb,#f2e6cf);background-size:70px auto,auto;background-position:calc(100% - 8px) center,center;background-repeat:no-repeat;padding-inline-end:78px}
+[dir=rtl] .dc-doctors-premium .doctor-card__quote{background-position:8px center,center}
+.dc-doctors-premium .doctor-card__btn,.dc-doctors-premium .dc-doctors-finale-btn{position:relative;isolation:isolate;overflow:hidden;gap:12px;min-height:53px;padding:12px 19px;font-family:Georgia,'Times New Roman',serif;font-weight:650;font-size:clamp(.9rem,1.3vw,1.05rem);text-decoration:none}
+.dc-doctors-premium .doctor-card__btn{border-color:#f6d184;background:radial-gradient(ellipse at 50% 120%,#be984b75,transparent 58%),linear-gradient(155deg,#08644f,#041e19 60%,#064e3f);box-shadow:0 4px 15px #ae7f394d,inset 0 0 16px #d6b16f2e,0 0 7px #f4cb70}
+.dc-doctors-premium .doctor-card__btn::before,.dc-doctors-premium .dc-doctors-finale-btn::before{content:"";position:absolute;inset:auto 12% 0;height:2px;border-radius:50%;background:#fff1b7;box-shadow:0 0 8px 2px #eeb758;pointer-events:none}
+.dc-doctors-premium .dc-book-icon{width:24px;height:24px;flex-shrink:0;color:#f5d99b}
+.dc-doctors-premium .dc-book-arrow{flex-shrink:0;font:500 1.5rem/1 system-ui;color:#f5d99b;transition:transform .25s ease}
+.dc-doctors-premium .doctor-card__btn:hover,.dc-doctors-premium .dc-doctors-finale-btn:hover{box-shadow:0 0 23px #e4b45c80,inset 0 0 14px #ffe2a844;transform:translateY(-2px);text-decoration:none}
+.dc-doctors-premium :is(.doctor-card__btn,.dc-doctors-finale-btn):hover .dc-book-arrow{transform:translateX(4px)}
+[dir=rtl] .dc-doctors-premium .dc-book-arrow{scale:-1 1}
+[dir=rtl] .dc-doctors-premium :is(.doctor-card__btn,.dc-doctors-finale-btn):hover .dc-book-arrow{transform:translateX(-4px)}
+.dc-doctors-premium .dc-doctors-finale{display:grid;grid-template-columns:minmax(120px,24%) minmax(0,1.25fr) minmax(190px,.9fr);gap:clamp(16px,3vw,45px);align-items:center;min-height:clamp(220px,20vw,320px);padding:30px max(24px,calc((100% - 1360px)/2)) 50px}
+.dc-doctors-premium .dc-doctors-finale-art{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:var(--dc-doctors-finale-art);background-position:left center;background-size:cover;background-repeat:no-repeat}
+.dc-doctors-premium .dc-doctors-finale::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 50%,#11705b33,transparent 58%);pointer-events:none}
+.dc-doctors-premium .dc-doctors-tooth{width:100%;min-height:140px;aspect-ratio:300/230;filter:none;background:url('/assets/images/Page_doctors/gold-tooth.svg') center/contain no-repeat}
+.dc-doctors-premium .dc-doctors-finale-copy{position:relative;z-index:2;border-inline-start:1px solid #d6b16f;padding-inline-start:clamp(12px,2vw,28px)}
+.dc-doctors-premium .dc-doctors-finale h2{color:#fff;font-size:clamp(1.9rem,3.3vw,3.2rem);text-align:start;margin:0 0 9px;letter-spacing:-.025em;text-wrap:balance}
+.dc-doctors-premium .dc-doctors-finale-copy p{color:#fff5e3;font-size:.95rem;line-height:1.5;margin:0;max-width:48ch}
+.dc-doctors-premium .dc-doctors-finale-btn{background:linear-gradient(155deg,#fff0c8,#e8ba6e 52%,#cf9b43);box-shadow:0 0 17px #e8ba6e44;color:#1b2b25;border-color:#ffe8b5;text-align:center}
+.dc-doctors-premium .dc-doctors-finale-btn :is(.dc-book-icon,.dc-book-arrow){color:#1b2b25}
+.dc-doctors-premium .dc-doctors-finale-btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#fff9e2aa 48%,transparent 68%);transform:translateX(-110%)}
+@media(min-width:861px){
+ .dc-doctors-premium .doctor-card,.dc-doctors-premium .doctor-card--reverse{grid-template-columns:minmax(260px,30%) minmax(0,1fr)}
+ .dc-doctors-premium .doctor-card__photo{height:100%;aspect-ratio:auto}
+}
+@media(max-width:860px){
+ .dc-doctors-premium .doctor-card,.dc-doctors-premium .doctor-card--reverse{grid-template-columns:minmax(0,1fr)}
+ .dc-doctors-premium .doctor-card__aside,.dc-doctors-premium .doctor-card--reverse .doctor-card__aside{display:grid;grid-template-columns:1fr;justify-items:center}
+ .dc-doctors-premium .doctor-card__photo{aspect-ratio:1/1;width:100%;max-width:530px;height:auto;max-height:none}
+ .dc-doctors-premium .doctor-card__body{padding:0 4px}
+ .dc-doctors-premium .dc-doctors-hero-copy{width:calc(100% - 36px)}
+ .dc-doctors-premium .dc-doctors-hero h1{max-width:100%;font-size:clamp(2.6rem,6.5vw,4.7rem)}
+ .dc-doctors-premium .dc-doctors-finale{grid-template-columns:minmax(85px,.45fr) minmax(0,1.4fr)}
+ .dc-doctors-premium .dc-doctors-finale-btn{grid-column:1/-1;justify-self:center;width:min(100%,400px)}
+}
+@media(max-width:560px){
+ .dc-doctors-premium .dc-doctors-hero{min-height:225px;padding:27px 0 56px}
+ .dc-doctors-premium .dc-doctors-hero h1{font-size:clamp(2.4rem,9vw,3.3rem)}
+ .dc-doctors-premium .dc-doctors-hero-desc{font-size:.92rem;max-width:95%}
+ .dc-doctors-premium .dc-doctors-hero-media{inset:0 0 0 0}
+ .dc-doctors-premium .dc-doctors-hero::before{background:#041e19a8}
+ [dir=rtl] .dc-doctors-premium .dc-doctors-hero-media{inset:0}
+ [dir=rtl] .dc-doctors-premium .dc-doctors-hero::before{background:#041e19a8}
+ .dc-doctors-premium .dc-doctors-finale{grid-template-columns:1fr;gap:12px;padding:24px 18px 50px}
+ .dc-doctors-premium .dc-doctors-tooth{width:min(54%,180px);min-height:0;justify-self:center}
+ .dc-doctors-premium .dc-doctors-finale-copy{border:0;padding:0}
+ .dc-doctors-premium .dc-doctors-finale h2,.dc-doctors-premium .dc-doctors-finale-copy p{text-align:center}
+ .dc-doctors-premium .doctor-card__quote{padding-inline-end:56px;background-size:47px auto,auto}
+}
+@keyframes dcDoctorsRibbonBreathe{0%,100%{opacity:.83;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes dcDoctorsFramePulse{0%,100%{opacity:.84}50%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .dc-doctors-premium .dc-doctors-ribbons{animation:dcDoctorsRibbonBreathe 4s ease-in-out 2}
+ @media(hover:hover) and (pointer:fine){
+  .dc-doctors-premium .doctor-card:hover .dc-portrait-ribbons{animation:dcDoctorsFramePulse 1s ease-in-out 2}
+  .dc-doctors-premium .dc-doctors-finale-btn:hover::after{animation:dcDoctorsSweep .75s ease-out}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .dc-doctors-premium :is(.dc-doctors-ribbons,.dc-portrait-ribbons,.dc-book-arrow){animation:none!important;transition:none!important}
+}

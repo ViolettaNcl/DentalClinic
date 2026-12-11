@@ -21,17 +21,18 @@
     <link rel="stylesheet" href="/assets/css/global.css">
     <link rel="stylesheet" href="/assets/css/components/motion.css">
     <link rel="stylesheet" href="/assets/css/pages/doctors.css">
+    <link rel="stylesheet" href="/assets/css/pages/doctors-media.css">
 </head>
 <body class="dc-doctors-premium">
     <main id="main-content">
     <section class="dc-doctors-hero" aria-labelledby="dc-doctors-title">
         <div class="dc-doctors-hero-media" aria-hidden="true"></div>
         <div class="dc-doctors-hero-copy">
-            <p class="dc-doctors-eyebrow">DentalClinic</p>
-            <h1 id="dc-doctors-title" data-i18n="doctors_h1">Наши врачи</h1>
-            <a class="dc-doctors-hero-link" href="#dc-doctors-profiles"><span data-i18n="doctors_h1">Наши врачи</span><span aria-hidden="true">↓</span></a>
+            <p class="dc-doctors-eyebrow" data-i18n="doctors_h1">Наши врачи</p>
+            <h1 id="dc-doctors-title"><span class="dc-stat-accessible" data-i18n="doctors_h1">Наши врачи</span><span aria-hidden="true" data-i18n="doc_hero_lead">Наши</span> <em aria-hidden="true" data-i18n="doc_hero_accent">врачи</em></h1>
+            <p class="dc-doctors-hero-desc" data-i18n="doc_hero_intro">Команда специалистов, объединяющих клинический опыт, современные технологии и заботу о вашей улыбке.</p>
         </div>
-        <span class="dc-doctors-flow" aria-hidden="true"></span>
+        <span class="dc-doctors-ribbons" aria-hidden="true"></span>
     </section>
     <!-- Секция Докторов -->
     <section class="doctors-section" id="dc-doctors-profiles" aria-labelledby="dc-doctors-title">
@@ -48,6 +49,7 @@
                 <aside class="doctor-card__aside">
                     <div class="doctor-card__photo">
                         <img decoding="async" src="/assets/images/Page_doctors/Doctor1.jpg" alt="Dr. Раис Наджиб">
+                        <span class="dc-portrait-ribbons" aria-hidden="true"></span>
                     </div>
                     </aside>
 
@@ -101,7 +103,7 @@
                     <p class="doctor-card__quote">
                         <strong data-i18n="doc_approach_label">Подход:</strong> <span data-i18n="doc1_approach_text">Индивидуальный план лечения обсуждается с врачом; результаты не гарантируются.</span>
                     </p>
-                    <a href="/pages/contact.html" class="btn-primary doctor-card__btn" data-i18n="doc1_btn">Записаться к главному врачу</a>
+                    <a href="/pages/contact.html" class="btn-primary doctor-card__btn"><svg class="dc-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-5"/></svg><span data-i18n="doc1_btn">Записаться к главному врачу</span><span class="dc-book-arrow" aria-hidden="true">→</span></a>
                 </div>
             </div>
 
@@ -112,6 +114,7 @@
                 <aside class="doctor-card__aside">
                     <div class="doctor-card__photo">
                         <img decoding="async" src="/assets/images/Page_doctors/Doctor2.jpg" alt="Dr. Лилит Рейнер">
+                        <span class="dc-portrait-ribbons" aria-hidden="true"></span>
                     </div>
                     </aside>
 
@@ -162,18 +165,22 @@
                     </div>
 
                     <p class="doctor-card__quote"><strong data-i18n="doc_philosophy_label">Философия:</strong> <span data-i18n="doc2_philosophy_text">имплантация как искусство — вернуть улыбку и уверенность на долгие годы.</span></p>
-                    <a href="/pages/contact.html" class="btn-primary doctor-card__btn" data-i18n="doc2_btn">Записаться к доктору Рейнер</a>
+                    <a href="/pages/contact.html" class="btn-primary doctor-card__btn"><svg class="dc-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-5"/></svg><span data-i18n="doc2_btn">Записаться к доктору Рейнер</span><span class="dc-book-arrow" aria-hidden="true">→</span></a>
                 </div>
             </div>
 
         </div>
     </section>
 
-    <section class="dc-doctors-finale">
-        <svg class="dc-doctors-tooth" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M32 13C20 2 7 11 8 24c1 10 5 15 8 26 2 8 7 8 10-3l3-12c1-5 5-5 6 0l3 12c3 11 8 11 10 3 3-11 7-16 8-26 1-13-12-22-24-11Z"/><ellipse cx="32" cy="36" rx="31" ry="11" transform="rotate(-18 32 36)"/></svg>
-        <h2 data-i18n="hero_btn">Записаться на приём</h2>
-        <a href="/pages/contact.html" class="dc-doctors-finale-btn"><span data-i18n="hero_btn">Записаться на приём</span><span aria-hidden="true">→</span></a>
-        <span class="dc-doctors-flow" aria-hidden="true"></span>
+    <section class="dc-doctors-finale" aria-labelledby="dc-doctors-finale-title">
+        <div class="dc-doctors-finale-art" aria-hidden="true"></div>
+        <div class="dc-doctors-tooth" aria-hidden="true"></div>
+        <div class="dc-doctors-finale-copy">
+            <h2 id="dc-doctors-finale-title"><span data-i18n="doc_finale_lead">Готовы позаботиться</span> <em data-i18n="doc_finale_accent">о своей улыбке?</em></h2>
+            <p data-i18n="doc_finale_intro">Запишитесь на консультацию к нашим специалистам, чтобы обсудить индивидуальный план лечения.</p>
+        </div>
+        <a href="/pages/contact.html" class="dc-doctors-finale-btn"><svg class="dc-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-5"/></svg><span data-i18n="doc_finale_btn">Записаться на консультацию</span><span class="dc-book-arrow" aria-hidden="true">→</span></a>
+        <span class="dc-doctors-ribbons" aria-hidden="true"></span>
     </section>
     </main>
 

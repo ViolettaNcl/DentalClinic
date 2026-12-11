@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 170" fill="none" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#b68134" stop-opacity=".1"/><stop offset=".18" stop-color="#f8cb6d"/><stop offset=".28" stop-color="#fff5c9"/><stop offset=".48" stop-color="#b68439"/><stop offset=".7" stop-color="#fff4c4"/><stop offset="1" stop-color="#d4aa5d"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#f5c768" stop-opacity=".28"/><stop offset="1" stop-color="#f5c768" stop-opacity="0"/></linearGradient><filter id="glow" x="-30%" y="-70%" width="160%" height="240%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<path d="M-20 8C210 150 280 108 480 48S780 122 990 105S1320 1 1520 15V170H-20Z" fill="url(#f)"/>
+<path d="M-20 8C210 150 280 108 480 48S780 122 990 105S1320 1 1520 15" stroke="#f8bf5d" stroke-width="7" filter="url(#glow)" opacity=".8"/>
+<path d="M-20 8C210 150 280 108 480 48S780 122 990 105S1320 1 1520 15" stroke="url(#g)" stroke-width="2.5"/>
+<path d="M-10 38C240 108 300 150 510 67S800 35 990 100 1300 38 1510 0" stroke="url(#g)" stroke-width="1.1" opacity=".8"/>
+<path d="M-10 70C200 130 310 126 470 87S790 130 1010 128 1300 40 1510 31" stroke="#e9b86a" stroke-width=".8" opacity=".55"/></svg>

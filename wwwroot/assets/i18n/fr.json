@@ -1123,5 +1123,12 @@
   "contact_faq_intro": "Réponses courtes sur les rendez-vous et les itinéraires vers la clinique.",
   "contact_faq_change_q": "Comment modifier ou annuler un rendez-vous ?",
   "contact_faq_change_a": "Contactez la clinique pour discuter de la modification ou de l’annulation de votre rendez-vous.",
-  "contact_faq_route_q": "Comment planifier mon itinéraire vers la clinique ?"
+  "contact_faq_route_q": "Comment planifier mon itinéraire vers la clinique ?",
+  "doc_hero_lead": "Nos",
+  "doc_hero_accent": "dentistes",
+  "doc_hero_intro": "Une équipe de spécialistes expérimentés qui associent expertise clinique, technologies modernes et attention à votre sourire.",
+  "doc_finale_lead": "Prêt à prendre soin",
+  "doc_finale_accent": "de votre sourire ?",
+  "doc_finale_intro": "Prenez rendez-vous avec nos spécialistes pour discuter d’un plan de traitement personnalisé.",
+  "doc_finale_btn": "Prendre rendez-vous"
 }

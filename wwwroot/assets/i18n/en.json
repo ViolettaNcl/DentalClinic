@@ -1123,5 +1123,12 @@
   "contact_faq_intro": "Short answers about booking and getting to the clinic.",
   "contact_faq_change_q": "How can I change or cancel an appointment?",
   "contact_faq_change_a": "Contact the clinic to discuss changing or cancelling your appointment.",
-  "contact_faq_route_q": "How do I plan my route to the clinic?"
+  "contact_faq_route_q": "How do I plan my route to the clinic?",
+  "doc_hero_lead": "Our",
+  "doc_hero_accent": "Doctors",
+  "doc_hero_intro": "A team of experienced specialists who combine clinical expertise, modern technologies and a caring approach to your smile.",
+  "doc_finale_lead": "Ready to take care of",
+  "doc_finale_accent": "your smile?",
+  "doc_finale_intro": "Book a consultation with our specialists and discuss an individual treatment plan.",
+  "doc_finale_btn": "Book a consultation"
 }

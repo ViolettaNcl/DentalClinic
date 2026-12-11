@@ -1,0 +1,6 @@
+/* Local fallback until the approved WebP files and their media stylesheet
+   are copied from DentalClinic-Doctors-Assets.zip. No broken image requests. */
+.dc-doctors-premium{
+ --dc-doctors-hero-art:url('/assets/images/Page_index/home-technology.webp');
+ --dc-doctors-finale-art:none;
+}

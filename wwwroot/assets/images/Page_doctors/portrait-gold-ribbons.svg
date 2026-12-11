@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 410" fill="none" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff3c9"/><stop offset=".2" stop-color="#e0a33c"/><stop offset=".5" stop-color="#f9d078"/><stop offset=".85" stop-color="#fff9dc"/><stop offset="1" stop-color="#bc8a39"/></linearGradient><filter id="b" x="-100%" y="-30%" width="300%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<path d="M55 -20C-10 28 35 66 8 118S-12 220 12 274 42 345 106 415" stroke="#ffd67d" stroke-width="9" filter="url(#b)" opacity=".85"/>
+<path d="M55 -20C-10 28 35 66 8 118S-12 220 12 274 42 345 106 415" stroke="url(#g)" stroke-width="2.2"/>
+<path d="M21 -8C68 45-14 108 0 165S-5 319 75 404" stroke="url(#g)" stroke-width="1" opacity=".8"/>
+<path d="M208 408C264 390 292 342 302 295" stroke="#ffd67d" stroke-width="7" filter="url(#b)" opacity=".8"/>
+<path d="M208 408C264 390 292 342 302 295" stroke="url(#g)" stroke-width="1.8"/>
+<path d="M17 86l3 9 10 3-10 3-3 9-3-9-10-3 10-3ZM24 328l3 9 10 3-10 3-3 9-3-9-10-3 10-3Z" fill="#fff3c9"/></svg>
