@@ -194,3 +194,50 @@
     font-size: 0.78rem;
     line-height: 1.35;
 }
+
+
+/* Premium authentication — approved emerald/ivory design. Scoped to auth only. */
+html.dc-auth-open{overflow:hidden}
+:is(#login-modal,#signup-modal){--dc-auth-ink:#102c27;--dc-auth-green:#087d6b;--dc-auth-ivory:#f6f3eb;position:fixed;inset:var(--dc-auth-vv-top,0px) 0 auto;width:100%;height:100vh;height:var(--dc-auth-vv-height,100dvh);z-index:2400;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(3,24,20,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);overflow:hidden;overscroll-behavior:contain}
+:is(#login-modal,#signup-modal)[style*="block"],:is(#login-modal,#signup-modal).modal-visible{display:grid!important;place-items:center}
+:is(#login-modal,#signup-modal)>.modal-content{position:relative;display:flex;flex-direction:column;width:min(100%,440px);max-width:100%;min-width:0;max-height:100%;margin:0;padding:0;border:1px solid #a6e9d8;border-radius:22px;background:#f6f3eb;color:#102c27;text-align:start;overflow:hidden;isolation:isolate;box-shadow:0 24px 70px #00181280,0 0 24px #80ffe42b;animation:dcAuthEnter .28s cubic-bezier(.22,1,.36,1) both}
+#signup-modal>.modal-content{width:min(100%,490px)}
+.dc-auth-brand{flex:0 0 auto;position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;min-height:84px;padding:17px 58px 25px 24px;background:radial-gradient(ellipse at 75% 100%,#1dc4a873,transparent 58%),linear-gradient(125deg,#063b33,#041e19 66%,#087d6b);color:#fff;overflow:hidden}
+.dc-auth-brand::after{content:"";position:absolute;inset:auto 0 0;height:50px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2381f5df%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2381f5df%22%20stop-opacity%3D%22.07%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2065C105%20120%20210%2042%20310%2051S470%200%20600%2048V90H0Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Cpath%20d%3D%22M0%2065C105%20120%20210%2042%20310%2051S470%200%20600%2048%22%20stroke%3D%22%23a2ffe9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center bottom/100% 100% no-repeat;filter:drop-shadow(0 -3px 7px #43ffda9c);z-index:-1;pointer-events:none}
+.dc-auth-brand svg{width:34px;height:34px;color:#a1ffe9;flex-shrink:0;filter:drop-shadow(0 0 5px #63e9c966)}
+.dc-auth-brand span{font:600 1.22rem/1.2 Georgia,'Times New Roman',serif;color:#fff}
+:is(#login-modal,#signup-modal) .close{position:absolute;inset:12px 12px auto auto;z-index:4;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:30px;font-weight:400;line-height:1;box-shadow:none}
+[dir=rtl] :is(#login-modal,#signup-modal) .close{inset:12px auto auto 12px}
+[dir=rtl] .dc-auth-brand{padding:17px 24px 25px 58px}
+:is(#login-modal,#signup-modal) .close:hover{background:#ffffff19;color:#a1ffe9}
+.dc-auth-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:24px 28px 30px;background:radial-gradient(ellipse at 100% 0,#c6f5e766,transparent 42%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2381f5df%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2381f5df%22%20stop-opacity%3D%22.07%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2065C105%20120%20210%2042%20310%2051S470%200%20600%2048V90H0Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Cpath%20d%3D%22M0%2065C105%20120%20210%2042%20310%2051S470%200%20600%2048%22%20stroke%3D%22%23a2ffe9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center bottom/100% 60px no-repeat,#f6f3eb}
+:is(#login-modal,#signup-modal) .dc-auth-body h2{margin:0;text-align:center;color:#102c27;font:600 clamp(1.9rem,4vw,2.4rem)/1.12 Georgia,'Times New Roman',serif;text-transform:none;letter-spacing:-.025em}
+.dc-auth-subtitle{text-align:center;font-size:.92rem;line-height:1.45;color:#456159;margin:8px 0 22px}
+:is(#login-modal,#signup-modal) form{display:grid;gap:12px;margin:0}
+.dc-auth-field{position:relative;display:block;min-width:0}
+.dc-auth-field>svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;pointer-events:none;color:#315b50;z-index:1}
+:is(#login-modal,#signup-modal) .dc-auth-field input{display:block;width:100%;height:50px;min-height:44px;padding:12px 14px;padding-inline-start:43px;margin:0;border:1px solid #bdcbc4;border-radius:12px;background:#fffdf8;color:#102c27;font-size:16px;box-shadow:none;line-height:1.25}
+:is(#login-modal,#signup-modal) .dc-auth-field input::placeholder{color:#536b63;opacity:1;font-weight:400}
+:is(#login-modal,#signup-modal) .dc-auth-field input:focus{border-color:#087d6b;background:#fff;outline:2px solid #087d6b33;outline-offset:1px;box-shadow:0 0 0 4px #81f5df28}
+.dc-auth-field--password input{padding-inline-end:52px!important}
+.dc-auth-password-toggle{position:absolute;inset-inline-end:4px;top:3px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:9px;color:#315b50;background:transparent;cursor:pointer}
+.dc-auth-password-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dc-auth-password-toggle[aria-pressed="true"] .dc-auth-eye-slash{display:none}
+.dc-auth-password-toggle:hover{background:#e2f2eb}
+#signup-modal .dc-consent{display:flex;align-items:flex-start;gap:10px;font-size:.87rem;line-height:1.45;text-align:start;margin:0;color:#102c27;overflow-wrap:anywhere;cursor:pointer}
+#signup-modal .dc-consent input[type="checkbox"]{appearance:auto;flex:0 0 20px;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0;accent-color:#087d6b;box-shadow:none}
+#signup-modal .dc-consent a,#signup-modal .dc-legal-notice a{color:#075b50;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+#signup-modal .dc-legal-notice{margin:0;padding:11px 13px 11px 40px;padding-inline-start:40px;padding-inline-end:13px;border:0;border-radius:12px;background:#e0f0e7 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23087d6b%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%2011v6m0-10h.01%22%2F%3E%3C%2Fsvg%3E") 12px 12px/19px 19px no-repeat;color:#174e43;font-size:.8rem;line-height:1.45;text-align:start;overflow-wrap:anywhere}
+[dir=rtl] #signup-modal .dc-legal-notice{background-position:right 12px top 12px}
+#signup-modal .dc-legal-notice:empty{display:none}
+:is(#login-modal,#signup-modal) .btn-modal{min-height:48px;width:100%;margin:4px 0 0;padding:12px 16px;border:1px solid #56d9c0;border-radius:13px;background:radial-gradient(ellipse at 8% 0,#35c4aa8c,transparent 50%),linear-gradient(135deg,#087d6b,#034238 55%,#086452);box-shadow:inset 0 0 12px #81f5df2e,0 4px 14px #087d6b2e;color:white;text-transform:none;letter-spacing:0;font:700 1rem/1.2 var(--font-body,Arial,sans-serif)}
+:is(#login-modal,#signup-modal) .btn-modal:hover{transform:translateY(-1px);box-shadow:0 5px 20px #13b39b55}
+:is(#login-modal,#signup-modal) .modal-extra{text-align:center;border:0;padding:0;margin-top:21px}
+:is(#login-modal,#signup-modal) .modal-extra small{font-size:.9rem;color:#102c27;line-height:1.5}
+:is(#login-modal,#signup-modal) .modal-extra a{color:#075b50;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+:is(#login-modal,#signup-modal) :is(button,a,input):focus-visible{outline:2px solid #087d6b;outline-offset:3px}
+:is(#login-modal,#signup-modal) .close:focus-visible{outline-color:#a1ffe9}
+@media(max-width:500px){:is(#login-modal,#signup-modal)>.modal-content{width:100%;border-radius:18px}.dc-auth-brand{min-height:68px;padding-block:12px 20px}.dc-auth-brand svg{width:28px;height:28px}.dc-auth-body{padding:18px 17px 24px}.dc-auth-subtitle{margin:6px 0 17px}:is(#login-modal,#signup-modal) form{gap:10px}:is(#login-modal,#signup-modal) .modal-extra{margin-top:15px}}
+@media(max-height:650px){.dc-auth-brand{min-height:60px;padding-block:9px 16px}.dc-auth-body{padding-block:14px 20px}.dc-auth-subtitle{margin:5px 0 12px}:is(#login-modal,#signup-modal) form{gap:9px}:is(#login-modal,#signup-modal) .modal-extra{margin-top:12px}}
+@keyframes dcAuthEnter{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){:is(#login-modal,#signup-modal)>.modal-content{animation:none!important}}

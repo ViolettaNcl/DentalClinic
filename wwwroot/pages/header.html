@@ -72,11 +72,14 @@
 <!-- Login Modal -->
 <div id="login-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dc-login-title">
     <div class="modal-content">
+        <div class="dc-auth-brand" aria-hidden="true"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-3-9-3-9 4 0 4 2 7 3 11 1 3 3 2 4-2l1-4c.5-1.6 1.5-1.6 2 0l1 4c1 4 3 5 4 2 1-4 3-7 3-11 0-7-6-7-9-4Z"/></svg><span>DentalClinic</span></div>
         <button type="button" class="close" aria-label="Close / Закрыть">&times;</button>
+        <div class="dc-auth-body">
         <h2 id="dc-login-title" data-i18n="modal_login_title">Log In</h2>
+        <p class="dc-auth-subtitle" data-i18n="auth_login_subtitle">Access your DentalClinic account</p>
         <form id="loginForm">
-            <input type="email" placeholder="Email" aria-label="Email" required data-i18n-placeholder="placeholder_email">
-            <input type="password" placeholder="Пароль" aria-label="Password / Пароль" required data-i18n-placeholder="placeholder_password" autocomplete="current-password">
+            <div class="dc-auth-field"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><input type="email" placeholder="Email" aria-label="Email" autocomplete="email" required data-i18n-placeholder="placeholder_email"></div>
+            <div class="dc-auth-field dc-auth-field--password"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><input type="password" data-auth-password placeholder="Пароль" aria-label="Password / Пароль" required data-i18n-placeholder="placeholder_password" autocomplete="current-password"><button type="button" class="dc-auth-password-toggle" aria-pressed="false" aria-label="Show password" data-i18n-aria-label="auth_show_password"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="dc-auth-eye-slash" d="M3 3l18 18"/></svg></button></div>
             <button type="submit" class="btn-primary btn-modal" data-i18n="btn_login">Log In</button>
         </form>
         <div class="modal-extra">
@@ -84,19 +87,23 @@
                 <span data-i18n="modal_no_account">No account?</span>
                 <a href="#" class="link-to-signup" data-i18n="modal_create">Create one</a>
             </small>
-        </div>
+        </div>        </div>
+
     </div>
 </div>
 
 <!-- Signup Modal -->
 <div id="signup-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dc-signup-title">
     <div class="modal-content">
+        <div class="dc-auth-brand" aria-hidden="true"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-3-3-9-3-9 4 0 4 2 7 3 11 1 3 3 2 4-2l1-4c.5-1.6 1.5-1.6 2 0l1 4c1 4 3 5 4 2 1-4 3-7 3-11 0-7-6-7-9-4Z"/></svg><span>DentalClinic</span></div>
         <button type="button" class="close" aria-label="Close / Закрыть">&times;</button>
+        <div class="dc-auth-body">
         <h2 id="dc-signup-title" data-i18n="modal_signup_title">Sign Up</h2>
+        <p class="dc-auth-subtitle" data-i18n="auth_signup_subtitle">Create your DentalClinic account</p>
         <form id="signupForm">
-            <input type="text" placeholder="Имя" aria-label="Name / Имя" required data-i18n-placeholder="placeholder_name" autocomplete="name">
-            <input type="email" placeholder="Email" aria-label="Email" required data-i18n-placeholder="placeholder_email" autocomplete="email">
-            <input type="password" placeholder="Пароль" aria-label="Password / Пароль" required minlength="8" autocomplete="new-password" data-i18n-placeholder="placeholder_password">
+            <div class="dc-auth-field"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input type="text" placeholder="Имя" aria-label="Name / Имя" required data-i18n-placeholder="placeholder_name" autocomplete="name"></div>
+            <div class="dc-auth-field"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><input type="email" placeholder="Email" aria-label="Email" required data-i18n-placeholder="placeholder_email" autocomplete="email"></div>
+            <div class="dc-auth-field dc-auth-field--password"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><input type="password" data-auth-password placeholder="Пароль" aria-label="Password / Пароль" required minlength="8" autocomplete="new-password" data-i18n-placeholder="placeholder_password"><button type="button" class="dc-auth-password-toggle" aria-pressed="false" aria-label="Show password" data-i18n-aria-label="auth_show_password"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="dc-auth-eye-slash" d="M3 3l18 18"/></svg></button></div>
             <label class="dc-consent"><input type="checkbox" name="termsAccepted" required><span><span data-privacy-text="8">Я принимаю условия.</span> <a href="/pages/legal.html" target="_blank" rel="noopener" data-legal-ui="title">Правовая информация</a></span></label>
             <label class="dc-consent"><input type="checkbox" name="adultConfirmed" required><span data-privacy-text="9">Мне 18 лет или больше.</span></label><p class="dc-legal-notice" data-privacy-text="10"></p>
             <button type="submit" class="btn-primary btn-modal" data-i18n="btn_signup">Sign Up</button>
@@ -106,7 +113,8 @@
                 <span data-i18n="modal_has_account">Already have an account?</span>
                 <a href="#" class="link-to-login" data-i18n="btn_login">Log In</a>
             </small>
-        </div>
+        </div>        </div>
+
     </div>
 </div>
 

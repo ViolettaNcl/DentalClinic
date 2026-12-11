@@ -43,7 +43,7 @@ class AuthManager {
     }
 
     _configureSignupPasswordInput() {
-        const password = this.modals.signup?.querySelector('input[type="password"]');
+        const password = this.modals.signup?.querySelector('[data-auth-password]');
         if (!password) return;
 
         password.minLength = PASSWORD_MIN_LENGTH;
@@ -83,7 +83,7 @@ class AuthManager {
         document.addEventListener('keydown', e => {
             const modal = Object.values(this.modals).find(m => m?.style.display === 'block');
             if (!modal) return;
-            if (e.key === 'Escape') { e.preventDefault(); this.closeAll(); this._previousFocus?.focus(); }
+            if (e.key === 'Escape') { e.preventDefault(); this.closeAll(); }
             if (e.key === 'Tab') {
                 const controls = [...modal.querySelectorAll('button,a[href],input,select,textarea')].filter(n => !n.disabled && n.getClientRects().length);
                 const first = controls[0], last = controls.at(-1);
@@ -91,6 +91,30 @@ class AuthManager {
                 else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
             }
         });
+        Object.values(this.modals).forEach(modal => {
+            modal.querySelector('.dc-auth-password-toggle')?.addEventListener('click', event => {
+                const button = event.currentTarget;
+                const password = modal.querySelector('[data-auth-password]');
+                if (!password) return;
+                const reveal = password.type === 'password';
+                password.type = reveal ? 'text' : 'password';
+                button.setAttribute('aria-pressed', String(reveal));
+                const key = reveal ? 'auth_hide_password' : 'auth_show_password';
+                button.dataset.i18nAriaLabel = key;
+                button.setAttribute('aria-label', t(key, reveal ? 'Hide password' : 'Show password'));
+            });
+        });
+        this._syncViewport = () => {
+            const viewport = window.visualViewport;
+            if (!viewport) return;
+            for (const modal of Object.values(this.modals)) {
+                if (modal.style.display !== 'block') continue;
+                modal.style.setProperty('--dc-auth-vv-height', viewport.height + 'px');
+                modal.style.setProperty('--dc-auth-vv-top', viewport.offsetTop + 'px');
+            }
+        };
+        window.visualViewport?.addEventListener('resize', this._syncViewport);
+        window.visualViewport?.addEventListener('scroll', this._syncViewport);
         Object.entries(this.modals).forEach(([key, modal]) => {
             modal?.querySelector('form')?.addEventListener('submit', e => this.submitForm(e, key));
         });
@@ -186,14 +210,38 @@ class AuthManager {
     }
 
     showModal(modal) {
-        this.closeAll();
-        if (modal) { this._previousFocus = document.activeElement; modal.style.display = 'block'; modal.querySelector('input')?.focus(); }
+        const previous = document.activeElement;
+        const switching = Object.values(this.modals).some(item => item.style.display === 'block');
+        this.closeAll(false);
+        if (!modal) return;
+        if (!switching) this._previousFocus = previous;
+        modal.style.display = 'block';
+        document.documentElement.classList.add('dc-auth-open');
+        this._syncViewport?.();
+        modal.querySelector('.dc-auth-body')?.scrollTo(0, 0);
+        const focusTarget = window.matchMedia('(pointer: coarse)').matches
+            ? modal.querySelector('.close') : modal.querySelector('input');
+        focusTarget?.focus({ preventScroll: true });
     }
 
-    closeAll() {
+    closeAll(restoreFocus = true) {
+        const wasOpen = Object.values(this.modals).some(modal => modal?.style.display === 'block');
         Object.values(this.modals).forEach(modal => {
-            if (modal) modal.style.display = 'none';
+            if (!modal) return;
+            modal.style.display = 'none';
+            modal.style.removeProperty('--dc-auth-vv-height');
+            modal.style.removeProperty('--dc-auth-vv-top');
+            const password = modal.querySelector('[data-auth-password]');
+            const toggle = modal.querySelector('.dc-auth-password-toggle');
+            if (password) password.type = 'password';
+            if (toggle) {
+                toggle.setAttribute('aria-pressed', 'false');
+                toggle.dataset.i18nAriaLabel = 'auth_show_password';
+                toggle.setAttribute('aria-label', t('auth_show_password', 'Show password'));
+            }
         });
+        document.documentElement.classList.remove('dc-auth-open');
+        if (wasOpen && restoreFocus) this._previousFocus?.focus({ preventScroll: true });
     }
 
     updateHeader() {
