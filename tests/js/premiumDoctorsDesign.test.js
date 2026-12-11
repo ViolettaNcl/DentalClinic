@@ -18,3 +18,20 @@ test('Doctors premium layout keeps portraits uncropped and supports reduced moti
  assert.ok(c.includes('object-fit:contain'));
  assert.ok(c.includes('prefers-reduced-motion:reduce'));
 });
+
+
+test('doctor statistics use one-shot viewport triggers and keep ratings exact',()=>{
+ const js=read('wwwroot/assets/js/managers/public/doctorsPage.js');
+ assert.ok(js.includes("document.querySelectorAll('.doctor-card__stats')"));
+ assert.ok(js.includes("group.dataset.counted = '1'"));
+ assert.ok(js.includes('observer.unobserve(target)'));
+ assert.ok(js.includes('requestAnimationFrame(tick)'));
+ assert.ok(js.includes('el.textContent = raw'));
+ assert.ok(js.includes("visual.setAttribute('aria-hidden', 'true')"));
+ assert.ok(js.includes("typeof IntersectionObserver !== 'function'"));
+ assert.ok(js.includes('motion.matches || document.hidden'));
+ const c=read('wwwroot/assets/css/pages/doctors.css');
+ assert.ok(c.includes('dcDoctorsStatSweep'));
+ assert.ok(c.includes('dcDoctorsSkillReveal'));
+ assert.ok(c.includes('font-variant-numeric:tabular-nums'));
+});

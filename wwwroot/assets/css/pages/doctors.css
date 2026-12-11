@@ -766,3 +766,36 @@
  .dc-doctors-premium .doctor-card__btn:hover::after{animation:dcDoctorsSweep .75s ease-out}
 }
 @media(prefers-reduced-motion:reduce){.dc-doctors-premium #main-content *,.dc-doctors-premium #main-content *::before,.dc-doctors-premium #main-content *::after{animation:none!important;transition:none!important}}
+
+
+/* Doctors — golden motion layer, content remains available without JavaScript. */
+.dc-doctors-premium .stat-number{font-variant-numeric:tabular-nums;min-inline-size:3ch}
+.dc-doctors-premium .dc-stat-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.dc-doctors-premium .doctor-card__stats{position:relative;isolation:isolate}
+.dc-doctors-premium .doctor-card__stats::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 30%,#fff5d5a0 49%,transparent 68%);transform:translateX(-110%);z-index:2}
+.dc-doctors-premium .doctor-card__photo::after{border-color:#f5d99bcc;box-shadow:inset 0 0 18px #d8ad6633,inset 0 0 3px #fff5d4}
+.dc-doctors-premium .doctor-card .motion-spot{background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),#e4be6c26,transparent 52%);pointer-events:none}
+.dc-doctors-premium .skill-item{opacity:1;transform:none}
+@keyframes dcDoctorsStatGlow{0%{box-shadow:0 4px 12px #76532313}45%{box-shadow:0 0 20px #d8ad665c}100%{box-shadow:0 4px 12px #76532313}}
+@keyframes dcDoctorsStatSweep{0%{transform:translateX(-110%);opacity:0}20%{opacity:.9}100%{transform:translateX(110%);opacity:0}}
+@keyframes dcDoctorsSkillReveal{from{transform:translateY(7px);opacity:.65}to{transform:none;opacity:1}}
+@keyframes dcDoctorsPortraitGlow{0%,100%{box-shadow:inset 0 0 18px #d8ad6633,inset 0 0 3px #fff5d4}50%{box-shadow:inset 0 0 23px #d8ad6655,inset 0 0 9px #fff5d4}}
+@media(prefers-reduced-motion:no-preference){
+ .dc-doctors-premium .dc-stats-counting .stat-number{color:#805820}
+ .dc-doctors-premium .dc-stats-complete{animation:dcDoctorsStatGlow .85s ease-out}
+ .dc-doctors-premium .dc-stats-complete::after{animation:dcDoctorsStatSweep .85s ease-out}
+ .dc-doctors-premium .dc-skills-revealed .skill-item{animation:dcDoctorsSkillReveal .48s cubic-bezier(.2,.8,.2,1) backwards}
+ .dc-doctors-premium .dc-skills-revealed .skill-item:nth-child(1){animation-delay:0ms}
+ .dc-doctors-premium .dc-skills-revealed .skill-item:nth-child(2){animation-delay:65ms}
+ .dc-doctors-premium .dc-skills-revealed .skill-item:nth-child(3){animation-delay:130ms}
+ .dc-doctors-premium .dc-skills-revealed .skill-item:nth-child(4){animation-delay:195ms}
+ .dc-doctors-premium .dc-skills-revealed .skill-item:nth-child(5){animation-delay:260ms}
+ .dc-doctors-premium .dc-skills-revealed .skill-item:nth-child(6){animation-delay:325ms}
+ @media(hover:hover) and (pointer:fine){
+  .dc-doctors-premium .doctor-card:hover .doctor-card__photo::after{animation:dcDoctorsPortraitGlow 1.1s ease-in-out}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .dc-doctors-premium .doctor-card__stats::after,.dc-doctors-premium .skill-item,.dc-doctors-premium .doctor-card__photo::after{animation:none!important;transition:none!important}
+ .dc-doctors-premium .skill-item{opacity:1!important;transform:none!important}
+}
