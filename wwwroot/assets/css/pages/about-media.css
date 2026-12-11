@@ -1,2 +1,28 @@
-/* About page artwork. Existing clinic photograph is the local fallback until the generated panoramic file is committed. */
-.dc-about-premium{--dc-about-hero-art:url('/assets/images/Page_about/dentists.jpg')}
+/* Original approved generated illustrations, locally bundled in Page_about. */
+.dc-about-premium{--dc-about-hero-art:url('/assets/images/Page_about/about-hero-gold.png')}
+.dc-about-premium .dc-about-hero-media{background-position:center;background-size:cover}
+.dc-about-premium .dc-about-hero::before{background:linear-gradient(90deg,#041e1940,transparent 70%)}
+[dir=rtl] .dc-about-premium .dc-about-hero::before{background:linear-gradient(270deg,#041e1940,transparent 70%)}
+/* The panoramic artwork already contains the gold wave. */
+.dc-about-premium .dc-about-wave{display:none}
+.dc-about-premium .dc-about-hero-caption{display:inline-block;margin-top:12px;padding:4px 8px;border:1px solid #e8c78866;border-radius:6px;color:#fff4db;background:#041e19aa;font-size:.73rem;line-height:1.35}
+.dc-about-premium .dc-about-image-caption{position:absolute;inset:auto 10px 10px;z-index:3;width:fit-content;max-width:calc(100% - 20px);padding:5px 9px;border-radius:7px;background:#fff6e6f5;color:#3e3020;font-size:.72rem;line-height:1.35;overflow-wrap:anywhere;box-shadow:0 2px 6px #0002}
+.dc-about-premium .dc-about-photo-stack .dc-about-photo{min-width:0}
+.dc-about-premium .dc-about-photo-stack .dc-about-photo:nth-child(2) img{object-position:center 38%}
+.dc-about-premium .philosophy-image img{object-position:center 44%}
+@media(min-width:1051px){
+ .dc-about-premium .dc-about-photo-stack{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+ .dc-about-premium .dc-about-photo-stack .dc-about-photo{min-height:0;aspect-ratio:4/3}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .dc-about-premium .dc-about-photo-stack .dc-about-photo{aspect-ratio:4/3}
+}
+@media(max-width:760px){
+ .dc-about-premium .dc-about-hero-media{background-position:63% center}
+ [dir=rtl] .dc-about-premium .dc-about-hero-media{background-position:63% center}
+ .dc-about-premium .dc-about-hero::before,[dir=rtl] .dc-about-premium .dc-about-hero::before{background:#041e1988}
+}
+@media(max-width:480px){
+ .dc-about-premium .dc-about-photo-stack{grid-template-columns:minmax(0,1fr)}
+ .dc-about-premium .dc-about-photo-stack .dc-about-photo,.dc-about-premium .philosophy-image{aspect-ratio:4/3;min-height:0}
+}
