@@ -2,7 +2,7 @@
    Preserve the approved originals and crop vertically, never stretch. */
 .dc-doctors-premium {
   --dc-doctors-hero-art: url('/assets/images/Page_doctors/doctors-hero-approved.png');
-  --dc-doctors-finale-art: url('/assets/images/Page_doctors/doctors-finale-approved.png');
+  --dc-doctors-finale-art: url('/assets/images/Page_doctors/doctors-tooth-panorama.webp');
   --dc-doctors-gutter: max(24px, calc((100% - 1360px) / 2));
 }
 .dc-doctors-premium #main-content {
@@ -113,4 +113,83 @@
   .dc-doctors-premium .dc-doctors-finale-copy, .dc-doctors-premium .dc-doctors-finale h2,
   .dc-doctors-premium .dc-doctors-finale-copy p { text-align: center; margin-inline: auto; }
   .dc-doctors-premium .dc-doctors-finale-btn { justify-self: center; min-height: 44px; }
+}
+
+/* Editorial typography: same scale as About/Contacts, with content-driven
+   height for translations and browser zoom. The tooth is independent art. */
+.dc-doctors-premium .dc-doctors-hero {
+  min-height: clamp(220px, 17vw, 280px);
+  padding-block: 20px 28px;
+}
+.dc-doctors-premium .dc-doctors-hero-copy { width: 54%; max-width: 660px; }
+.dc-doctors-premium .dc-doctors-eyebrow { font-size: clamp(.78rem, 1vw, .9rem); margin-block-end: 8px; }
+.dc-doctors-premium .dc-doctors-hero h1 {
+  font-size: clamp(3rem, 5.2vw, 5.4rem); line-height: 1.08; letter-spacing: -.04em;
+  margin-block-end: 10px; overflow-wrap: break-word;
+}
+.dc-doctors-premium .dc-doctors-hero-desc {
+  font-size: clamp(1rem, 1.5vw, 1.24rem); line-height: 1.5; max-width: 46ch;
+}
+.dc-doctors-premium .dc-doctors-finale {
+  grid-template-columns: minmax(0, 23%) minmax(0, 1fr) minmax(190px, 25%);
+  grid-template-areas: "art copy button";
+  gap: clamp(16px, 2.4vw, 36px);
+  min-height: clamp(200px, 16vw, 250px);
+  padding: 18px var(--dc-doctors-gutter);
+  background: linear-gradient(110deg, #e1e6d9, #faf6ed 34%, #f5efe3 80%, #e8e9dc);
+  color: #12392e;
+}
+.dc-doctors-premium .dc-doctors-finale::before,
+[dir=rtl] .dc-doctors-premium .dc-doctors-finale::before {
+  inset: auto 0 0; height: 3px; z-index: 1;
+  background: linear-gradient(90deg, transparent, #b68b49, #e5c789, transparent);
+}
+.dc-doctors-premium .dc-doctors-finale-art,
+[dir=rtl] .dc-doctors-premium .dc-doctors-finale-art {
+  position: relative; inset: auto; grid-area: art; grid-column: auto;
+  width: 100%; height: clamp(150px, 13vw, 215px); z-index: 0;
+  background-size: contain; background-position: center; transform: none;
+  -webkit-mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, #000 65%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, #000 65%, transparent 100%);
+}
+.dc-doctors-premium .dc-doctors-finale-copy { padding: 0; border: 0; }
+.dc-doctors-premium .dc-doctors-finale h2 {
+  color: #12392e; font-size: clamp(2rem, 3.1vw, 3.2rem);
+  line-height: 1.1; letter-spacing: -.035em; margin: 0 0 9px; text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.dc-doctors-premium .dc-doctors-finale h2 em { color: #946728; text-shadow: none; }
+.dc-doctors-premium .dc-doctors-finale-copy p {
+  color: #36534a; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.5; max-width: 48ch;
+}
+.dc-doctors-premium .dc-doctors-finale-btn {
+  background: linear-gradient(135deg, #275b48, #12392e);
+  color: #fff8eb; border-color: #b99052; box-shadow: 0 4px 14px #143b3024;
+  font-size: clamp(.98rem, 1.15vw, 1.13rem);
+  min-height: 50px; padding: 12px 18px; gap: 10px;
+}
+.dc-doctors-premium .dc-doctors-finale-btn :is(.dc-book-icon,.dc-book-arrow) { color: #f5dfb2; }
+@media (max-width: 900px) {
+  .dc-doctors-premium .dc-doctors-hero-copy { width: 65%; }
+  .dc-doctors-premium .dc-doctors-hero h1 { font-size: clamp(2.6rem, 6vw, 4.3rem); }
+  .dc-doctors-premium .dc-doctors-finale {
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    grid-template-areas: "art copy" "art button"; gap: 10px 24px;
+    padding: 20px 24px; align-items: center;
+  }
+  .dc-doctors-premium .dc-doctors-finale-btn { justify-self: start; }
+}
+@media (max-width: 560px) {
+  .dc-doctors-premium .dc-doctors-hero { padding: 22px 18px; min-height: 200px; }
+  .dc-doctors-premium .dc-doctors-hero-copy { width: 100%; max-width: 360px; }
+  .dc-doctors-premium .dc-doctors-hero h1 { font-size: clamp(2.25rem, 8.5vw, 3.3rem); }
+  .dc-doctors-premium .dc-doctors-hero-desc { font-size: 1rem; }
+  .dc-doctors-premium .dc-doctors-finale {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "copy" "button";
+    gap: 10px; padding: 14px 18px 22px;
+  }
+  .dc-doctors-premium .dc-doctors-finale-art { height: 126px; }
+  .dc-doctors-premium .dc-doctors-finale h2 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+  .dc-doctors-premium .dc-doctors-finale-copy p { font-size: 1rem; }
+  .dc-doctors-premium .dc-doctors-finale-btn { justify-self: center; width: min(100%, 340px); }
 }
