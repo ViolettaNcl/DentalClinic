@@ -21,100 +21,93 @@
     <link rel="stylesheet" href="/assets/css/global.css">
     <link rel="stylesheet" href="/assets/css/components/motion.css">
     <link rel="stylesheet" href="/assets/css/pages/about.css">
+    <link rel="stylesheet" href="/assets/css/pages/about-media.css">
 </head>
-<body>
+<body class="dc-about-premium">
     <main id="main-content">
-
-    <section class="about-section">
+    <section class="dc-about-hero" aria-labelledby="about-page-title">
+        <div class="dc-about-hero-media" aria-hidden="true"></div>
+        <div class="dc-about-hero-copy">
+            <span class="dc-about-eyebrow">DentalClinic</span>
+            <h1 id="about-page-title" class="dc-about-hero-title" data-i18n="about_h1">О нас</h1>
+            <p class="dc-about-hero-subtitle" data-i18n="about_h3">Косметическая стоматология и пародонтология высокого уровня</p>
+        </div>
+        <span class="dc-about-wave" aria-hidden="true"></span>
+    </section>
+    <section class="about-section" aria-label="DentalClinic">
         <div class="about-container">
-            <!-- Левая колонка -->
-            <div class="about-block about-left" data-reveal="left">
-                <h1 class="section-title" data-i18n="about_h1">О нас</h1>
-                <h3 class="highlight-title" data-i18n="about_h3">Косметическая стоматология и пародонтология высокого уровня</h3>
-                <p data-i18n="about_p1">Dental Clinic — современная стоматологическая клиника, предоставляющая комплексные услуги высочайшего качества в Волгограде.</p>
-                <p data-i18n="about_p2">Этот сайт демонстрирует интерфейс стоматологической платформы. Сведения о специалистах, оснащении и медицинских услугах требуют подтверждения перед реальным использованием.</p>
-
-                <img decoding="async" src="/assets/images/Page_about/interior.jpg" alt="Интерьер стоматологической клиники" class="about-img">
-
-                <p data-i18n="about_p3">
+            <div class="dc-about-intro">
+                <div class="dc-about-photo-stack">
+                    <div class="dc-about-photo"><img decoding="async" src="/assets/images/Page_about/interior.jpg" alt="Интерьер стоматологической клиники" class="about-img"><span class="dc-about-photo-light" aria-hidden="true"></span></div>
+                    <div class="dc-about-photo"><img decoding="async" src="/assets/images/Page_about/dentists.jpg" alt="Стоматологическая команда" class="about-img about-img-right"><span class="dc-about-photo-light" aria-hidden="true"></span></div>
+                </div>
+                <div class="dc-about-intro-copy">
+                    <p class="dc-about-lead" data-i18n="about_p1">Dental Clinic — современная стоматологическая клиника, предоставляющая комплексные услуги высочайшего качества в Волгограде.</p>
+                    <div class="dc-about-disclosure">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg>
+                        <p data-i18n="about_p2">Этот сайт демонстрирует интерфейс стоматологической платформы. Сведения о специалистах, оснащении и медицинских услугах требуют подтверждения перед реальным использованием.</p>
+                    </div>
+                    <p data-i18n="about_p3">
                     Мы верим, что качественная стоматологическая помощь доступна каждому. Наши врачи постоянно совершенствуют свои навыки и следят за последними
                     достижениями в стоматологии. От профилактических осмотров и гигиены до сложных хирургических вмешательств и имплантации — мы готовы решить любые задачи.
                 </p>
-            </div>
-
-            <!-- Правая колонка -->
-            <div class="about-block about-right" data-reveal="right">
-                <div class="about-photo-frame">
-                    <img decoding="async" src="/assets/images/Page_about/dentists.jpg" alt="Стоматологическая команда" class="about-img about-img-right">
-                    <span class="about-badge">
-                    </span>
                 </div>
-
-                <h2 class="section-title" data-i18n="about_advantages_title">Наши преимущества</h2>
-                <ul class="about-list">
-                    <li data-i18n="about_adv_1">Опытная команда стоматологов и гигиенистов</li>
-                    <li data-i18n="about_adv_2">Полный спектр стоматологических услуг</li>
-                    <li data-i18n="about_adv_3">Специализация на косметической стоматологии и дизайне улыбки</li>
-                    <li data-i18n="about_adv_4">Седация для пациентов с дентофобией</li>
-                    <li data-i18n="about_adv_5">Современное оборудование и материалы</li>
-                    <li data-i18n="about_adv_6">Прозрачное планирование лечения и консультация</li>
-                    <li data-i18n="about_adv_7">Гибкий график приема (включая выходные)</li>
-                    <li data-i18n="about_adv_8">Условия гарантии не утверждены</li>
-                    <li data-i18n="about_adv_9">Удобное расположение в центре Волгограда</li>
-                </ul>
             </div>
+            <section class="dc-about-advantages" aria-labelledby="about-advantages-title">
+                <h2 class="section-title dc-about-heading" id="about-advantages-title" data-i18n="about_advantages_title">Наши преимущества</h2>
+                <ul class="about-list">
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3M4 5a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M2 20v-3a5 5 0 0 1 3-4m17 7v-3a5 5 0 0 0-3-4"/></svg></span><span data-i18n="about_adv_1">Опытная команда стоматологов и гигиенистов</span></li>
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5C7 1 2 4 3 10c1 4 3 7 4 10 1 3 3 2 4-2l.5-4c.2-1 1-1 1 0l.5 4c1 4 3 5 4 2 1-3 3-6 4-10 1-6-4-9-9-5Z"/></svg></span><span data-i18n="about_adv_2">Полный спектр стоматологических услуг</span></li>
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v8m-4-4h8M5 11v6m-3-3h6m12-5v12m-5-6h10M11 19l1 3 1-3"/></svg></span><span data-i18n="about_adv_3">Специализация на косметической стоматологии и дизайне улыбки</span></li>
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6l-9-4Zm0 6v8m-4-4h8"/></svg></span><span data-i18n="about_adv_4">Седация для пациентов с дентофобией</span></li>
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8l10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span><span data-i18n="about_adv_5">Современное оборудование и материалы</span></li>
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="5" rx="1"/><path d="M8 11h8m-8 4h8m-8 4h5"/></svg></span><span data-i18n="about_adv_6">Прозрачное планирование лечения и консультация</span></li>
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m6 0h1m-7 3h1m6 0h1"/></svg></span><span data-i18n="about_adv_7">Гибкий график приема (включая выходные)</span></li>
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4"/></svg></span><span data-i18n="about_adv_8">Условия гарантии не утверждены</span></li>
+                    <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span data-i18n="about_adv_9">Удобное расположение в центре Волгограда</span></li>
+                </ul>
+            </section>
         </div>
     </section>
-
-    <section class="certificates-section">
+    <section class="certificates-section" aria-labelledby="about-documents-title">
         <div class="certificates-container">
-            <h2 class="section-title" data-i18n="about_certificates_title">Примеры документов</h2>
+            <h2 class="section-title dc-about-heading" id="about-documents-title" data-i18n="about_certificates_title">Примеры документов</h2>
             <div class="card-grid card-grid--compact">
                 <div class="card cert-card">
-                    <span class="cert-ribbon">2024</span>
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_about/certificate-therapeutic-dentistry-2024.png" alt="Ординатура">
-                    </div>
+                    <span class="cert-ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m6 0h1m-7 3h1m6 0h1"/></svg><span>2024</span></span>
+                    <a class="card__icon-circle dc-about-document-preview" href="/assets/images/Page_about/certificate-therapeutic-dentistry-2024.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/images/Page_about/certificate-therapeutic-dentistry-2024.png" alt="Ординатура"></a>
                     <div class="card__body">
                         <h3 class="card__title" data-i18n="cert_1_title">Образец документа — не подтверждение квалификации или лицензии</h3>
                     </div>
                 </div>
 
                 <div class="card cert-card">
-                    <span class="cert-ribbon">2025</span>
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_about/certificate-implantology-2025.png" alt="Имплантология">
-                    </div>
+                    <span class="cert-ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m6 0h1m-7 3h1m6 0h1"/></svg><span>2025</span></span>
+                    <a class="card__icon-circle dc-about-document-preview" href="/assets/images/Page_about/certificate-implantology-2025.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/images/Page_about/certificate-implantology-2025.png" alt="Имплантология"></a>
                     <div class="card__body">
                         <h3 class="card__title" data-i18n="cert_2_title">Образец документа — не подтверждение квалификации или лицензии</h3>
                     </div>
                 </div>
 
                 <div class="card cert-card">
-                    <span class="cert-ribbon">2025</span>
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_about/certificate-cosmetic-dentistry-2025.png" alt="Косметическая стоматология">
-                    </div>
+                    <span class="cert-ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m6 0h1m-7 3h1m6 0h1"/></svg><span>2025</span></span>
+                    <a class="card__icon-circle dc-about-document-preview" href="/assets/images/Page_about/certificate-cosmetic-dentistry-2025.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/images/Page_about/certificate-cosmetic-dentistry-2025.png" alt="Косметическая стоматология"></a>
                     <div class="card__body">
                         <h3 class="card__title" data-i18n="cert_3_title">Образец документа — не подтверждение квалификации или лицензии</h3>
                     </div>
                 </div>
 
                 <div class="card cert-card">
-                    <span class="cert-ribbon">2026</span>
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_about/certificate-periodontology-2026.png" alt="Пародонтология">
-                    </div>
+                    <span class="cert-ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m6 0h1m-7 3h1m6 0h1"/></svg><span>2026</span></span>
+                    <a class="card__icon-circle dc-about-document-preview" href="/assets/images/Page_about/certificate-periodontology-2026.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/images/Page_about/certificate-periodontology-2026.png" alt="Пародонтология"></a>
                     <div class="card__body">
                         <h3 class="card__title" data-i18n="cert_4_title">Образец документа — не подтверждение квалификации или лицензии</h3>
                     </div>
                 </div>
 
                 <div class="card cert-card">
-                    <span class="cert-ribbon">2026</span>
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_about/certificate-sedation-license-2026.png" alt="Седация">
-                    </div>
+                    <span class="cert-ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m6 0h1m-7 3h1m6 0h1"/></svg><span>2026</span></span>
+                    <a class="card__icon-circle dc-about-document-preview" href="/assets/images/Page_about/certificate-sedation-license-2026.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/images/Page_about/certificate-sedation-license-2026.png" alt="Седация"></a>
                     <div class="card__body">
                         <h3 class="card__title" data-i18n="cert_5_title">Образец документа — не подтверждение квалификации или лицензии</h3>
                     </div>
@@ -122,37 +115,37 @@
             </div>
         </div>
     </section>
-
-    <section class="philosophy-section">
+    <section class="philosophy-section" aria-labelledby="about-philosophy-title">
         <div class="philosophy-container">
-            <div class="philosophy-image" data-reveal="left">
-                <img decoding="async" src="/assets/images/Page_about/philosophy.jpg" alt="Философия клиники">
-            </div>
-            <div class="philosophy-text" data-reveal="right">
-                <span class="about-quote-mark" aria-hidden="true">&#10077;</span>
-                <h2 class="section-title" data-i18n="about_philosophy_title">Наша философия</h2>
-                <p data-i18n="about_phil_p1">
+            <h2 class="section-title dc-about-heading" id="about-philosophy-title" data-i18n="about_philosophy_title">Наша философия</h2>
+            <div class="dc-about-philosophy-grid">
+                <div class="philosophy-image dc-about-photo">
+                    <img decoding="async" src="/assets/images/Page_about/philosophy.jpg" alt="Философия клиники">
+                    <span class="dc-about-photo-light" aria-hidden="true"></span>
+                </div>
+                <div class="philosophy-text">
+                    <p data-i18n="about_phil_p1">
                     Мы рассматриваем каждого пациента как личность с уникальными потребностями и целями. Здоровье полости рта — это основа общего здоровья
                     организма.
                 </p>
-                <p data-i18n="about_phil_p2">
+                    <p data-i18n="about_phil_p2">
                     Наш подход основан на профилактике, образовании и персональном внимании. Мы не только лечим зубы, но и учим пациентов заботиться о своей улыбке на
                     всю жизнь.
                 </p>
-                <ul>
-                    <li data-i18n="about_phil_li_1">Индивидуальный подход к каждому пациенту</li>
-                    <li data-i18n="about_phil_li_2">Информированное согласие и прозрачность лечения</li>
-                    <li data-i18n="about_phil_li_3">Профилактическая ориентация и образование пациентов</li>
-                    <li data-i18n="about_phil_li_4">Непрерывное профессиональное развитие команды</li>
-                </ul>
-                <p data-i18n="about_phil_p3">
+                    <ul>
+                        <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg></span><span data-i18n="about_phil_li_1">Индивидуальный подход к каждому пациенту</span></li>
+                        <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h6M8 12h8m-8 4h4m2 3 2 2 5-5"/></svg></span><span data-i18n="about_phil_li_2">Информированное согласие и прозрачность лечения</span></li>
+                        <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 3C10 2 4 7 4 14a6 6 0 0 0 6 6C17 20 21 13 20 3ZM3 22 15 10"/></svg></span><span data-i18n="about_phil_li_3">Профилактическая ориентация и образование пациентов</span></li>
+                        <li><span class="dc-about-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5-10-5zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg></span><span data-i18n="about_phil_li_4">Непрерывное профессиональное развитие команды</span></li>
+                    </ul>
+                    <p data-i18n="about_phil_p3">
                     Мы используем инновационные технологии и проверенные методы, чтобы обеспечить результаты, которые превосходят ожидания. Ваша улыбка — наша
                     ответственность.
                 </p>
+                </div>
             </div>
         </div>
     </section>
-
     </main>
 
     <script type="module" src="/assets/js/main.js"></script>
