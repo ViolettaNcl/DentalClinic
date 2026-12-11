@@ -1,6 +1,92 @@
-/* Local fallback until the approved WebP files and their media stylesheet
-   are copied from DentalClinic-Doctors-Assets.zip. No broken image requests. */
+/* Approved original Doctors banners, supplied 2026-12-11.
+   The gold waves and tooth are part of the images, not separate overlays. */
 .dc-doctors-premium{
- --dc-doctors-hero-art:url('/assets/images/Page_index/home-technology.webp');
- --dc-doctors-finale-art:none;
+ --dc-doctors-hero-art:url('/assets/images/Page_doctors/doctors-hero-approved.png');
+ --dc-doctors-finale-art:url('/assets/images/Page_doctors/doctors-finale-approved.png');
+}
+.dc-doctors-premium .dc-doctors-hero,
+.dc-doctors-premium .dc-doctors-finale{
+ aspect-ratio:2048 / 682;
+ min-height:270px;
+ background:#041e19;
+}
+.dc-doctors-premium .dc-doctors-hero-media,
+[dir=rtl] .dc-doctors-premium .dc-doctors-hero-media,
+.dc-doctors-premium .dc-doctors-finale-art{
+ inset:0;
+ background-position:center;
+ background-size:cover;
+ background-repeat:no-repeat;
+}
+.dc-doctors-premium .dc-doctors-hero::before,
+[dir=rtl] .dc-doctors-premium .dc-doctors-hero::before,
+.dc-doctors-premium .dc-doctors-finale::before{
+ background:none;
+}
+.dc-doctors-premium .dc-doctors-hero > .dc-doctors-ribbons,
+.dc-doctors-premium .dc-doctors-finale > .dc-doctors-ribbons{
+ display:none;
+}
+.dc-doctors-premium .dc-doctors-hero h1{max-width:48%}
+.dc-doctors-premium .dc-doctors-hero-desc{max-width:min(43%,430px)}
+.dc-doctors-premium .dc-doctors-finale{
+ grid-template-columns:minmax(0,35%) minmax(0,1.25fr) minmax(190px,.95fr);
+ gap:clamp(12px,2vw,32px);
+ padding:clamp(30px,4vw,70px) max(24px,calc((100% - 1360px)/2));
+}
+.dc-doctors-premium .dc-doctors-tooth{
+ background:none;
+ min-height:0;
+ filter:none;
+}
+.dc-doctors-premium .dc-doctors-finale-copy{
+ border-inline-start:0;
+ padding-inline-start:0;
+}
+[dir=rtl] .dc-doctors-premium .dc-doctors-hero-media,
+[dir=rtl] .dc-doctors-premium .dc-doctors-finale-art{
+ transform:scaleX(-1);
+}
+/* Preserve the complete composition on smaller screens instead of cropping
+   the tooth or the dental chair behind translated headings and buttons. */
+@media(max-width:860px){
+ .dc-doctors-premium .dc-doctors-hero,
+ .dc-doctors-premium .dc-doctors-finale{
+  aspect-ratio:auto;
+  min-height:0;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  padding:0 0 30px;
+ }
+ .dc-doctors-premium .dc-doctors-hero-media,
+ [dir=rtl] .dc-doctors-premium .dc-doctors-hero-media,
+ .dc-doctors-premium .dc-doctors-finale-art{
+  position:relative;
+  inset:auto;
+  grid-column:1/-1;
+  width:100%;
+  aspect-ratio:2048 / 682;
+  background-size:contain;
+  z-index:0;
+ }
+ .dc-doctors-premium .dc-doctors-hero-copy{
+  width:calc(100% - 36px);
+  padding-block:16px 0;
+  text-align:start;
+ }
+ .dc-doctors-premium .dc-doctors-hero h1,
+ .dc-doctors-premium .dc-doctors-hero-desc{max-width:100%}
+ .dc-doctors-premium .dc-doctors-tooth{display:none}
+ .dc-doctors-premium .dc-doctors-finale-copy{
+  margin:16px 20px 20px;
+  text-align:center;
+ }
+ .dc-doctors-premium .dc-doctors-finale h2,
+ .dc-doctors-premium .dc-doctors-finale-copy p{text-align:center}
+ .dc-doctors-premium .dc-doctors-finale-copy p{margin-inline:auto}
+ .dc-doctors-premium .dc-doctors-finale-btn{
+  grid-column:1/-1;
+  width:min(calc(100% - 36px),400px);
+  justify-self:center;
+ }
 }

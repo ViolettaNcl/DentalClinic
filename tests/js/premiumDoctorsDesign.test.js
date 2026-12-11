@@ -74,3 +74,21 @@ test('education and certificates have separate bullet and text columns',()=>{
  assert.ok(c.includes('position:static'));
  assert.ok(c.includes('overflow-wrap:anywhere'));
 });
+
+test('approved Doctors banners are the original 2048 × 682 PNG assets and are used by the page',()=>{
+ const media=read('wwwroot/assets/css/pages/doctors-media.css');
+ const html=read('wwwroot/pages/doctors.html');
+ for(const name of ['doctors-hero-approved.png','doctors-finale-approved.png']){
+  const bytes=readFileSync(new URL('../../wwwroot/assets/images/Page_doctors/'+name,import.meta.url));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),2048);
+  assert.equal(bytes.readUInt32BE(20),682);
+  assert.ok(media.includes('/assets/images/Page_doctors/'+name));
+ }
+ assert.ok(html.includes('doctors-media.css?v=20261211-approved'));
+ assert.ok(media.includes('aspect-ratio:2048 / 682'));
+ assert.ok(media.includes('background-size:contain'));
+ assert.ok(media.includes('> .dc-doctors-ribbons'));
+ assert.ok(media.includes('.dc-doctors-tooth'));
+ assert.ok(!media.includes('Page_index/home-technology.webp'));
+});
