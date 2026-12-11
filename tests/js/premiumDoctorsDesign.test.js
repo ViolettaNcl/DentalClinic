@@ -62,3 +62,15 @@ test('doctor quote decorations occupy their own grid cell without obscuring loca
  const h=read('wwwroot/pages/doctors.html');
  assert.equal((h.match(/class="doctor-card__quote"/g)||[]).length,2);
 });
+
+
+test('education and certificates have separate bullet and text columns',()=>{
+ const h=read('wwwroot/pages/doctors.html');
+ assert.equal((h.match(/class="dc-edu-copy"/g)||[]).length,6);
+ assert.ok(h.includes('data-i18n="doc2_edu3_strong"'));
+ const c=read('wwwroot/assets/css/pages/doctors.css').split('/* Education / Certificates:')[1];
+ assert.ok(c.includes('grid-template-columns:9px minmax(0,1fr)'));
+ assert.ok(c.includes('column-gap:12px'));
+ assert.ok(c.includes('position:static'));
+ assert.ok(c.includes('overflow-wrap:anywhere'));
+});

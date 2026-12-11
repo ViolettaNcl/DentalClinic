@@ -941,3 +941,38 @@
  }
  .dc-doctors-premium .doctor-card__quote::before{width:18px;height:18px}
 }
+
+
+/* Education / Certificates: independent marker column and hanging text indent. */
+.dc-doctors-premium .edu-list{list-style:none;padding:0;margin:0;gap:12px;min-width:0}
+.dc-doctors-premium .edu-list li{
+ display:grid;
+ grid-template-columns:9px minmax(0,1fr);
+ column-gap:12px;
+ align-items:start;
+ padding:0;
+ margin:0;
+ min-width:0;
+ line-height:1.55;
+}
+.dc-doctors-premium .edu-list li::before{
+ content:"";
+ position:static;
+ inset:auto;
+ display:block;
+ width:7px;
+ height:7px;
+ margin-block-start:.52em;
+ border-radius:50%;
+ background:#a87937;
+ box-shadow:0 0 0 1px #b78a4740;
+ transform:none;
+}
+.dc-doctors-premium .edu-list .dc-edu-copy{display:block;min-width:0;overflow-wrap:anywhere}
+.dc-doctors-premium .edu-list .dc-edu-copy strong{font-weight:700;color:#102c27}
+.dc-doctors-premium .edu-list .dc-edu-copy > span{color:#40584f}
+.dc-doctors-premium .edu-list li:hover::before{transform:none}
+@media(max-width:560px){
+ .dc-doctors-premium .edu-list{gap:11px}
+ .dc-doctors-premium .edu-list li{column-gap:11px}
+}
