@@ -20,3 +20,14 @@ test('new contact styles are scoped and the page has responsive layout',()=>{
 test('contact photo captions and FAQ are localized',()=>{
  for(const lang of ['en','ru','fr','el','ar']){const d=JSON.parse(read('wwwroot/assets/i18n/'+lang+'.json'));for(const key of ['contact_illustrative_interior','contact_faq_intro','contact_faq_change_q','contact_faq_change_a','contact_faq_route_q'])assert.ok(d[key]?.trim(),lang+' '+key);}
 });
+
+
+test('champagne accents and decorative motion preserve accessibility',()=>{
+ const c=read('wwwroot/assets/css/pages/contact.css');
+ assert.ok(c.includes('--dc-c-gold:#c9a363'));
+ assert.ok(c.includes('dcContactGoldSweep'));
+ assert.ok(c.includes('dcContactGoldWave'));
+ assert.ok(c.includes('prefers-reduced-motion:no-preference'));
+ assert.ok(c.includes('prefers-reduced-motion:reduce'));
+ assert.ok(c.includes('pointer-events:none;opacity:0;background:linear-gradient(110deg'));
+});

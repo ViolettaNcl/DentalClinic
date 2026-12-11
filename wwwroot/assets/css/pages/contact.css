@@ -1547,3 +1547,81 @@
 }
 @media(max-width:350px){.dc-contact-premium .contact-cards-grid{grid-template-columns:1fr}.dc-contact-premium .contact-card .card__body{min-height:72px}}
 @media(prefers-reduced-motion:reduce){.dc-contact-premium :is(.dc-contact-action,.contact-card,.contact-form-block,.faq-block,.dc-contact-faq-items details){transition:none!important;transform:none!important}}
+
+
+/* Champagne gold + emerald: editorial accents and restrained motion.
+   Only this page; no changes to route calculations, map or form handlers. */
+.dc-contact-premium{
+ --dc-c-gold:#c9a363;--dc-c-gold-light:#f5d99b;--dc-c-gold-dark:#8a6229;--dc-c-gold-line:#c9a36388;
+ --dc-c-champagne:linear-gradient(115deg,#ab8040,#f6dfa7 42%,#c59a53 73%,#eac88a);
+}
+.dc-contact-premium .contact-hero{background-color:#041e19}
+.dc-contact-premium .contact-hero::before{background:radial-gradient(ellipse at 75% 4%,#e7b66b26,transparent 52%),linear-gradient(90deg,#041e19 0%,#041e19f5 24%,#041e19d6 38%,#041e1970 55%,#041e190d 82%),linear-gradient(0deg,#041e1966,transparent 52%)}
+[dir=rtl] .dc-contact-premium .contact-hero::before{background:radial-gradient(ellipse at 25% 4%,#e7b66b26,transparent 52%),linear-gradient(270deg,#041e19 0%,#041e19f5 24%,#041e19d6 38%,#041e1970 55%,#041e190d 82%),linear-gradient(0deg,#041e1966,transparent 52%)}
+.dc-contact-premium .contact-hero .dc-contact-eyebrow,.dc-contact-premium .ai-map-heading__eyebrow{color:var(--dc-c-gold-light)}
+.dc-contact-premium .contact-hero-title em{color:var(--dc-c-gold-light);text-shadow:0 2px 18px #b9924840}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .dc-contact-premium .contact-hero-title em{background:linear-gradient(110deg,#f9e6bb,#d1a35f 46%,#f9df9f 78%);background-size:190% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
+.dc-contact-premium .dc-contact-wave{border-top-color:#e9c889;box-shadow:0 -4px 20px #e6bb6c55,0 -1px 5px #f7e0b4;background:linear-gradient(180deg,#b38a4728,#087d6b0d 55%,transparent)}
+.dc-contact-premium .dc-contact-wave::after{content:"";position:absolute;inset:-1px 0 auto;height:100%;border-radius:48%;border-top:1px solid #f3d9a1aa;transform:translateY(-13px) rotate(2deg);pointer-events:none}
+.dc-contact-premium .dc-contact-action--primary{border-color:var(--dc-c-gold-light);background:linear-gradient(135deg,#d2ac70,#f4dca6 45%,#d1a25b);color:#182a23;box-shadow:inset 0 0 16px #fff3,0 5px 24px #d0a15b36}
+.dc-contact-premium .dc-contact-action--secondary{border-color:#d7b87aaa;color:#ffefcf}
+.dc-contact-premium #main-content :is(.dc-contact-action,.btn-full,.route-build-btn){position:relative;overflow:hidden}
+.dc-contact-premium #main-content :is(.dc-contact-action,.btn-full,.route-build-btn)::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 25%,#fff5d75c 48%,transparent 72%);transform:translateX(-110%);border-radius:inherit}
+.dc-contact-premium #main-content :is(.dc-contact-action,.btn-full,.route-build-btn):focus-visible{outline:2px solid #b98e4c;outline-offset:3px}
+.dc-contact-premium .contact-card{border-color:#c9a36362;background:radial-gradient(ellipse at 100% 100%,#e9d8b27d,transparent 56%),#fffdf7}
+.dc-contact-premium .contact-card .card__icon-circle{background:linear-gradient(145deg,#fff1d2,#e8d2a7);border-color:#c9a36388;color:#725020}
+.dc-contact-premium .contact-card .card__icon-circle svg{stroke:#795723;transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease}
+.dc-contact-premium .contact-card:hover{border-color:#b78a47;box-shadow:0 12px 28px #96733a28}
+.dc-contact-premium .contact-form-block,.dc-contact-premium .faq-block{border-color:#c9a36366}
+.dc-contact-premium .contact-form-block::before{height:2px;background:linear-gradient(90deg,#b88b48,#f1d89e,#b88b48,transparent)}
+.dc-contact-premium .contact-section .dc-contact-eyebrow,.dc-contact-premium .dc-contact-faq .dc-contact-eyebrow{color:var(--dc-c-gold-dark)}
+.dc-contact-premium .contact-form-block .field-shell input,.dc-contact-premium .contact-form-block textarea{transition:border-color .22s,box-shadow .22s,background .22s}
+.dc-contact-premium .contact-form-block .field-shell input:focus,.dc-contact-premium .contact-form-block textarea:focus{border-color:#a47b3d;box-shadow:0 0 0 3px #d7b57335}
+.dc-contact-premium .contact-form-block .btn-full{border-color:#d5b579;box-shadow:inset 0 0 16px #f4d89922,0 5px 16px #087d6b25}
+.dc-contact-premium .contact-form-block .btn-full:hover{box-shadow:0 8px 22px #b78a4740}
+.dc-contact-premium .visit-info .check-icon{background:linear-gradient(145deg,#8b652e,#b68b49);color:#fff}
+.dc-contact-premium .highlight-text{border-inline-start-color:#b28a4b}
+.dc-contact-premium .ai-location-section{background:radial-gradient(ellipse at 85% 0,#bb8d4724,transparent 45%),radial-gradient(ellipse at 20% 95%,#0f775a50,transparent 50%),linear-gradient(125deg,#041e19,#072b23 65%,#041e19)}
+.dc-contact-premium .ai-map-shell{border-color:#d2ae7299;box-shadow:0 0 28px #d0a15b19,inset 0 0 20px #d0a15b0d}
+.dc-contact-premium .ai-map-heading__badge{color:#f9e6b9;border-color:#d4ae6e9c;background:#3c402c;box-shadow:none}
+.dc-contact-premium .route-companion[data-ai-route-console]{border-color:#c9a36358}
+.dc-contact-premium .route-companion[data-ai-route-console] .smart-map-panel__eyebrow{color:#e8c78d}
+.dc-contact-premium .ai-route-prediction{border-color:#d4ad6f8a;background:radial-gradient(ellipse at 100% 0,#c9a3631f,transparent 60%),linear-gradient(135deg,#125447,#0a2b23)}
+.dc-contact-premium .ai-route-prediction__top strong{color:#f5d99b}
+.dc-contact-premium .ai-route-meter span{background:linear-gradient(90deg,#b68a44,#f5d99b,#81f5df)}
+.dc-contact-premium .ai-map-canvas{border-color:#d2ae7288}
+.dc-contact-premium .route-companion[data-ai-route-console] .route-build-btn{border-color:#e9c888;background:linear-gradient(135deg,#f6e0ad,#d1a360);color:#182a23;box-shadow:0 0 16px #d1a36026}
+.dc-contact-premium .route-companion[data-ai-route-console] .route-build-btn:hover{box-shadow:0 0 20px #e9c88844}
+.dc-contact-premium .route-companion[data-ai-route-console] .smart-map-mode.is-active{border-color:#e5c080;box-shadow:0 0 12px #d2ae7230}
+.dc-contact-premium .dc-contact-faq-items details{border-color:#c9a36359}
+.dc-contact-premium .dc-contact-faq-items details[open]{border-color:#c9a363}
+.dc-contact-premium .dc-contact-faq-items details[open] summary{background:linear-gradient(90deg,#f4e8cc,#e7f2e7)}
+.dc-contact-premium .dc-contact-faq-items summary::after{color:#8a6229;transition:transform .24s ease}
+.dc-contact-premium .dc-contact-faq-items details[open] summary::after{transform:rotate(180deg)}
+@media(max-width:820px){
+ .dc-contact-premium .contact-hero::before{background:radial-gradient(ellipse at 80% 0,#d8b27622,transparent 45%),linear-gradient(90deg,#041e19f7,#041e19c9 47%,#041e1933),linear-gradient(0deg,#041e1980,transparent 70%)}
+ [dir=rtl] .dc-contact-premium .contact-hero::before{background:radial-gradient(ellipse at 20% 0,#d8b27622,transparent 45%),linear-gradient(270deg,#041e19f7,#041e19c9 47%,#041e1933),linear-gradient(0deg,#041e1980,transparent 70%)}
+}
+@keyframes dcContactGoldSweep{from{transform:translateX(-110%);opacity:1}to{transform:translateX(110%);opacity:0}}
+@keyframes dcContactGoldWave{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-3.8deg) translateY(-7px)}}
+@keyframes dcContactEditorialIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dcContactImageIn{from{opacity:.55;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes dcContactTitleLight{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ .dc-contact-premium .contact-hero-media{animation:dcContactImageIn 1.15s ease-out both}
+ .dc-contact-premium .contact-hero .dc-contact-eyebrow{animation:dcContactEditorialIn .65s ease-out .08s backwards}
+ .dc-contact-premium .dc-contact-hero-actions{animation:dcContactEditorialIn .65s ease-out .4s backwards}
+ .dc-contact-premium .contact-hero-title em{animation:dcContactTitleLight 1.4s ease-out .3s both}
+ .dc-contact-premium .dc-contact-faq-items details[open] p{animation:dcContactEditorialIn .22s ease-out both}
+ @media(min-width:821px) and (hover:hover) and (pointer:fine){
+  .dc-contact-premium .dc-contact-wave{animation:dcContactGoldWave 4.5s ease-in-out 2}
+  .dc-contact-premium .contact-card:hover .card__icon-circle svg{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 2px 3px #a17b4340)}
+  .dc-contact-premium #main-content :is(.dc-contact-action,.btn-full,.route-build-btn):hover::after{animation:dcContactGoldSweep .75s ease-out}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .dc-contact-premium #main-content :is(.contact-hero-media,.contact-hero-title em,.dc-contact-wave,.dc-contact-eyebrow,.dc-contact-hero-actions,.dc-contact-faq-items details[open] p){animation:none!important;transform:none!important}
+ .dc-contact-premium #main-content :is(.dc-contact-action,.btn-full,.route-build-btn)::after{animation:none!important;transition:none!important}
+}
