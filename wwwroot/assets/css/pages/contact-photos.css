@@ -1,0 +1,7 @@
+/* Existing repository imagery as a temporary fallback until the approved
+ * generated WebP assets are uploaded. Replace only these two URL values.
+ */
+.dc-contact-premium{
+ --dc-contact-reception:url('/assets/images/Page_about/interior.jpg');
+ --dc-contact-operatory:url('/assets/images/Page_index/hero-premium.webp');
+}

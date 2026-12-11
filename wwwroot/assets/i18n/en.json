@@ -1118,5 +1118,10 @@
   "auth_login_subtitle": "Access your DentalClinic account",
   "auth_signup_subtitle": "Create your DentalClinic account",
   "auth_show_password": "Show password",
-  "auth_hide_password": "Hide password"
+  "auth_hide_password": "Hide password",
+  "contact_illustrative_interior": "Illustrative interior image",
+  "contact_faq_intro": "Short answers about booking and getting to the clinic.",
+  "contact_faq_change_q": "How can I change or cancel an appointment?",
+  "contact_faq_change_a": "Contact the clinic to discuss changing or cancelling your appointment.",
+  "contact_faq_route_q": "How do I plan my route to the clinic?"
 }

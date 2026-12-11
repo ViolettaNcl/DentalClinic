@@ -21,75 +21,80 @@
     <link rel="stylesheet" href="/assets/css/global.css">
     <link rel="stylesheet" href="/assets/css/components/motion.css">
     <link rel="stylesheet" href="/assets/css/pages/contact.css">
+    <link rel="stylesheet" href="/assets/css/pages/contact-photos.css">
 </head>
-<body>
+<body class="dc-contact-premium">
     <main id="main-content">
 
     <!-- ===== ГЕРОЙ: улыбчивая шапка страницы ===== -->
-    <section class="contact-hero">
-        <span class="hero-bubble hero-bubble--1" aria-hidden="true"></span>
-        <span class="hero-bubble hero-bubble--2" aria-hidden="true"></span>
-        <span class="hero-bubble hero-bubble--3" aria-hidden="true"></span>
-        <span class="hero-bubble hero-bubble--4" aria-hidden="true"></span>
-
+    <section class="contact-hero" aria-labelledby="contact-hero-title">
+        <div class="contact-hero-media" aria-hidden="true"></div>
         <div class="contact-hero-inner">
-            <span class="contact-hero-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="toothGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="100%" stop-color="#eafaf6" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M24 6c-6 0-9 3-9 3-3 0-6 3-6 8 0 9 4 14 5 20 1 5 3 7 5 7s3-4 4-9c1-4 2-6 3-6 1 0 2 2 3 6 1 5 2 9 4 9s4-2 5-7c1-6 5-11 5-20 0-5-3-8-6-8 0 0-3-3-9-3z"
-                          fill="url(#toothGradient)" stroke="#0a8a77" stroke-width="1.2" />
-                </svg>
-            </span>
-
-            <h1 class="contact-hero-title" data-i18n="contact_title">Контакты</h1>
-            <p class="contact-hero-subtitle" data-i18n="contact_visit_desc">
-                Также вы можете позвонить в наш офис — администратор подберёт удобное время визита.
-            </p>
+            <p class="dc-contact-eyebrow"><span>Dental Clinic</span><span aria-hidden="true">·</span><span data-i18n="contact_title">Контакты</span></p>
+            <h1 class="contact-hero-title" id="contact-hero-title"><span data-i18n="contact_title">Контакты</span> <em>DentalClinic.</em></h1>
+            <p class="contact-hero-subtitle" data-i18n="contact_visit_desc">Также вы можете позвонить в наш офис — администратор подберёт удобное время визита.</p>
+            <div class="dc-contact-hero-actions">
+                <a class="dc-contact-action dc-contact-action--primary" href="#appointment-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-i18n="hero_btn">Записаться на приём</span></a>
+                <a class="dc-contact-action dc-contact-action--secondary dc-contact-route-link" href="#map-experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="route_btn_label">Умный маршрут</span></a>
+            </div>
+            <span class="dc-contact-hero-caption" data-i18n="contact_illustrative_interior">Иллюстративное изображение интерьера</span>
         </div>
-
-        <svg class="contact-hero-divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,0 C 320,90 1120,90 1440,0 L1440,90 L0,90 Z"></path>
-        </svg>
+        <span class="dc-contact-wave" aria-hidden="true"></span>
     </section>
+
+    <div class="dc-contact-facts-wrap">
+        <div class="card-grid contact-cards-grid">
+            <article class="card contact-card" data-clinic-field="address" hidden>
+                <div class="card__body">
+                    <span class="card__icon-circle">
+                        <svg viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+                    </span>
+                    <h3 class="card__title" data-i18n="contact_card_address_title">Посетите нас</h3>
+                    <p class="card__text"></p>
+                </div>
+            </article>
+
+            <article class="card contact-card" data-clinic-field="phone" hidden>
+                <div class="card__body">
+                    <span class="card__icon-circle">
+                        <svg viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3c0 1-1 2-2 2C10 19.5 4.5 14 3.5 5.5 3.5 4.5 4.5 3.5 6.5 3z" /></svg>
+                    </span>
+                    <h3 class="card__title" data-i18n="contact_card_phone_title">Позвоните нам</h3>
+                    <p class="card__text"></p>
+                </div>
+            </article>
+
+            <article class="card contact-card" data-clinic-field="hours" hidden>
+                <div class="card__body">
+                    <span class="card__icon-circle">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>
+                    </span>
+                    <h3 class="card__title" data-i18n="contact_card_hours_title">Часы работы</h3>
+                    <p class="card__text"></p>
+                </div>
+            </article>
+
+            <article class="card contact-card" data-clinic-field="email" hidden>
+                <div class="card__body">
+                    <span class="card__icon-circle">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M4 7l8 6 8-6" /></svg>
+                    </span>
+                    <h3 class="card__title" data-i18n="contact_card_email_title">Напишите нам</h3>
+                    <p class="card__text"></p>
+                </div>
+            </article>
+        </div>
+    </div>
 
     <section class="contact-section">
         <div class="faq-contact-container">
             <!-- Левая часть -->
-            <div class="faq-block" data-reveal="left">
-                <div class="visit-info">
-                    <h2 class="visit-title" data-i18n="contact_visit_title">Запланируйте ваш визит</h2>
-
-                    <p class="highlight-text" data-i18n="contact_highlight_text">
-                        Чтобы разово записаться на приём, заполните форму рядом.
-                        Если хотите отслеживать историю записей и напоминания — зарегистрируйтесь в личном кабинете через кнопку
-                        «Зарегистрироваться» вверху страницы.
-                    </p>
-
-                    <p class="visit-description" data-i18n="contact_visit_desc">
-                        Также вы можете позвонить в наш офис — администратор подберёт удобное время визита.
-                    </p>
-
-                    <p class="before-visit" data-i18n="contact_before_visit">Перед визитом:</p>
-                    <ul class="visit-checklist">
-                        <li><span class="check-icon">✓</span><span data-i18n="contact_before_1">Почистите зубы и воспользуйтесь нитью;</span></li>
-                        <li><span class="check-icon">✓</span><span data-i18n="contact_before_2">Составьте список вопросов или жалоб для врача;</span></li>
-                        <li><span class="check-icon">✓</span><span data-i18n="contact_before_3">Возьмите результаты прошлых обследований (если есть);</span></li>
-                        <li><span class="check-icon">✓</span><span data-i18n="contact_before_4">Приезжайте за 5–10 минут до приёма.</span></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Правая часть -->
             <div class="contact-form-block" data-reveal="right">
                 <svg class="form-watermark" viewBox="0 0 48 48" aria-hidden="true">
                     <path d="M24 6c-6 0-9 3-9 3-3 0-6 3-6 8 0 9 4 14 5 20 1 5 3 7 5 7s3-4 4-9c1-4 2-6 3-6 1 0 2 2 3 6 1 5 2 9 4 9s4-2 5-7c1-6 5-11 5-20 0-5-3-8-6-8 0 0-3-3-9-3z" />
                 </svg>
 
+                <p class="dc-contact-eyebrow" data-i18n="contact_visit_title">Запланируйте ваш визит</p>
                 <h2 class="form-title" data-i18n="contact_form_title">Запишитесь на приём</h2>
                 <p data-i18n="contact_form_subtitle">
                     Укажите свои данные и удобную дату — мы перезвоним для подтверждения.
@@ -124,7 +129,6 @@
                                 <input type="date" id="form-date" name="date" required>
                             </div>
                         </div>
-                        <div class="form-group form-group--empty"></div>
                     </div>
 
                     <div class="form-group form-group-full">
@@ -142,55 +146,37 @@
                     </button>
                 </form>
             </div>
+            <div class="faq-block" data-reveal="left">
+                <div class="dc-visit-photo" aria-hidden="true"></div>
+                <div class="visit-info">
+                    <p class="dc-contact-eyebrow" data-i18n="contact_before_visit">Перед визитом:</p>
+                    <h2 class="visit-title" data-i18n="contact_visit_title">Запланируйте ваш визит</h2>
+
+                    <p class="highlight-text" data-i18n="contact_highlight_text">
+                        Чтобы разово записаться на приём, заполните форму рядом.
+                        Если хотите отслеживать историю записей и напоминания — зарегистрируйтесь в личном кабинете через кнопку
+                        «Зарегистрироваться» вверху страницы.
+                    </p>
+
+                    <p class="visit-description" data-i18n="contact_visit_desc">
+                        Также вы можете позвонить в наш офис — администратор подберёт удобное время визита.
+                    </p>
+
+                    <p class="before-visit" data-i18n="contact_before_visit">Перед визитом:</p>
+                    <ul class="visit-checklist">
+                        <li><span class="check-icon">✓</span><span data-i18n="contact_before_1">Почистите зубы и воспользуйтесь нитью;</span></li>
+                        <li><span class="check-icon">✓</span><span data-i18n="contact_before_2">Составьте список вопросов или жалоб для врача;</span></li>
+                        <li><span class="check-icon">✓</span><span data-i18n="contact_before_3">Возьмите результаты прошлых обследований (если есть);</span></li>
+                        <li><span class="check-icon">✓</span><span data-i18n="contact_before_4">Приезжайте за 5–10 минут до приёма.</span></li>
+                    </ul>
+                    <span class="dc-visit-photo-caption" data-i18n="contact_illustrative_interior">Иллюстративное изображение интерьера</span>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Нижний блок контактов. Значения приходят только из /api/clinic/profile. -->
     <div class="extra-contacts">
-        <hr>
-
-        <div class="card-grid contact-cards-grid">
-            <article class="card contact-card" data-clinic-field="email" hidden>
-                <div class="card__body">
-                    <span class="card__icon-circle">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M4 7l8 6 8-6" /></svg>
-                    </span>
-                    <h3 class="card__title" data-i18n="contact_card_email_title">Напишите нам</h3>
-                    <p class="card__text"></p>
-                </div>
-            </article>
-
-            <article class="card contact-card" data-clinic-field="phone" hidden>
-                <div class="card__body">
-                    <span class="card__icon-circle">
-                        <svg viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3c0 1-1 2-2 2C10 19.5 4.5 14 3.5 5.5 3.5 4.5 4.5 3.5 6.5 3z" /></svg>
-                    </span>
-                    <h3 class="card__title" data-i18n="contact_card_phone_title">Позвоните нам</h3>
-                    <p class="card__text"></p>
-                </div>
-            </article>
-
-            <article class="card contact-card" data-clinic-field="address" hidden>
-                <div class="card__body">
-                    <span class="card__icon-circle">
-                        <svg viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
-                    </span>
-                    <h3 class="card__title" data-i18n="contact_card_address_title">Посетите нас</h3>
-                    <p class="card__text"></p>
-                </div>
-            </article>
-
-            <article class="card contact-card" data-clinic-field="hours" hidden>
-                <div class="card__body">
-                    <span class="card__icon-circle">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>
-                    </span>
-                    <h3 class="card__title" data-i18n="contact_card_hours_title">Часы работы</h3>
-                    <p class="card__text"></p>
-                </div>
-            </article>
-        </div>
-
         <section class="location-section ai-location-section" hidden>
             <div class="map-title ai-map-heading">
                 <div>
@@ -337,6 +323,19 @@
             </div>
         </section>
     </div>
+
+    <section class="dc-contact-faq" aria-labelledby="dc-contact-faq-title">
+        <div class="dc-contact-faq-intro">
+            <p class="dc-contact-eyebrow">FAQ</p>
+            <h2 id="dc-contact-faq-title" data-i18n="page_faq_title">Часто задаваемые вопросы</h2>
+            <p data-i18n="contact_faq_intro">Короткие ответы о записи и маршруте до клиники.</p>
+        </div>
+        <div class="dc-contact-faq-items">
+            <details><summary data-i18n="ph_faq_book">Как записаться на приём?</summary><p data-i18n="ph_faq_book_a">Отправьте заявку через форму записи. Заявка не является подтверждённым приёмом.</p></details>
+            <details><summary data-i18n="contact_faq_change_q">Как изменить или отменить запись?</summary><p data-i18n="contact_faq_change_a">Свяжитесь с клиникой, чтобы уточнить возможность изменения или отмены записи.</p></details>
+            <details><summary data-i18n="contact_faq_route_q">Как построить маршрут до клиники?</summary><p data-i18n="route_manual_hint">Укажите стартовый адрес вручную — маршрут появится на карте.</p></details>
+        </div>
+    </section>
 
     </main>
 

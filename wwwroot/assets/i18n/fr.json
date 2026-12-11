@@ -1118,5 +1118,10 @@
   "auth_login_subtitle": "Accédez à votre compte DentalClinic",
   "auth_signup_subtitle": "Créez votre compte DentalClinic",
   "auth_show_password": "Afficher le mot de passe",
-  "auth_hide_password": "Masquer le mot de passe"
+  "auth_hide_password": "Masquer le mot de passe",
+  "contact_illustrative_interior": "Illustration de l’intérieur",
+  "contact_faq_intro": "Réponses courtes sur les rendez-vous et les itinéraires vers la clinique.",
+  "contact_faq_change_q": "Comment modifier ou annuler un rendez-vous ?",
+  "contact_faq_change_a": "Contactez la clinique pour discuter de la modification ou de l’annulation de votre rendez-vous.",
+  "contact_faq_route_q": "Comment planifier mon itinéraire vers la clinique ?"
 }

@@ -1118,5 +1118,10 @@
   "auth_login_subtitle": "Συνδεθείτε στον λογαριασμό σας DentalClinic",
   "auth_signup_subtitle": "Δημιουργήστε λογαριασμό DentalClinic",
   "auth_show_password": "Εμφάνιση κωδικού",
-  "auth_hide_password": "Απόκρυψη κωδικού"
+  "auth_hide_password": "Απόκρυψη κωδικού",
+  "contact_illustrative_interior": "Ενδεικτική εικόνα εσωτερικού χώρου",
+  "contact_faq_intro": "Σύντομες απαντήσεις σχετικά με τα ραντεβού και τη διαδρομή προς την κλινική.",
+  "contact_faq_change_q": "Πώς μπορώ να αλλάξω ή να ακυρώσω ένα ραντεβού;",
+  "contact_faq_change_a": "Επικοινωνήστε με την κλινική για να συζητήσετε την αλλαγή ή ακύρωση του ραντεβού σας.",
+  "contact_faq_route_q": "Πώς σχεδιάζω τη διαδρομή μου προς την κλινική;"
 }

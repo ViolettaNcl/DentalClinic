@@ -1118,5 +1118,10 @@
   "auth_login_subtitle": "Войдите в свой аккаунт DentalClinic",
   "auth_signup_subtitle": "Создайте аккаунт DentalClinic",
   "auth_show_password": "Показать пароль",
-  "auth_hide_password": "Скрыть пароль"
+  "auth_hide_password": "Скрыть пароль",
+  "contact_illustrative_interior": "Иллюстративное изображение интерьера",
+  "contact_faq_intro": "Короткие ответы о записи и маршруте до клиники.",
+  "contact_faq_change_q": "Как изменить или отменить запись?",
+  "contact_faq_change_a": "Свяжитесь с клиникой, чтобы уточнить возможность изменения или отмены записи.",
+  "contact_faq_route_q": "Как построить маршрут до клиники?"
 }

@@ -1118,5 +1118,10 @@
   "auth_login_subtitle": "ادخل إلى حسابك في DentalClinic",
   "auth_signup_subtitle": "أنشئ حسابك في DentalClinic",
   "auth_show_password": "إظهار كلمة المرور",
-  "auth_hide_password": "إخفاء كلمة المرور"
+  "auth_hide_password": "إخفاء كلمة المرور",
+  "contact_illustrative_interior": "صورة توضيحية للتصميم الداخلي",
+  "contact_faq_intro": "إجابات مختصرة حول حجز المواعيد والطريق إلى العيادة.",
+  "contact_faq_change_q": "كيف يمكنني تعديل موعد أو إلغاؤه؟",
+  "contact_faq_change_a": "تواصل مع العيادة للاستفسار عن تعديل موعدك أو إلغائه.",
+  "contact_faq_route_q": "كيف أخطط لطريقي إلى العيادة؟"
 }
