@@ -48,3 +48,17 @@ test('approved Doctors composition includes hero and finale artwork, original po
  assert.ok(c.includes("var(--dc-doctors-finale-art)"));
  for(const name of ['gold-ribbons.svg','portrait-gold-ribbons.svg','gold-tooth.svg'])assert.ok(read('wwwroot/assets/images/Page_doctors/'+name).includes('<svg'));
 });
+
+
+test('doctor quote decorations occupy their own grid cell without obscuring localized copy',()=>{
+ const c=read('wwwroot/assets/css/pages/doctors.css');
+ const rules=c.slice(c.indexOf('/* Approach / Philosophy:'));
+ assert.ok(rules.includes('grid-template-areas:"mark heading" "copy copy"'));
+ assert.ok(rules.includes('position:static'));
+ assert.ok(rules.includes('grid-area:copy'));
+ assert.ok(rules.includes('overflow-wrap:anywhere'));
+ assert.ok(rules.includes('grid-template-columns:18px minmax(0,1fr)'));
+ assert.ok(rules.includes('[dir=rtl]'));
+ const h=read('wwwroot/pages/doctors.html');
+ assert.equal((h.match(/class="doctor-card__quote"/g)||[]).length,2);
+});
