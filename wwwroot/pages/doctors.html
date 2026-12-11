@@ -22,17 +22,26 @@
     <link rel="stylesheet" href="/assets/css/components/motion.css">
     <link rel="stylesheet" href="/assets/css/pages/doctors.css">
 </head>
-<body>
+<body class="dc-doctors-premium">
     <main id="main-content">
+    <section class="dc-doctors-hero" aria-labelledby="dc-doctors-title">
+        <div class="dc-doctors-hero-media" aria-hidden="true"></div>
+        <div class="dc-doctors-hero-copy">
+            <p class="dc-doctors-eyebrow">DentalClinic</p>
+            <h1 id="dc-doctors-title" data-i18n="doctors_h1">Наши врачи</h1>
+            <a class="dc-doctors-hero-link" href="#dc-doctors-profiles"><span data-i18n="doctors_h1">Наши врачи</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <span class="dc-doctors-flow" aria-hidden="true"></span>
+    </section>
     <!-- Секция Докторов -->
-    <section class="doctors-section">
+    <section class="doctors-section" id="dc-doctors-profiles" aria-labelledby="dc-doctors-title">
         <span class="orb-deco"></span>
         <span class="orb-deco"></span>
         <span class="orb-deco"></span>
         <span class="orb-deco"></span>
         <div class="container">
 
-            <h1 class="section-title" data-i18n="doctors_h1">Наши врачи</h1>
+            
 
             <!-- Dr. Раис Наджиб -->
             <div class="doctor-card">
@@ -40,6 +49,9 @@
                     <div class="doctor-card__photo">
                         <img decoding="async" src="/assets/images/Page_doctors/Doctor1.jpg" alt="Dr. Раис Наджиб">
                     </div>
+                    </aside>
+
+                <div class="doctor-card__body">
                     <div class="doctor-card__stats">
                         <div class="stat-item">
                             <span class="stat-icon"></span>
@@ -57,11 +69,8 @@
                             <div class="stat-label" data-i18n="doc_rating">Рейтинг</div>
                         </div>
                     </div>
-                </aside>
-
-                <div class="doctor-card__body">
-                    <span class="doctor-badge" data-i18n="doc1_badge">Главный врач клиники</span>
                     <h2 class="doctor-card__name" data-i18n="doc1_name">Dr. Раис Наджиб</h2>
+                    <span class="doctor-badge" data-i18n="doc1_badge">Главный врач клиники</span>
                     <p class="doctor-card__role" data-i18n="doc1_role">Основатель · Директор · Врач 1-й категории</p>
                     <p class="doctor-card__desc" data-i18n="doc1_desc">
                         Квалифицированный стоматолог и основатель Dental Clinic. Универсальный специалист с опытом 2+ лет, помогающий
@@ -104,6 +113,9 @@
                     <div class="doctor-card__photo">
                         <img decoding="async" src="/assets/images/Page_doctors/Doctor2.jpg" alt="Dr. Лилит Рейнер">
                     </div>
+                    </aside>
+
+                <div class="doctor-card__body">
                     <div class="doctor-card__stats">
                         <div class="stat-item">
                             <span class="stat-icon"></span>
@@ -121,9 +133,6 @@
                             <div class="stat-label" data-i18n="doc_rating">Рейтинг</div>
                         </div>
                     </div>
-                </aside>
-
-                <div class="doctor-card__body">
                     <h2 class="doctor-card__name" data-i18n="doc2_name">Dr. Лилит Рейнер</h2>
                     <p class="doctor-card__role" data-i18n="doc2_role">Хирург-имплантолог · Эстетолог · Врач высшей категории</p>
                     <p class="doctor-card__desc" data-i18n="doc2_desc">
@@ -160,6 +169,12 @@
         </div>
     </section>
 
+    <section class="dc-doctors-finale">
+        <svg class="dc-doctors-tooth" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M32 13C20 2 7 11 8 24c1 10 5 15 8 26 2 8 7 8 10-3l3-12c1-5 5-5 6 0l3 12c3 11 8 11 10 3 3-11 7-16 8-26 1-13-12-22-24-11Z"/><ellipse cx="32" cy="36" rx="31" ry="11" transform="rotate(-18 32 36)"/></svg>
+        <h2 data-i18n="hero_btn">Записаться на приём</h2>
+        <a href="/pages/contact.html" class="dc-doctors-finale-btn"><span data-i18n="hero_btn">Записаться на приём</span><span aria-hidden="true">→</span></a>
+        <span class="dc-doctors-flow" aria-hidden="true"></span>
+    </section>
     </main>
 
     <script type="module" src="/assets/js/main.js"></script>

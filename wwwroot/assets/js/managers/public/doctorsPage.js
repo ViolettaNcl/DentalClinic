@@ -13,7 +13,7 @@
         if (!cards.length) return;
 
         // ===== 1. 3D-наклон карточки за курсором =====
-        if (isFinePointer && !prefersReducedMotion) {
+        if (isFinePointer && !prefersReducedMotion && !document.body.classList.contains('dc-doctors-premium')) {
             cards.forEach(card => {
                 const maxTilt = 4; // градусы — эффект лёгкий и деликатный
 
@@ -50,7 +50,7 @@
         const numbers = card.querySelectorAll('.stat-number');
         numbers.forEach(el => {
             const raw = el.textContent.trim();
-            const match = raw.match(/^(\d+)(.*)$/); // например "50+" → 50 и "+"
+            const match = raw.match(/^(\d+)(\+?)$/); // например "50+" → 50 и "+"
             if (!match) return; // например "5/5" — оставляем как есть
 
             const target = parseInt(match[1], 10);
