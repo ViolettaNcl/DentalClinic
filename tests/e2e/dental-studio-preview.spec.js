@@ -21,6 +21,12 @@ test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await page.locator('[data-panel="analytics"]').click();
   await expect(page.locator('#studio-bars .studio-bar')).toHaveCount(14);
   await expect(page.locator('#studio-occupancy')).toHaveText('53%');
+  await page.locator('[data-panel="vision"]').click();
+  await expect(page.locator('#vision-iou')).toContainText('%');
+  await page.locator('#vision-threshold').fill('255');
+  await expect(page.locator('#vision-recall')).toHaveText('0.0%');
+  await page.locator('#vision-reset').click();
+  await expect(page.locator('#vision-threshold')).toHaveValue('145');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
 test('studio is reachable from services and supports RTL',async({page})=>{

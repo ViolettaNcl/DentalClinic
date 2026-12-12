@@ -1,6 +1,7 @@
 import {getLang,onLanguageChange} from '../core/i18n.js';
 import {DENTITION,DEMO_EVENTS,SHADES,ROOMS,toothType,toothMesh,projectMesh,roomStats,syntheticHistory,demoForecast} from './studioModel.js';
 import {studioText} from './studioLocales.js';
+import {installVisionLab} from './visionPage.js';
 const $=id=>document.getElementById(id);
 const tr=k=>studioText(getLang(),k);
 const svgNS='http://www.w3.org/2000/svg';
@@ -51,7 +52,7 @@ function renderSmile(target,shade,braces){
   if(braces)svg('path',{d:'M77 128 Q240 112 403 128',stroke:'#dbe9eb','stroke-width':2.5,fill:'none'},target);
 }
 function updateSmile(){renderSmile($('studio-smile-preview'),SHADES[Number($('studio-shade').value)]??SHADES[2],$('studio-braces').checked);$('studio-smile-compare').style.setProperty('--comparison',$('studio-comparison').value+'%');}
-const iso=(x,y,z=0)=>[310+(x-y)*35,67+(x+y)*18-z*36];
+const iso=(x,y,z=0)=>[235+(x-y)*33,67+(x+y)*18-z*36];
 const polygon=(root,points,attrs)=>svg('polygon',{points:points.map(p=>p.join(',')).join(' '),...attrs},root);
 function renderRooms(){
   const plan=$('studio-floorplan');plan.replaceChildren();const buttons=$('studio-rooms');
@@ -97,3 +98,4 @@ function boot(){
   renderSmile($('studio-smile-original'),SHADES[0],false);updateSmile();renderAnalytics();localize();drawTooth();onLanguageChange(localize);
 }
 boot();
+installVisionLab();

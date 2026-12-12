@@ -9,11 +9,12 @@ Stable 1.0 remains frozen. This opt-in portfolio expansion does not change patie
 - SVG smile illustration with four illustrative shades, braces overlay and comparison slider. No photo upload or prediction.
 - Conceptual isometric floor plan, selectable rooms and synthetic occupancy.
 - Synthetic 28-day booking history and transparent seven-day seasonal baseline with accessible numeric table. Not trained AI.
+- Vision Lab: synthetic grayscale images, adjustable noise and threshold, source/reference/prediction canvases, IoU, Dice, precision and recall. Classical segmentation only, no trained model or X-rays.
 - No new third-party dependencies, paid keys, storage or real patient records.
 
 ## Test locally
 ```sh
-node --test tests/js/dentalStudioModel.test.js
+node --test tests/js/dentalStudioModel.test.js tests/js/dentalVisionModel.test.js
 npm run test:js
 BASE_URL=http://localhost:5192 DC_STUDIO_PREVIEW=1 npx playwright test tests/e2e/dental-studio-preview.spec.js
 ```
@@ -25,7 +26,7 @@ Geometry is educational, approximate and uses simplified single-root silhouettes
 ## Next releases
 1. Browser acceptance of Studio in all locales and mobile widths; independent accessibility check.
 2. Dedicated doctor role, authorization and synthetic clinical workflow; schema migration and test fixtures.
-3. Research-only Vision Lab: validated licensing for de-identified or synthetic data, baseline segmentation metrics, local ONNX inference, no diagnostic output.
+3. Extend the research-only Vision Lab: validated licensing for de-identified or synthetic data, baseline segmentation metrics, local ONNX inference, no diagnostic output.
 4. Real interactive WebGL twin / virtual tour with original licensed assets and a free-compatible runtime.
 5. Analytics backtesting and model monitoring; PWA offline public educational content only, MFA and session management.
 6. Versioned release and README screenshots after visual acceptance. No merge before review.

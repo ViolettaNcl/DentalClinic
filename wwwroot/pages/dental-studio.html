@@ -11,14 +11,14 @@
 </head>
 <body class="dc-studio-page">
 <main id="main-content" class="dc-studio">
-  <header class="studio-hero">
+  <div class="studio-hero">
     <div class="studio-shell">
       <a class="studio-back" href="/pages/services.html" data-studio-text="back">Back to services</a>
       <p class="studio-kicker" data-studio-text="eyebrow">DENTALCLINIC / STUDIO</p>
       <h1 data-studio-text="title">Explore the science of a smile</h1>
       <p data-studio-text="intro">An interactive portfolio lab for dental education and clinic technology.</p>
     </div>
-  </header>
+  </div>
   <div class="studio-shell studio-body">
     <p class="studio-notice" data-studio-text="notice">Educational demo only. All records and clinic metrics are fictional; no diagnosis, treatment planning or patient uploads.</p>
     <nav class="studio-nav" aria-label="Dental Studio">
@@ -27,6 +27,7 @@
       <button type="button" data-panel="smile" aria-controls="studio-smile" aria-pressed="false" data-studio-text="smile">Smile Studio</button>
       <button type="button" data-panel="twin" aria-controls="studio-twin" aria-pressed="false" data-studio-text="twin">Clinic Twin</button>
       <button type="button" data-panel="analytics" aria-controls="studio-analytics" aria-pressed="false" data-studio-text="analytics">Analytics</button>
+    <button type="button" data-panel="vision" aria-controls="studio-vision" aria-pressed="false" data-studio-text="vision">Vision Lab</button>
     </nav>
     <section id="studio-anatomy" class="studio-panel">
       <h2 data-studio-text="anatomy">3D Anatomy</h2>
@@ -90,6 +91,24 @@
         <div class="studio-compare-legend"><span data-studio-text="actual">Synthetic history</span><span data-studio-text="prediction">Baseline forecast</span></div>
         <details><summary data-studio-text="view">View</summary><table class="studio-table"><thead><tr><th data-studio-text="days">Days</th><th data-studio-text="actual">Synthetic history</th><th data-studio-text="prediction">Baseline forecast</th></tr></thead><tbody id="studio-data"></tbody></table></details>
         <p data-studio-text="forecastNote">Seasonal baseline on generated data, not a trained model or real clinic forecast.</p>
+      </div>
+    </section>
+    <section id="studio-vision" class="studio-panel" hidden>
+      <h2 data-studio-text="vision">Vision Lab</h2>
+      <p class="studio-notice" data-studio-text="visionNote">Synthetic shapes only. Classical segmentation, not trained AI or diagnosis.</p>
+      <div class="studio-vision-grid">
+        <article class="studio-card"><h3 data-studio-text="syntheticImage">Synthetic image</h3><canvas id="vision-source" width="160" height="96" aria-hidden="true"></canvas></article>
+        <article class="studio-card"><h3 data-studio-text="truthMask">Ground truth mask</h3><canvas id="vision-truth" width="160" height="96" aria-hidden="true"></canvas></article>
+        <article class="studio-card"><h3 data-studio-text="predMask">Predicted mask</h3><canvas id="vision-predicted" width="160" height="96" aria-hidden="true"></canvas></article>
+      </div>
+      <div class="studio-split">
+        <div class="studio-controls"><label><span data-studio-text="threshold">Intensity threshold</span><output id="vision-value" for="vision-threshold">145</output><input id="vision-threshold" type="range" min="0" max="255" value="145"></label>
+          <label><span data-studio-text="noise">Noise level</span><input id="vision-noise" type="range" min="0" max="60" value="20"></label>
+          <button type="button" class="studio-secondary" id="vision-reset" data-studio-text="reset">Reset view</button><p id="vision-fallback" hidden data-studio-text="visionFallback">Canvas unavailable.</p>
+        </div>
+        <div class="studio-card"><h3 data-studio-text="metrics">Segmentation metrics</h3><dl class="vision-metrics" aria-live="polite">
+          <div><dt>IoU</dt><dd id="vision-iou">—</dd></div><div><dt>Dice</dt><dd id="vision-dice">—</dd></div><div><dt data-studio-text="precision">Precision</dt><dd id="vision-precision">—</dd></div><div><dt data-studio-text="recall">Recall</dt><dd id="vision-recall">—</dd></div></dl>
+          <p data-studio-text="visionMetricsNote">Scores are measured against generated labels, not clinical performance.</p></div>
       </div>
     </section>
   </div>

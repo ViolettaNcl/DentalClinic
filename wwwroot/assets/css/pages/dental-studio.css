@@ -1,7 +1,7 @@
 .dc-studio{color:var(--text);background:#f4faf8;min-height:80vh;padding-block-end:72px}
 .dc-studio [hidden]{display:none!important}
 .studio-shell{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,36px)}
-.studio-hero{position:relative;padding-block:clamp(90px,12vw,155px) 52px;background:radial-gradient(ellipse at 85% 15%,#167f73 0,transparent 58%),linear-gradient(130deg,#093d37,#0a534a);color:white;overflow:hidden}
+.studio-hero{position:relative;padding-block:clamp(42px,8vw,95px) 52px;background:radial-gradient(ellipse at 85% 15%,#167f73 0,transparent 58%),linear-gradient(130deg,#093d37,#0a534a);color:white;overflow:hidden}
 .studio-hero:after{content:"";position:absolute;inset:auto -12% -150px auto;width:400px;height:400px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 42px #ffffff08,0 0 0 84px #ffffff06;pointer-events:none}
 .studio-back{display:inline-block;color:white;font-size:.9rem;text-decoration:underline;text-underline-offset:4px;margin-block-end:28px}
 .studio-kicker{font-size:.76rem;letter-spacing:.14em;font-weight:800;color:#ffcf9c}
@@ -58,5 +58,12 @@
 .studio-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-block:12px}
 .studio-table td,.studio-table th{text-align:start;padding:8px;border-block-end:1px solid #d5e9e4}
 .studio-card details{margin-block:14px;cursor:pointer}
-@media(max-width:760px){.studio-split{grid-template-columns:minmax(0,1fr)}.studio-metrics{grid-template-columns:minmax(0,1fr)}.studio-nav button{flex:1 1 125px}.studio-hero{padding-block-start:90px}}
+@media(max-width:760px){.studio-split{grid-template-columns:minmax(0,1fr)}.studio-metrics{grid-template-columns:minmax(0,1fr)}.studio-nav button{flex:1 1 125px}.studio-hero{padding-block-start:48px}}
 @media(max-width:360px){.studio-teeth{gap:3px}.studio-teeth button{font-size:.68rem}.studio-room-buttons{grid-template-columns:1fr}}
+
+.studio-vision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block-end:20px}
+.studio-vision-grid canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;border-radius:12px;background:#102e2a;image-rendering:pixelated}
+.vision-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:14px}
+.vision-metrics div{padding:10px;background:#e8f5f1;border-radius:12px}
+.vision-metrics dt{font-size:.85rem}.vision-metrics dd{font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.studio-vision-grid{grid-template-columns:1fr}}

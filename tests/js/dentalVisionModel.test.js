@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {WIDTH,HEIGHT,makeSyntheticImage,thresholdMask,segmentationMetrics} from '../../wwwroot/assets/js/studio/visionModel.js';
+test('synthetic image dimensions, binary truth and reproducibility',()=>{const a=makeSyntheticImage(20),b=makeSyntheticImage(20);assert.equal(a.pixels.length,WIDTH*HEIGHT);assert.deepEqual(a.pixels,b.pixels);assert.deepEqual(a.truth,b.truth);assert.ok(a.truth.some(x=>x===1));assert.ok(a.truth.some(x=>x===0));assert.throws(()=>makeSyntheticImage(-1));});
+test('noise affects pixels but never reference labels',()=>{const a=makeSyntheticImage(0),b=makeSyntheticImage(60);assert.notDeepEqual(a.pixels,b.pixels);assert.deepEqual(a.truth,b.truth);});
+test('threshold is inclusive and bounded',()=>{assert.deepEqual([...thresholdMask(new Uint8Array([0,127,128,255]),128)],[0,0,1,1]);assert.deepEqual([...thresholdMask(new Uint8Array([254,255]),255)],[0,1]);assert.throws(()=>thresholdMask(new Uint8Array([1]),256));});
+test('known mask confusion matrix and scores',()=>{const m=segmentationMetrics(new Uint8Array([1,1,0,0]),new Uint8Array([1,0,1,0]));assert.deepEqual(m,{tp:1,fp:1,fn:1,tn:1,iou:1/3,dice:.5,precision:.5,recall:.5});});
+test('perfect, empty and invalid mask behavior is explicit',()=>{const a=new Uint8Array([1,0]);assert.equal(segmentationMetrics(a,a).iou,1);const empty=segmentationMetrics(new Uint8Array([0]),new Uint8Array([0]));assert.equal(empty.iou,null);assert.equal(empty.precision,null);assert.throws(()=>segmentationMetrics(a,new Uint8Array([1])));assert.throws(()=>segmentationMetrics(a,new Uint8Array([2,0])));});
+test('clean synthetic sample is separable at default threshold',()=>{const s=makeSyntheticImage(0);assert.equal(segmentationMetrics(s.truth,thresholdMask(s.pixels,145)).iou,1);});

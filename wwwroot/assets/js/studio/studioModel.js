@@ -54,7 +54,7 @@ export function toothMesh(type='incisor',segments=32,layer='outer') {
 }
 export function projectMesh(mesh,{yaw=20,pitch=8,zoom=1,width=480,height=360}={}) {
   const a=normalizeAngle(yaw)*Math.PI/180,b=clamp(pitch,-50,50)*Math.PI/180;
-  const scale=Math.min(width,height)*.31*clamp(zoom,.65,1.35);
+  const scale=Math.min(width,height)*.25*clamp(zoom,.65,1.35);
   const pts=mesh.verts.map(([x,y,z])=>{
     const rx=x*Math.cos(a)+z*Math.sin(a),rz=z*Math.cos(a)-x*Math.sin(a);
     const ry=y*Math.cos(b)-rz*Math.sin(b),depth=y*Math.sin(b)+rz*Math.cos(b);
