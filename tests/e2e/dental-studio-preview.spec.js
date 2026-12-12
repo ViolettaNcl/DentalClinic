@@ -82,7 +82,8 @@ test('published artwork is real WebP, not missing fallback paths',async({page,re
   for(const width of [1440,1024,390]){
     await page.setViewportSize({width,height:900});
     await page.goto('/pages/dental-studio.html');
-    await expect(page.locator('.studio-hero-art img')).toBeVisible();
+    await expect(page.locator('.studio-hero')).toBeVisible();
+    await expect.poll(()=>page.locator('.studio-hero').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('studio-hero.webp');
     await expect(page.locator('.studio-feature')).toHaveCount(6);
     await page.locator('#studio-twin-picture').scrollIntoViewIfNeeded();
     await expect(page.locator('#studio-twin-picture img')).toBeVisible();
@@ -118,21 +119,24 @@ test('compact cards have equal desktop row height and open full tools without du
   }
 });
 
-test('editorial hero stays compact and does not overlap its own text or controls',async({page})=>{
+test('signature hero uses a single decorative background and fits responsive screens',async({page})=>{
   for(const width of [1920,1440,1280,1024,820,768,600,390,320]){
     await page.setViewportSize({width,height:900});
-    await page.goto('/pages/dental-studio.html?v=20261212-3');
+    await page.goto('/pages/dental-studio.html?v=20261212-4');
     await expect(page.locator('#studio-hero-title')).toBeVisible();
     await expect(page.locator('#studio-modules-title')).toBeVisible();
+    await expect(page.locator('.studio-hero img,.studio-hero-art,.studio-hero-callouts')).toHaveCount(0);
     const g=await page.evaluate(()=>{
       const r=s=>{const x=document.querySelector(s).getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,height:x.height};};
-      return {hero:r('.studio-hero'),copy:r('.studio-hero-copy'),art:r('.studio-hero-art'),labels:r('.studio-hero-callouts'),nav:r('.studio-nav'),overflow:document.documentElement.scrollWidth>innerWidth+1};
+      const hero=document.querySelector('.studio-hero'),bg=getComputedStyle(hero,'::before');
+      return {hero:r('.studio-hero'),copy:r('.studio-hero-copy'),actions:r('.studio-hero-actions'),nav:r('.studio-nav'),background:bg.backgroundImage,overflow:document.documentElement.scrollWidth>innerWidth+1};
     });
+    expect(g.background).toContain('studio-hero.webp');
     expect(g.overflow).toBeFalsy();
-    expect(g.hero.height).toBeLessThan(width>760?540:730);
-    expect(g.art.bottom).toBeLessThanOrEqual(g.labels.top+2);
-    if(width>760)expect(g.copy.right).toBeLessThanOrEqual(g.art.left+2);
-    else expect(g.copy.bottom).toBeLessThanOrEqual(g.art.top+2);
+    expect(g.hero.height).toBeLessThan(width>760?540:640);
+    expect(g.actions.bottom).toBeLessThan(g.hero.bottom);
+    expect(g.copy.left).toBeGreaterThanOrEqual(g.hero.left);
+    expect(g.copy.right).toBeLessThanOrEqual(g.hero.right);
     expect(g.nav.top).toBeGreaterThan(g.hero.top);
   }
   await page.locator('[data-studio-launch="vision"]').click();
