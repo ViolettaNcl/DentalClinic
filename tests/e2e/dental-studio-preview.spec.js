@@ -12,9 +12,9 @@ test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await page.locator('[data-panel="passport"]').click();
   await expect(page.locator('#studio-passport')).toBeVisible();
   await expect(page.locator('#studio-passport-teeth [data-tooth="26"]')).toHaveAttribute('aria-pressed','true');
-  await page.locator('[data-panel="smile"]').click();
-  await page.locator('#studio-braces').check();
-  await expect(page.locator('#studio-smile-preview rect')).toHaveCount(31);
+  await expect(page.locator('.studio-feature')).toHaveCount(6);
+  await expect(page.locator('.studio-feature[data-feature="smile"] a')).toHaveAttribute('href','/pages/services/cosmetic-treatments.html#smile-meter');
+  await expect(page.locator('#studio-braces')).toHaveCount(0);
   await page.locator('[data-panel="twin"]').click();
   await page.locator('[data-room="imaging"]').click();
   await expect(page.locator('#studio-room-usage')).toContainText('0 / 1');

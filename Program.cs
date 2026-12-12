@@ -598,8 +598,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseDefaultFiles();
+var staticTypes = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+staticTypes.Mappings[".glb"] = "model/gltf-binary";
 app.UseStaticFiles(new StaticFileOptions
 {
+    ContentTypeProvider = staticTypes,
     OnPrepareResponse = staticFile =>
     {
         // HTML/JS/CSS/i18n are not fingerprinted, and ES modules import each other

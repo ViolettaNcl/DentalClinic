@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DENTITION} from '../../wwwroot/assets/js/studio/studioModel.js';
+import {modelFileForTooth,VIEWER_URL} from '../../wwwroot/assets/js/studio/anatomyViewer.js';
+const root=new URL('../../wwwroot/assets/models/dental-studio/',import.meta.url);
+const manifest=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
+test('every adult FDI maps to one of eight local attributed GLBs',()=>{assert.equal(manifest.models.length,8);for(const n of DENTITION){const file=modelFileForTooth(n);const row=manifest.models.find(m=>m.file===file);assert.ok(row);const bytes=readFileSync(new URL(file,root));assert.equal(bytes.toString('ascii',0,4),'glTF');assert.equal(bytes.readUInt32LE(4),2);assert.equal(bytes.readUInt32LE(8),bytes.length);assert.equal(bytes.length,row.bytes);assert.match(row.source,/^https:\/\/sketchfab\.com\//);}assert.throws(()=>modelFileForTooth(99));});
+test('viewer is pinned and loaded only by explicit interaction',()=>{assert.match(VIEWER_URL,/@4\.1\.0\//);const code=readFileSync(new URL('../../wwwroot/assets/js/studio/anatomyViewer.js',import.meta.url),'utf8');assert.ok(code.includes("button.addEventListener('click',async"));});
+test('Smile Meter has one canonical entry, no duplicate controls in Studio',()=>{const html=readFileSync(new URL('../../wwwroot/pages/dental-studio.html',import.meta.url),'utf8');assert.match(html,/cosmetic-treatments\.html#smile-meter/);assert.doesNotMatch(html,/id="studio-braces"|id="studio-shade"/);assert.equal((html.match(/class="studio-feature"/g)||[]).length,6);});

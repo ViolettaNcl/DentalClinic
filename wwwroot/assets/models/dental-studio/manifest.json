@@ -1,0 +1,57 @@
+{
+  "author": "University of Dundee, School of Dentistry",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "upstream": "https://github.com/sameralseedbth-Dental/dental-3d-models",
+  "notes": "Eight representative permanent tooth types, not 32 individually scanned teeth. Upstream optimized GLBs copied unchanged. Original source per model.",
+  "models": [
+    {
+      "file": "maxillary_left_central_incisor.glb",
+      "sha": "e3a77e6a90cdf80dab4e0b8ace658ad92aa50db7",
+      "bytes": 13132,
+      "source": "https://sketchfab.com/3d-models/maxillary-left-central-incisor-c8a7c2d9280d4c92bc651cfa1459866a"
+    },
+    {
+      "file": "maxillary_canine.glb",
+      "sha": "158b7ba171be479849291f3b97195d5e4f5ac448",
+      "bytes": 10088,
+      "source": "https://sketchfab.com/3d-models/maxillary-canine-bd930c9b9da14f2a9a8c9b130b0e08a2"
+    },
+    {
+      "file": "maxillary_first_premolar.glb",
+      "sha": "4b9e625e41cc015b3618a53a1a5a5b7b7a9768fa",
+      "bytes": 12040,
+      "source": "https://sketchfab.com/3d-models/maxillary-first-premolar-f9b48a29d34f4923b683433f030c5c70"
+    },
+    {
+      "file": "maxillary_first_molar.glb",
+      "sha": "0948d093089c5921281185a103b323c513365502",
+      "bytes": 18736,
+      "source": "https://sketchfab.com/3d-models/maxillary-first-molar-e719a474ef7e4bd7abec508f85f1e984"
+    },
+    {
+      "file": "mandibular_left_central_incisor.glb",
+      "sha": "2fce2c70c1836ea23bab5a683582d85f56a513a3",
+      "bytes": 10064,
+      "source": "https://sketchfab.com/3d-models/mandibular-left-central-incisor-90dcbf474e5a4d97b8783b7eb2b9c4b7"
+    },
+    {
+      "file": "mandibular_left_canine.glb",
+      "sha": "caa9f97305522d3dc9f46f219e9c7039d727a8ca",
+      "bytes": 13400,
+      "source": "https://sketchfab.com/3d-models/mandibular-left-canine-1082011ab5aa46bb96b2af6a02a4ec0c"
+    },
+    {
+      "file": "mandibular_first_premolar.glb",
+      "sha": "a2e449ba2776df8b741124c8fef87f07c560184e",
+      "bytes": 13108,
+      "source": "https://sketchfab.com/3d-models/mandibular-first-premolar-935637a703dc49eb9eeec9b15a8a5c4c"
+    },
+    {
+      "file": "mandibular_first_molar.glb",
+      "sha": "73e9f3029d770c6b4052ebbaba708283de4c47fd",
+      "bytes": 13860,
+      "source": "https://sketchfab.com/3d-models/mandibular-first-molar-e1c919d6603846eca873154eeededdd6"
+    }
+  ]
+}
