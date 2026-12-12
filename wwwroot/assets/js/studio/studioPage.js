@@ -1,5 +1,5 @@
 import {getLang,onLanguageChange} from '../core/i18n.js';
-import {DENTITION,DEMO_EVENTS,ROOMS,toothType,toothMesh,projectMesh,roomStats,syntheticHistory,demoForecast} from './studioModel.js';
+import {DENTITION,DEMO_EVENTS,ROOMS,toothType,toothMesh,projectMesh,roomStats,syntheticHistory} from './studioModel.js';
 import {studioText} from './studioLocales.js';
 import {installVisionLab} from './visionPage.js';
 import {installAnatomyViewer} from './anatomyViewer.js';
@@ -117,17 +117,17 @@ function installArtwork(){
  async function show(next){
   const request=++sequence;error.hidden=true;
   if(next==='3d'){
-   showState('3d');host.setAttribute('aria-busy','true');
+   showState('3d');host.setAttribute('aria-busy','true');host.dataset.state='loading';
    try{
     if(!twinScene){loading??=createTwin(host,chooseRoom);twinScene=await loading;}
-    if(request!==sequence)return;twinScene.select(room.id);twinScene.resize();
-   }catch(e){if(request===sequence){showState('photo');error.hidden=false;}loading=null;console.warn('Clinic Twin 3D:',e);}
+    if(request!==sequence)return;twinScene.select(room.id);twinScene.resize();host.dataset.state='ready';
+   }catch(e){if(request===sequence){showState('photo');error.hidden=false;host.dataset.state='error';}loading=null;console.warn('Clinic Twin 3D:',e);}
    finally{host.removeAttribute('aria-busy');}
   }else{showState(next);if(next==='photo'||next==='top')image.src='/assets/images/dental-studio/next/'+(next==='photo'?'twin-perspective':'twin-floor')+'.webp';}
  }
  for(const b of switcher.querySelectorAll('button'))b.addEventListener('click',()=>show(b.dataset.twinView));
  auto.addEventListener('change',()=>twinScene?.setAuto(auto.checked));$('twin-reset').addEventListener('click',()=>twinScene?.reset());
- host.addEventListener('twin-context-lost',()=>{showState('photo');error.hidden=false;});
+ host.addEventListener('twin-context-lost',()=>{host.dataset.state='error';showState('photo');error.hidden=false;});
  image.addEventListener('error',()=>{showState('plan');error.hidden=false;});
  $('studio-detail-dialog').addEventListener('close',()=>{twinScene?.setAuto(false);auto.checked=false;showState('photo');image.src='/assets/images/dental-studio/next/twin-perspective.webp';sequence++;});
  const main=$('vision-atlas-image'),title=$('vision-atlas-title');

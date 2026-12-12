@@ -39,7 +39,7 @@ export async function createTwin(host,onRoom){
  const render=()=>{if(host.hidden||!host.clientWidth||!host.clientHeight)return;renderer.render(scene,camera);};
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);render();}
  const ro=new ResizeObserver(resize);ro.observe(host);orbit.addEventListener('change',render);
- host.replaceChildren(renderer.domElement);renderer.domElement.setAttribute('aria-label','Conceptual interactive clinic model');renderer.domElement.style.touchAction='none';
+ host.replaceChildren(renderer.domElement);renderer.domElement.setAttribute('aria-label','Conceptual interactive clinic model');renderer.domElement.style.touchAction='none';renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','img');
  let down=null,frame=0,auto=false,disposed=false;
  renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
  renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5){down=null;return;}down=null;const b=renderer.domElement.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),camera);const hit=ray.intersectObjects(targets,false)[0];if(hit)onRoom(hit.object.userData.room);});
@@ -48,5 +48,6 @@ export async function createTwin(host,onRoom){
  function setAuto(value){auto=Boolean(value)&&!matchMedia('(prefers-reduced-motion: reduce)').matches;orbit.autoRotate=false;if(frame)cancelAnimationFrame(frame);frame=0;if(auto)spin();}
  function reset(){camera.position.set(13,15,16);orbit.target.set(5,0,3);orbit.update();render();}
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();setAuto(false);host.dispatchEvent(new Event('twin-context-lost'));});
+ renderer.domElement.addEventListener('keydown',e=>{const direction={ArrowLeft:-1,ArrowRight:1}[e.key];if(!direction)return;e.preventDefault();const delta=camera.position.clone().sub(orbit.target);delta.applyAxisAngle(new T.Vector3(0,1,0),direction*Math.PI/12);camera.position.copy(orbit.target).add(delta);orbit.update();render();});
  resize();return {select,resize,setAuto,reset};
 }

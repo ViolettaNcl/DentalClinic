@@ -77,3 +77,15 @@
 .dc-studio .studio-dialog-body #studio-analytics .studio-analytics-visual{padding:14px}
 @media(max-width:700px){.dc-studio .studio-dialog-body .next-vision-atlas{grid-template-columns:minmax(0,1fr)}.dc-studio .studio-dialog-body .next-vision-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.dc-studio .studio-dialog-body .next-vision-main>img{height:240px}.dc-studio #twin-webgl{height:300px}}
 @media(max-width:380px){.dc-studio .studio-dialog-body .next-vision-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-studio .next-ml-metrics>span{flex:1;min-width:0}.dc-studio .next-vision-main>img{height:180px}}
+
+/* Keep artwork-first summaries compact; detailed metrics are readable in the modal. */
+.dc-studio .studio-feature-media #studio-analytics [data-studio-text="mlNote"]{display:none}
+.dc-studio .studio-feature-media .next-ml-metrics{padding:0;gap:4px;font-size:.62rem}
+.dc-studio .studio-feature-media .next-ml-metrics>span{padding:4px 5px}
+.dc-studio .studio-feature-media .next-vision-atlas{gap:5px}
+.dc-studio .studio-feature-media .next-vision-caption{padding:14px 8px 6px}
+.dc-studio .studio-feature-media #studio-twin .studio-floor{padding:5px}
+.dc-studio .studio-feature-media #studio-twin .studio-twin-picture img{max-height:none;object-fit:contain}
+.dc-studio .studio-feature-media #studio-twin .studio-twin-top{padding:3px 4px}
+.dc-studio .studio-dialog-body #twin-webgl:focus-within{outline:2px solid #e8c185;outline-offset:3px}
+.dc-studio .studio-dialog-body #studio-analytics [data-studio-text="mlNote"]{color:#d8eee0;font-size:.8rem;line-height:1.5;margin:8px 0}

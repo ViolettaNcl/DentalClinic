@@ -144,3 +144,32 @@ test('signature hero uses a single decorative background and fits responsive scr
   await page.keyboard.press('Escape');
   await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
 });
+
+test('next image atlas, twin views and learned model use real local assets',async({page,request})=>{
+ const names=['twin-perspective','twin-floor','analytics-art','vision-panorama','vision-cbct','vision-reference','vision-overlay','vision-jaw','vision-intraoral'];
+ for(const name of names){const r=await request.get('/assets/images/dental-studio/next/'+name+'.webp');expect(r.ok()).toBeTruthy();expect((await r.body()).subarray(0,4).toString()).toBe('RIFF');}
+ await page.goto('/pages/dental-studio.html');
+ await page.locator('[data-open-panel="twin"]').click();
+ await page.locator('[data-twin-view="top"]').click();
+ await expect(page.locator('#twin-art')).toHaveAttribute('src',/twin-floor.webp/);
+ await page.locator('[data-twin-view="3d"]').click();
+ await expect(page.locator('#twin-webgl')).toHaveAttribute('data-state','ready',{timeout:30000});
+ await expect(page.locator('#twin-webgl canvas')).toBeVisible();
+ await page.locator('#studio-rooms [data-room="care"]').click();
+ await expect(page.locator('#studio-room-usage')).toContainText('1 / 1');
+ await page.locator('#studio-dialog-close').click();
+ await page.locator('[data-open-panel="analytics"]').click();
+ await expect(page.locator('#ml-mae')).toHaveText('0.00');
+ await expect(page.locator('#ml-baseline-mae')).toHaveText('1.00');
+ await expect(page.locator('#studio-forecast-total')).toHaveText('121');
+ await page.locator('#studio-dialog-close').click();
+ await page.locator('[data-open-panel="vision"]').click();
+ await expect(page.locator('[data-atlas-src]')).toHaveCount(6);
+ for(const key of ['visionCBCT','visionOverlayExample','visionIntraoral']){
+  await page.locator('[data-atlas-key="'+key+'"]').click();
+  await expect(page.locator('#vision-atlas-title')).toHaveAttribute('data-studio-text',key);
+  await expect.poll(()=>page.locator('#vision-atlas-image').evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
+ }
+ await expect(page.locator('#vision-source')).toBeVisible();
+ await expect(page.locator('#vision-iou')).toContainText('%');
+});
