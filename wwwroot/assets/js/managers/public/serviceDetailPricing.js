@@ -54,7 +54,7 @@ export function buildDetailPriceSlots(services = [], pageUrl = '', maxSlots = Nu
         .map(([slotIndex, service]) => ({ slotIndex, service }));
 }
 
-export function formatDetailServicePriceParts(service = {}, lang = 'ru', quote = currencyQuote()) {
+export function buildDetailPricePresentation(service = {}, lang = 'ru', quote = currencyQuote()) {
     const priceFrom = readPublicPrice(service.priceFrom);
     if (priceFrom === null) return null;
 
@@ -69,17 +69,20 @@ export function formatDetailServicePriceParts(service = {}, lang = 'ru', quote =
     const convertedFrom=convertRubleAmount(priceFrom,quote);
     const convertedTo=priceTo===null?null:convertRubleAmount(priceTo,quote);
     if(convertedFrom===null||(priceTo!==null&&convertedTo===null))return null;
-    const from = (quote.approximate?'≈ ':'')+formatter.format(convertedFrom);
+    const lower = (quote.approximate ? '≈ ' : '') + formatter.format(convertedFrom);
+    const kind = priceTo === null ? 'from' : priceTo > priceFrom ? 'range' : 'exact';
+    const upper = kind === 'range' ? formatter.format(convertedTo) : null;
+    return { kind, lower, upper, currency: quote.symbol, code: quote.code,
+        fromLabel: FROM_LABELS[normalizedLang] };
+}
 
-    if (priceTo !== null && priceTo > priceFrom) {
-        return { amount: `${from}–${formatter.format(convertedTo)}`, currency: quote.symbol };
-    }
-
-    if (priceTo === priceFrom) {
-        return { amount: from, currency: quote.symbol };
-    }
-
-    return { amount: `${FROM_LABELS[normalizedLang]} ${from}`, currency: quote.symbol };
+// Retain the original plain-text contract for consumers and existing tests.
+export function formatDetailServicePriceParts(service = {}, lang = 'ru', quote = currencyQuote()) {
+    const view = buildDetailPricePresentation(service, lang, quote);
+    if (!view) return null;
+    const amount = view.kind === 'range' ? view.lower + '–' + view.upper :
+        view.kind === 'from' ? view.fromLabel + ' ' + view.lower : view.lower;
+    return { amount, currency: view.currency };
 }
 
 export function formatDetailServicePrice(service = {}, lang = 'ru', quote = currencyQuote()) {

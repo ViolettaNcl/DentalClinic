@@ -5,3 +5,5 @@ Endpoint: GET /api/currency/rates. UI remembers display currency in local storag
 Tests: node --test tests/js/currencyPricing.test.js tests/js/serviceDetailPricing.test.js tests/js/servicePriceSummary.test.js; dotnet test; Playwright tests/e2e/currency-studio.spec.js.
 
 The UI uses a compact currency button next to pricing and a native modal side drawer (right in LTR, left in RTL). The drawer is closed by default, supports Escape/backdrop/close button, restores focus, and honors reduced motion. Opening it does not alter the pricing layout.
+
+The eight treatment detail pages use a shared responsive price card design: separate localized price-kind labels, full numeric amounts with card-width-based typography, currency on its own row, stacked endpoints for ranges, and opacity-only updates that never rewrite numeric values. The catalogue and drawer remain unchanged.

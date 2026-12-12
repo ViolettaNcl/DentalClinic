@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
     buildDetailPriceSlots,
+    buildDetailPricePresentation,
     formatDetailServicePrice,
     formatDetailServicePriceParts,
 } from '../../wwwroot/assets/js/managers/public/serviceDetailPricing.js';
@@ -56,4 +57,18 @@ test('rejects malformed price data and invalid page mappings', () => {
         { id: 2, pageUrl: '/pages/services\\secret.html', sortOrder: 1, priceFrom: 100 },
         { id: 3, pageUrl: '//evil.example/pages/services/x.html', sortOrder: 1, priceFrom: 100 },
     ], '/pages/services/x.html', 3), []);
+});
+
+test('structured presentation keeps large currency ranges and localized labels separate',()=>{
+    const quote={code:'DZD',symbol:'DZD',factor:1.6,approximate:true};
+    const view=buildDetailPricePresentation({priceFrom:250000,priceTo:350000},'en',quote);
+    assert.deepEqual(view,{kind:'range',lower:'≈ 400,000',upper:'560,000',currency:'DZD',code:'DZD',fromLabel:'from'});
+    assert.equal(buildDetailPricePresentation({priceFrom:5000},'en',quote).kind,'from');
+    assert.equal(buildDetailPricePresentation({priceFrom:5000,priceTo:5000},'en',quote).kind,'exact');
+    assert.equal(buildDetailPricePresentation({priceFrom:5000,priceTo:4000},'en',quote),null);
+    assert.equal(buildDetailPricePresentation({priceFrom:null},'en',quote),null);
+    for(const lang of ['ru','en','fr','el','ar']) {
+        const view=buildDetailPricePresentation({priceFrom:1234567.89,priceTo:9876543.21},lang,quote);
+        assert.equal(view.kind,'range');assert.ok(view.lower.length>6);assert.ok(view.upper.length>6);
+    }
 });

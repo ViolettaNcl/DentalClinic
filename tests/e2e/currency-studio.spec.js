@@ -56,3 +56,30 @@ test('pricing notice stays compact until explicitly opened',async({page})=>{
  await summary.click();await expect(body).toBeVisible();await expect(body.locator('a')).toHaveAttribute('href','/pages/legal.html#refunds');
  await summary.click();await expect(body).toBeHidden();await expect(page.locator('#dc-currency-toggle')).toBeVisible();
 });
+
+const detailPages=['implants','bridges','crowns','cosmetic-treatments','extractions','fillings','prosthetics','root-canal'];
+for(const width of [320,390,768,1024,1440,1920])test('full pricing cards without overflow '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.addInitScript(()=>{
+  localStorage.setItem('site_lang','en');
+  localStorage.setItem('dc_display_currency','DZD');
+  localStorage.setItem('dc_privacy_preferences',JSON.stringify({version:'2026-12-10-v1',maps:false,at:Date.now()}));
+ });
+ await page.route('**/api/currency/rates',r=>r.fulfill({json:rate}));
+ for(const name of detailPages){
+  const url='/pages/services/'+name+'.html';
+  await page.route('**/api/service',r=>r.fulfill({json:Array.from({length:4},(_,i)=>({id:i+1,pageUrl:url,sortOrder:i+1,priceFrom:1234567.89+i*100000,priceTo:9876543.21+i*100000,isActive:true}))}));
+  await page.goto(url);
+  const cards=page.locator('.card--pricing');
+  await expect(cards.first().locator('.currency')).toHaveText('DZD');
+  await expect(cards.first().locator('.dc-price-number')).toHaveCount(2);
+  await cards.first().scrollIntoViewIfNeeded();
+  expect(await cards.evaluateAll(items=>items.every(c=>{
+   const price=c.querySelector('.card__price'), a=c.querySelector('.amount');
+   return c.scrollWidth<=c.clientWidth+1&&price.scrollWidth<=price.clientWidth+1&&a.scrollWidth<=a.clientWidth+1&&[...a.querySelectorAll('.dc-price-number')].every(n=>n.scrollWidth<=n.clientWidth+1);
+  }))).toBe(true);
+  const boxes=await cards.evaluateAll(items=>items.map(c=>({x:c.offsetLeft,y:c.offsetTop,w:c.offsetWidth,h:c.offsetHeight})));
+  if(width<=640)expect(new Set(boxes.map(b=>b.y)).size).toBe(boxes.length);
+  await page.unroute('**/api/service');
+ }
+});

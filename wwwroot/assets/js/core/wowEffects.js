@@ -74,7 +74,7 @@
         });
     }
 
-    /* ---------- 4. Появление галереи + счётчик цен при скролле ---------- */
+    /* ---------- 4. Появление галереи и мягкое сияние цены без изменения суммы ---------- */
     function initScrollTriggers() {
         const galleryItems = page.querySelectorAll('.gallery-item');
         const priceCards = page.querySelectorAll('.card--pricing');
@@ -98,35 +98,12 @@
         const priceObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    animateAmount(entry.target);
                     entry.target.classList.add('wow-counted');
                     priceObserver.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.35 });
         priceCards.forEach(el => priceObserver.observe(el));
-    }
-
-    function animateAmount(card) {
-        const amountEl = card.querySelector('.card__price .amount');
-        if (!amountEl) return;
-        const raw = amountEl.textContent.replace(/\s|\u00A0/g, '');
-        const target = parseInt(raw, 10);
-        if (!target || isNaN(target)) return;
-        if (reduceMotion) return;
-
-        const duration = 900;
-        const start = performance.now();
-
-        function frame(now) {
-            const t = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
-            const value = Math.round(target * eased);
-            amountEl.textContent = value.toLocaleString('ru-RU');
-            if (t < 1) requestAnimationFrame(frame);
-            else amountEl.textContent = target.toLocaleString('ru-RU');
-        }
-        requestAnimationFrame(frame);
     }
 
     /* ---------- 5. Рябь при клике на вопрос FAQ ---------- */
