@@ -123,7 +123,7 @@ test('compact cards have equal desktop row height and open full tools without du
 test('signature hero uses a single decorative background and fits responsive screens',async({page})=>{
   for(const width of [1920,1440,1280,1024,820,768,600,390,320]){
     await page.setViewportSize({width,height:900});
-    await page.goto('/pages/dental-studio.html?v=20261212-7');
+    await page.goto('/pages/dental-studio.html?v=20261213-8');
     await expect(page.locator('#studio-hero-title')).toBeVisible();
     await expect(page.locator('#studio-modules-title')).toBeVisible();
     await expect(page.locator('.studio-hero img,.studio-hero-art,.studio-hero-callouts')).toHaveCount(0);
@@ -179,7 +179,7 @@ test('next image atlas, twin views and learned model use real local assets',asyn
 test('editorial gallery has six independent image covers, no squeezed working panels, and usable modal views',async({page})=>{
  for(const width of [1440,1024,768,560,390,320]){
   await page.setViewportSize({width,height:900});
-  await page.goto('/pages/dental-studio.html?v=20261212-7');
+  await page.goto('/pages/dental-studio.html?v=20261213-8');
   await expect(page.locator('.studio-cover img')).toHaveCount(6);
   await expect(page.locator('.studio-feature-media')).toHaveCount(5);
   await expect(page.locator('.studio-feature-media:visible')).toHaveCount(0);
@@ -199,5 +199,22 @@ test('editorial gallery has six independent image covers, no squeezed working pa
   await page.keyboard.press('Escape');
   await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
   await expect(page.locator('.studio-feature-media:visible')).toHaveCount(0);
+ }
+});
+
+test('hero artwork uses contain, without a clipped zoom or separate image panel',async({page})=>{
+ for(const width of [1920,1440,1024,768,600,390,320]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/pages/dental-studio.html?v=20261213-8');
+  const g=await page.locator('.studio-hero').evaluate(el=>{
+   const style=getComputedStyle(el,'::before');
+   const rect=el.getBoundingClientRect();
+   return {size:style.backgroundSize,position:style.backgroundPosition,artWidth:parseFloat(style.width),artHeight:parseFloat(style.height),heroWidth:rect.width,heroHeight:rect.height};
+  });
+  expect(g.size).toBe('contain');
+  expect(g.artWidth).toBeLessThanOrEqual(g.heroWidth+1);
+  expect(g.artHeight).toBeLessThanOrEqual(g.heroHeight+1);
+  expect(await page.locator('.studio-hero img').count()).toBe(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  }
 });

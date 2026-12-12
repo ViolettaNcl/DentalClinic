@@ -71,6 +71,8 @@ namespace DentalClinic.Data
 
                     // Пломбы
                     new Service { Category = "Пломбы", Name = "Пломба", PriceFrom = 2500, PriceTo = 5000, Description = "гарантия до 3 лет", PageUrl = "/pages/services/fillings.html", Keywords = "пломб", SortOrder = 1 },
+                    new Service { Category = "Пломбы", Name = "Композитная пломба + консультация", PriceFrom = 3500, PriceTo = 3500, Description = "Ориентировочная стоимость лечения с осмотром", PageUrl = "/pages/services/fillings.html", Keywords = "композит,пломб,консультац", SortOrder = 2 },
+                    new Service { Category = "Пломбы", Name = "Комплексное лечение", PriceFrom = 5000, PriceTo = 5000, Description = "Ориентировочная стоимость плана для нескольких зубов", PageUrl = "/pages/services/fillings.html", Keywords = "пломб,комплексное лечение", SortOrder = 3 },
 
                     // Коронки
                     new Service { Category = "Коронки", Name = "Металлокерамика", PriceFrom = 12000, PageUrl = "/pages/services/crowns.html", Keywords = "коронк,металлокерамик", SortOrder = 1 },

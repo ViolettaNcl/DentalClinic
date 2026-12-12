@@ -31,7 +31,12 @@ public class DbSeederConcurrencyTests
         Assert.Equal(2, doctors.Count);
         Assert.Equal(2, doctors.Select(d => d.FullName).Distinct().Count());
 
-        Assert.Equal(23, services.Count);
+        Assert.Equal(25, services.Count);
+        var fillings = services.Where(s => s.PageUrl == "/pages/services/fillings.html").OrderBy(s => s.SortOrder).ToArray();
+        Assert.Equal(new[] { 1, 2, 3 }, fillings.Select(s => s.SortOrder).ToArray());
+        Assert.Equal(new[] { 2500m, 3500m, 5000m }, fillings.Select(s => s.PriceFrom).ToArray());
+        Assert.Equal(3500m, fillings[1].PriceTo);
+        Assert.Equal(5000m, fillings[2].PriceTo);
         Assert.Equal(
             services.Count,
             services.Select(s => $"{s.Category}\u001F{s.Name}").Distinct().Count());

@@ -12,19 +12,19 @@
  position:relative;isolation:isolate;overflow:hidden;color:#fff9e9;
  background:radial-gradient(ellipse at 75% 45%,#135d4e,#062f28 54%,#052822);
  padding-block:clamp(28px,4vw,48px) clamp(36px,4.2vw,56px);
- min-height:0;border-bottom:1px solid #d8b27f55;
+ min-height:clamp(320px,26vw,390px);display:grid;align-items:center;box-sizing:border-box;border-bottom:1px solid #d8b27f55;
 }
 .dc-studio .studio-hero:before {
- content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
- background:url('/assets/images/dental-studio/studio-hero.webp') right 42% / auto 119% no-repeat;
- mask-image:linear-gradient(90deg,transparent 12%,#000 46%);
+ content:"";position:absolute;inset:0 0 0 auto;width:62%;z-index:-2;pointer-events:none;
+ background:url('/assets/images/dental-studio/studio-hero.webp') right center / contain no-repeat;
+ mask-image:none;
 }
 .dc-studio .studio-hero:after {
  content:"";display:block;position:absolute;inset:0;width:auto;height:auto;z-index:-1;
  border:0;border-radius:0;box-shadow:none;pointer-events:none;
- background:linear-gradient(90deg,#042b24 0%,#042b24ed 21%,#042b2466 52%,transparent 78%),linear-gradient(0deg,#032a244f,transparent 24%);
+ background:linear-gradient(90deg,#042b24 0%,#042b24 26%,#042b24e8 40%,#042b2438 61%,transparent 76%);
 }
-[dir=rtl] .dc-studio .studio-hero:before {transform:scaleX(-1)}
+[dir=rtl] .dc-studio .studio-hero:before {left:0;right:auto;transform:scaleX(-1)}
 [dir=rtl] .dc-studio .studio-hero:after {transform:scaleX(-1)}
 .dc-studio .studio-hero-grid {display:block;position:relative;min-height:0}
 .dc-studio .studio-hero-copy {width:min(55%,570px);max-width:570px;position:relative;z-index:1;min-width:0}
@@ -207,17 +207,17 @@ html.studio-dialog-open {overflow:hidden}
  .dc-studio .studio-showcase {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .dc-studio .studio-hero-copy {width:59%}
  .dc-studio .studio-hero h1 {font-size:clamp(2.25rem,4.5vw,3.25rem)}
- .dc-studio .studio-hero:before {background-position:106% 42%}
- .dc-studio .studio-hero:after {background:linear-gradient(90deg,#042b24f7 0%,#042b24df 33%,#042b2444 67%,transparent 100%)}
+ .dc-studio .studio-hero:before {width:60%;background-position:right center}
+ .dc-studio .studio-hero:after {background:linear-gradient(90deg,#042b24 0%,#042b24f5 30%,#042b24c8 43%,#042b2410 70%,transparent 80%)}
  .dc-studio .studio-nav {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2px}
 }
 @media(max-width:760px){
  .dc-studio .studio-shell {padding-inline:16px}
- .dc-studio .studio-hero {padding-block:18px 26px}
- .dc-studio .studio-hero-copy {width:100%;max-width:540px;padding-block-start:145px}
+ .dc-studio .studio-hero {--ds-art-height:min(66.6667vw,310px);display:block;min-height:0;padding-block:18px 28px}
+ .dc-studio .studio-hero-copy {width:100%;max-width:540px;padding-block-start:calc(var(--ds-art-height) - 18px)}
  .dc-studio .studio-back {position:absolute;top:0;inset-inline-start:0;margin:0}
- .dc-studio .studio-hero:before {background-size:auto 267px;background-position:85% -25px;mask-image:linear-gradient(180deg,#000 0,#000 22%,transparent 61%)}
- .dc-studio .studio-hero:after,[dir=rtl] .dc-studio .studio-hero:after {background:linear-gradient(180deg,transparent 15%,#042b2440 28%,#042b24e8 51%,#042b24 100%);transform:none}
+ .dc-studio .studio-hero:before {inset:0 0 auto auto;width:100%;height:var(--ds-art-height);background-size:contain;background-position:right top;mask-image:none}
+ .dc-studio .studio-hero:after,[dir=rtl] .dc-studio .studio-hero:after {background:linear-gradient(180deg,transparent 0,transparent calc(var(--ds-art-height) - 26px),#042b24 var(--ds-art-height),#042b24 100%);transform:none}
  .dc-studio .studio-hero h1 {font-size:clamp(2rem,6.6vw,2.7rem);margin:8px 0 11px}
  .dc-studio .studio-hero .studio-hero-description {font-size:.91rem}
  .dc-studio .studio-hero-actions {margin-top:16px}
@@ -241,8 +241,7 @@ html.studio-dialog-open {overflow:hidden}
  .dc-studio .studio-showcase {grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:13px;max-width:460px;margin-inline:auto}
  .dc-studio .studio-feature-copy {padding:14px 15px 15px}
  .dc-studio .studio-cover {aspect-ratio:16/9}
- .dc-studio .studio-hero-copy {padding-block-start:122px}
- .dc-studio .studio-hero:before {background-size:auto 237px;background-position:89% -27px}
+ 
  .dc-studio .studio-hero-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  .dc-studio .studio-hero-actions a {min-width:0;font-size:.76rem;gap:6px;padding:8px}
  .dc-studio .studio-nav button,.dc-studio .studio-nav a {flex-direction:column;gap:4px;min-height:54px;font-size:.7rem}
