@@ -6,12 +6,14 @@ test('currency choice persists between catalogue and treatment page',async({page
  await page.route('**/api/service',r=>r.fulfill({json:services}));
  await page.addInitScript(()=>localStorage.setItem('site_lang','en'));
  await page.goto('/pages/services.html');
+ await page.locator('#dc-currency-toggle').click();
  const usd=page.locator('.dc-currency-option').filter({has:page.locator('strong',{hasText:'USD'})});
  await usd.click();await expect(usd).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('#implants .card__live-price')).toContainText('125 $');
  await page.goto('/pages/services/implants.html');
  await expect(page.locator('.card__price').first()).toContainText('125–250');
  await expect(page.locator('.card__price .currency').first()).toHaveText('$');
+ await page.locator('#dc-currency-toggle').click();
  const dzd=page.locator('.dc-currency-option').filter({has:page.locator('strong',{hasText:'DZD'})});
  await dzd.click();await expect(page.locator('.card__price .currency').first()).toHaveText('DZD');
  await expect(page.locator('.card__price .amount').first()).toContainText('16,000–32,000');
@@ -23,4 +25,22 @@ test('offline rates keep ruble pricing',async({page})=>{
  await page.goto('/pages/services/implants.html');
  await expect(page.locator('.dc-currency-studio')).toHaveClass(/dc-currency-stale/);
  await expect(page.locator('.card__price .currency').first()).toHaveText('₽');
+});
+
+for(const width of [390,1440])test('currency drawer is opt-in and does not change document layout '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.addInitScript(()=>localStorage.setItem('dc_privacy_preferences',JSON.stringify({version:'2026-12-10-v1',maps:false,at:Date.now()})));
+ await page.route('**/api/currency/rates',r=>r.fulfill({json:rate}));
+ await page.route('**/api/service',r=>r.fulfill({json:services}));
+ await page.goto('/pages/services/implants.html');
+ const trigger=page.locator('#dc-currency-toggle'),drawer=page.locator('#dc-currency-studio');
+ await expect(drawer).toBeHidden();await expect(trigger).toHaveAttribute('aria-expanded','false');
+ await trigger.scrollIntoViewIfNeeded();
+ const height=await page.evaluate(()=>document.documentElement.scrollHeight);
+ await trigger.click();await expect(drawer).toBeVisible();await expect(trigger).toHaveAttribute('aria-expanded','true');
+ await expect(drawer.locator('.dc-currency-option')).toHaveCount(4);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.keyboard.press('Escape');await expect(drawer).toBeHidden();await expect(trigger).toBeFocused();
+ expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(height);
+ await trigger.click();await drawer.locator('.dc-currency-close').click();await expect(drawer).toBeHidden();
 });

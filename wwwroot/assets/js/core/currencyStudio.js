@@ -35,13 +35,63 @@ async function refreshRates(){
  notify();
  try{await pending;}finally{pending=null;notify();}
 }
+const drawerWords={
+ ru:['Курсы валют','Закрыть','Выберите валюту отображения'],
+ en:['Exchange rates','Close','Choose your display currency'],
+ fr:['Taux de change','Fermer','Choisissez la devise affichée'],
+ el:['Συναλλαγματικές ισοτιμίες','Κλείσιμο','Επιλέξτε νόμισμα εμφάνισης'],
+ ar:['أسعار الصرف','إغلاق','اختر عملة العرض']
+};
 export function installCurrencyPricing(){
  const host=document.querySelector('.dc-price-disclosure');
  if(!host || document.getElementById('dc-currency-studio'))return;
- const panel=document.createElement('section');
+ // The compact trigger stays in normal document flow; the modal is in the top layer.
+ const toolbar=document.createElement('div');toolbar.className='dc-currency-toolbar';
+ const trigger=document.createElement('button');trigger.type='button';trigger.id='dc-currency-toggle';
+ trigger.className='dc-currency-toggle';trigger.setAttribute('aria-haspopup','dialog');
+ trigger.setAttribute('aria-controls','dc-currency-studio');trigger.setAttribute('aria-expanded','false');
+ trigger.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg><span class="dc-currency-trigger-label"></span><strong class="dc-currency-current" dir="ltr">RUB</strong><svg class="dc-currency-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>';
+ toolbar.append(trigger);host.before(toolbar);
+ const panel=document.createElement('dialog');
  panel.id='dc-currency-studio';panel.className='dc-currency-studio';
- panel.innerHTML='<div class="dc-currency-head"><span class="dc-currency-icon" aria-hidden="true">↔</span><div><h3 id="dc-currency-title"></h3><span class="dc-currency-provider"></span></div><button type="button" class="dc-currency-refresh"></button></div><div class="dc-currency-options" role="group" aria-labelledby="dc-currency-title"></div><p class="dc-currency-status" role="status" aria-live="polite"></p><p class="dc-currency-note"></p>';
- host.before(panel);
+ panel.setAttribute('aria-labelledby','dc-currency-title');
+ panel.innerHTML='<div class="dc-currency-head"><span class="dc-currency-icon" aria-hidden="true">↔</span><div><h3 id="dc-currency-title"></h3><span class="dc-currency-provider"></span></div><button type="button" class="dc-currency-close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dc-currency-subhead"><span class="dc-currency-instruction"></span><button type="button" class="dc-currency-refresh"></button></div><div class="dc-currency-options" role="group" aria-labelledby="dc-currency-title"></div><p class="dc-currency-status" role="status" aria-live="polite"></p><p class="dc-currency-note"></p>';
+ document.body.append(panel);
+ const close=panel.querySelector('.dc-currency-close');
+ let closeTimer=0, closing=false;
+ const finishClose=()=>{
+  clearTimeout(closeTimer);
+  if(panel.open)panel.close();
+  panel.classList.remove('dc-currency-closing');
+  closing=false;
+ };
+ const dismiss=()=>{
+  if(!panel.open||closing)return;
+  closing=true;panel.classList.add('dc-currency-closing');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finishClose();
+  else closeTimer=setTimeout(finishClose,360);
+ };
+ trigger.addEventListener('click',()=>{
+  if(panel.open)return;
+  panel.showModal();trigger.setAttribute('aria-expanded','true');
+  document.documentElement.classList.add('dc-currency-drawer-open');
+  close.focus({preventScroll:true});
+  if(!snapshot||Date.now()-lastFetch>=3600000)void refreshRates();
+ });
+ close.addEventListener('click',dismiss);
+ panel.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+ panel.addEventListener('click',e=>{
+  if(e.target!==panel)return;
+  const r=panel.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();
+ });
+ panel.addEventListener('animationend',e=>{if(e.target===panel&&closing&&e.animationName==='dcCurrencySlideOut')finishClose();});
+ panel.addEventListener('close',()=>{
+  clearTimeout(closeTimer);closing=false;panel.classList.remove('dc-currency-closing');
+  trigger.setAttribute('aria-expanded','false');
+  document.documentElement.classList.remove('dc-currency-drawer-open');
+  trigger.focus({preventScroll:true});
+ });
  const options=panel.querySelector('.dc-currency-options'),status=panel.querySelector('.dc-currency-status'),refresh=panel.querySelector('.dc-currency-refresh');
  const buttons=CURRENCIES.map(code=>{
   const button=document.createElement('button');button.type='button';button.className='dc-currency-option';
@@ -54,7 +104,14 @@ export function installCurrencyPricing(){
  });
  const render=()=>{
   const lang=getLang(),w=words[lang]||words.en,loc=locale[lang]||locale.en,active=getCurrencyQuote();
-  panel.querySelector('h3').textContent=w[0];panel.querySelector('.dc-currency-provider').textContent=w[1];
+  const dw=drawerWords[lang]||drawerWords.en;
+  panel.dir=lang==='ar'?'rtl':'ltr';toolbar.dir=panel.dir;
+  panel.querySelector('h3').textContent=dw[0];panel.querySelector('.dc-currency-provider').textContent=w[1];
+  panel.querySelector('.dc-currency-instruction').textContent=dw[2];
+  close.setAttribute('aria-label',dw[1]);close.title=dw[1];
+  trigger.querySelector('.dc-currency-trigger-label').textContent=dw[0];
+  trigger.querySelector('.dc-currency-current').textContent=active.code;
+  trigger.setAttribute('aria-label',dw[0]+' — '+active.code);
   panel.querySelector('.dc-currency-note').textContent=w[7];refresh.textContent=w[3];refresh.disabled=!!pending;
   const fmt=new Intl.NumberFormat(loc,{maximumFractionDigits:4});
   for(const [i,o] of buttons.entries()){
@@ -66,6 +123,7 @@ export function installCurrencyPricing(){
    (snapshot.isStale?w[6]:w[2])+': '+new Intl.DateTimeFormat(loc,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(snapshot.rateDate+'T00:00:00Z')):
    attempted?w[5]:w[4];
   panel.classList.toggle('dc-currency-stale',Boolean(snapshot?.isStale||(!snapshot&&attempted)));
+  trigger.classList.toggle('dc-currency-unavailable',Boolean(!snapshot&&attempted));
  };
  refresh.addEventListener('click',()=>void refreshRates());
  document.addEventListener('dc:currency-change',render);

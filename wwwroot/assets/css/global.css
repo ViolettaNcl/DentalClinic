@@ -5500,3 +5500,42 @@ html.dc-auth-open{overflow:hidden}
 @media(max-width:700px){.dc-currency-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:350px){.dc-currency-option{padding:10px}.dc-currency-head{gap:8px}}
 @media(prefers-reduced-motion:reduce){.dc-currency-option{transition:none}}
+
+/* Compact Currency Studio trigger + native side drawer. No inline quote grid. */
+.dc-currency-toolbar{width:100%;max-width:1180px;display:flex;justify-content:flex-end;margin:12px auto 8px;min-width:0}
+.dc-currency-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;padding:7px 12px;border:1px solid #c9ab72;border-radius:999px;background:linear-gradient(125deg,#0b3e33,#092b24);color:#fffdf6;font:650 .86rem/1.3 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 12px #17372d18;transition:box-shadow .25s,border-color .25s}
+.dc-currency-toggle svg{width:19px;height:19px;flex-shrink:0;color:#f1d49a}
+.dc-currency-toggle .dc-currency-chevron{width:13px;height:13px}
+.dc-currency-toggle[dir=rtl] .dc-currency-chevron,[dir=rtl] .dc-currency-toggle .dc-currency-chevron{transform:scaleX(-1)}
+.dc-currency-current{padding:4px 8px;border-radius:999px;background:#ecd39b;color:#133a30;font-size:.79rem;letter-spacing:.035em}
+.dc-currency-toggle:hover{border-color:#e2c58d;box-shadow:0 5px 16px #17372d38}
+.dc-currency-toggle:focus-visible{outline:2px solid #9a733b;outline-offset:3px}
+html.dc-currency-drawer-open{overflow:hidden}
+dialog.dc-currency-studio{position:fixed;inset:0 0 0 auto;box-sizing:border-box;width:min(410px,100%);max-width:100%;height:100%;height:100dvh;max-height:none;margin:0;padding:24px 22px max(24px,env(safe-area-inset-bottom));border:0;border-left:1px solid #c9ab72;border-radius:22px 0 0 22px;overflow:auto;overscroll-behavior:contain;color:#fffdf6;box-shadow:-16px 0 64px #021b1870;--dc-currency-shift:100%}
+dialog.dc-currency-studio:not([open]){display:none!important}
+dialog.dc-currency-studio[dir=rtl]{inset:0 auto 0 0;border-left:0;border-right:1px solid #c9ab72;border-radius:0 22px 22px 0;--dc-currency-shift:-100%}
+dialog.dc-currency-studio[open]{animation:dcCurrencySlideIn .42s cubic-bezier(.22,1,.36,1) both}
+dialog.dc-currency-studio::backdrop{background:#071d195c;backdrop-filter:blur(2px);animation:dcCurrencyBackdropIn .35s ease both}
+dialog.dc-currency-studio.dc-currency-closing{animation:dcCurrencySlideOut .32s cubic-bezier(.4,0,.2,1) both}
+dialog.dc-currency-studio.dc-currency-closing::backdrop{animation:dcCurrencyBackdropOut .32s ease both}
+@keyframes dcCurrencySlideIn{from{transform:translateX(var(--dc-currency-shift))}to{transform:translateX(0)}}
+@keyframes dcCurrencySlideOut{from{transform:translateX(0)}to{transform:translateX(var(--dc-currency-shift))}}
+@keyframes dcCurrencyBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes dcCurrencyBackdropOut{from{opacity:1}to{opacity:0}}
+.dc-currency-studio .dc-currency-head{flex-wrap:nowrap;align-items:center;margin-bottom:20px}
+.dc-currency-studio .dc-currency-head>div{min-width:0}
+.dc-currency-studio .dc-currency-head h3{font-size:clamp(1.45rem,4vw,1.8rem)}
+.dc-currency-close{flex:0 0 44px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #c9ab727a;border-radius:12px;background:#ffffff0b;color:#f1d49a;cursor:pointer}
+.dc-currency-close svg{width:22px;height:22px}
+.dc-currency-subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dc-currency-instruction{font-size:.84rem;color:#dcece3;line-height:1.4}
+.dc-currency-studio .dc-currency-refresh{flex:0 0 auto;padding-inline:12px;font-size:.81rem}
+.dc-currency-studio .dc-currency-options{grid-template-columns:minmax(0,1fr);gap:8px}
+.dc-currency-studio .dc-currency-option{position:relative;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:3px;align-items:center;padding:12px 14px;min-height:67px}
+.dc-currency-studio .dc-currency-option strong{grid-row:1/3;align-self:center;direction:ltr}
+.dc-currency-studio .dc-currency-option .dc-currency-name{grid-column:2;font-weight:650;font-size:.9rem}
+.dc-currency-studio .dc-currency-option .dc-currency-rate{grid-column:2;justify-self:start;font-size:.78rem}
+.dc-currency-studio .dc-currency-status{margin-top:20px}
+.dc-currency-studio .dc-currency-note{margin-top:8px;padding-top:12px;border-top:1px solid #c9ab724d}
+@media(max-width:520px){dialog.dc-currency-studio{width:min(360px,100%);padding:18px 16px max(18px,env(safe-area-inset-bottom));border-radius:16px 0 0 16px}dialog.dc-currency-studio[dir=rtl]{border-radius:0 16px 16px 0}}
+@media(prefers-reduced-motion:reduce){dialog.dc-currency-studio[open],dialog.dc-currency-studio::backdrop,dialog.dc-currency-studio.dc-currency-closing,dialog.dc-currency-studio.dc-currency-closing::backdrop{animation:none!important}.dc-currency-toggle{transition:none}}
