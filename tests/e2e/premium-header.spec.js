@@ -40,3 +40,30 @@ for(const width of [1280,1440,1920,2560])for(const lang of ['en','ru','fr','el',
  for(let i=1;i<boxes.length;i++)expect(boxes[i].left).toBeGreaterThanOrEqual(boxes[i-1].right-1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+for(const path of ['/','/pages/about.html','/pages/doctors.html','/pages/contact.html','/pages/services.html'])for(const width of [390,1920])test('compact directional header '+path+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:800});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.route('**/api/clinic/profile',r=>r.fulfill({json:synthetic}));
+ await page.goto(path);
+ const header=page.locator('.dc-premium-header');
+ await expect(header).toBeVisible();
+ await expect(header.locator('.dc-utility-inner .dc-profile-phone')).toHaveAttribute('href','tel:+74955550102');
+ const height=await header.evaluate(h=>h.offsetHeight);
+ if(width===1920)expect(height).toBeLessThanOrEqual(118);
+ const offset=await page.evaluate(()=>getComputedStyle(document.body).paddingTop);
+ await page.evaluate(()=>{const spacer=document.createElement('div');spacer.style.height='1500px';document.body.append(spacer);});
+ await page.evaluate(()=>window.scrollTo({top:500,behavior:'instant'}));
+ await expect(header).toHaveClass(/dc-scroll-hidden/);
+ await expect.poll(()=>header.evaluate(h=>h.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
+ await page.evaluate(()=>window.scrollTo({top:450,behavior:'instant'}));
+ await expect(header).not.toHaveClass(/dc-scroll-hidden/);
+ await expect.poll(()=>header.evaluate(h=>h.getBoundingClientRect().top)).toBe(0);
+ expect(await page.evaluate(()=>getComputedStyle(document.body).paddingTop)).toBe(offset);
+ if(width===390){
+  await header.locator('#hamburger').click();
+  await expect(header.locator('#nav-menu')).toBeVisible();
+  await expect(header).not.toHaveClass(/dc-scroll-hidden/);
+  await page.keyboard.press('Escape');
+ }
+});
