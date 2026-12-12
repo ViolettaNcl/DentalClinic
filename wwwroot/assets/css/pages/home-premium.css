@@ -206,6 +206,7 @@
  .premium-home .ph-hero .motion-particle{color:#f0d195;text-shadow:0 0 9px #e2bd78a0}
 }
 @media(prefers-reduced-motion:reduce){
- .premium-home :is(.ph-service-card,.ph-doctor-card,.ph-faq-list details,.ph-faq-list summary::after,.ph-service-image::after,.ph-doctor-portrait::after){transition:none!important}
+ .premium-home :is(.ph-service-card,.ph-doctor-card,.ph-faq-list details),.premium-home .ph-faq-list summary::after,.premium-home .ph-faq-list details::before,.premium-home .ph-service-image::after,.premium-home .ph-doctor-portrait::after{transition:none!important}
+ .premium-home :is(.ph-service-card,.ph-doctor-card):hover{transform:none}
  .premium-home .ph-luxe-enter{animation:none!important}
 }
