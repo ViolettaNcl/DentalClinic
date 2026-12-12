@@ -1065,7 +1065,7 @@
   "patient_overview_completed": "Visites terminées",
   "auth_logout_retry_error": "Impossible de fermer la session. Vérifiez votre connexion et réessayez.",
   "compliance_price_title": "Tarifs et paiement",
-  "compliance_price_notice": "Les prix sont affichés en roubles russes à titre de démonstration ; ils ne constituent pas un devis définitif. Le paiement en ligne n’est pas disponible. Avant tout soin réel, convenez du coût total, y compris les prestations et frais supplémentaires.",
+  "compliance_price_notice": "Les prix de référence sont en roubles russes. Les autres devises sont des conversions approximatives au taux de référence de la Banque de Russie, non des devis définitifs. Le paiement en ligne est indisponible. Confirmez à l’avance le coût total et les prestations supplémentaires.",
   "compliance_price_terms": "Conditions de paiement et de remboursement",
   "compliance_price_missing": "Prix non indiqué",
   "header_contact_action": "Nous contacter",

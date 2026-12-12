@@ -10,6 +10,7 @@ import { installChatBookingCookieTransport } from '/assets/js/core/chatBookingTr
 import { installDentaReplyAvatar } from '/assets/js/core/dentaReplyAvatar.js';
 import { NotificationBell } from '/assets/js/core/notificationBell.js';
 import { ready as i18nReady } from '/assets/js/core/i18n.js';
+import { installCurrencyPricing } from '/assets/js/core/currencyStudio.js';
 import { installServiceDetailPriceManager } from '/assets/js/managers/public/serviceDetailPriceManager.js';
 import { installPublicDoctorCatalogSync } from '/assets/js/managers/public/publicDoctorCatalogManager.js';
 import { PublicReviewsManager } from '/assets/js/managers/public/reviewsManager.js';
@@ -19,6 +20,7 @@ ChatBot.prototype._isBookingIntent = isBookingIntent;
 installDentaSafetyGuard(ChatBot);
 installChatBookingCookieTransport(ChatBot);
 installServiceDetailPriceManager();
+document.addEventListener('DOMContentLoaded',installCurrencyPricing,{once:true});
 installPublicDoctorCatalogSync();
 
 // Public review text is reused inside a quoted data-* attribute so that the

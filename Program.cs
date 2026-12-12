@@ -63,6 +63,14 @@ builder.Services.AddHealthChecks()
 
 builder.Services.AddScoped<NotificationService>();
 builder.Services.AddSingleton(TimeProvider.System);
+// Official reference exchange rates: isolated client, no AI credentials.
+builder.Services.AddHttpClient("official-exchange-rates", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(8);
+    client.MaxResponseContentBufferSize = 256 * 1024;
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+builder.Services.AddSingleton<CurrencyRateService>();
+
 builder.Services.AddSingleton<ClinicClock>();
 builder.Services.AddScoped<AppointmentSchedulingService>();
 builder.Services.AddScoped<AppointmentMaintenanceService>();

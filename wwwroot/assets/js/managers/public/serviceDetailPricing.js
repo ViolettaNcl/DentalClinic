@@ -1,4 +1,5 @@
 import { readPublicPrice } from './priceValue.js';
+import { currencyQuote, convertRubleAmount } from '../../core/currencyPricing.js';
 // Pure helpers for synchronizing service-detail price cards with the public DB catalogue.
 // No DOM/browser dependencies: covered directly by Node tests.
 
@@ -53,7 +54,7 @@ export function buildDetailPriceSlots(services = [], pageUrl = '', maxSlots = Nu
         .map(([slotIndex, service]) => ({ slotIndex, service }));
 }
 
-export function formatDetailServicePriceParts(service = {}, lang = 'ru') {
+export function formatDetailServicePriceParts(service = {}, lang = 'ru', quote = currencyQuote()) {
     const priceFrom = readPublicPrice(service.priceFrom);
     if (priceFrom === null) return null;
 
@@ -65,20 +66,23 @@ export function formatDetailServicePriceParts(service = {}, lang = 'ru') {
 
     const normalizedLang = Object.hasOwn(LOCALES, lang) ? lang : 'ru';
     const formatter = new Intl.NumberFormat(LOCALES[normalizedLang], { maximumFractionDigits: 2 });
-    const from = formatter.format(priceFrom);
+    const convertedFrom=convertRubleAmount(priceFrom,quote);
+    const convertedTo=priceTo===null?null:convertRubleAmount(priceTo,quote);
+    if(convertedFrom===null||(priceTo!==null&&convertedTo===null))return null;
+    const from = (quote.approximate?'≈ ':'')+formatter.format(convertedFrom);
 
     if (priceTo !== null && priceTo > priceFrom) {
-        return { amount: `${from}–${formatter.format(priceTo)}`, currency: '₽' };
+        return { amount: `${from}–${formatter.format(convertedTo)}`, currency: quote.symbol };
     }
 
     if (priceTo === priceFrom) {
-        return { amount: from, currency: '₽' };
+        return { amount: from, currency: quote.symbol };
     }
 
-    return { amount: `${FROM_LABELS[normalizedLang]} ${from}`, currency: '₽' };
+    return { amount: `${FROM_LABELS[normalizedLang]} ${from}`, currency: quote.symbol };
 }
 
-export function formatDetailServicePrice(service = {}, lang = 'ru') {
-    const parts = formatDetailServicePriceParts(service, lang);
+export function formatDetailServicePrice(service = {}, lang = 'ru', quote = currencyQuote()) {
+    const parts = formatDetailServicePriceParts(service, lang, quote);
     return parts ? `${parts.amount} ${parts.currency}` : '';
 }

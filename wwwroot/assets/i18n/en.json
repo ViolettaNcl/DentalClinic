@@ -1065,7 +1065,7 @@
   "patient_overview_completed": "Completed visits",
   "auth_logout_retry_error": "Could not end the session. Check your connection and try again.",
   "compliance_price_title": "Pricing & payment",
-  "compliance_price_notice": "Prices are shown in Russian rubles for demonstration only; they are not final quotes. Online payment is not available. Before actual treatment, agree the full cost, including additional services and fees.",
+  "compliance_price_notice": "Reference prices are based on Russian rubles. Other currencies are approximate conversions using the Bank of Russia reference rate, not final quotes. Online payment is unavailable. Confirm the full cost and any additional services in advance.",
   "compliance_price_terms": "Payment and refund terms",
   "compliance_price_missing": "Price not listed",
   "header_contact_action": "Contact us",

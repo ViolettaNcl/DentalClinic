@@ -1,5 +1,6 @@
 import { apiFetch } from '../../services/apiClient.js';
 import { getLang, onLanguageChange } from '../../core/i18n.js';
+import { getCurrencyQuote } from '../../core/currencyStudio.js';
 import { buildStartingPricesByPage, formatStartingPrice } from './servicePriceSummary.js';
 
 const serviceLinks = {
@@ -36,7 +37,7 @@ function renderLivePrices(cards, startingPrices, lang) {
             body.appendChild(badge);
         }
 
-        badge.textContent = formatStartingPrice(amount, lang);
+        badge.textContent = formatStartingPrice(amount, lang, getCurrencyQuote());
     });
 }
 
@@ -63,6 +64,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     onLanguageChange(lang => renderLivePrices(cards, startingPrices, lang));
+    document.addEventListener('dc:currency-change',()=>renderLivePrices(cards,startingPrices,getLang()));
 
     try {
         const services = await apiFetch('/service');
