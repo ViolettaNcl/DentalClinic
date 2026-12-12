@@ -114,9 +114,10 @@ function boot(){
   }
   document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.panel,true)));
   document.querySelectorAll('[data-open-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.openPanel,true)));
-  for(const c of Object.values(controls))c.addEventListener('input',()=>{renderSelection();drawTooth();});
-  controls.layer.addEventListener('change',()=>{renderSelection();drawTooth();});
-  $('studio-reset').addEventListener('click',()=>{controls.yaw.value=20;controls.pitch.value=8;controls.zoom.value=100;controls.layer.value='outer';renderSelection();drawTooth();});
+  for(const key of ['yaw','pitch','zoom'])controls[key].addEventListener('input',()=>{renderSelection();drawTooth();anatomyViewer?.setView({yaw:Number(controls.yaw.value),pitch:Number(controls.pitch.value),zoom:Number(controls.zoom.value)});});
+  controls.layer.addEventListener('change',()=>{renderSelection();drawTooth();anatomyViewer?.setLayer(controls.layer.value,$('studio-section-toggle')?.checked??true);});
+  $('studio-section-toggle')?.addEventListener('change',()=>anatomyViewer?.setLayer(controls.layer.value,$('studio-section-toggle').checked));
+  $('studio-reset').addEventListener('click',()=>{controls.yaw.value=20;controls.pitch.value=8;controls.zoom.value=100;controls.layer.value='outer';if($('studio-section-toggle'))$('studio-section-toggle').checked=true;renderSelection();drawTooth();anatomyViewer?.setView({yaw:20,pitch:8,zoom:100});anatomyViewer?.setLayer('outer',true);});
   anatomyViewer=installAnatomyViewer({initial:selected,translate:tr});
   renderAnalytics();localize();drawTooth();onLanguageChange(localize);
 }
