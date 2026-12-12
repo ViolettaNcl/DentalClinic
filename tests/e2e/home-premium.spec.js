@@ -17,3 +17,14 @@ test('approved photos load and the feature strip remains in normal flow',async({
  await expect(page.locator('#home-faq details')).toHaveCount(5);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+test('native FAQ opens, closes and switches without losing content',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ const first=page.locator('#home-faq details').nth(0),second=page.locator('#home-faq details').nth(1);
+ await first.locator('summary').click();await expect(first).toHaveAttribute('open','');
+ await expect(first.locator('div').first()).toBeVisible();
+ await second.locator('summary').click();await expect(second).toHaveAttribute('open','');await expect(first).not.toHaveAttribute('open','');
+ await second.locator('summary').focus();await page.keyboard.press('Enter');await expect(second).not.toHaveAttribute('open','');
+ await expect(page.locator('.ph-doctor-portrait img').first()).toHaveAttribute('src','/assets/images/Page_doctors/Doctor1.jpg');
+ await expect(page.locator('.ph-doctor-portrait img').nth(1)).toHaveAttribute('src','/assets/images/Page_doctors/Doctor2.jpg');
+});
