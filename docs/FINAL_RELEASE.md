@@ -1,8 +1,14 @@
-# DentalClinic — Portfolio 1.0 acceptance
+# DentalClinic — portfolio acceptance and release evidence
 
-Scope frozen 2026-12-10. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
+The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
 
-## Verified evidence at documentation preparation
+## Latest checked source revision
+
+Source snapshot: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 2026-12-13. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) failed at the JavaScript test step; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) and [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) passed. Smoke does not establish exact deployed revision, WebGL or visual acceptance. Migration application and a fresh full test run are not confirmed.
+
+Studio and Fillings opt-in E2E were not executed in this update. No release tag created.
+
+## Historical evidence — 2026-12-10
 
 | Gate | Result |
 |---|---|
@@ -30,4 +36,12 @@ No further feature packages are required for portfolio acceptance. Real clinic u
 
 ## Русское резюме
 
-Основной функционал зафиксирован; новые модули не добавляются. PR №199 объединён, его CI и CodeQL прошли, Production Smoke на коммите слияния успешен. Осталась только финальная браузерная приёмка, проверка фактической версии Render и актуальности скриншотов. Прямой доступ к Render в среде подготовки документа недоступен. Полный коммерческий запуск не входит в портфолио-релиз.
+Основная версия 1.0 сохранена; Studio добавлена позже. Сведения ниже исторические. PR №199 объединён, его CI и CodeQL прошли, Production Smoke на коммите слияния успешен. Осталась только финальная браузерная приёмка, проверка фактической версии Render и актуальности скриншотов. Прямой доступ к Render в среде подготовки документа недоступен. Полный коммерческий запуск не входит в портфолио-релиз.
+
+## Current acceptance extension
+
+- [ ] Verify all five Studio workspaces, canonical Smile Meter, full artwork and responsive gallery.
+- [ ] Verify Fillings data migration and live active prices.
+- [ ] Capture fresh screenshots after deployed-version verification.
+
+Срез исходников: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 13.12.2026. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) завершился ошибкой на JS-тестах; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) и [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) успешны. Версия на Render, применение миграции, WebGL и визуальная приёмка отдельно не подтверждены.

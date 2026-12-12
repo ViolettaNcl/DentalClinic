@@ -52,9 +52,9 @@
 
 <p align="center"><sub>Экраны ранее задокументированной сборки: главная, каталог услуг, профили врачей и маршрут, построенный прямо на странице контактов, — рядом мобильная версия.</sub></p>
 
-## Портфолио-релиз — функциональность зафиксирована
+## Портфолио: основная система и Dental Studio
 
-Разработка новых модулей остановлена. Сайт предназначен для демонстрации; не вводите реальные персональные и медицинские данные. Правовые и технические модули не подтверждают готовность к медицинской практике. См. [финальную приёмку и ограничения](docs/FINAL_RELEASE.md) и [условия коммерческого запуска](docs/COMPLIANCE_RELEASE_GATE.md).
+Основная версия 1.0 сохранена; расширение Studio уже входит в main. Сайт предназначен для демонстрации; не вводите реальные персональные и медицинские данные. Правовые и технические модули не подтверждают готовность к медицинской практике. См. [финальную приёмку и ограничения](docs/FINAL_RELEASE.md) и [условия коммерческого запуска](docs/COMPLIANCE_RELEASE_GATE.md).
 
 <a id="features"></a>
 ## ✨ Возможности
@@ -127,6 +127,12 @@
 </table>
 
 <a id="whats-new"></a>
+### 🦷 Dental Studio
+
+[Открыть Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html) · [Руководство](docs/DENTAL_STUDIO.ru.md) · [Portfolio case study (EN)](docs/CASE_STUDY.md)
+
+Послойная WebGL-анатомия, вымышленный зубной паспорт, существующий Smile Meter, концептуальный двойник, ML-прогноз и Vision Lab. Локальные Three.js, Meshopt, GLB. Пять языков, RTL и адаптив. MLP: IoU 85.59%, Dice 92.23% на синтетических данных. OLS с временной проверочной выборкой. [Цены Fillings](docs/DENTAL_STUDIO_FILLINGS_FIX.md): 3500 и 5000 ₽ в недостающих слотах, без перезаписи цен администратора.
+
 ## 🚀 Что нового
 
 | | Изменение | Почему это важно |
@@ -190,14 +196,7 @@ sequenceDiagram
 <a id="quality"></a>
 ## ✅ Контроль качества
 
-<table>
-<tr>
-<td align="center" width="25%"><h3>488</h3><sub>модульных и интеграционных<br>.NET-тестов</sub></td>
-<td align="center" width="25%"><h3>200</h3><sub>регрессионных<br>JS-тестов</sub></td>
-<td align="center" width="25%"><h3>19</h3><sub>E2E-проверок Playwright<br>десктоп + мобильный</sub></td>
-<td align="center" width="25%"><h3>6 ч · 24 ч</h3><sub>плановые проверки<br>production: smoke · E2E</sub></td>
-</tr>
-</table>
+> Срез исходников: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 13.12.2026. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) завершился ошибкой на JS-тестах; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) и [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) успешны. Версия на Render, применение миграции, WebGL и визуальная приёмка отдельно не подтверждены.
 
 | Workflow | Что проверяет |
 |---|---|

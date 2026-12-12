@@ -4,7 +4,16 @@ All notable changes to DentalClinic are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by release date because
 the project ships continuously from `main`. Russian summary is provided for each release.
 
-## 2026-12-10 — Portfolio 1.0 scope freeze
+## 2026-12-13 — Documentation, Studio and catalogue
+
+- Studio is in main: six image-led modules, five native-dialog workspaces, canonical Smile Meter, local layered WebGL, conceptual 3D twin, OLS forecast, trained synthetic MLP and separate six-image atlas.
+- Hero preserves original artwork proportions. Fillings migration and fresh seeding supply missing catalogue slots 2/3 (3500/5000 RUB) while retaining administrator records.
+- Bilingual references and [portfolio case study](docs/CASE_STUDY.md) updated. [Studio guide](docs/DENTAL_STUDIO.md) and [release evidence](docs/FINAL_RELEASE.md) distinguish code from verified deployment.
+- No new release tag or production acceptance claim.
+
+> **RU:** Актуализированы документация, описание 3D/ML, галерея, миграция Fillings и портфолио-кейс. Визуальная приёмка отдельно не подтверждена.
+
+## 2026-12-10 — Portfolio 1.0 scope freeze (historical)
 
 ### Added
 - Five-language legal center, shared branded footer, cookie preferences and accessible legal navigation.

@@ -55,6 +55,15 @@ Use this checklist for a release candidate or a substantial user-facing change. 
 - Verify Arabic `dir=rtl` layout for header, cards, forms, dashboards, Smile Meter, chat and modals.
 - Check visible keyboard focus, labels, modal keyboard navigation and practical touch targets.
 
+## Studio and Fillings
+
+- Check hero artwork, six gallery covers and 3/2/1 layout at 320–1920px in five locales, including RTL.
+- Open/close five native-dialog workspaces; test Escape, focus return and reduced motion.
+- Verify actual WebGL orbit, zoom, tissue visibility, fallback, twin perspective/top/3D/plan and room selection.
+- Compare synthetic OLS forecast and MAE; keep atlas examples separate from real phantom inference.
+- Apply Fillings migration on a test database copy; verify existing prices and disabled entries remain intact, then verify API hydration.
+- Run the opt-in Playwright commands in [Studio](DENTAL_STUDIO.md).
+
 ## Before release
 
 - Run `dotnet build DentalClinic.csproj --configuration Release`.

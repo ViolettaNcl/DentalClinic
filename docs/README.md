@@ -4,6 +4,12 @@
 
 This page is the entry point for project documentation. Documents under `docs/en/` describe the current implementation; operational snapshots and historical notes are listed separately so they are not mistaken for the source of truth.
 
+## Current snapshot — 2026-12-13
+
+Source snapshot: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 2026-12-13. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) failed at the JavaScript test step; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) and [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) passed. Smoke does not establish exact deployed revision, WebGL or visual acceptance. Migration application and a fresh full test run are not confirmed.
+
+[Studio](DENTAL_STUDIO.md) · [Portfolio case study](CASE_STUDY.md) · [Assets](DENTAL_STUDIO_ASSETS.md) · [Vision ML](DENTAL_VISION_TRAINING.md) · [Fillings prices](DENTAL_STUDIO_FILLINGS_FIX.md)
+
 ## Portfolio acceptance
 
 [Final release scope and evidence](FINAL_RELEASE.md) · [Commercial gate](COMPLIANCE_RELEASE_GATE.md)

@@ -101,3 +101,7 @@ A small 5–10–1 MLP trained using stochastic gradient descent and weighted bi
   "scope": "Generated phantoms only; not medical images or clinical accuracy."
 }
 ```
+
+## Current interface
+
+Open Vision Lab → Segmentation Experiment to run saved weights on generated phantoms. The six-image Imaging Atlas is independent artwork, not model input or output. Regenerate with `node scripts/train-dental-vision.mjs`; test with `node --test tests/js/dentalVisionNeural.test.js`. [Current guide](DENTAL_STUDIO.md). The stored report is not a fresh CI result.

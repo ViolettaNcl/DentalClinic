@@ -1,19 +1,15 @@
-# DentalClinic maintenance policy
+# DentalClinic maintenance and acceptance
 
-[README](README.md) · [Final acceptance](docs/FINAL_RELEASE.md) · [Commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md)
+[README](README.md) · [Studio](docs/DENTAL_STUDIO.md) · [Acceptance](docs/FINAL_RELEASE.md) · [Commercial gate](docs/COMPLIANCE_RELEASE_GATE.md)
 
-## Portfolio 1.0: feature scope frozen (2026-12-10)
+The 1.0 core remains the baseline. The explicitly requested Studio extension is now implemented in main. See the current Studio guide.
 
-The existing public website, booking, patient/admin workspaces, scheduling, reviews, notifications, Denta AI, privacy and operational diagnostics constitute the portfolio product. Do not expand scope to odontograms, payments, PWA, new AI workflows or more dashboards just to increase feature count.
+## Remaining acceptance
 
-## Remaining acceptance, not new development
+- Resolve the recorded JavaScript CI failure; rerun CI for the intended revision.
+- Verify Render serves the intended commit, migration and three Fillings prices.
+- Verify Studio WebGL, six cards, five workspaces, atlas/experiment, charts, locales, RTL, reduced motion and mobile.
+- Exercise synthetic patient/admin flows and Denta. Refresh screenshots from verified pages.
+- Record evidence before tagging or announcing a release.
 
-- Verify the deployed revision and the public desktop/mobile visual layout (including legal page, footer, five locales, RTL, photos and 3D assets).
-- Run browser acceptance with synthetic accounts: registration, login, booking, patient history, admin workflow and Denta. Fix only reproducible release-blocking defects.
-- Update showcase screenshots if they are outdated. Verify production CI, smoke and E2E; record evidence.
-
-## Maintenance only
-
-After acceptance, address reported defects, security updates, and broken integrations. Any feature expansion requires an explicit new project goal. Commercial use is a separate decision and is blocked by the documented operator/legal/clinical checks; do not treat demo feature completeness as commercial readiness.
-
-Report issues via [GitHub Issues](https://github.com/ViolettaNcl/DentalClinic/issues) and security reports via [SECURITY.md](SECURITY.md).
+Further expansion requires an explicit goal. Commercial use is a separate operator decision; Studio has no clinical diagnosis, real patient uploads or live telemetry.

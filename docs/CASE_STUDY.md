@@ -1,0 +1,84 @@
+# DentalClinic — Engineering a modern dental experience
+
+**Full-stack portfolio case study | December 2026**
+
+[Live demo](https://dental-clinic-vjux.onrender.com/) · [Dental Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html) · [Source](https://github.com/ViolettaNcl/DentalClinic) · [Technical documentation](README.md)
+
+![Dental Studio concept artwork](../wwwroot/assets/images/dental-studio/studio-hero.webp)
+
+*Generated concept artwork used in the Studio background, not a screenshot.*
+
+## The challenge
+
+Build a coherent dental-service experience spanning discovery, appointment requests, patient self-service, clinic administration and an educational technology showcase, while keeping security, accessibility and privacy boundaries explicit.
+
+## The solution
+
+A modular ASP.NET Core 10 application with EF Core, SQL Server, a vanilla JavaScript frontend, five locales and RTL support. The core product combines public services and pricing, doctor profiles and maps, patient sessions, booking, administration, notifications and the Denta assistant. Studio extends the portfolio with local WebGL and synthetic machine learning without mixing demo records with patient operations.
+
+## Product gallery
+
+The following repository screenshots are archived captures from earlier builds, **not freshly verified screenshots of the December 13 revision**.
+
+| Public experience | Service discovery |
+|---|---|
+| ![Home](screenshots/home.webp) | ![Services](screenshots/services.webp) |
+| ![Doctors](screenshots/doctors.webp) | ![Contact route](screenshots/contact-route.webp) |
+
+| Patient workspace | Clinic administration |
+|---|---|
+| ![Patient dashboard](screenshots/patient-dashboard.png) | ![Admin dashboard](screenshots/admin-dashboard.png) |
+| ![Assistant](screenshots/chat-bot.png) | ![Admin statistics](screenshots/admin-stats.png) |
+
+| Mobile home | Mobile contact |
+|---|---|
+| ![Mobile home](screenshots/mobile-home.webp) | ![Mobile contact](screenshots/mobile-contact.webp) |
+
+## Visual direction — Dental Studio
+
+These are separately generated assets from the current source, not screen captures or medical data.
+
+| Anatomy concept | Clinic concept |
+|---|---|
+| ![Layered tooth concept](../wwwroot/assets/images/dental-studio/molar-hero.webp) | ![Clinic perspective concept](../wwwroot/assets/images/dental-studio/next/twin-perspective.webp) |
+| **Analytics artwork** | **Vision atlas illustration** |
+| ![Analytics visual](../wwwroot/assets/images/dental-studio/next/analytics-art.webp) | ![Panoramic concept](../wwwroot/assets/images/dental-studio/next/vision-panorama.webp) |
+
+## Architecture and design decisions
+
+```mermaid
+flowchart LR
+ U[Visitors and authenticated users] --> W[HTML CSS JS / five locales]
+ W --> A[ASP.NET Core controllers]
+ A --> S[Domain services / authorization]
+ S --> DB[(SQL Server)]
+ A --> P[Optional Denta integrations]
+ W --> ST[Educational Studio]
+ ST --> GL[Local WebGL and GLB]
+ ST --> ML[Synthetic OLS and MLP]
+```
+
+- Modular monolith rather than premature microservices; server-side catalogue authority and guarded migrations.
+- Role-separated patient/admin operations, JWT sessions, same-origin protection and operational diagnostics.
+- Responsive galleries and native dialogs prevent dense technical workspaces from crowding the public page.
+- Existing Smile Meter reused; no redundant simulator.
+- Local WebGL assets and browser ML avoid new paid APIs for Studio.
+
+## Demonstrated engineering outcomes
+
+| Capability | Evidence in source |
+|---|---|
+| 3D anatomy | Eight layered GLBs, 32 representative FDI positions, tissue controls |
+| Clinic twin | Six fictional rooms, selectable perspectives and actual procedural WebGL scene |
+| Booking ML | OLS fitted to 28 synthetic days; seven-day forecast 121; holdout MAE 0.00 vs baseline 1.00 |
+| Vision ML | 48 generated training phantoms, 12 epochs, 12 held-out phantoms; IoU 85.59%, Dice 92.23% |
+| Pricing consistency | Fillings slot migration preserves administrator-managed records |
+| Delivery | Docker, Render Blueprint, GitHub Actions, alternative Vercel configuration |
+
+Metrics measure generated data only. No claims of improved clinical outcomes, real clinic performance or customer usage.
+
+## Verification and next steps
+
+Source snapshot: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 2026-12-13. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) failed at the JavaScript test step; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) and [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) passed. Smoke does not establish exact deployed revision, WebGL or visual acceptance. Migration application and a fresh full test run are not confirmed.
+
+Refresh public screenshots from the actual deployment after confirming the served revision. For private dashboards use a test database and synthetic accounts only, not real patient information. See [QA](QA_CHECKLIST.md) and [release evidence](FINAL_RELEASE.md). This is a portfolio demonstration, not a clinically validated product or commercial launch authorization.

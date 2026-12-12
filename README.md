@@ -52,9 +52,9 @@
 
 <p align="center"><sub>Screens from an earlier documented build: home, service catalogue, doctor profiles and a route built inside the contact page — with the mobile layout alongside.</sub></p>
 
-## Portfolio release — feature complete
+## Portfolio: core platform and Dental Studio
 
-Development is frozen at the existing product scope. The live site is a demonstration; do not enter real personal or medical information. Privacy, legal and operational tooling are implemented as engineering foundations, not proof of clinical or legal readiness. See [final acceptance and limitations](docs/FINAL_RELEASE.md) and [commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md).
+The 1.0 core remains the baseline; Studio is now in main. The live site is a demonstration; do not enter real personal or medical information. Privacy, legal and operational tooling are implemented as engineering foundations, not proof of clinical or legal readiness. See [final acceptance and limitations](docs/FINAL_RELEASE.md) and [commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md).
 
 <a id="features"></a>
 ## ✨ What you get
@@ -127,6 +127,12 @@ Development is frozen at the existing product scope. The live site is a demonstr
 </table>
 
 <a id="whats-new"></a>
+### 🦷 Dental Studio
+
+[Open Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html) · [Technical guide](docs/DENTAL_STUDIO.md) · [Portfolio case study](docs/CASE_STUDY.md)
+
+Layered WebGL anatomy, fictional dental passport, canonical Smile Meter, conceptual twin, ML booking forecast and Vision Lab. Local Three.js, Meshopt, GLBs. Five locales, RTL and responsive design. MLP IoU 85.59%, Dice 92.23% on synthetic validation. OLS with temporal holdout. [Fillings prices](docs/DENTAL_STUDIO_FILLINGS_FIX.md): 3500 and 5000 RUB in missing slots without overwriting admin values.
+
 ## 🚀 What's new
 
 | | Change | Why it matters |
@@ -190,14 +196,7 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 <a id="quality"></a>
 ## ✅ Quality gates
 
-<table>
-<tr>
-<td align="center" width="25%"><h3>488</h3><sub>.NET unit &amp; integration tests</sub></td>
-<td align="center" width="25%"><h3>200</h3><sub>JavaScript regression tests</sub></td>
-<td align="center" width="25%"><h3>19</h3><sub>Playwright E2E checks<br>desktop + mobile</sub></td>
-<td align="center" width="25%"><h3>6 h · 24 h</h3><sub>scheduled production<br>smoke · E2E</sub></td>
-</tr>
-</table>
+> Source snapshot: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 2026-12-13. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) failed at the JavaScript test step; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) and [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) passed. Smoke does not establish exact deployed revision, WebGL or visual acceptance. Migration application and a fresh full test run are not confirmed.
 
 | Workflow | What it proves |
 |---|---|
