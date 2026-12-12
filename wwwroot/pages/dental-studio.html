@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive educational dental anatomy and fictional clinic technology demonstrations.">
+<meta name="robots" content="noindex">
+<title>Dental Studio | DentalClinic</title>
+<link rel="icon" href="/assets/images/logo/favicon.ico">
+<link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/pages/dental-studio.css">
+</head>
+<body class="dc-studio-page">
+<main id="main-content" class="dc-studio">
+  <div class="studio-hero">
+    <div class="studio-shell">
+      <a class="studio-back" href="/pages/services.html" data-studio-text="back">Back to services</a>
+      <p class="studio-kicker" data-studio-text="eyebrow">DENTALCLINIC / STUDIO</p>
+      <h1 data-studio-text="title">Explore the science of a smile</h1>
+      <p data-studio-text="intro">An interactive portfolio lab for dental education and clinic technology.</p>
+    </div>
+  </div>
+  <div class="studio-shell studio-body">
+    <p class="studio-notice" data-studio-text="notice">Educational demo only. All records and clinic metrics are fictional; no diagnosis, treatment planning or patient uploads.</p>
+    <nav class="studio-nav" aria-label="Dental Studio">
+      <button type="button" data-panel="anatomy" aria-controls="studio-anatomy" aria-pressed="true" data-studio-text="anatomy">3D Anatomy</button>
+      <button type="button" data-panel="passport" aria-controls="studio-passport" aria-pressed="false" data-studio-text="passport">Dental Passport</button>
+      <button type="button" data-panel="smile" aria-controls="studio-smile" aria-pressed="false" data-studio-text="smile">Smile Studio</button>
+      <button type="button" data-panel="twin" aria-controls="studio-twin" aria-pressed="false" data-studio-text="twin">Clinic Twin</button>
+      <button type="button" data-panel="analytics" aria-controls="studio-analytics" aria-pressed="false" data-studio-text="analytics">Analytics</button>
+    <button type="button" data-panel="vision" aria-controls="studio-vision" aria-pressed="false" data-studio-text="vision">Vision Lab</button>
+    </nav>
+    <section id="studio-anatomy" class="studio-panel">
+      <h2 data-studio-text="anatomy">3D Anatomy</h2>
+      <div class="studio-split">
+        <div class="studio-stage">
+          <canvas id="studio-tooth" width="640" height="480" aria-hidden="true"></canvas>
+          <p id="studio-canvas-fallback" hidden data-studio-text="canvasFallback">Canvas unavailable. The tooth selector and layer descriptions remain usable.</p>
+          <p id="studio-tooth-label" class="studio-model-label" aria-live="polite">Tooth 11 · Incisor</p>
+        </div>
+        <div class="studio-controls">
+          <fieldset><legend data-studio-text="choose">Choose a tooth (FDI)</legend><div class="studio-teeth" id="studio-teeth" dir="ltr"></div></fieldset>
+          <label><span data-studio-text="rotate">Rotation</span><input id="studio-yaw" type="range" min="0" max="360" value="20"></label>
+          <label><span data-studio-text="tilt">Tilt</span><input id="studio-pitch" type="range" min="-50" max="50" value="8"></label>
+          <label><span data-studio-text="zoom">Zoom</span><input id="studio-zoom" type="range" min="65" max="135" value="100"></label>
+          <label><span data-studio-text="layer">Visible layer</span><select id="studio-layer"><option value="outer" data-studio-text="outer">Enamel / root</option><option value="dentin" data-studio-text="dentin">Dentin</option><option value="pulp" data-studio-text="pulp">Pulp</option></select></label>
+          <button type="button" class="studio-secondary" id="studio-reset" data-studio-text="reset">Reset view</button>
+        </div>
+      </div>
+    </section>
+    <section id="studio-passport" class="studio-panel" hidden>
+      <h2 data-studio-text="passport">Dental Passport</h2>
+      <div class="studio-split">
+        <div class="studio-card"><h3 data-studio-text="demoPatient">Sample patient • DC-002</h3><p data-studio-text="demoNote">Read-only fictional record. The selected tooth is not a diagnosis.</p>
+          <div class="studio-teeth" id="studio-passport-teeth" dir="ltr"></div><p id="studio-passport-selection" aria-live="polite"></p>
+        </div>
+        <div class="studio-card"><h3 data-studio-text="history">Visit timeline</h3><ol id="studio-timeline" class="studio-timeline"></ol></div>
+      </div>
+    </section>
+    <section id="studio-smile" class="studio-panel" hidden>
+      <h2 data-studio-text="smile">Smile Studio</h2>
+      <div class="studio-split">
+        <div class="studio-stage studio-smile-stage">
+          <div class="studio-smile-compare" id="studio-smile-compare">
+            <svg id="studio-smile-original" viewBox="0 0 480 240" aria-hidden="true"></svg>
+            <svg id="studio-smile-preview" viewBox="0 0 480 240" aria-hidden="true"></svg>
+          </div>
+          <div class="studio-compare-legend"><span data-studio-text="original">Original illustration</span><span data-studio-text="preview">Preview illustration</span></div>
+        </div>
+        <div class="studio-controls">
+          <label><span data-studio-text="shade">Illustrative shade</span><input type="range" id="studio-shade" min="0" max="3" value="2"></label>
+          <label class="studio-check"><input id="studio-braces" type="checkbox"><span data-studio-text="braces">Show braces</span></label>
+          <label><span data-studio-text="compare">Comparison</span><input type="range" id="studio-comparison" min="0" max="100" value="50"></label>
+          <p data-studio-text="smileNote">Stylized illustration only, not a predicted treatment result.</p>
+        </div>
+      </div>
+    </section>
+    <section id="studio-twin" class="studio-panel" hidden>
+      <h2 data-studio-text="twin">Clinic Twin</h2>
+      <div class="studio-split">
+        <div class="studio-stage studio-floor"><svg id="studio-floorplan" viewBox="0 0 620 400" aria-hidden="true"></svg></div>
+        <div class="studio-controls"><h3 data-studio-text="rooms">Explore rooms</h3><div id="studio-rooms" class="studio-room-buttons"></div>
+          <div class="studio-room-detail" aria-live="polite"><strong id="studio-room-name"></strong><p id="studio-room-usage"></p></div>
+          <p data-studio-text="twinNote">Conceptual floor plan and simulated occupancy; not the real clinic.</p></div>
+      </div>
+    </section>
+    <section id="studio-analytics" class="studio-panel" hidden>
+      <h2 data-studio-text="analytics">Analytics</h2>
+      <div class="studio-metrics"><article><span data-studio-text="occupancy">Demo occupancy</span><strong id="studio-occupancy"></strong></article><article><span data-studio-text="visits">Demo visits</span><strong id="studio-visits"></strong></article><article><span data-studio-text="forecast">Seven-day booking baseline</span><strong id="studio-forecast-total"></strong></article></div>
+      <div class="studio-card"><h3 data-studio-text="forecast">Seven-day booking baseline</h3>
+        <div id="studio-bars" class="studio-bars" aria-hidden="true"></div>
+        <div class="studio-compare-legend"><span data-studio-text="actual">Synthetic history</span><span data-studio-text="prediction">Baseline forecast</span></div>
+        <details><summary data-studio-text="view">View</summary><table class="studio-table"><thead><tr><th data-studio-text="days">Days</th><th data-studio-text="actual">Synthetic history</th><th data-studio-text="prediction">Baseline forecast</th></tr></thead><tbody id="studio-data"></tbody></table></details>
+        <p data-studio-text="forecastNote">Seasonal baseline on generated data, not a trained model or real clinic forecast.</p>
+      </div>
+    </section>
+    <section id="studio-vision" class="studio-panel" hidden>
+      <h2 data-studio-text="vision">Vision Lab</h2>
+      <p class="studio-notice" data-studio-text="visionNote">Synthetic shapes only. Classical segmentation, not trained AI or diagnosis.</p>
+      <div class="studio-vision-grid">
+        <article class="studio-card"><h3 data-studio-text="syntheticImage">Synthetic image</h3><canvas id="vision-source" width="160" height="96" aria-hidden="true"></canvas></article>
+        <article class="studio-card"><h3 data-studio-text="truthMask">Ground truth mask</h3><canvas id="vision-truth" width="160" height="96" aria-hidden="true"></canvas></article>
+        <article class="studio-card"><h3 data-studio-text="predMask">Predicted mask</h3><canvas id="vision-predicted" width="160" height="96" aria-hidden="true"></canvas></article>
+      </div>
+      <div class="studio-split">
+        <div class="studio-controls"><label><span data-studio-text="threshold">Intensity threshold</span><output id="vision-value" for="vision-threshold">145</output><input id="vision-threshold" type="range" min="0" max="255" value="145"></label>
+          <label><span data-studio-text="noise">Noise level</span><input id="vision-noise" type="range" min="0" max="60" value="20"></label>
+          <button type="button" class="studio-secondary" id="vision-reset" data-studio-text="reset">Reset view</button><p id="vision-fallback" hidden data-studio-text="visionFallback">Canvas unavailable.</p>
+        </div>
+        <div class="studio-card"><h3 data-studio-text="metrics">Segmentation metrics</h3><dl class="vision-metrics" aria-live="polite">
+          <div><dt>IoU</dt><dd id="vision-iou">—</dd></div><div><dt>Dice</dt><dd id="vision-dice">—</dd></div><div><dt data-studio-text="precision">Precision</dt><dd id="vision-precision">—</dd></div><div><dt data-studio-text="recall">Recall</dt><dd id="vision-recall">—</dd></div></dl>
+          <p data-studio-text="visionMetricsNote">Scores are measured against generated labels, not clinical performance.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/studio/studioPage.js"></script>
+</body></html>
