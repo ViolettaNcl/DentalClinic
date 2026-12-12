@@ -51,7 +51,7 @@ export function installCurrencyPricing(){
  trigger.className='dc-currency-toggle';trigger.setAttribute('aria-haspopup','dialog');
  trigger.setAttribute('aria-controls','dc-currency-studio');trigger.setAttribute('aria-expanded','false');
  trigger.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg><span class="dc-currency-trigger-label"></span><strong class="dc-currency-current" dir="ltr">RUB</strong><svg class="dc-currency-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>';
- toolbar.append(trigger);host.before(toolbar);
+ toolbar.append(trigger);host.before(toolbar);toolbar.prepend(host);
  const panel=document.createElement('dialog');
  panel.id='dc-currency-studio';panel.className='dc-currency-studio';
  panel.setAttribute('aria-labelledby','dc-currency-title');

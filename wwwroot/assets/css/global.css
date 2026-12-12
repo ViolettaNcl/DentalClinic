@@ -5539,3 +5539,30 @@ dialog.dc-currency-studio.dc-currency-closing::backdrop{animation:dcCurrencyBack
 .dc-currency-studio .dc-currency-note{margin-top:8px;padding-top:12px;border-top:1px solid #c9ab724d}
 @media(max-width:520px){dialog.dc-currency-studio{width:min(360px,100%);padding:18px 16px max(18px,env(safe-area-inset-bottom));border-radius:16px 0 0 16px}dialog.dc-currency-studio[dir=rtl]{border-radius:0 16px 16px 0}}
 @media(prefers-reduced-motion:reduce){dialog.dc-currency-studio[open],dialog.dc-currency-studio::backdrop,dialog.dc-currency-studio.dc-currency-closing,dialog.dc-currency-studio.dc-currency-closing::backdrop{animation:none!important}.dc-currency-toggle{transition:none}}
+
+/* Compact pricing notice: native disclosure, visible estimate label, no auto-popup. */
+.dc-currency-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 14px;margin:12px auto 16px}
+.dc-currency-toolbar>.dc-price-disclosure{flex:1 1 270px;width:auto;min-width:0;margin:0}
+.dc-currency-toolbar>.dc-currency-toggle{flex:0 0 auto;margin-inline-start:auto}
+details.dc-price-disclosure,[dir=rtl] details.dc-price-disclosure{display:block;box-sizing:border-box;width:100%;min-height:0;margin:12px auto 16px;padding:0;max-width:1180px;background:#fffdf8;border:1px solid #d5c6a9;border-radius:12px;box-shadow:none;overflow:hidden;text-align:start}
+details.dc-price-disclosure::before{display:none!important;content:none}
+.dc-price-summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 13px;list-style:none;cursor:pointer;font:500 .84rem/1.35 system-ui,sans-serif;color:#315b50;transition:background .2s}
+.dc-price-summary::-webkit-details-marker{display:none}
+.dc-price-summary>svg{width:18px;height:18px;color:#98723c;flex-shrink:0}
+.dc-price-summary-label{margin-inline-start:auto;font-weight:650;color:#0c6757;text-align:end}
+.dc-price-summary .dc-price-chevron{width:16px;height:16px;color:#0c6757;transition:transform .28s}
+.dc-price-disclosure[open] .dc-price-chevron{transform:rotate(180deg)}
+.dc-price-summary:hover,.dc-price-disclosure[open]>.dc-price-summary{background:#f1f3e9}
+.dc-price-summary:focus-visible{outline:2px solid #0b7563;outline-offset:-3px;border-radius:10px}
+.dc-price-details{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px 15px;border-top:1px solid #d9e3d7;background:#f8faf4}
+.dc-price-details>p{flex:1 1 280px;min-width:0;font-size:.86rem;line-height:1.55;color:#31534b;margin:0;overflow-wrap:anywhere}
+.dc-price-details>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #bc9c60;border-radius:999px;background:#103f34;color:#fffdf6;font-size:.83rem;font-weight:650;text-decoration:none}
+.dc-price-details>a:hover{background:#0b7563}
+.dc-price-details>a:focus-visible{outline:2px solid #0b7563;outline-offset:3px}
+.dc-price-disclosure[open]>.dc-price-details{animation:dcPriceNoteIn .25s ease-out both}
+@keyframes dcPriceNoteIn{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+@media(max-width:520px){.dc-currency-toolbar>.dc-price-disclosure{flex-basis:100%}.dc-price-summary{font-size:.79rem;gap:7px;padding:9px 10px}.dc-price-summary-label{overflow-wrap:anywhere}.dc-price-details>a{width:100%}}
+@media(prefers-reduced-motion:reduce){.dc-price-disclosure[open]>.dc-price-details{animation:none}.dc-price-summary,.dc-price-summary .dc-price-chevron{transition:none}}
+/* Keep the compact disclosure flush when enhanced by the currency toolbar. */
+.dc-currency-toolbar>details.dc-price-disclosure{margin:0;flex:1 1 270px;width:auto}
+@media(max-width:520px){.dc-currency-toolbar>details.dc-price-disclosure{flex-basis:100%}}

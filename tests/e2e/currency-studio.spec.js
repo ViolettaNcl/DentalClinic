@@ -44,3 +44,15 @@ for(const width of [390,1440])test('currency drawer is opt-in and does not chang
  expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(height);
  await trigger.click();await drawer.locator('.dc-currency-close').click();await expect(drawer).toBeHidden();
 });
+
+test('pricing notice stays compact until explicitly opened',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('dc_privacy_preferences',JSON.stringify({version:'2026-12-10-v1',maps:false,at:Date.now()})));
+ await page.route('**/api/currency/rates',r=>r.fulfill({json:rate}));
+ await page.route('**/api/service',r=>r.fulfill({json:services}));
+ await page.goto('/pages/services/implants.html');
+ const note=page.locator('details.dc-price-disclosure'),summary=note.locator('summary'),body=note.locator('.dc-price-details');
+ await expect(note).toBeVisible();await expect(body).toBeHidden();
+ await expect(note.locator('[data-i18n="compliance_price_short"]')).toBeVisible();
+ await summary.click();await expect(body).toBeVisible();await expect(body.locator('a')).toHaveAttribute('href','/pages/legal.html#refunds');
+ await summary.click();await expect(body).toBeHidden();await expect(page.locator('#dc-currency-toggle')).toBeVisible();
+});

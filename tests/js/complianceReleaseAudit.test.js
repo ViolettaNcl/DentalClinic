@@ -24,8 +24,8 @@ test('new remote HTML scripts/styles are not silently introduced',()=>{
  const url=tag.match(/\b(?:src|href)=["']((?:https?:)?\/\/[^"']+)["']/i)?.[1];if(url)assert.ok(allowed.has(url),p+' '+url);
  }
 });
-test('all eight price pages and catalogue disclose demo pricing',()=>{
- for(const p of ["wwwroot/pages/services/bridges.html","wwwroot/pages/services/cosmetic-treatments.html","wwwroot/pages/services/crowns.html","wwwroot/pages/services/extractions.html","wwwroot/pages/services/fillings.html","wwwroot/pages/services/implants.html","wwwroot/pages/services/prosthetics.html","wwwroot/pages/services/root-canal.html","wwwroot/pages/services.html"])assert.match(read(p),/class="dc-price-disclosure"/,p);
+test('all eight price pages and catalogue retain accessible collapsible pricing disclosures',()=>{
+ for(const p of ["wwwroot/pages/services/bridges.html","wwwroot/pages/services/cosmetic-treatments.html","wwwroot/pages/services/crowns.html","wwwroot/pages/services/extractions.html","wwwroot/pages/services/fillings.html","wwwroot/pages/services/implants.html","wwwroot/pages/services/prosthetics.html","wwwroot/pages/services/root-canal.html","wwwroot/pages/services.html"]){const markup=read(p);assert.match(markup,/<details class="dc-price-disclosure">/,p);assert.match(markup,/data-i18n="compliance_price_short"/,p);assert.match(markup,/data-i18n="compliance_price_notice"/,p);assert.match(markup,/href="\/pages\/legal.html#refunds"/,p);}
 });
 
 import {readPublicPrice} from '../../wwwroot/assets/js/managers/public/priceValue.js';
@@ -36,5 +36,5 @@ test('unknown amounts never become zero and invalid upper bounds are rejected',(
  assert.equal(readPublicPrice(0),0);assert.equal(readPublicPrice('1250.50'),1250.5);assert.equal(formatDetailServicePriceParts({priceFrom:10,priceTo:false}),null);
 });
 test('all five locales translate pricing disclosures',()=>{
- for(const l of ['ru','en','fr','el','ar']){const d=json('wwwroot/assets/i18n/'+l+'.json');for(const k of ["compliance_price_title","compliance_price_notice","compliance_price_terms","compliance_price_missing"])assert.ok(d[k]?.trim(),l+' '+k);}
+ for(const l of ['ru','en','fr','el','ar']){const d=json('wwwroot/assets/i18n/'+l+'.json');for(const k of ["compliance_price_title","compliance_price_short","compliance_price_notice","compliance_price_terms","compliance_price_missing"])assert.ok(d[k]?.trim(),l+' '+k);}
 });
