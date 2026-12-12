@@ -130,6 +130,19 @@ function installArtwork(){
  host.addEventListener('twin-context-lost',()=>{host.dataset.state='error';showState('photo');error.hidden=false;});
  image.addEventListener('error',()=>{showState('plan');error.hidden=false;});
  $('studio-detail-dialog').addEventListener('close',()=>{twinScene?.setAuto(false);auto.checked=false;showState('photo');image.src='/assets/images/dental-studio/next/twin-perspective.webp';sequence++;});
+ const dialog=$('studio-detail-dialog');
+ dialog.addEventListener('studio:open',async event=>{
+  if(event.detail.id!=='twin')return;
+  await show('3d');
+  if(dialog.open&&view==='3d'&&host.dataset.state==='ready'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){auto.checked=true;twinScene?.setAuto(true);}
+ });
+ const modeButtons=[...document.querySelectorAll('[data-vision-mode]')];
+ function visionMode(mode){
+  $('studio-vision-atlas').hidden=mode!=='atlas';
+  $('studio-vision-experiment').hidden=mode!=='experiment';
+  for(const button of modeButtons)button.setAttribute('aria-pressed',String(button.dataset.visionMode===mode));
+ }
+ for(const button of modeButtons)button.addEventListener('click',()=>visionMode(button.dataset.visionMode));
  const main=$('vision-atlas-image'),title=$('vision-atlas-title');
  for(const b of document.querySelectorAll('[data-atlas-src]'))b.addEventListener('click',()=>{main.src=b.dataset.atlasSrc;title.dataset.studioText=b.dataset.atlasKey;title.textContent=tr(b.dataset.atlasKey);for(const other of document.querySelectorAll('[data-atlas-src]'))other.setAttribute('aria-pressed',String(other===b));});
 }
@@ -158,6 +171,7 @@ function boot(){
     try{dialog.showModal();}catch(e){restore();throw e;}
     document.documentElement.classList.add('studio-dialog-open');dialog.scrollTop=0;close.focus();
     if(id==='anatomy')anatomyViewer?.start();
+    dialog.dispatchEvent(new CustomEvent('studio:open',{detail:{id}}));
   }
   close.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',restore);

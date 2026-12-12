@@ -36,6 +36,7 @@ test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await page.locator('#studio-dialog-close').click();
   await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
   await page.locator('[data-panel="vision"]').click();
+  await page.locator('[data-vision-mode="experiment"]').click();
   await expect(page.locator('#vision-iou')).toContainText('%');
   await expect(page.locator('#vision-training-count')).toHaveText('48');
   await expect(page.locator('#vision-validation-count')).toHaveText('12');
@@ -85,9 +86,9 @@ test('published artwork is real WebP, not missing fallback paths',async({page,re
     await expect(page.locator('.studio-hero')).toBeVisible();
     await expect.poll(()=>page.locator('.studio-hero').evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('studio-hero.webp');
     await expect(page.locator('.studio-feature')).toHaveCount(6);
-    await page.locator('#studio-twin-picture').scrollIntoViewIfNeeded();
-    await expect(page.locator('#studio-twin-picture img')).toBeVisible();
-    await expect.poll(()=>page.locator('#studio-twin-picture img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+    await page.locator('#studio-card-twin .studio-cover').scrollIntoViewIfNeeded();
+    await expect(page.locator('#studio-card-twin .studio-cover img')).toBeVisible();
+    await expect.poll(()=>page.locator('#studio-card-twin .studio-cover img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
     await page.locator('[data-open-panel="twin"]').click();
     await page.locator('[data-twin-view="plan"]').click();
     await expect(page.locator('#studio-floorplan')).toBeVisible();
@@ -106,7 +107,7 @@ test('compact cards have equal desktop row height and open full tools without du
     await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
     await expect(page.locator('#studio-anatomy .studio-controls')).not.toBeVisible();
     const geometry=await page.locator('.studio-feature').evaluateAll(cards=>cards.map(c=>({height:c.getBoundingClientRect().height,width:c.getBoundingClientRect().width,scrollWidth:c.scrollWidth,clientWidth:c.clientWidth})));
-    if(width>820)expect(Math.max(...geometry.map(x=>x.height))-Math.min(...geometry.map(x=>x.height))).toBeLessThan(3);
+    if(width>560)expect(Math.max(...geometry.map(x=>x.height))-Math.min(...geometry.map(x=>x.height))).toBeLessThan(3);
     expect(geometry.every(x=>x.scrollWidth<=x.clientWidth+2)).toBeTruthy();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
     await page.locator('[data-open-panel="anatomy"]').click();
@@ -122,7 +123,7 @@ test('compact cards have equal desktop row height and open full tools without du
 test('signature hero uses a single decorative background and fits responsive screens',async({page})=>{
   for(const width of [1920,1440,1280,1024,820,768,600,390,320]){
     await page.setViewportSize({width,height:900});
-    await page.goto('/pages/dental-studio.html?v=20261212-4');
+    await page.goto('/pages/dental-studio.html?v=20261212-7');
     await expect(page.locator('#studio-hero-title')).toBeVisible();
     await expect(page.locator('#studio-modules-title')).toBeVisible();
     await expect(page.locator('.studio-hero img,.studio-hero-art,.studio-hero-callouts')).toHaveCount(0);
@@ -170,6 +171,33 @@ test('next image atlas, twin views and learned model use real local assets',asyn
   await expect(page.locator('#vision-atlas-title')).toHaveAttribute('data-studio-text',key);
   await expect.poll(()=>page.locator('#vision-atlas-image').evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
  }
+ await page.locator('[data-vision-mode="experiment"]').click();
  await expect(page.locator('#vision-source')).toBeVisible();
  await expect(page.locator('#vision-iou')).toContainText('%');
+});
+
+test('editorial gallery has six independent image covers, no squeezed working panels, and usable modal views',async({page})=>{
+ for(const width of [1440,1024,768,560,390,320]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/pages/dental-studio.html?v=20261212-7');
+  await expect(page.locator('.studio-cover img')).toHaveCount(6);
+  await expect(page.locator('.studio-feature-media')).toHaveCount(5);
+  await expect(page.locator('.studio-feature-media:visible')).toHaveCount(0);
+  for(const img of await page.locator('.studio-cover img').all()){
+   await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
+  }
+  const sizes=await page.locator('.studio-cover').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return [r.width,r.height]}));
+  expect(Math.max(...sizes.map(s=>s[1]))-Math.min(...sizes.map(s=>s[1]))).toBeLessThan(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  await page.locator('[data-open-panel="vision"]').click();
+  await expect(page.locator('#studio-vision-atlas')).toBeVisible();
+  await expect(page.locator('#studio-vision-experiment')).not.toBeVisible();
+  await page.locator('[data-vision-mode="experiment"]').click();
+  await expect(page.locator('#vision-source')).toBeVisible();
+  await page.locator('[data-vision-mode="atlas"]').click();
+  await expect(page.locator('#vision-atlas-image')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
+  await expect(page.locator('.studio-feature-media:visible')).toHaveCount(0);
+ }
 });
