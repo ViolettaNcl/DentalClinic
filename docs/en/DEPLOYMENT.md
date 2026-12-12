@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) · [Project README](../../README.md) · [Русский](../DEPLOYMENT.md)
 
-The primary public topology is an ASP.NET Core 10 container service on Vercel backed by an external SQL Server. `Dockerfile.vercel` builds the service and `vercel.json` routes all traffic to service `app`.
+The configured public topology is an ASP.NET Core 10 container on Render with external SQL Server. Dockerfile.vercel builds the shared image; vercel.json describes the alternative Vercel service.
 
 Production: [https://dental-clinic-vjux.onrender.com](https://dental-clinic-vjux.onrender.com/) on **Render** (see [section 5a](#5a-free-hosting-on-render-alternative-to-vercel)). The former Vercel domain `dental-clinic-vn.vercel.app` is paused; the Vercel configuration below is kept as an alternative.
 
@@ -20,7 +20,7 @@ Production: [https://dental-clinic-vjux.onrender.com](https://dental-clinic-vjux
 
 This pauses Vercel Git deployments. The regression test `tests/js/vercel-deploy-policy.test.js` locks that state. It does **not** pause GitHub Actions: a push to `main`, including documentation-only changes, runs CI and can trigger GHCR publication, configured FTPS deployment, and VCR retention. A documentation branch/PR lets reviewers inspect the change before those main-branch workflows run.
 
-A production release must therefore be initiated by an authorized maintainer from the Vercel dashboard or an already linked/authenticated Vercel CLI environment. Do not tell contributors that merging `main` automatically deploys while this flag remains false.
+A Vercel production release must therefore be initiated by an authorized maintainer from the Vercel dashboard or an already linked/authenticated Vercel CLI environment. This flag only affects Vercel; Render has its own deployment policy.
 
 To resume Git-triggered deployments in the future, make it an explicit operational change: update `vercel.json`, update the deployment-policy test, validate Preview, confirm branch/environment settings in Vercel, and document the approval/rollback process in the same pull request.
 
@@ -214,3 +214,9 @@ Legacy local avatar paths are deleted best-effort after a successful durable upd
 6. Run the verification checklist after mitigation and record the root cause/action items privately before publishing a sanitized summary.
 
 For security-specific handling, follow the root [SECURITY.md](../../SECURITY.md).
+
+## Current Studio / Fillings extension (2026-12-13)
+
+Render Blueprint specifies main and autoDeploy: true, independently of paused Vercel Git deployment. Verify deployed revision, /health, Fillings migration on a test database and API slots 2/3. Check local WebP/GLB assets, JS MIME types, actual WebGL and five-language responsive UI. Run the opt-in Playwright suite; Git commits and production smoke alone do not prove visual acceptance.
+
+[Studio](../DENTAL_STUDIO.md) · [Fillings migration](../DENTAL_STUDIO_FILLINGS_FIX.md)

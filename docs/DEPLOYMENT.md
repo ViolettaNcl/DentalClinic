@@ -2,7 +2,7 @@
 
 [Документация](README.ru.md) · [README проекта](../README.ru.md) · [English](en/DEPLOYMENT.md)
 
-Репозиторий настроен для контейнерного сервиса ASP.NET Core 10 в Vercel с внешней SQL Server. `Dockerfile.vercel` собирает приложение, `vercel.json` направляет трафик в сервис `app`.
+Публичная конфигурация — контейнер ASP.NET Core 10 на Render с внешней SQL Server. Dockerfile.vercel собирает общий образ, vercel.json описывает альтернативный сервис Vercel.
 
 Production: [dental-clinic-vjux.onrender.com](https://dental-clinic-vjux.onrender.com/) на **Render** (см. раздел «Бесплатный хостинг на Render»). Прежний адрес Vercel `dental-clinic-vn.vercel.app` приостановлен; конфигурация Vercel ниже сохранена как альтернатива.
 
@@ -157,3 +157,9 @@ docker compose logs -f app
 Остановите последующие выпуски, сохраните обезличенные свидетельства и определите источник: приложение, схема, провайдер или инфраструктура. Возвращайте предыдущую версию только при совместимости схемы; данные восстанавливайте по заранее проверенному плану. Отзовите раскрытые секреты и повторите проверки.
 
 Уязвимости обрабатываются по [SECURITY.md](../SECURITY.md).
+
+## Актуальное расширение Studio / Fillings (13.12.2026)
+
+Blueprint Render задаёт main и autoDeploy: true независимо от приостановленного Git-деплоя Vercel. Проверьте версию, /health, миграцию Fillings на тестовой БД и слоты 2/3 в API. Проверьте WebP/GLB, MIME JS, настоящий WebGL, адаптив и пять языков. Запустите opt-in Playwright; коммиты и smoke сами по себе не подтверждают визуальную приёмку.
+
+[Studio](DENTAL_STUDIO.ru.md) · [Миграция Fillings](DENTAL_STUDIO_FILLINGS_FIX.md)

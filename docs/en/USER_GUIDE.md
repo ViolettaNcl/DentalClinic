@@ -124,3 +124,9 @@ The project includes keyboard/focus and automated accessibility checks, but if a
 The application stores information needed for the requested workflow. Chat IP values are pseudonymized before persistence and cleared after a short configured period; chat messages have a configured retention period.
 
 For account, appointment, or clinical questions, use the clinic contact information shown by the application. For a software bug, open a GitHub issue with sanitized reproduction steps. Security vulnerabilities must follow the private [security policy](../../SECURITY.md), not a public issue.
+
+## Current Studio / Fillings extension (2026-12-13)
+
+Open [Dental Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html) from Services. Six cards provide anatomy, fictional passport, Smile Meter, conceptual twin, synthetic analytics and Vision Lab. Open a workspace and close it with the button or Escape. Vision Lab has separate Imaging Atlas and Segmentation Experiment. No real patient uploads, medical advice or real operational forecast. Fillings prices are indicative.
+
+[Studio](../DENTAL_STUDIO.md) · [Fillings migration](../DENTAL_STUDIO_FILLINGS_FIX.md)

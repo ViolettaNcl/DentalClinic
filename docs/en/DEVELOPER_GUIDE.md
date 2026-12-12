@@ -173,7 +173,7 @@ npm install
 npm run test:js
 ```
 
-The Node test suite (≈200 tests) protects browser/session, rendering, localization, Denta, dashboard, map URL builders, deployment-policy, and UI contracts. The .NET suite currently contains ≈490 unit and integration tests.
+Node and .NET test suites cover the application. Test totals are determined by the runners, not historical counts.
 
 ### Playwright
 
@@ -248,3 +248,9 @@ Check network reachability, credentials, TLS/trust settings, migration history, 
 ## 12. Before opening a pull request
 
 Follow [CONTRIBUTING.md](../../CONTRIBUTING.md), run the relevant automated checks, update both documentation languages, and review [SECURITY.md](SECURITY.md) when the change touches identity, patient data, uploads, external providers, or deployment.
+
+## Current Studio / Fillings extension (2026-12-13)
+
+Entry: wwwroot/pages/dental-studio.html; modules: wwwroot/assets/js/studio/; CSS order: dental-studio.css, dental-studio-next.css, dental-studio-layout.css. Keep one native dialog, existing Smile Meter link and separate atlas/ML experiment. Train with `node scripts/train-dental-vision.mjs`; run `npm run test:js` and the opt-in E2E documented in Studio. Use synthetic data only. Preserve database pricing authority.
+
+[Studio](../DENTAL_STUDIO.md) · [Fillings migration](../DENTAL_STUDIO_FILLINGS_FIX.md)

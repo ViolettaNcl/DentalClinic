@@ -180,3 +180,9 @@ Pinned versions and automated analysis reduce risk but do not replace review, pa
 ## 13. Reporting vulnerabilities
 
 Do not disclose a vulnerability in a public issue. Follow the private process in the root [SECURITY.md](../../SECURITY.md). Revoke exposed secrets immediately and avoid testing against real patient data or disrupting the live service.
+
+## Current Studio / Fillings extension (2026-12-13)
+
+Studio-specific models and 3D/ML runtime are local. No new paid AI API, clinical record persistence, diagnostic endpoint or patient upload is introduced. Preserve synthetic scope labels, atlas separation, fallback and attribution. Project MIT does not replace third-party GLB licenses. Clinical use remains outside current acceptance.
+
+[Studio](../DENTAL_STUDIO.md) · [Fillings migration](../DENTAL_STUDIO_FILLINGS_FIX.md)

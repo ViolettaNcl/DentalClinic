@@ -319,3 +319,9 @@ The current patient/admin model is small and intentionally controlled. Custom JW
 ### SQL-backed media and quotas
 
 Storing small bounded avatars/photos and quota windows in SQL avoids correctness depending on an ephemeral container filesystem or process-local memory. If media volume grows materially, object storage can replace the byte columns behind the same authenticated/public endpoints.
+
+## Current Studio / Fillings extension (2026-12-13)
+
+Studio is a public noindex page with five browser-only workspaces and a canonical Smile Meter link. Local Three.js/Meshopt and representative GLBs support anatomy; the separate procedural twin uses six fictional rooms. OLS and MLP execute in browser modules, without new clinical APIs or patient-record tables. Render is the configured public target via render.yaml and Dockerfile.vercel with external SQL Server; older Vercel diagrams describe the alternative topology.
+
+[Studio](../DENTAL_STUDIO.md) · [Fillings migration](../DENTAL_STUDIO_FILLINGS_FIX.md)

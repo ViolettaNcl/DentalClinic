@@ -136,3 +136,9 @@ Grant super-admin only to people who need account-management authority. Use uniq
 | Login stops working after password/access change | Expected session revocation; sign in again |
 
 For incidents, secrets, migrations, and releases, use the [deployment](DEPLOYMENT.md) and [security](SECURITY.md) guides rather than bypassing a safeguard in the dashboard.
+
+## Current Studio / Fillings extension (2026-12-13)
+
+Fillings slot 1 retains the existing 2500–5000 RUB seed range; slots 2/3 receive 3500/5000 RUB only when absent. Existing admin values and deactivation are respected. Change prices in the catalogue, not static HTML. Studio's occupancy, charts and fictional dental passport are separate from actual admin analytics.
+
+[Studio](../DENTAL_STUDIO.md) · [Fillings migration](../DENTAL_STUDIO_FILLINGS_FIX.md)

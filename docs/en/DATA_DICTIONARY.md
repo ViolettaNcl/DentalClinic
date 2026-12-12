@@ -218,3 +218,9 @@ Token-version validation uses a 45-second process-local cache, so stored revocat
 | Avatar/doctor photo bytes | Explicit replacement/deletion through authenticated/admin endpoints |
 
 Production backup and legal retention policy remain deployment/operator responsibilities; application defaults are not a substitute for a jurisdiction-specific data policy.
+
+## Current Studio / Fillings extension (2026-12-13)
+
+FDI choices, fictional events, rooms and booking history are JavaScript fixtures, not database entities. Vision weights are a checked-in JS artifact and atlas images are illustrations. Existing Services receives two additional starter rows; a fresh seed expects 25 services. Migration checks both active and inactive records, preserving existing rows.
+
+[Studio](../DENTAL_STUDIO.md) · [Fillings migration](../DENTAL_STUDIO_FILLINGS_FIX.md)

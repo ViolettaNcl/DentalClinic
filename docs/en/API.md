@@ -236,3 +236,9 @@ Common status codes:
 | `503` | Transient database connectivity problem |
 
 User-facing backend messages are currently mixed Russian/English; clients should branch on HTTP status and stable codes where available rather than parsing message text.
+
+## Current Studio / Fillings extension (2026-12-13)
+
+Studio adds no clinical, inference or twin API. Existing GET /api/service remains authoritative for active price cards. Fillings slots 2/3 are seeded/migrated at 3500/5000 RUB if absent. Administrators may override or deactivate them.
+
+[Studio](../DENTAL_STUDIO.md) · [Fillings migration](../DENTAL_STUDIO_FILLINGS_FIX.md)
