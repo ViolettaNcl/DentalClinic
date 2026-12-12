@@ -3,6 +3,9 @@ import {DENTITION,DEMO_EVENTS,ROOMS,toothType,toothMesh,projectMesh,roomStats,sy
 import {studioText} from './studioLocales.js';
 import {installVisionLab} from './visionPage.js';
 import {installAnatomyViewer} from './anatomyViewer.js';
+import {fitBookingModel,predictBookings,validateBookings} from './bookingML.js';
+import {createTwin} from './twinViewer.js';
+let twinScene=null;
 const $=id=>document.getElementById(id);
 const tr=k=>studioText(getLang(),k);
 const svgNS='http://www.w3.org/2000/svg';
@@ -43,6 +46,7 @@ function renderTimeline(){
 const iso=(x,y,z=0)=>[235+(x-y)*33,76+(x+y)*17-z*38];
 const polygon=(root,points,attrs)=>svg('polygon',{points:points.map(p=>p.join(',')).join(' '),...attrs},root);
 function renderRooms(){
+  twinScene?.select(room.id);
   const plan=$('studio-floorplan');plan.replaceChildren();
   const defs=svg('defs',{},plan);
   const grad=svg('linearGradient',{id:'twin-floor',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},defs);svg('stop',{offset:'0%','stop-color':'#fff7e7'},grad);svg('stop',{offset:'100%','stop-color':'#c6ddd4'},grad);
@@ -71,7 +75,8 @@ function renderRooms(){
   $('studio-room-name').textContent=tr(room.id);$('studio-room-usage').textContent=tr('occupancy')+': '+room.used+' / '+room.capacity;
 }
 function renderAnalytics(){
-  const history=syntheticHistory(),actual=history.slice(-7),forecast=demoForecast(history),stats=roomStats();
+  const history=syntheticHistory(),actual=history.slice(-7),forecast=predictBookings(fitBookingModel(history),history.length),stats=roomStats();
+  const validation=validateBookings(history);$('ml-mae').textContent=validation.mae.toFixed(2);$('ml-baseline-mae').textContent=validation.baseline.toFixed(2);
   $('studio-occupancy').textContent=stats.percent+'%';$('studio-visits').textContent=String(history.reduce((a,b)=>a+b,0));$('studio-forecast-total').textContent=String(forecast.reduce((a,b)=>a+b,0));
   const bars=$('studio-bars'),rows=$('studio-data');bars.replaceChildren();rows.replaceChildren();
   const max=Math.max(...actual,...forecast);
@@ -81,7 +86,7 @@ function renderAnalytics(){
 }
 function renderTrend(actual,forecast,stats){
  const s=$('studio-trend'),points=[...actual,...forecast],max=Math.ceil(Math.max(...points)/5)*5;
- s.replaceChildren();const title=svg('title',{id:'studio-trend-title'},s);title.textContent=tr('forecast');
+ s.replaceChildren();const title=svg('title',{id:'studio-trend-title'},s);title.textContent=tr('mlForecast');
  const defs=svg('defs',{},s),grad=svg('linearGradient',{id:'studio-area',x1:'0%',y1:'0%',x2:'0%',y2:'100%'},defs);
  svg('stop',{offset:'0%','stop-color':'#13b39b','stop-opacity':.36},grad);svg('stop',{offset:'100%','stop-color':'#13b39b','stop-opacity':.02},grad);
  const X=i=>46+i*49,Y=n=>230-n/max*188;
@@ -91,9 +96,9 @@ function renderTrend(actual,forecast,stats){
  svg('path',{d:path(actual,0)+' L'+X(6)+' 230 L46 230 Z',fill:'url(#studio-area)'},s);
  svg('path',{d:path(actual,0),fill:'none',stroke:'#0b9278','stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},s);
  svg('path',{d:path([actual[6],...forecast],6),fill:'none',stroke:'#d6a24d','stroke-width':3,'stroke-dasharray':'7 6','stroke-linecap':'round'},s);
- for(let i=0;i<points.length;i++){const x=X(i),y=Y(points[i]),c=svg('circle',{cx:x,cy:y,r:5.5,fill:i<7?'#0b9278':'#d6a24d',stroke:'#f8fcf8','stroke-width':2,tabindex:0,role:'img','aria-label':(i<7?tr('actual'):tr('prediction'))+' '+(i%7+1)+': '+points[i]},s);const show=()=>{$('studio-chart-readout').textContent=(i<7?tr('actual'):tr('prediction'))+' · '+(i%7+1)+' · '+points[i];};c.addEventListener('focus',show);c.addEventListener('pointerenter',show);}
+ for(let i=0;i<points.length;i++){const x=X(i),y=Y(points[i]),c=svg('circle',{cx:x,cy:y,r:5.5,fill:i<7?'#0b9278':'#d6a24d',stroke:'#f8fcf8','stroke-width':2,tabindex:0,role:'img','aria-label':(i<7?tr('actual'):tr('mlLearned'))+' '+(i%7+1)+': '+points[i]},s);const show=()=>{$('studio-chart-readout').textContent=(i<7?tr('actual'):tr('mlLearned'))+' · '+(i%7+1)+' · '+points[i];};c.addEventListener('focus',show);c.addEventListener('pointerenter',show);}
  for(const i of [0,2,4,6,7,9,11,13]){const t=svg('text',{x:X(i),y:253,'text-anchor':'middle',fill:'#456c60','font-size':10},s);t.textContent=(i%7+1).toString();}
- $('studio-chart-readout').textContent=tr('forecast');
+ $('studio-chart-readout').textContent=tr('mlForecast');
  $('studio-ring').style.setProperty('--occupancy',stats.percent+'%');
  $('studio-ring').querySelector('strong').textContent=stats.percent+'%';
  const root=$('studio-room-bars');root.replaceChildren();for(const r of ROOMS){const row=document.createElement('div'),label=document.createElement('span'),bar=document.createElement('i');label.textContent=tr(r.id)+' · '+r.used+'/'+r.capacity;bar.style.setProperty('--load',r.used/r.capacity*100+'%');row.append(label,bar);root.append(row);}
@@ -105,17 +110,28 @@ function localize(){
   renderTimeline();renderSelection();renderRooms();renderAnalytics();const dropdown=$('studio-tooth-select');if(dropdown)for(const opt of dropdown.options)opt.textContent=opt.value+' · '+tr(toothType(Number(opt.value)));
 }
 function installArtwork(){
-  const photoBox=$('studio-twin-picture'),switcher=$('studio-twin-switch'),plan=$('studio-floorplan'),hotspots=$('studio-twin-hotspots');
-  const positions={reception:[56,69],consult:[21,39],imaging:[82,24],waiting:[24,67],care:[48,25],sterile:[82,51]};
-  let photoReady=true;
-  function show(view){if(!photoReady)return;photoBox.hidden=view!=='photo';plan.hidden=view==='photo';for(const b of switcher.querySelectorAll('[data-twin-view]'))b.setAttribute('aria-pressed',String(b.dataset.twinView===view));}
-  for(const b of switcher.querySelectorAll('[data-twin-view]'))b.addEventListener('click',()=>show(b.dataset.twinView));
-  for(const r of ROOMS){const b=document.createElement('button');b.type='button';b.dataset.room=r.id;b.className='studio-hotspot';b.style.left=positions[r.id][0]+'%';b.style.top=positions[r.id][1]+'%';b.textContent=tr(r.id);b.addEventListener('click',()=>{room=r;renderRooms();});hotspots.append(b);}
-  onLanguageChange(()=>{for(const b of hotspots.children)b.textContent=tr(b.dataset.room);});
-  const photo=photoBox.querySelector('img');
-  function fallback(){photoReady=false;photoBox.hidden=true;plan.hidden=false;switcher.hidden=true;}
-  photo.addEventListener('error',fallback);
-  if(photo.complete&&photo.naturalWidth===0)fallback();
+ const photo=$('studio-twin-picture'),image=$('twin-art'),plan=$('studio-floorplan'),host=$('twin-webgl'),switcher=$('studio-twin-switch'),tools=$('twin-camera-tools'),error=$('twin-error'),auto=$('twin-auto');
+ let view='photo',sequence=0,loading=null;
+ function chooseRoom(id){const next=ROOMS.find(r=>r.id===id);if(next){room=next;renderRooms();}}
+ function showState(next){view=next;photo.hidden=!['photo','top'].includes(view);plan.hidden=view!=='plan';host.hidden=view!=='3d';tools.hidden=view!=='3d';for(const b of switcher.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.twinView===view));if(view!=='3d'){twinScene?.setAuto(false);auto.checked=false;}}
+ async function show(next){
+  const request=++sequence;error.hidden=true;
+  if(next==='3d'){
+   showState('3d');host.setAttribute('aria-busy','true');
+   try{
+    if(!twinScene){loading??=createTwin(host,chooseRoom);twinScene=await loading;}
+    if(request!==sequence)return;twinScene.select(room.id);twinScene.resize();
+   }catch(e){if(request===sequence){showState('photo');error.hidden=false;}loading=null;console.warn('Clinic Twin 3D:',e);}
+   finally{host.removeAttribute('aria-busy');}
+  }else{showState(next);if(next==='photo'||next==='top')image.src='/assets/images/dental-studio/next/'+(next==='photo'?'twin-perspective':'twin-floor')+'.webp';}
+ }
+ for(const b of switcher.querySelectorAll('button'))b.addEventListener('click',()=>show(b.dataset.twinView));
+ auto.addEventListener('change',()=>twinScene?.setAuto(auto.checked));$('twin-reset').addEventListener('click',()=>twinScene?.reset());
+ host.addEventListener('twin-context-lost',()=>{showState('photo');error.hidden=false;});
+ image.addEventListener('error',()=>{showState('plan');error.hidden=false;});
+ $('studio-detail-dialog').addEventListener('close',()=>{twinScene?.setAuto(false);auto.checked=false;showState('photo');image.src='/assets/images/dental-studio/next/twin-perspective.webp';sequence++;});
+ const main=$('vision-atlas-image'),title=$('vision-atlas-title');
+ for(const b of document.querySelectorAll('[data-atlas-src]'))b.addEventListener('click',()=>{main.src=b.dataset.atlasSrc;title.dataset.studioText=b.dataset.atlasKey;title.textContent=tr(b.dataset.atlasKey);for(const other of document.querySelectorAll('[data-atlas-src]'))other.setAttribute('aria-pressed',String(other===b));});
 }
 function boot(){
   initTeeth('studio-teeth');initTeeth('studio-passport-teeth',true);

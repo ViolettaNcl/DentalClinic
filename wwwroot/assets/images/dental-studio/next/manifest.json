@@ -1,0 +1,50 @@
+{
+  "kind": "generated illustrations, not clinical data or prediction output",
+  "assets": [
+    {
+      "file": "twin-perspective.webp",
+      "gitBlob": "52e0ad2bbf3f69a2eecc75fef7d94abb52862c0d",
+      "bytes": 273912
+    },
+    {
+      "file": "twin-floor.webp",
+      "gitBlob": "2a8ce3e982797b0b08b634c14ef80073eb51a84a",
+      "bytes": 228686
+    },
+    {
+      "file": "analytics-art.webp",
+      "gitBlob": "ac13463f82c381c91d4f0926b1900cc03b751502",
+      "bytes": 201168
+    },
+    {
+      "file": "vision-panorama.webp",
+      "gitBlob": "0c39dac4ea03740da9a32e12af05ac1f72e6a5ef",
+      "bytes": 166686
+    },
+    {
+      "file": "vision-cbct.webp",
+      "gitBlob": "0b955de003f4a4d9abb2c502950446b2a907b4f7",
+      "bytes": 228152
+    },
+    {
+      "file": "vision-reference.webp",
+      "gitBlob": "df0e27d8c1598d251c1c5babc3d057f98d615a80",
+      "bytes": 92560
+    },
+    {
+      "file": "vision-overlay.webp",
+      "gitBlob": "fc0b710564c190a0f9abca02668e8606caf26806",
+      "bytes": 178130
+    },
+    {
+      "file": "vision-jaw.webp",
+      "gitBlob": "d0e59fdfd9d0cddb82a3caa0c38a5629b1a59a30",
+      "bytes": 124698
+    },
+    {
+      "file": "vision-intraoral.webp",
+      "gitBlob": "0beeef3c735515e9bef7c0b779d65db27be2af9d",
+      "bytes": 127002
+    }
+  ]
+}

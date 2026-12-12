@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fitBookingModel,predictBookings,validateBookings} from '../../wwwroot/assets/js/studio/bookingML.js';import {syntheticHistory} from '../../wwwroot/assets/js/studio/studioModel.js';
+test('fits synthetic weekday and trend and evaluates held-out week',()=>{const h=syntheticHistory(),m=fitBookingModel(h);assert.equal(m.slope,1);assert.deepEqual(predictBookings(m,28),[16,19,18,21,23,14,10]);assert.deepEqual(validateBookings(h),{trainingDays:21,testDays:7,mae:0,baseline:1});});
+test('input validation',()=>{assert.throws(()=>fitBookingModel([1]));assert.throws(()=>predictBookings({intercepts:[],slope:0},-1));});
