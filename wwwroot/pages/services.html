@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="/assets/css/components/motion.css">
     <link rel="stylesheet" href="/assets/css/pages/services.css">
 </head>
-<body>
+<body class="dc-services-editorial">
     <main id="main-content">
 
     <section class="services-section">
@@ -33,90 +33,91 @@
 
             <details class="dc-price-disclosure"><summary class="dc-price-summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5m0-8h.01"/></svg><span data-i18n="compliance_price_short">Цены ориентировочные</span><span class="dc-price-summary-label" data-i18n="compliance_price_title">Стоимость и оплата</span><svg class="dc-price-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="dc-price-details"><p data-i18n="compliance_price_notice">Исходные ориентировочные цены указаны в рублях. Пересчёт в другие валюты выполняется по справочному курсу Банка России и не является окончательной сметой. Онлайн-оплата не предусмотрена. Полную стоимость и дополнительные услуги необходимо согласовать заранее.</p><a href="/pages/legal.html#refunds" data-i18n="compliance_price_terms">Условия оплаты и возврата</a></div></details>
             <div class="card-grid">
-                <article class="card" id="cosmetic">
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_services/crown.png" alt="Косметические процедуры">
-                    </div>
-                    <div class="card__body">
-                        <h3 class="card__title" data-i18n="svc_cosmetic">Косметические процедуры</h3>
+                <article class="card dc-service-card" id="cosmetic">
+                    <a class="dc-service-card-link" href="/pages/services/cosmetic-treatments.html">
+                        <div class="dc-service-photo"><img loading="eager" decoding="async" src="/assets/images/Page_services/editorial/cosmetic.webp" width="250" height="93" alt=""></div>
+                        <div class="card__body"><h3 class="card__title" data-i18n="svc_cosmetic">Косметические процедуры</h3>
                         <p class="card__text" data-i18n="svc_cosmetic_desc">Отбеливание, виниры, реставрации.</p>
-                    </div>
+                            <p class="card__live-price"><span class="dc-service-price-value" data-i18n="page_btn_more">Узнать подробнее</span><svg class="dc-service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></p>
+                        </div>
+                    </a>
                 </article>
 
-                <article class="card" id="fillings">
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_services/tooth-filling.png" alt="Пломбы">
-                    </div>
-                    <div class="card__body">
-                        <h3 class="card__title" data-i18n="svc_fillings">Пломбы</h3>
+                <article class="card dc-service-card" id="fillings">
+                    <a class="dc-service-card-link" href="/pages/services/fillings.html">
+                        <div class="dc-service-photo"><img loading="eager" decoding="async" src="/assets/images/Page_services/editorial/fillings.webp" width="250" height="93" alt=""></div>
+                        <div class="card__body"><h3 class="card__title" data-i18n="svc_fillings">Пломбы</h3>
                         <p class="card__text" data-i18n="svc_fillings_desc">Восстановление формы и цвета зуба.</p>
-                    </div>
+                            <p class="card__live-price"><span class="dc-service-price-value" data-i18n="page_btn_more">Узнать подробнее</span><svg class="dc-service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></p>
+                        </div>
+                    </a>
                 </article>
 
-                <article class="card" id="crowns">
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_services/dental-prosthesis.png" alt="Коронки">
-                    </div>
-                    <div class="card__body">
-                        <h3 class="card__title" data-i18n="svc_crowns">Коронки</h3>
+                <article class="card dc-service-card" id="crowns">
+                    <a class="dc-service-card-link" href="/pages/services/crowns.html">
+                        <div class="dc-service-photo"><img loading="eager" decoding="async" src="/assets/images/Page_services/editorial/crowns.webp" width="250" height="93" alt=""></div>
+                        <div class="card__body"><h3 class="card__title" data-i18n="svc_crowns">Коронки</h3>
                         <p class="card__text" data-i18n="svc_crowns_desc">Защита и восстановление зуба.</p>
-                    </div>
+                            <p class="card__live-price"><span class="dc-service-price-value" data-i18n="page_btn_more">Узнать подробнее</span><svg class="dc-service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></p>
+                        </div>
+                    </a>
                 </article>
 
-                <article class="card" id="implants">
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_services/dental-implant.png" alt="Импланты">
-                    </div>
-                    <div class="card__body">
-                        <h3 class="card__title" data-i18n="svc_implants">Импланты</h3>
+                <article class="card dc-service-card" id="implants">
+                    <a class="dc-service-card-link" href="/pages/services/implants.html">
+                        <div class="dc-service-photo"><img loading="eager" decoding="async" src="/assets/images/Page_services/editorial/implants.webp" width="250" height="93" alt=""></div>
+                        <div class="card__body"><h3 class="card__title" data-i18n="svc_implants">Импланты</h3>
                         <p class="card__text" data-i18n="svc_implants_desc">Замена утраченных зубов.</p>
-                    </div>
+                            <p class="card__live-price"><span class="dc-service-price-value" data-i18n="page_btn_more">Узнать подробнее</span><svg class="dc-service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></p>
+                        </div>
+                    </a>
                 </article>
 
-                <article class="card" id="root-canal">
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_services/canals.png" alt="Лечение корневых каналов">
-                    </div>
-                    <div class="card__body">
-                        <h3 class="card__title" data-i18n="svc_rootcanal">Лечение корневых каналов</h3>
+                <article class="card dc-service-card" id="root-canal">
+                    <a class="dc-service-card-link" href="/pages/services/root-canal.html">
+                        <div class="dc-service-photo"><img loading="lazy" decoding="async" src="/assets/images/Page_services/editorial/root-canal.webp" width="250" height="93" alt=""></div>
+                        <div class="card__body"><h3 class="card__title" data-i18n="svc_rootcanal">Лечение корневых каналов</h3>
                         <p class="card__text" data-i18n="svc_rootcanal_desc">Сохранение своего зуба.</p>
-                    </div>
+                            <p class="card__live-price"><span class="dc-service-price-value" data-i18n="page_btn_more">Узнать подробнее</span><svg class="dc-service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></p>
+                        </div>
+                    </a>
                 </article>
 
-                <article class="card" id="bridges">
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_services/bridges.png" alt="Мосты">
-                    </div>
-                    <div class="card__body">
-                        <h3 class="card__title" data-i18n="svc_bridges">Мосты</h3>
+                <article class="card dc-service-card" id="bridges">
+                    <a class="dc-service-card-link" href="/pages/services/bridges.html">
+                        <div class="dc-service-photo"><img loading="lazy" decoding="async" src="/assets/images/Page_services/editorial/bridges.webp" width="250" height="93" alt=""></div>
+                        <div class="card__body"><h3 class="card__title" data-i18n="svc_bridges">Мосты</h3>
                         <p class="card__text" data-i18n="svc_bridges_desc">Восстановление нескольких зубов.</p>
-                    </div>
+                            <p class="card__live-price"><span class="dc-service-price-value" data-i18n="page_btn_more">Узнать подробнее</span><svg class="dc-service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></p>
+                        </div>
+                    </a>
                 </article>
 
-                <article class="card" id="extractions">
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_services/extraction.png" alt="Удаление зубов">
-                    </div>
-                    <div class="card__body">
-                        <h3 class="card__title" data-i18n="svc_extractions">Удаление зубов</h3>
+                <article class="card dc-service-card" id="extractions">
+                    <a class="dc-service-card-link" href="/pages/services/extractions.html">
+                        <div class="dc-service-photo"><img loading="lazy" decoding="async" src="/assets/images/Page_services/editorial/extractions.webp" width="250" height="93" alt=""></div>
+                        <div class="card__body"><h3 class="card__title" data-i18n="svc_extractions">Удаление зубов</h3>
                         <p class="card__text" data-i18n="svc_extractions_desc">Бережное удаление зубов.</p>
-                    </div>
+                            <p class="card__live-price"><span class="dc-service-price-value" data-i18n="page_btn_more">Узнать подробнее</span><svg class="dc-service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></p>
+                        </div>
+                    </a>
                 </article>
 
-                <article class="card" id="dentures">
-                    <div class="card__icon-circle">
-                        <img loading="lazy" src="/assets/images/Page_services/dentures.png" alt="Съёмные протезы">
-                    </div>
-                    <div class="card__body">
-                        <h3 class="card__title" data-i18n="svc_prosthetics">Съёмные протезы</h3>
+                <article class="card dc-service-card" id="dentures">
+                    <a class="dc-service-card-link" href="/pages/services/prosthetics.html">
+                        <div class="dc-service-photo"><img loading="lazy" decoding="async" src="/assets/images/Page_services/editorial/dentures.webp" width="250" height="93" alt=""></div>
+                        <div class="card__body"><h3 class="card__title" data-i18n="svc_prosthetics">Съёмные протезы</h3>
                         <p class="card__text" data-i18n="svc_prosthetics_desc">Замена отсутствующих зубов.</p>
-                    </div>
+                            <p class="card__live-price"><span class="dc-service-price-value" data-i18n="page_btn_more">Узнать подробнее</span><svg class="dc-service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></p>
+                        </div>
+                    </a>
                 </article>
             </div>
         </div>
     </section>
 
     <section class="tech-section">
+        <svg class="dc-services-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q180 -16 350 32 T740 48 T1110 29 T1440 50 V90 H0Z" fill="#e1eee5"/><path d="M0 50 Q180 -16 350 32 T740 48 T1110 29 T1440 50" fill="none" stroke="#c5a36a" stroke-width="2"/></svg>
         <div class="tech-header">
             <h2 class="section-title" data-i18n="tech_section_title">В клинике мы используем самые современные технологии</h2>
             <p data-i18n="tech_section_subtitle">В зависимости от вида лечения, наша команда может применять одну или несколько из следующих технологий во время вашего визита.</p>
@@ -124,9 +125,7 @@
 
         <div class="card-grid tech-grid">
             <article class="card tech-card">
-                <div class="tech-card__icon">
-                    <img loading="lazy" src="/assets/images/Page_services/AI.svg" alt="AI Диагностика">
-                </div>
+                <div class="dc-tech-photo"><img loading="lazy" decoding="async" src="/assets/images/Page_services/editorial/ai-diagnostics.webp" width="250" height="98" alt=""></div>
                 <div class="card__body tech-card__body">
                     <h3 class="card__title" data-i18n="tech_ai_title">Диагностика с помощью ИИ</h3>
                     <p class="card__text" data-i18n="tech_ai_desc">
@@ -137,9 +136,7 @@
             </article>
 
             <article class="card tech-card">
-                <div class="tech-card__icon">
-                    <img loading="lazy" src="/assets/images/Page_services/X-ray.svg" alt="Цифровой рентген">
-                </div>
+                <div class="dc-tech-photo"><img loading="lazy" decoding="async" src="/assets/images/Page_services/editorial/digital-xray.webp" width="250" height="98" alt=""></div>
                 <div class="card__body tech-card__body">
                     <h3 class="card__title" data-i18n="tech_xray_title">Цифровой рентген</h3>
                     <p class="card__text" data-i18n="tech_xray_desc">
@@ -150,9 +147,7 @@
             </article>
 
             <article class="card tech-card">
-                <div class="tech-card__icon">
-                    <img loading="lazy" src="/assets/images/Page_services/laser.svg" alt="Лазерная стоматология">
-                </div>
+                <div class="dc-tech-photo"><img loading="lazy" decoding="async" src="/assets/images/Page_services/editorial/laser-dentistry.webp" width="250" height="98" alt=""></div>
                 <div class="card__body tech-card__body">
                     <h3 class="card__title" data-i18n="tech_laser_title">Лазерная стоматология</h3>
                     <p class="card__text" data-i18n="tech_laser_desc">
@@ -163,9 +158,7 @@
             </article>
 
             <article class="card tech-card">
-                <div class="tech-card__icon">
-                    <img loading="lazy" src="/assets/images/Page_services/3d.svg" alt="3D-сканирование">
-                </div>
+                <div class="dc-tech-photo"><img loading="lazy" decoding="async" src="/assets/images/Page_services/editorial/3d-scanning.webp" width="250" height="98" alt=""></div>
                 <div class="card__body tech-card__body">
                     <h3 class="card__title" data-i18n="tech_3d_title">3D-сканирование и визуализация</h3>
                     <p class="card__text" data-i18n="tech_3d_desc">

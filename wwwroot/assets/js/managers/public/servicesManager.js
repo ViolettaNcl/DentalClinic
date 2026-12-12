@@ -1,5 +1,5 @@
 import { apiFetch } from '../../services/apiClient.js';
-import { getLang, onLanguageChange } from '../../core/i18n.js';
+import { getLang, onLanguageChange, t } from '../../core/i18n.js';
 import { getCurrencyQuote } from '../../core/currencyStudio.js';
 import { buildStartingPricesByPage, formatStartingPrice } from './servicePriceSummary.js';
 
@@ -22,22 +22,22 @@ function renderLivePrices(cards, startingPrices, lang) {
         const body = card.querySelector('.card__body');
         if (!body) return;
 
-        let badge = body.querySelector('.card__live-price');
+        const badge = body.querySelector('.card__live-price');
+        const value = badge?.querySelector('.dc-service-price-value');
+        if (!value) return;
         const amount = startingPrices[pageUrl];
-
-        if (amount === undefined) {
-            badge?.remove();
-            return;
+        const price = amount === undefined ? '' : formatStartingPrice(amount, lang, getCurrencyQuote());
+        if (price) {
+            delete value.dataset.i18n;
+            value.textContent = price;
+            value.dir = 'auto';
+            badge.classList.add('has-price');
+        } else {
+            value.dataset.i18n = 'page_btn_more';
+            value.textContent = t('page_btn_more', 'Learn more');
+            value.removeAttribute('dir');
+            badge.classList.remove('has-price');
         }
-
-        if (!badge) {
-            badge = document.createElement('p');
-            badge.className = 'card__live-price';
-            badge.setAttribute('aria-live', 'polite');
-            body.appendChild(badge);
-        }
-
-        badge.textContent = formatStartingPrice(amount, lang, getCurrencyQuote());
     });
 }
 
@@ -45,23 +45,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const cards = Array.from(document.querySelectorAll('.card'));
     let startingPrices = {};
 
-    cards.forEach(card => {
-        const url = serviceLinks[card.id];
-        if (!url) return;
-
-        card.style.cursor = 'pointer';
-        card.setAttribute('role', 'link');
-        card.setAttribute('tabindex', '0');
-
-        const navigate = () => { window.location.href = url; };
-        card.addEventListener('click', navigate);
-        card.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                navigate();
-            }
-        });
-    });
+    // Native links work before the price API loads, including keyboard, new tabs and no-JS navigation.
+    renderLivePrices(cards, startingPrices, getLang());
 
     onLanguageChange(lang => renderLivePrices(cards, startingPrices, lang));
     document.addEventListener('dc:currency-change',()=>renderLivePrices(cards,startingPrices,getLang()));
