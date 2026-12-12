@@ -7,3 +7,5 @@ Tests: node --test tests/js/currencyPricing.test.js tests/js/serviceDetailPricin
 The UI uses a compact currency button next to pricing and a native modal side drawer (right in LTR, left in RTL). The drawer is closed by default, supports Escape/backdrop/close button, restores focus, and honors reduced motion. Opening it does not alter the pricing layout.
 
 The eight treatment detail pages use a shared responsive price card design: separate localized price-kind labels, full numeric amounts with card-width-based typography, currency on its own row, stacked endpoints for ranges, and opacity-only updates that never rewrite numeric values. The catalogue and drawer remain unchanged.
+
+Follow-up: row-level subgrid aligns headers, price panels and booking buttons even when localized labels wrap; browsers without subgrid keep the flex layout. A same-session rate cache avoids currency flicker between pages. Client validation rejects expired/future/malformed rate dates and rate regressions, preserves the last usable quote with a stale indicator, and shows the conventional RUB amount per foreign currency unit. No new network provider or paid dependency.

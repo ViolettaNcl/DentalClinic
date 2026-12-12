@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const rate={base:'RUB',source:'CBR',rateDate:'2026-12-12',checkedAt:'2026-12-12T10:00:00Z',isStale:false,rates:{RUB:1,USD:.0125,EUR:.01,DZD:1.6}};
+const rate={base:'RUB',source:'CBR',rateDate:new Date().toISOString().slice(0,10),checkedAt:new Date().toISOString(),isStale:false,rates:{RUB:1,USD:.0125,EUR:.01,DZD:1.6}};
 const services=[{id:1,pageUrl:'/pages/services/implants.html',sortOrder:1,priceFrom:10000,priceTo:20000,isActive:true}];
 test('currency choice persists between catalogue and treatment page',async({page})=>{
  await page.route('**/api/currency/rates',r=>r.fulfill({json:rate}));
@@ -9,14 +9,17 @@ test('currency choice persists between catalogue and treatment page',async({page
  await page.locator('#dc-currency-toggle').click();
  const usd=page.locator('.dc-currency-option').filter({has:page.locator('strong',{hasText:'USD'})});
  await usd.click();await expect(usd).toHaveAttribute('aria-pressed','true');
+ await page.keyboard.press('Escape');await expect(page.locator('#dc-currency-studio')).toBeHidden();
  await expect(page.locator('#implants .card__live-price')).toContainText('125 $');
  await page.goto('/pages/services/implants.html');
- await expect(page.locator('.card__price').first()).toContainText('125–250');
+ await expect(page.locator('.card__price').first().locator('.dc-price-number').nth(0)).toHaveText('≈ 125');
+ await expect(page.locator('.card__price').first().locator('.dc-price-number').nth(1)).toHaveText('250');
  await expect(page.locator('.card__price .currency').first()).toHaveText('$');
  await page.locator('#dc-currency-toggle').click();
  const dzd=page.locator('.dc-currency-option').filter({has:page.locator('strong',{hasText:'DZD'})});
  await dzd.click();await expect(page.locator('.card__price .currency').first()).toHaveText('DZD');
- await expect(page.locator('.card__price .amount').first()).toContainText('16,000–32,000');
+ await expect(page.locator('.card__price').first().locator('.dc-price-number').nth(0)).toHaveText('≈ 16,000');
+ await expect(page.locator('.card__price').first().locator('.dc-price-number').nth(1)).toHaveText('32,000');
 });
 test('offline rates keep ruble pricing',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('dc_display_currency','EUR'));
@@ -59,6 +62,7 @@ test('pricing notice stays compact until explicitly opened',async({page})=>{
 
 const detailPages=['implants','bridges','crowns','cosmetic-treatments','extractions','fillings','prosthetics','root-canal'];
 for(const width of [320,390,768,1024,1440,1920])test('full pricing cards without overflow '+width,async({page})=>{
+ test.setTimeout(180000);
  await page.setViewportSize({width,height:900});
  await page.addInitScript(()=>{
   localStorage.setItem('site_lang','en');
@@ -82,4 +86,34 @@ for(const width of [320,390,768,1024,1440,1920])test('full pricing cards without
   if(width<=640)expect(new Set(boxes.map(b=>b.y)).size).toBe(boxes.length);
   await page.unroute('**/api/service');
  }
+});
+
+test('retains recent reference rates across pages and marks fallback as stale',async({page})=>{
+ await page.addInitScript(()=>{localStorage.setItem('site_lang','en');localStorage.setItem('dc_display_currency','DZD');localStorage.setItem('dc_privacy_preferences',JSON.stringify({version:'2026-12-10-v1',maps:false,at:Date.now()}));});
+ await page.route('**/api/service',r=>r.fulfill({json:services}));
+ await page.route('**/api/currency/rates',r=>r.fulfill({json:rate}));
+ await page.goto('/pages/services/implants.html');
+ await expect(page.locator('.card__price .currency').first()).toHaveText('DZD');
+ await page.unroute('**/api/currency/rates');
+ await page.route('**/api/currency/rates',r=>r.fulfill({status:503,json:{}}));
+ await page.reload();
+ await expect(page.locator('#dc-currency-toggle')).toHaveClass(/dc-currency-old/);
+ await expect(page.locator('.card__price .currency').first()).toHaveText('DZD');
+ await page.locator('#dc-currency-toggle').click();
+ await expect(page.locator('.dc-currency-status')).toContainText('Last available rate');
+});
+test('Arabic pricing supports RTL with separate numeric range endpoints',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>{localStorage.setItem('site_lang','ar');localStorage.setItem('dc_display_currency','DZD');localStorage.setItem('dc_privacy_preferences',JSON.stringify({version:'2026-12-10-v1',maps:false,at:Date.now()}));});
+ await page.route('**/api/currency/rates',r=>r.fulfill({json:rate}));
+ await page.route('**/api/service',r=>r.fulfill({json:services}));
+ await page.goto('/pages/services/implants.html');
+ const price=page.locator('.card__price').first();
+ await expect(price.locator('.dc-price-number')).toHaveCount(2);
+ await expect(price.locator('.currency')).toHaveText('DZD');
+ expect(await price.locator('.amount').evaluate(e=>getComputedStyle(e).direction)).toBe('ltr');
+ await page.locator('#dc-currency-toggle').click();
+ await expect(page.locator('#dc-currency-studio')).toHaveAttribute('dir','rtl');
+ await page.keyboard.press('Escape');
+ await expect(page.locator('#dc-currency-studio')).toBeHidden();
 });

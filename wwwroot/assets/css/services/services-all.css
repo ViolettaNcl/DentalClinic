@@ -518,3 +518,25 @@
 @media(prefers-reduced-motion:reduce){
     .service-detail-page .card--pricing,.service-detail-page .card--pricing.wow-counted .card__price{animation:none!important;transition:none!important}
 }
+
+/* Align all four card regions within each responsive row, even with translated titles and ranges. */
+@supports(grid-template-rows:subgrid){
+ .service-detail-page .card-grid--pricing{row-gap:clamp(14px,1.8vw,22px)}
+ .service-detail-page .card-grid--pricing .card--pricing{
+  display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:clamp(14px,1.8vw,22px);
+  height:auto;align-items:stretch;
+ }
+ .service-detail-page .card-grid--pricing .card--pricing .card__header{min-height:0}
+ .service-detail-page .card-grid--pricing .card--pricing>.btn-primary{margin-top:0;align-self:end}
+}
+.service-detail-page .card--pricing .card__price .amount{font-size:clamp(1.25rem,8.5cqi,2.4rem)}
+.service-detail-page .card--pricing .dc-price-number{
+ font-size:clamp(1rem,calc(125cqi / var(--dc-price-chars,8)),2.4rem);
+ overflow-wrap:anywhere;word-break:normal;
+}
+.service-detail-page .card--pricing .card__price[data-price-kind=range] .dc-price-number{line-height:1.12}
+.service-detail-page .card--pricing .card__price[data-price-kind=missing] .dc-price-kind{font-size:.92rem;text-transform:none;letter-spacing:0}
+@media(max-width:640px){
+ .service-detail-page .card-grid--pricing .card--pricing{row-gap:14px}
+ .service-detail-page .card-grid--pricing .card--pricing .card__price{padding-inline:10px}
+}

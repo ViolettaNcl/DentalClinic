@@ -72,8 +72,8 @@ export function installServiceDetailPriceManager() {
                 code.textContent = parts && parts.currency !== parts.code ? parts.code : '';
                 const previous = price.dataset.priceSignature;
                 price.dataset.priceSignature = signature;
-                if (previous && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    amount.getAnimations().forEach(animation => animation.cancel());
+                if (previous && typeof amount.animate === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    amount.getAnimations?.().forEach(animation => animation.cancel());
                     amount.animate([{opacity:.55},{opacity:1}], {duration:280,easing:'ease-out'});
                 }
             }

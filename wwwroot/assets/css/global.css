@@ -5566,3 +5566,9 @@ details.dc-price-disclosure::before{display:none!important;content:none}
 /* Keep the compact disclosure flush when enhanced by the currency toolbar. */
 .dc-currency-toolbar>details.dc-price-disclosure{margin:0;flex:1 1 270px;width:auto}
 @media(max-width:520px){.dc-currency-toolbar>details.dc-price-disclosure{flex-basis:100%}}
+
+/* Small status marker: keep the closed currency control compact while flagging old rates. */
+.dc-currency-toggle:is(.dc-currency-unavailable,.dc-currency-old) .dc-currency-current::after{
+ content:"";display:inline-block;width:6px;height:6px;margin-inline-start:5px;border-radius:50%;
+ background:#8a491d;vertical-align:middle;
+}

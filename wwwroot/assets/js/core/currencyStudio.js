@@ -1,10 +1,16 @@
 import { getLang, onLanguageChange } from './i18n.js';
-import { CURRENCIES, validateRateSnapshot, currencyQuote } from './currencyPricing.js';
+import { CURRENCIES, usableRateSnapshot, preferRateSnapshot, formatRubleReference, currencyQuote } from './currencyPricing.js';
 
 const KEY='dc_display_currency';
 let selected='RUB';
 try {const saved=localStorage.getItem(KEY);if(CURRENCIES.includes(saved))selected=saved;}catch{}
+const CACHE_KEY='dc_reference_rates_v1';
 let snapshot=null, pending=null, attempted=false, lastFetch=0;
+// A non-personal, same-session cache prevents RUB flashes on page-to-page navigation.
+try{snapshot=usableRateSnapshot(JSON.parse(sessionStorage.getItem(CACHE_KEY)));}catch{}
+const rememberRates=()=>{
+ try{if(snapshot)sessionStorage.setItem(CACHE_KEY,JSON.stringify(snapshot));else sessionStorage.removeItem(CACHE_KEY);}catch{}
+};
 export const getCurrencyQuote=()=>currencyQuote(selected,snapshot);
 const notify=()=>document.dispatchEvent(new CustomEvent('dc:currency-change'));
 const words={
@@ -22,15 +28,13 @@ async function refreshRates(){
   try{
    const response=await fetch('/api/currency/rates',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000)});
    if(!response.ok)throw Error('rate endpoint unavailable');
-   const valid=validateRateSnapshot(await response.json());
+   const valid=usableRateSnapshot(await response.json());
    if(!valid)throw Error('invalid rate snapshot');
-   snapshot=valid;
+   snapshot=preferRateSnapshot(snapshot,valid);
   }catch{
    // No fabricated rate. A previous valid response may be retained for at most seven days.
-   if(snapshot && Date.now()-Date.parse(snapshot.rateDate)<=7*86400000)
-    snapshot=Object.freeze({...snapshot,isStale:true});
-   else snapshot=null;
-  }finally{attempted=true;}
+   snapshot=preferRateSnapshot(snapshot,null);
+  }finally{attempted=true;rememberRates();}
  })();
  notify();
  try{await pending;}finally{pending=null;notify();}
@@ -113,17 +117,18 @@ export function installCurrencyPricing(){
   trigger.querySelector('.dc-currency-current').textContent=active.code;
   trigger.setAttribute('aria-label',dw[0]+' — '+active.code);
   panel.querySelector('.dc-currency-note').textContent=w[7];refresh.textContent=w[3];refresh.disabled=!!pending;
-  const fmt=new Intl.NumberFormat(loc,{maximumFractionDigits:4});
   for(const [i,o] of buttons.entries()){
    o.button.setAttribute('aria-pressed',String(o.code===active.code));
    o.name.textContent=w[8+i];
-   o.rate.textContent=o.code==='RUB'?'1 RUB':snapshot?'1 RUB ≈ '+fmt.format(snapshot.rates[o.code])+' '+o.code:'—';
+   o.rate.textContent=formatRubleReference(o.code,snapshot,loc);
   }
   status.textContent=pending?w[4]:snapshot?
    (snapshot.isStale?w[6]:w[2])+': '+new Intl.DateTimeFormat(loc,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(snapshot.rateDate+'T00:00:00Z')):
    attempted?w[5]:w[4];
   panel.classList.toggle('dc-currency-stale',Boolean(snapshot?.isStale||(!snapshot&&attempted)));
   trigger.classList.toggle('dc-currency-unavailable',Boolean(!snapshot&&attempted));
+  trigger.classList.toggle('dc-currency-old',Boolean(snapshot?.isStale));
+  trigger.title=status.textContent;
  };
  refresh.addEventListener('click',()=>void refreshRates());
  document.addEventListener('dc:currency-change',render);
