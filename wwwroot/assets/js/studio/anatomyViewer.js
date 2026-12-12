@@ -66,6 +66,9 @@ export function installAnatomyViewer({initial=26,translate=k=>k}={}){
   function applyLayers(which,section,flags=tissueFlags){
    if(!object)return;
    object.traverse(m=>{if(!m.isMesh)return;m.visible=flags?Boolean(flags[m.userData.tissue]):visibleTissue(m.userData.tissue,which);m.material.clippingPlanes=section&&(flags?flags.enamel||flags.dentin||flags.cementum:which!=='pulp')?[plane]:[];m.material.needsUpdate=true;});
+   const visible=new Set();object.traverse(m=>{if(m.isMesh&&m.visible)visible.add(m.userData.tissue);});
+   host.dataset.visibleTissues=[...visible].sort().join(',');
+   host.dataset.cutaway=String(section);
    render();
   }
   function disposeTree(root){root.traverse(m=>{if(!m.isMesh)return;m.geometry?.dispose();if(Array.isArray(m.material))m.material.forEach(x=>x.dispose());else m.material?.dispose();});}
@@ -85,19 +88,19 @@ export function installAnatomyViewer({initial=26,translate=k=>k}={}){
    if(object){pivot.remove(object);disposeTree(object);}object=group;pivot.add(object);
    applyLayers(layer,cut);setView(view);resize();return true;
   }
-  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();host.hidden=true;poster.hidden=false;error.hidden=false;button.hidden=false;button.disabled=false;stage=null;currentFile='';observer.disconnect();orbit.dispose();renderer.dispose();});
+  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();host.dataset.modelState='error';host.hidden=true;poster.hidden=false;error.hidden=false;button.hidden=false;button.disabled=false;stage=null;currentFile='';observer.disconnect();orbit.dispose();renderer.dispose();});
   renderer.domElement.addEventListener('keydown',e=>{const delta={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(!delta)return;e.preventDefault();view={...view,yaw:(view.yaw+delta[0]+360)%360,pitch:Math.max(-50,Math.min(50,view.pitch+delta[1]))};setView(view);});
   return {load,setView,applyLayers,resize};
  }
  async function start(){
   if(pending||(stage&&currentFile===layeredModelFileForTooth(selected)))return;
-  pending=true;button.disabled=true;error.hidden=true;
+  pending=true;host.dataset.modelState='loading';button.disabled=true;error.hidden=true;
   try{
    if(!stage)stage=await makeStage();
    const request=++serial,n=selected;
    const ok=await stage.load(n,request);
-   if(ok){currentFile=layeredModelFileForTooth(n);host.hidden=false;poster.hidden=true;button.hidden=true;stage.resize();}
-  }catch(e){console.warn('[Dental Studio] local 3D viewer:',e);host.hidden=true;poster.hidden=false;error.hidden=false;button.hidden=false;currentFile='';}
+   if(ok){currentFile=layeredModelFileForTooth(n);host.dataset.modelFile=currentFile;host.dataset.modelState='ready';host.hidden=false;poster.hidden=true;button.hidden=true;stage.resize();}
+  }catch(e){console.warn('[Dental Studio] local 3D viewer:',e);host.dataset.modelState='error';host.hidden=true;poster.hidden=false;error.hidden=false;button.hidden=false;currentFile='';}
   finally{pending=false;button.disabled=false;if(stage&&currentFile&&currentFile!==layeredModelFileForTooth(selected))start();}
  }
  button.addEventListener('click',start);

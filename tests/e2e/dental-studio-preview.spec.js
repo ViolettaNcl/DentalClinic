@@ -19,7 +19,7 @@ test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await expect(page.locator('.studio-feature[data-feature="smile"] .studio-primary')).toHaveAttribute('href','/pages/services/cosmetic-treatments.html#smile-meter');
   await expect(page.locator('#studio-braces')).toHaveCount(0);
   await page.locator('[data-panel="twin"]').click();
-  await page.locator('[data-room="imaging"]').click();
+  await page.locator('#studio-rooms [data-room="imaging"]').click();
   await expect(page.locator('#studio-room-usage')).toContainText('0 / 1');
   await page.locator('[data-panel="analytics"]').click();
   await expect(page.locator('#studio-trend circle')).toHaveCount(14);
@@ -43,4 +43,21 @@ test('studio is reachable from services and supports RTL',async({page})=>{
   await expect(page.locator('h1')).toContainText('الابتسامة');
   await expect(page.locator('#studio-teeth')).toHaveAttribute('dir','ltr');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+// This integration test requires WebGL in the target browser. It fails instead of accepting a poster.
+test('local anatomy viewer renders geometry and switches real tissue visibility',async({page})=>{
+  await page.goto('/pages/dental-studio.html');
+  await page.locator('[data-open-panel="anatomy"]').click();
+  const host=page.locator('#studio-model-host');
+  await expect(host).toHaveAttribute('data-model-state','ready',{timeout:30000});
+  await expect(host.locator('canvas')).toBeVisible();
+  await expect(host).toHaveAttribute('data-model-file','layers/tooth-16.glb');
+  await page.locator('#studio-tooth-select').selectOption('36');
+  await expect(host).toHaveAttribute('data-model-file','layers/tooth-36.glb',{timeout:30000});
+  await expect(host).toHaveAttribute('data-visible-tissues',/enamel/);
+  await page.locator('[data-tissue="enamel"]').uncheck();
+  await expect(host).not.toHaveAttribute('data-visible-tissues',/enamel/);
+  await page.locator('#studio-section-toggle').uncheck();
+  await expect(host).toHaveAttribute('data-cutaway','false');
 });
