@@ -224,3 +224,7 @@
 @media(max-width:1050px){.dc-services-editorial .services-section .card-grid,.dc-services-editorial .tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px}.dc-services-editorial .dc-currency-toolbar{max-width:850px}.dc-services-editorial :is(.services-section,.tech-grid) .card__title{font-size:clamp(1.14rem,2.1vw,1.4rem)}}
 @media(max-width:520px){.dc-services-editorial .services-section .card-grid,.dc-services-editorial .tech-grid{grid-template-columns:minmax(0,1fr);max-width:460px;gap:14px}.dc-services-editorial .dc-currency-toolbar{max-width:460px}.dc-services-editorial .services-section .card__body,.dc-services-editorial .tech-card__body{padding:12px 13px 14px}.dc-services-editorial .services-section .card__live-price{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.dc-services-editorial :is(.services-section,.tech-grid) .card,.dc-services-editorial .card img,.dc-services-editorial .dc-service-arrow,.dc-services-editorial .card__live-price,.dc-services-editorial :is(.dc-service-photo,.dc-tech-photo)::after{animation:none!important;transition:none!important;translate:none!important;transform:none!important}.dc-services-editorial :is(.dc-service-photo,.dc-tech-photo)::after{display:none}}
+
+/* Native high-resolution service photography: preserve natural proportions and subject detail. */
+.dc-services-editorial :is(.dc-service-photo,.dc-tech-photo){aspect-ratio:16/9}
+.dc-services-editorial :is(.dc-service-photo,.dc-tech-photo)>img{object-fit:cover;object-position:center;image-rendering:auto}
