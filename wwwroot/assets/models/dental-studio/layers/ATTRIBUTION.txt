@@ -1,0 +1,10 @@
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en).
+Models derived and internal layers modeled by Dental Scope contributors: https://github.com/Yoosseph/dental-scope ; credits https://github.com/Yoosseph/dental-scope/blob/main/CREDITS.md ; asset provenance https://github.com/Yoosseph/dental-scope/blob/main/docs/assets.md . Source GLBs copied unchanged. Internal tissues approximate, not clinically validated. Eight representative types; not individual patient anatomy. These assets remain under CC BY-SA 2.1 Japan.
+tooth-11.glb c7e886f88c477b0ff6b155038524c893930703b2 https://github.com/Yoosseph/dental-scope/blob/main/public/models/teeth/tooth-11.glb
+tooth-13.glb 267e1eeb441ed5905ff8b15d5b0e0fb3dd63bcf9 https://github.com/Yoosseph/dental-scope/blob/main/public/models/teeth/tooth-13.glb
+tooth-14.glb 539246ee691552bbbc33cb3ff6d4c36a63fbecdf https://github.com/Yoosseph/dental-scope/blob/main/public/models/teeth/tooth-14.glb
+tooth-16.glb 0faf5751eb3ed4c44dabda6c7493de2185cc2b57 https://github.com/Yoosseph/dental-scope/blob/main/public/models/teeth/tooth-16.glb
+tooth-31.glb b87b89e2107acdb3b241da0b4e4de0ab7b8b34e2 https://github.com/Yoosseph/dental-scope/blob/main/public/models/teeth/tooth-31.glb
+tooth-33.glb 16e3988b12d5af80d16a55086521a642fc59c789 https://github.com/Yoosseph/dental-scope/blob/main/public/models/teeth/tooth-33.glb
+tooth-34.glb 47adbd64577f7a7dfb912896081f85bc0a076419 https://github.com/Yoosseph/dental-scope/blob/main/public/models/teeth/tooth-34.glb
+tooth-36.glb 1ab4831273294f5b2254fcb99bf289c82346ab84 https://github.com/Yoosseph/dental-scope/blob/main/public/models/teeth/tooth-36.glb
