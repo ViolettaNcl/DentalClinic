@@ -17,8 +17,9 @@ test('new contact styles are scoped and the page has responsive layout',()=>{
  const p=read('wwwroot/assets/css/pages/contact-photos.css');
  assert.match(p,/--dc-contact-reception/);assert.match(p,/--dc-contact-operatory/);
 });
-test('contact photo captions and FAQ are localized',()=>{
- for(const lang of ['en','ru','fr','el','ar']){const d=JSON.parse(read('wwwroot/assets/i18n/'+lang+'.json'));for(const key of ['contact_illustrative_interior','contact_faq_intro','contact_faq_change_q','contact_faq_change_a','contact_faq_route_q'])assert.ok(d[key]?.trim(),lang+' '+key);}
+test('contact photo captions removed and FAQ remains localized',()=>{
+ assert.doesNotMatch(read('wwwroot/pages/contact.html'),/data-i18n="contact_illustrative_interior"/);
+ for(const lang of ['en','ru','fr','el','ar']){const d=JSON.parse(read('wwwroot/assets/i18n/'+lang+'.json'));for(const key of ['contact_faq_intro','contact_faq_change_q','contact_faq_change_a','contact_faq_route_q'])assert.ok(d[key]?.trim(),lang+' '+key);}
 });
 
 
@@ -31,3 +32,5 @@ test('champagne accents and decorative motion preserve accessibility',()=>{
  assert.ok(c.includes('prefers-reduced-motion:reduce'));
  assert.ok(c.includes('pointer-events:none;opacity:0;background:linear-gradient(110deg'));
 });
+
+test('map is full width and requires explicit map permission',()=>{const h=read('wwwroot/pages/contact.html'),j=read('wwwroot/assets/js/managers/public/contactPage.js'),c=read('wwwroot/assets/css/pages/contact.css');assert.match(h,/id="dc-map-activate"/);assert.match(h,/id="dc-map-expand"/);assert.match(j,/configureMap\(profile, false\)/);assert.match(j,/choosePreferences\(true\)/);assert.match(c,/ai-map-canvas:fullscreen/);});

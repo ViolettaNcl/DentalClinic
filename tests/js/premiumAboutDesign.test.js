@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-test('About keeps original copy, nine advantages, five demo documents and four philosophy principles',()=>{
+test('About keeps original copy, nine advantages, five document cards and four philosophy principles',()=>{
  const h=read('wwwroot/pages/about.html');
  const keys=['about_h1','about_h3','about_p1','about_p2','about_p3','about_advantages_title','about_certificates_title','about_philosophy_title','about_phil_p1','about_phil_p2','about_phil_p3',...Array.from({length:9},(_,i)=>'about_adv_'+(i+1)),...Array.from({length:5},(_,i)=>'cert_'+(i+1)+'_title'),...Array.from({length:4},(_,i)=>'about_phil_li_'+(i+1))];
  for(const key of keys)assert.equal((h.match(new RegExp('data-i18n="'+key+'"','g'))||[]).length,1,key);
@@ -31,6 +31,6 @@ test('all four approved About images are real local PNG files and are referenced
   assert.ok(bytes.length>100000,name);
   assert.ok(h.includes('/assets/images/Page_about/'+name)||css.includes('/assets/images/Page_about/'+name),name);
  }
- assert.equal((h.match(/data-i18n="about_illustrative_image"/g)||[]).length,4);
+ assert.doesNotMatch(h,/data-i18n="about_illustrative_image"/);
  for(const lang of ['en','ru','fr','el','ar'])assert.ok(JSON.parse(read('wwwroot/assets/i18n/'+lang+'.json')).about_illustrative_image);
 });

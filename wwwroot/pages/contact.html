@@ -37,7 +37,7 @@
                 <a class="dc-contact-action dc-contact-action--primary" href="#appointment-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span data-i18n="hero_btn">Записаться на приём</span></a>
                 <a class="dc-contact-action dc-contact-action--secondary dc-contact-route-link" href="#map-experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="route_btn_label">Умный маршрут</span></a>
             </div>
-            <span class="dc-contact-hero-caption" data-i18n="contact_illustrative_interior">Иллюстративное изображение интерьера</span>
+            
         </div>
         <span class="dc-contact-wave" aria-hidden="true"></span>
     </section>
@@ -169,7 +169,7 @@
                         <li><span class="check-icon">✓</span><span data-i18n="contact_before_3">Возьмите результаты прошлых обследований (если есть);</span></li>
                         <li><span class="check-icon">✓</span><span data-i18n="contact_before_4">Приезжайте за 5–10 минут до приёма.</span></li>
                     </ul>
-                    <span class="dc-visit-photo-caption" data-i18n="contact_illustrative_interior">Иллюстративное изображение интерьера</span>
+                    
                 </div>
             </div>
         </div>
@@ -289,6 +289,16 @@
 
                 <div class="map-wrapper ai-map-canvas" id="clinic-map-interaction-zone">
                     <div class="map-container">
+                        <div class="dc-map-gate" id="dc-map-gate" hidden>
+                            <div class="dc-map-gate-card">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M47 25c0 11-15 25-15 25S17 36 17 25a15 15 0 1 1 30 0Z"/><circle cx="32" cy="25" r="5"/></svg>
+                                <h3 data-i18n="contact_map_title">Наше местоположение</h3>
+                                <strong id="dc-map-gate-address"></strong>
+                                <p id="dc-map-gate-notice"></p>
+                                <button type="button" class="dc-map-activate" id="dc-map-activate">Открыть карту</button>
+                            </div>
+                        </div>
+                        <button type="button" class="dc-map-expand" id="dc-map-expand" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>На весь экран</span></button>
                         <span class="map-pulse" aria-hidden="true"></span>
                         <iframe title="Dental Clinic location"
                                 allowfullscreen=""

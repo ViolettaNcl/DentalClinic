@@ -63,6 +63,8 @@ export function installPrivacyCenter() {
         // Consent state is shown in the settings window, not as a separate footer widget.
     };
     document.addEventListener('dc:privacy-change',refreshStates);
+    // Map-specific opt-in is an explicit choice made inside the Contact page.
+    document.addEventListener('dc:map-consent-complete',()=>{banner.hidden=true;});
     const refresh = () => {
         const text = labels();
         document.querySelectorAll('[data-privacy-text]').forEach(n => { n.textContent = text[Number(n.dataset.privacyText)] || ''; });

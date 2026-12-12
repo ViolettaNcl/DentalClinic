@@ -5,7 +5,7 @@
  * provider. The actual route is rendered by the Yandex Maps widget in the existing iframe only
  * after the visitor explicitly provides/permits a starting point.
  */
-import { preferences } from '../../core/privacyPreferences.js';
+import { preferences, choosePreferences } from '../../core/privacyPreferences.js';
 import { legalLocale } from '../../core/legalLocales.js';
 import { t, getLang, onLanguageChange } from '../../core/i18n.js';
 import { getPublicClinicProfile } from '../../core/publicClinicProfile.js';
@@ -54,7 +54,7 @@ function setText(id, value, fallback = '—') {
     if (node) node.textContent = value || fallback;
 }
 
-function configureMap(profile) {
+function configureMap(profile, allowed = preferences()?.maps === true) {
     const location = document.querySelector('.location-section');
     const iframe = location?.querySelector('.map-container iframe');
     const companion = document.getElementById('route-companion');
@@ -71,13 +71,22 @@ function configureMap(profile) {
 
     if (location) location.hidden = false;
     if (iframe) {
-        iframe.src = buildClinicMapEmbedUrl(target);
-        iframe.dataset.mapView = 'clinic';
-        iframe.hidden = false;
+        if (allowed) {
+            iframe.src = buildClinicMapEmbedUrl(target);
+            iframe.dataset.mapView = 'clinic';
+        } else {
+            iframe.removeAttribute('src');
+            delete iframe.dataset.mapView;
+        }
+        iframe.hidden = !allowed;
         iframe.title = profile.address ? `Dental Clinic — ${profile.address}` : 'Dental Clinic location';
     }
-    if (companion) companion.hidden = false;
-    if (panel) panel.hidden = false;
+    const gate = document.getElementById('dc-map-gate');
+    if (gate) gate.hidden = allowed;
+    location?.classList.toggle('dc-map-locked', !allowed);
+    if (companion) companion.hidden = !allowed;
+    if (panel) panel.hidden = !allowed;
+    setText('dc-map-gate-address', profile.address || target.value);
 
     setText('smart-map-address', profile.address || target.value);
     setText('ai-map-phone', profile.phone);
@@ -360,26 +369,52 @@ async function initContactPage() {
         const section = document.querySelector('.location-section');
         const target = resolveClinicMapTarget(profile);
         if (!section || !target) { configureMap({ hasCoordinates: false }); return; }
-        if (preferences()?.maps === true) {
-            configureMap(profile); initRouteBuilder(profile, target);
-        } else {
-            const prompt = document.createElement('div');
-            prompt.className = 'dc-legal-notice';
-            prompt.classList.add('dc-map-privacy');
-            prompt.innerHTML = '<p></p><button class="dc-legal-action" type="button"></button>';
-            const refreshPrompt=()=>{const d=legalLocale(getLang());prompt.querySelector('p').textContent=d.mapNotice;prompt.querySelector('button').textContent=d.settings;};
-            refreshPrompt();onLanguageChange(refreshPrompt);
-            section.before(prompt);
-            prompt.querySelector('button').addEventListener('click', () => document.dispatchEvent(new CustomEvent('dc:privacy-open')));
-            document.addEventListener('dc:privacy-change', e => {
-                if (e.detail.maps === true && prompt.isConnected) { prompt.remove(); configureMap(profile); initRouteBuilder(profile, target); }
-            });
-        }
+        const activate = document.getElementById('dc-map-activate');
+        const expand = document.getElementById('dc-map-expand');
+        const canvas = document.getElementById('clinic-map-interaction-zone');
+        const labels = {
+          ru:['Открыть карту','Яндекс Карты — внешний сервис. При открытии сервис может получить ваш IP-адрес.','На весь экран','Выйти из полноэкранного режима'],
+          en:['Open map','Yandex Maps is an external service. Opening it may share your IP address with the provider.','Full screen','Exit full screen'],
+          fr:['Ouvrir la carte','Yandex Maps est un service externe. Votre adresse IP peut être transmise au fournisseur.','Plein écran','Quitter le plein écran'],
+          el:['Άνοιγμα χάρτη','Οι χάρτες Yandex είναι εξωτερική υπηρεσία. Με το άνοιγμα μπορεί να κοινοποιηθεί η διεύθυνση IP σας.','Πλήρης οθόνη','Έξοδος από πλήρη οθόνη'],
+          ar:['فتح الخريطة','خرائط ياندكس خدمة خارجية. قد تتم مشاركة عنوان IP الخاص بك عند فتحها.','ملء الشاشة','الخروج من ملء الشاشة']
+        };
+        const refreshLabels = () => {
+            const words = labels[getLang()] || labels.ru;
+            if(activate) activate.textContent = words[0];
+            setText('dc-map-gate-notice', words[1]);
+            if(expand) expand.querySelector('span').textContent = document.fullscreenElement === canvas ? words[3] : words[2];
+        };
+        refreshLabels(); onLanguageChange(refreshLabels);
+        document.addEventListener('fullscreenchange', refreshLabels);
+        expand?.addEventListener('click', async () => {
+            try {
+                if(document.fullscreenElement === canvas) await document.exitFullscreen();
+                else await canvas?.requestFullscreen?.();
+            } catch { /* full-width inline map remains available */ }
+        });
+        let active = false;
+        const showMap = () => {
+            if(active) return;
+            configureMap(profile, true);
+            initRouteBuilder(profile, target);
+            if(expand) expand.hidden = !(document.fullscreenEnabled && canvas?.requestFullscreen);
+            active = true;
+        };
+        configureMap(profile, false);
+        if(preferences()?.maps === true) showMap();
+        activate?.addEventListener('click', () => {
+            // Explicit map-only permission: no automatic third-party request or location access.
+            choosePreferences(true);
+            document.dispatchEvent(new Event('dc:map-consent-complete'));
+            document.getElementById('route-dock-toggle')?.focus({preventScroll:true});
+        });
         document.addEventListener('dc:privacy-change', e => {
-            if (!e.detail.maps) {
+            if(e.detail.maps === true) showMap();
+            else if(active) {
                 section.querySelector('iframe')?.removeAttribute('src');
-                section.hidden = true;
-                if (preferences()?.maps === false && !document.querySelector('.dc-legal-notice + .location-section')) location.reload();
+                configureMap(profile, false);
+                location.reload(); // clear previously entered route data and handlers
             }
         });
     } catch (err) {
