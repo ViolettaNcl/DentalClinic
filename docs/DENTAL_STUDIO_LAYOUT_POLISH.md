@@ -1,5 +1,8 @@
 # Compact responsive Studio overview
 
+> Historical implementation checkpoint. Where this record differs from the [current Studio guide](DENTAL_STUDIO.md) ([Русский](DENTAL_STUDIO.ru.md)), the current guide takes precedence. Artwork is now present, the overview uses image-led 3/2/1 cards with hidden full workspaces, and the active viewer uses local Three.js and layered GLBs. See [release evidence](FINAL_RELEASE.md) for verification status.
+
+
 The overview uses six consistently sized cards, with a two-column grid above 820px and one column below. Full working modules remain interactive and are moved into a native modal on demand (no cloned IDs, no screenshot replacements). The actual 3D canvas, layer controls, patient demo, clinic controls, graph and neural segmentation remain intact. On Escape or close the original node is restored and focus returns to the trigger. Existing original WebP artwork is reused, and Smile Meter stays on its original page. Compact neural preview shows actual synthetic validation metrics, not invented clinical findings. Source inspection and syntax checks are not a live Render visual acceptance; the added Playwright regression checks geometry, narrow viewports and modal behavior.
 
 ## Editorial refinement (2026-12-12)

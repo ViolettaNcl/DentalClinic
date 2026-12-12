@@ -1,5 +1,8 @@
 # Approved Dental Studio layout
 
+> Historical implementation checkpoint. Where this record differs from the [current Studio guide](DENTAL_STUDIO.md) ([Русский](DENTAL_STUDIO.ru.md)), the current guide takes precedence. Artwork is now present, the overview uses image-led 3/2/1 cards with hidden full workspaces, and the active viewer uses local Three.js and layered GLBs. See [release evidence](FINAL_RELEASE.md) for verification status.
+
+
 The layout follows the approved teal/gold hero and six white editorial cards. Real widgets are mounted in the cards; none are full-card screenshots. Desktop two-column grid, single-column responsive layout, five languages. The Smile Meter remains the canonical link on Cosmetic Treatments. Synthetic data is labeled inside relevant modules. Clinical predictions shown in concept artwork are not implemented or claimed.
 
 ## Local art
