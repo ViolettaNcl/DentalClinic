@@ -938,10 +938,10 @@ body.dc-premium-shell:not(.legal-page) .hero-section{padding-top:clamp(34px,5vw,
 /* Compact directional header: retain the measured page offset while sliding away. */
 :root{--dc-header-height:108px}
 .dc-premium-header{
- transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,background .25s ease,border-color .25s ease;
+ transition:transform .60s cubic-bezier(.4,0,.2,1),box-shadow .60s ease,background .25s ease,border-color .25s ease;
 }
 .dc-premium-header.dc-scroll-hidden{
- transform:translateY(calc(-100% - 32px));box-shadow:none;pointer-events:none;
+ transform:translateY(calc(-100% - 32px));transition-duration:.75s,.75s,.25s,.25s;box-shadow:none;pointer-events:none;
 }
 .dc-premium-header.dc-menu-open{transform:none;transition:none}
 .dc-utility-inner{min-height:34px}
