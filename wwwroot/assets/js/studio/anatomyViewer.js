@@ -9,7 +9,7 @@ export function modelFileForTooth(n){
 }
 export function installAnatomyViewer({initial=26,translate=k=>k}={}){
  const host=document.getElementById('studio-model-host'),button=document.getElementById('studio-load-model'),error=document.getElementById('studio-model-error'),credit=document.getElementById('studio-model-source');
- let selected=initial,viewer=null,pending=false,metadata=null;
+ let selected=initial,viewer=null,pending=false,metadata=null;const poster=document.getElementById('studio-anatomy-poster');
  async function source(){if(!metadata){try{const r=await fetch(ROOT+'manifest.json');if(r.ok)metadata=await r.json();}catch{}}if(metadata){const match=metadata.models.find(m=>m.file===modelFileForTooth(selected));if(match)credit.href=match.source;}}
  function select(n){selected=n;if(viewer){const src=ROOT+modelFileForTooth(n);viewer.alt=translate('tooth')+' '+n+' · '+translate(toothType(n));if(viewer.getAttribute('src')!==src)viewer.setAttribute('src',src);}source();}
  button.addEventListener('click',async()=>{
@@ -18,7 +18,7 @@ export function installAnatomyViewer({initial=26,translate=k=>k}={}){
   try{
    await Promise.race([import(VIEWER_URL),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('viewer timeout')),15000);})]);
    if(!customElements.get('model-viewer'))throw new Error('viewer missing');
-   viewer=document.createElement('model-viewer');viewer.setAttribute('camera-controls','');viewer.setAttribute('touch-action','pan-y');viewer.setAttribute('interaction-prompt','none');viewer.setAttribute('shadow-intensity','1');viewer.setAttribute('exposure','1.05');viewer.setAttribute('camera-orbit','35deg 75deg 105%');viewer.setAttribute('loading','eager');viewer.addEventListener('error',()=>{host.hidden=true;error.hidden=false;button.hidden=false;button.disabled=false;viewer.remove();viewer=null;});viewer.addEventListener('load',()=>{error.hidden=true;});host.append(viewer);host.hidden=false;button.hidden=true;select(selected);
+   viewer=document.createElement('model-viewer');viewer.setAttribute('camera-controls','');viewer.setAttribute('touch-action','pan-y');viewer.setAttribute('interaction-prompt','none');viewer.setAttribute('shadow-intensity','1');viewer.setAttribute('exposure','1.05');viewer.setAttribute('camera-orbit','35deg 75deg 105%');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)viewer.setAttribute('auto-rotate','');viewer.setAttribute('rotation-per-second','12deg');viewer.setAttribute('auto-rotate-delay','1500');viewer.setAttribute('environment-image','neutral');viewer.setAttribute('loading','eager');viewer.addEventListener('error',()=>{host.hidden=true;if(poster)poster.hidden=false;error.hidden=false;button.hidden=false;button.disabled=false;viewer.remove();viewer=null;});viewer.addEventListener('load',()=>{error.hidden=true;if(poster)poster.hidden=true;});host.append(viewer);host.hidden=false;button.hidden=true;select(selected);
   }catch{error.hidden=false;button.disabled=false;}finally{clearTimeout(timeout);pending=false;}
  });
  return {select};

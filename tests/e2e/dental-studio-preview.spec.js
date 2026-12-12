@@ -19,14 +19,17 @@ test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await page.locator('[data-room="imaging"]').click();
   await expect(page.locator('#studio-room-usage')).toContainText('0 / 1');
   await page.locator('[data-panel="analytics"]').click();
-  await expect(page.locator('#studio-bars .studio-bar')).toHaveCount(14);
+  await expect(page.locator('#studio-trend circle')).toHaveCount(14);
+  await expect(page.locator('#studio-ring strong')).toHaveText('53%');
   await expect(page.locator('#studio-occupancy')).toHaveText('53%');
   await page.locator('[data-panel="vision"]').click();
   await expect(page.locator('#vision-iou')).toContainText('%');
-  await page.locator('#vision-threshold').fill('255');
+  await expect(page.locator('#vision-training-count')).toHaveText('48');
+  await expect(page.locator('#vision-validation-count')).toHaveText('12');
+  await page.locator('#vision-threshold').fill('100');
   await expect(page.locator('#vision-recall')).toHaveText('0.0%');
   await page.locator('#vision-reset').click();
-  await expect(page.locator('#vision-threshold')).toHaveValue('145');
+  await expect(page.locator('#vision-threshold')).toHaveValue('50');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
 test('studio is reachable from services and supports RTL',async({page})=>{

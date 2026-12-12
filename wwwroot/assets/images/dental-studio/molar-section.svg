@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760">
+<defs>
+<radialGradient id="bg"><stop stop-color="#1b6f64"/><stop offset="1" stop-color="#062724"/></radialGradient>
+<linearGradient id="enamel" x1="0" x2="1" y1=".1" y2=".8"><stop stop-color="#b5d3d0"/><stop offset=".18" stop-color="#fffdf3"/><stop offset=".47" stop-color="#e2ece4"/><stop offset=".72" stop-color="#faf5df"/><stop offset="1" stop-color="#9aafa0"/></linearGradient>
+<linearGradient id="dentin" x1=".1" x2=".95" y1="0" y2=".7"><stop stop-color="#f9d79c"/><stop offset=".47" stop-color="#c78d4d"/><stop offset=".76" stop-color="#e9b978"/><stop offset="1" stop-color="#8f623b"/></linearGradient>
+<linearGradient id="pulp" x1="0" x2="1"><stop stop-color="#9d3e35"/><stop offset=".47" stop-color="#f49a82"/><stop offset="1" stop-color="#9b3b32"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#4fcebd" stop-opacity=".1"/><stop offset=".5" stop-color="#d8fff1"/><stop offset="1" stop-color="#f2bc83" stop-opacity=".3"/></linearGradient>
+<filter id="shadow" x="-40%" y="-30%" width="180%" height="180%"><feDropShadow dx="0" dy="22" stdDeviation="25" flood-color="#001a18" flood-opacity=".65"/></filter>
+<pattern id="fiber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><path d="M1 0V8 M5 0V8" stroke="#fff4d2" stroke-opacity=".14" stroke-width=".8"/></pattern>
+<path id="outer" d="M329 158C316 116 341 69 393 67C438 65 460 87 491 79C531 66 579 51 625 79C688 114 702 184 680 240C663 286 625 305 625 354C625 407 646 505 625 583C614 624 592 659 568 651C549 644 538 595 526 535C517 489 506 452 491 445C471 434 454 490 440 548C428 606 411 653 387 654C354 655 344 603 346 544C350 458 378 369 357 312C345 279 325 258 317 217C313 197 319 177 329 158Z"/>
+<path id="inner" d="M350 164C343 124 366 102 404 106C449 110 469 128 498 115C546 92 586 99 615 119C661 147 663 198 649 239C634 279 594 311 595 355C596 418 615 500 597 577C589 611 578 623 573 612C561 582 551 522 536 480C521 435 503 412 482 420C452 432 437 481 421 542C409 589 398 624 385 619C369 610 370 563 377 516C386 454 408 370 386 309C369 265 348 232 348 203Z"/>
+<path id="core" d="M392 182C404 151 441 158 466 179C487 197 504 193 529 174C565 147 597 159 607 187C624 232 576 278 567 320C554 369 568 418 579 474C592 534 588 592 581 604C574 593 569 543 551 488C530 420 510 381 485 382C454 382 437 435 421 495C408 548 397 601 388 606C381 590 392 532 406 478C421 421 429 377 417 324C408 283 370 226 392 182Z"/>
+</defs>
+<rect width="1000" height="760" fill="url(#bg)"/>
+<g fill="none" stroke="#70d3bd" stroke-opacity=".16"><circle cx="500" cy="370" r="290"/><circle cx="500" cy="370" r="323" stroke-dasharray="3 13"/><path d="M0 520Q270 310 500 470T1000 410M0 550Q300 350 530 500T1000 450M0 580Q330 390 560 530T1000 480"/></g>
+<ellipse cx="500" cy="684" rx="300" ry="43" fill="#041e1d" stroke="url(#rim)" stroke-width="2"/><ellipse cx="500" cy="681" rx="260" ry="32" fill="#5ed5bf" opacity=".09"/><ellipse cx="500" cy="685" rx="210" ry="22" fill="none" stroke="#8ce7d2" stroke-opacity=".4"/>
+<g filter="url(#shadow)">
+<use href="#outer" fill="url(#enamel)" stroke="#d7f0e2" stroke-width="2"/>
+<use href="#inner" fill="url(#dentin)" stroke="#fff1cd" stroke-width="4"/><use href="#inner" fill="url(#fiber)"/>
+<use href="#core" fill="url(#pulp)" stroke="#ffd0aa" stroke-width="2"/>
+<g stroke-linecap="round" fill="none"><path d="M389 603Q417 483 452 385Q480 311 472 248T426 189M581 600Q567 484 531 386Q504 308 531 250T577 183" stroke="#792f35" stroke-width="8"/><path d="M390 602Q417 482 453 385Q480 312 473 248T426 190M581 599Q567 484 531 386Q504 308 531 250T577 183" stroke="#f7ad8a" stroke-width="3"/><path d="M398 577Q440 440 467 346Q487 270 458 228M575 580Q552 437 520 350Q506 285 559 208" stroke="#64b3c5" stroke-width="3"/>
+<path d="M472 253Q438 237 421 211M475 282Q500 239 497 201M453 329Q431 309 419 275M530 260Q556 249 578 215M520 298Q549 282 572 256M490 380Q487 318 495 276" stroke="#ffd1ad" stroke-width="1.7"/></g>
+<path d="M337 150Q353 96 400 85Q449 80 483 96M543 87Q604 67 644 123Q665 156 664 192" fill="none" stroke="#fff" stroke-opacity=".75" stroke-linecap="round" stroke-width="7"/>
+</g></svg>
