@@ -106,15 +106,16 @@ function localize(){
 }
 function installArtwork(){
   const photoBox=$('studio-twin-picture'),switcher=$('studio-twin-switch'),plan=$('studio-floorplan'),hotspots=$('studio-twin-hotspots');
-  const positions={reception:[53,67],consult:[21,33],imaging:[76,23],waiting:[21,70],care:[50,29],sterile:[82,58]};
-  let photoReady=false;
+  const positions={reception:[56,69],consult:[21,39],imaging:[82,24],waiting:[24,67],care:[48,25],sterile:[82,51]};
+  let photoReady=true;
   function show(view){if(!photoReady)return;photoBox.hidden=view!=='photo';plan.hidden=view==='photo';for(const b of switcher.querySelectorAll('[data-twin-view]'))b.setAttribute('aria-pressed',String(b.dataset.twinView===view));}
   for(const b of switcher.querySelectorAll('[data-twin-view]'))b.addEventListener('click',()=>show(b.dataset.twinView));
   for(const r of ROOMS){const b=document.createElement('button');b.type='button';b.dataset.room=r.id;b.className='studio-hotspot';b.style.left=positions[r.id][0]+'%';b.style.top=positions[r.id][1]+'%';b.textContent=tr(r.id);b.addEventListener('click',()=>{room=r;renderRooms();});hotspots.append(b);}
   onLanguageChange(()=>{for(const b of hotspots.children)b.textContent=tr(b.dataset.room);});
-  document.querySelectorAll('[data-studio-photo]').forEach(img=>{
-   const probe=new Image();probe.onload=()=>{img.src=probe.src;if(photoBox.contains(img)){photoReady=true;switcher.hidden=false;show('photo');}};probe.src=img.dataset.studioPhoto;
-  });
+  const photo=photoBox.querySelector('img');
+  function fallback(){photoReady=false;photoBox.hidden=true;plan.hidden=false;switcher.hidden=true;}
+  photo.addEventListener('error',fallback);
+  if(photo.complete&&photo.naturalWidth===0)fallback();
 }
 function boot(){
   initTeeth('studio-teeth');initTeeth('studio-passport-teeth',true);

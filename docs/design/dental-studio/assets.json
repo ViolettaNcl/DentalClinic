@@ -1,0 +1,74 @@
+[
+  {
+    "path": "wwwroot/assets/images/dental-studio/studio-hero.webp",
+    "gitBlobSha": "872e92e84c10e4632700a47cd5ca06cc53a7edb1",
+    "bytes": 159072,
+    "width": 1536,
+    "height": 1024,
+    "role": "public visual"
+  },
+  {
+    "path": "wwwroot/assets/images/dental-studio/molar-hero.webp",
+    "gitBlobSha": "8760857d025581ae0aef902b3b3eb157cc76270e",
+    "bytes": 134104,
+    "width": 1536,
+    "height": 1024,
+    "role": "public visual"
+  },
+  {
+    "path": "wwwroot/assets/images/dental-studio/clinic-twin.webp",
+    "gitBlobSha": "bb967cdc314635ea2be3e87089551817dd1cd822",
+    "bytes": 283934,
+    "width": 1536,
+    "height": 1024,
+    "role": "public visual"
+  },
+  {
+    "path": "wwwroot/assets/images/dental-studio/smile-preview.webp",
+    "gitBlobSha": "259201497a79c78f104e640d9219dc2aa07eeec1",
+    "bytes": 193598,
+    "width": 1536,
+    "height": 1024,
+    "role": "public visual"
+  },
+  {
+    "path": "docs/design/dental-studio/anatomy-concept.webp",
+    "gitBlobSha": "cc9785b0383fe8b268a08dbedcdf8348beaf45f0",
+    "bytes": 165650,
+    "width": 1536,
+    "height": 1024,
+    "role": "design reference only"
+  },
+  {
+    "path": "docs/design/dental-studio/passport-concept.webp",
+    "gitBlobSha": "888a2cc1b048e8e0f78b3d8051cda58ca787cf23",
+    "bytes": 138568,
+    "width": 1536,
+    "height": 1024,
+    "role": "design reference only"
+  },
+  {
+    "path": "docs/design/dental-studio/clinic-concept.webp",
+    "gitBlobSha": "d10205e576131e179b4071a3ef3191849224a7f4",
+    "bytes": 355746,
+    "width": 1536,
+    "height": 1024,
+    "role": "design reference only"
+  },
+  {
+    "path": "docs/design/dental-studio/analytics-concept.webp",
+    "gitBlobSha": "e4a072ba15d4a2f5bfc4f921df45c4ad089ad3ff",
+    "bytes": 202576,
+    "width": 1536,
+    "height": 1024,
+    "role": "design reference only"
+  },
+  {
+    "path": "docs/design/dental-studio/vision-concept.webp",
+    "gitBlobSha": "5fac02475d30e4c8df4096967d6169d4a364c88a",
+    "bytes": 203482,
+    "width": 1536,
+    "height": 1024,
+    "role": "design reference only"
+  }
+]

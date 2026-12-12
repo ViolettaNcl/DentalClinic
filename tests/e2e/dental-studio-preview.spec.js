@@ -61,3 +61,26 @@ test('local anatomy viewer renders geometry and switches real tissue visibility'
   await page.locator('#studio-section-toggle').uncheck();
   await expect(host).toHaveAttribute('data-cutaway','false');
 });
+
+test('published artwork is real WebP, not missing fallback paths',async({page,request})=>{
+  for(const name of ['studio-hero.webp','molar-hero.webp','clinic-twin.webp','smile-preview.webp']){
+    const response=await request.get('/assets/images/dental-studio/'+name);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()['content-type']).toContain('image/webp');
+    expect((await response.body()).subarray(0,4).toString()).toBe('RIFF');
+  }
+  for(const width of [1440,1024,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/pages/dental-studio.html');
+    await expect(page.locator('.studio-hero-art img')).toBeVisible();
+    await expect(page.locator('.studio-feature')).toHaveCount(6);
+    await page.locator('#studio-twin-picture').scrollIntoViewIfNeeded();
+    await expect(page.locator('#studio-twin-picture img')).toBeVisible();
+    await expect.poll(()=>page.locator('#studio-twin-picture img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+    await page.locator('[data-twin-view="plan"]').click();
+    await expect(page.locator('#studio-floorplan')).toBeVisible();
+    await page.locator('[data-twin-view="photo"]').click();
+    await expect(page.locator('#studio-twin-picture')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  }
+});
