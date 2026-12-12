@@ -117,3 +117,26 @@ test('compact cards have equal desktop row height and open full tools without du
     await expect(page.locator('#studio-card-anatomy #studio-anatomy')).toHaveCount(1);
   }
 });
+
+test('editorial hero stays compact and does not overlap its own text or controls',async({page})=>{
+  for(const width of [1920,1440,1280,1024,820,768,600,390,320]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/pages/dental-studio.html?v=20261212-3');
+    await expect(page.locator('#studio-hero-title')).toBeVisible();
+    await expect(page.locator('#studio-modules-title')).toBeVisible();
+    const g=await page.evaluate(()=>{
+      const r=s=>{const x=document.querySelector(s).getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,height:x.height};};
+      return {hero:r('.studio-hero'),copy:r('.studio-hero-copy'),art:r('.studio-hero-art'),labels:r('.studio-hero-callouts'),nav:r('.studio-nav'),overflow:document.documentElement.scrollWidth>innerWidth+1};
+    });
+    expect(g.overflow).toBeFalsy();
+    expect(g.hero.height).toBeLessThan(width>760?540:730);
+    expect(g.art.bottom).toBeLessThanOrEqual(g.labels.top+2);
+    if(width>760)expect(g.copy.right).toBeLessThanOrEqual(g.art.left+2);
+    else expect(g.copy.bottom).toBeLessThanOrEqual(g.art.top+2);
+    expect(g.nav.top).toBeGreaterThan(g.hero.top);
+  }
+  await page.locator('[data-studio-launch="vision"]').click();
+  await expect(page.locator('#studio-dialog-body #studio-vision')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
+});
