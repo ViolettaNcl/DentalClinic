@@ -9,7 +9,7 @@ const svgNS='http://www.w3.org/2000/svg';
 function svg(tag,attrs={},parent){const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(parent)parent.append(e);return e;}
 let selected=26,room=ROOMS[0],mesh=null,meshKey='',anatomyViewer=null;
 const controls={yaw:$('studio-yaw'),pitch:$('studio-pitch'),zoom:$('studio-zoom'),layer:$('studio-layer')};
-function selectTooth(number){selected=number;renderSelection();drawTooth();anatomyViewer?.select(number);}
+function selectTooth(number){selected=number;const dropdown=$('studio-tooth-select');if(dropdown)dropdown.value=String(number);renderSelection();drawTooth();anatomyViewer?.select(number);}
 function renderSelection(){
   document.querySelectorAll('.studio-teeth button').forEach(b=>{b.setAttribute('aria-pressed',String(Number(b.dataset.tooth)===selected));b.setAttribute('aria-label',tr('tooth')+' '+b.dataset.tooth);});
   $('studio-tooth-label').textContent=tr('tooth')+' '+selected+' · '+tr(toothType(selected))+' · '+tr(controls.layer.value);
@@ -50,7 +50,7 @@ function renderRooms(){
   const buttons=$('studio-rooms');
   // Preserve focused buttons during selection; only build them once.
   if(!buttons.children.length)for(const item of ROOMS){const b=document.createElement('button');b.type='button';b.dataset.room=item.id;b.addEventListener('click',()=>{room=item;renderRooms();});buttons.append(b);}
-  for(const b of buttons.children){b.textContent=tr(b.dataset.room);b.setAttribute('aria-pressed',String(b.dataset.room===room.id));}
+  for(const b of buttons.children){b.textContent=tr(b.dataset.room);b.setAttribute('aria-pressed',String(b.dataset.room===room.id));}for(const b of $('studio-twin-hotspots')?.children??[])b.setAttribute('aria-pressed',String(b.dataset.room===room.id));
   for(const item of [...ROOMS].sort((a,b)=>a.x+a.y-b.x-b.y)){
     const {x,y,w,h}=item,active=item.id===room.id;
     const a=iso(x,y),b=iso(x+w,y),c=iso(x+w,y+h),d=iso(x,y+h);
@@ -85,14 +85,14 @@ function renderTrend(actual,forecast,stats){
  const defs=svg('defs',{},s),grad=svg('linearGradient',{id:'studio-area',x1:'0%',y1:'0%',x2:'0%',y2:'100%'},defs);
  svg('stop',{offset:'0%','stop-color':'#13b39b','stop-opacity':.36},grad);svg('stop',{offset:'100%','stop-color':'#13b39b','stop-opacity':.02},grad);
  const X=i=>46+i*49,Y=n=>230-n/max*188;
- for(let i=0;i<=4;i++){const n=max*i/4,y=Y(n);svg('line',{x1:46,x2:690,y1:y,y2:y,stroke:'#a4c5bc','stroke-opacity':.28,'stroke-dasharray':'3 6'},s);const t=svg('text',{x:35,y:y+4,'text-anchor':'end',fill:'#a9c8c0','font-size':11},s);t.textContent=String(Math.round(n));}
+ for(let i=0;i<=4;i++){const n=max*i/4,y=Y(n);svg('line',{x1:46,x2:690,y1:y,y2:y,stroke:'#a4c5bc','stroke-opacity':.28,'stroke-dasharray':'3 6'},s);const t=svg('text',{x:35,y:y+4,'text-anchor':'end',fill:'#456c60','font-size':11},s);t.textContent=String(Math.round(n));}
  svg('rect',{x:X(7)-22,y:28,width:690-X(7)+22,height:202,fill:'#f8c892','fill-opacity':.07,rx:9},s);
  const path=(values,start)=>values.map((n,i)=>(i?'L':'M')+X(i+start)+' '+Y(n)).join(' ');
  svg('path',{d:path(actual,0)+' L'+X(6)+' 230 L46 230 Z',fill:'url(#studio-area)'},s);
- svg('path',{d:path(actual,0),fill:'none',stroke:'#5df1cf','stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},s);
- svg('path',{d:path([actual[6],...forecast],6),fill:'none',stroke:'#ffc78d','stroke-width':3,'stroke-dasharray':'7 6','stroke-linecap':'round'},s);
- for(let i=0;i<points.length;i++){const x=X(i),y=Y(points[i]),c=svg('circle',{cx:x,cy:y,r:5.5,fill:i<7?'#5df1cf':'#ffc78d',stroke:'#0b302c','stroke-width':2,tabindex:0,role:'img','aria-label':(i<7?tr('actual'):tr('prediction'))+' '+(i%7+1)+': '+points[i]},s);const show=()=>{$('studio-chart-readout').textContent=(i<7?tr('actual'):tr('prediction'))+' · '+(i%7+1)+' · '+points[i];};c.addEventListener('focus',show);c.addEventListener('pointerenter',show);}
- for(const i of [0,2,4,6,7,9,11,13]){const t=svg('text',{x:X(i),y:253,'text-anchor':'middle',fill:'#b3cfc6','font-size':10},s);t.textContent=(i%7+1).toString();}
+ svg('path',{d:path(actual,0),fill:'none',stroke:'#0b9278','stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+ svg('path',{d:path([actual[6],...forecast],6),fill:'none',stroke:'#d6a24d','stroke-width':3,'stroke-dasharray':'7 6','stroke-linecap':'round'},s);
+ for(let i=0;i<points.length;i++){const x=X(i),y=Y(points[i]),c=svg('circle',{cx:x,cy:y,r:5.5,fill:i<7?'#0b9278':'#d6a24d',stroke:'#f8fcf8','stroke-width':2,tabindex:0,role:'img','aria-label':(i<7?tr('actual'):tr('prediction'))+' '+(i%7+1)+': '+points[i]},s);const show=()=>{$('studio-chart-readout').textContent=(i<7?tr('actual'):tr('prediction'))+' · '+(i%7+1)+' · '+points[i];};c.addEventListener('focus',show);c.addEventListener('pointerenter',show);}
+ for(const i of [0,2,4,6,7,9,11,13]){const t=svg('text',{x:X(i),y:253,'text-anchor':'middle',fill:'#456c60','font-size':10},s);t.textContent=(i%7+1).toString();}
  $('studio-chart-readout').textContent=tr('forecast');
  $('studio-ring').style.setProperty('--occupancy',stats.percent+'%');
  $('studio-ring').querySelector('strong').textContent=stats.percent+'%';
@@ -102,24 +102,41 @@ function localize(){
   document.querySelectorAll('[data-studio-text]').forEach(e=>e.textContent=tr(e.dataset.studioText));
   document.querySelectorAll('[data-studio-alt]').forEach(e=>e.alt=tr(e.dataset.studioAlt));
   document.querySelectorAll('.studio-teeth').forEach(e=>e.setAttribute('aria-label',tr('chartLabel')));
-  renderTimeline();renderSelection();renderRooms();renderAnalytics();
+  renderTimeline();renderSelection();renderRooms();renderAnalytics();const dropdown=$('studio-tooth-select');if(dropdown)for(const opt of dropdown.options)opt.textContent=opt.value+' · '+tr(toothType(Number(opt.value)));
+}
+function installArtwork(){
+  const photoBox=$('studio-twin-picture'),switcher=$('studio-twin-switch'),plan=$('studio-floorplan'),hotspots=$('studio-twin-hotspots');
+  const positions={reception:[53,67],consult:[21,33],imaging:[76,23],waiting:[21,70],care:[50,29],sterile:[82,58]};
+  let photoReady=false;
+  function show(view){if(!photoReady)return;photoBox.hidden=view!=='photo';plan.hidden=view==='photo';for(const b of switcher.querySelectorAll('[data-twin-view]'))b.setAttribute('aria-pressed',String(b.dataset.twinView===view));}
+  for(const b of switcher.querySelectorAll('[data-twin-view]'))b.addEventListener('click',()=>show(b.dataset.twinView));
+  for(const r of ROOMS){const b=document.createElement('button');b.type='button';b.dataset.room=r.id;b.className='studio-hotspot';b.style.left=positions[r.id][0]+'%';b.style.top=positions[r.id][1]+'%';b.textContent=tr(r.id);b.addEventListener('click',()=>{room=r;renderRooms();});hotspots.append(b);}
+  onLanguageChange(()=>{for(const b of hotspots.children)b.textContent=tr(b.dataset.room);});
+  document.querySelectorAll('[data-studio-photo]').forEach(img=>{
+   const probe=new Image();probe.onload=()=>{img.src=probe.src;if(photoBox.contains(img)){photoReady=true;switcher.hidden=false;show('photo');}};probe.src=img.dataset.studioPhoto;
+  });
 }
 function boot(){
   initTeeth('studio-teeth');initTeeth('studio-passport-teeth',true);
+  const dropdown=$('studio-tooth-select');for(const n of DENTITION){const option=document.createElement('option');option.value=String(n);option.textContent=String(n)+' · '+tr(toothType(n));dropdown.append(option);}dropdown.value=String(selected);dropdown.addEventListener('change',()=>selectTooth(Number(dropdown.value)));
   function openPanel(id,focus=false){
     const target=$('studio-'+id);if(!target)return;
     document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.panel===id)));
-    document.querySelectorAll('.studio-panel').forEach(p=>p.hidden=p!==target);
-    if(focus){target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'auto'});}
+    document.querySelectorAll('.studio-feature').forEach(card=>card.toggleAttribute('data-active',card.dataset.feature===id));
+    if(focus){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',behavior:'auto'});if(id==='anatomy')anatomyViewer?.start();}
   }
   document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.panel,true)));
   document.querySelectorAll('[data-open-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.openPanel,true)));
   for(const key of ['yaw','pitch','zoom'])controls[key].addEventListener('input',()=>{renderSelection();drawTooth();anatomyViewer?.setView({yaw:Number(controls.yaw.value),pitch:Number(controls.pitch.value),zoom:Number(controls.zoom.value)});});
-  controls.layer.addEventListener('change',()=>{renderSelection();drawTooth();anatomyViewer?.setLayer(controls.layer.value,$('studio-section-toggle')?.checked??true);});
-  $('studio-section-toggle')?.addEventListener('change',()=>anatomyViewer?.setLayer(controls.layer.value,$('studio-section-toggle').checked));
-  $('studio-reset').addEventListener('click',()=>{controls.yaw.value=20;controls.pitch.value=8;controls.zoom.value=100;controls.layer.value='outer';if($('studio-section-toggle'))$('studio-section-toggle').checked=true;renderSelection();drawTooth();anatomyViewer?.setView({yaw:20,pitch:8,zoom:100});anatomyViewer?.setLayer('outer',true);});
+  const tissueInputs=[...document.querySelectorAll('[data-tissue]')];
+  function syncPreset(){const layer=controls.layer.value;for(const input of tissueInputs)input.checked=layer==='outer'||layer==='dentin'&&['dentin','pulp'].includes(input.dataset.tissue)||layer==='pulp'&&input.dataset.tissue==='pulp';}
+  controls.layer.addEventListener('change',()=>{syncPreset();renderSelection();drawTooth();anatomyViewer?.setLayer(controls.layer.value,$('studio-section-toggle')?.checked??true);});
+  function syncTissues(){anatomyViewer?.setTissues(Object.fromEntries(tissueInputs.map(input=>[input.dataset.tissue,input.checked])),$('studio-section-toggle')?.checked??true);}
+  for(const input of tissueInputs)input.addEventListener('change',syncTissues);
+  $('studio-section-toggle')?.addEventListener('change',syncTissues);
+  $('studio-reset').addEventListener('click',()=>{controls.yaw.value=20;controls.pitch.value=8;controls.zoom.value=100;controls.layer.value='outer';if($('studio-section-toggle'))$('studio-section-toggle').checked=true;renderSelection();drawTooth();anatomyViewer?.setView({yaw:20,pitch:8,zoom:100});syncPreset();anatomyViewer?.setLayer('outer',true);});
   anatomyViewer=installAnatomyViewer({initial:selected,translate:tr});
-  renderAnalytics();localize();drawTooth();onLanguageChange(localize);
+  renderAnalytics();localize();drawTooth();onLanguageChange(localize);installArtwork();
 }
 boot();
 installVisionLab();

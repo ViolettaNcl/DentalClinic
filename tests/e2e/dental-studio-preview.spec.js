@@ -4,16 +4,19 @@ test.skip(!process.env.DC_STUDIO_PREVIEW,'Run against a locally hosted or approv
 test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await page.goto('/pages/dental-studio.html');
   await expect(page.locator('#studio-teeth button')).toHaveCount(32);
-  await page.locator('#studio-teeth button[data-tooth="26"]').click();
+  await page.locator('#studio-tooth-select').selectOption('26');
   await expect(page.locator('#studio-tooth-label')).toContainText('26');
   await page.locator('#studio-layer').selectOption('pulp');
+  await expect(page.locator('[data-tissue="enamel"]')).not.toBeChecked();
   await page.locator('#studio-reset').click();
   await expect(page.locator('#studio-layer')).toHaveValue('outer');
+  await expect(page.locator('[data-tissue="enamel"]')).toBeChecked();
   await page.locator('[data-panel="passport"]').click();
+  await expect(page.locator('#studio-card-passport')).toHaveAttribute('data-active','');
   await expect(page.locator('#studio-passport')).toBeVisible();
   await expect(page.locator('#studio-passport-teeth [data-tooth="26"]')).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('.studio-feature')).toHaveCount(6);
-  await expect(page.locator('.studio-feature[data-feature="smile"] a')).toHaveAttribute('href','/pages/services/cosmetic-treatments.html#smile-meter');
+  await expect(page.locator('.studio-feature[data-feature="smile"] .studio-primary')).toHaveAttribute('href','/pages/services/cosmetic-treatments.html#smile-meter');
   await expect(page.locator('#studio-braces')).toHaveCount(0);
   await page.locator('[data-panel="twin"]').click();
   await page.locator('[data-room="imaging"]').click();

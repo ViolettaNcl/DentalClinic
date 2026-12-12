@@ -27,7 +27,7 @@ export function visibleTissue(tissue,layer){
 }
 export function installAnatomyViewer({initial=26,translate=k=>k}={}){
  const host=document.getElementById('studio-model-host'),button=document.getElementById('studio-load-model'),error=document.getElementById('studio-model-error'),poster=document.getElementById('studio-anatomy-poster'),credit=document.getElementById('studio-model-source');
- let selected=initial,stage=null,pending=false,serial=0,layer='outer',cut=true,view={yaw:20,pitch:8,zoom:100},currentFile='';
+ let selected=initial,stage=null,pending=false,serial=0,layer='outer',cut=true,tissueFlags=null,view={yaw:20,pitch:8,zoom:100},currentFile='';
  if(credit)credit.href='/assets/models/dental-studio/layers/ATTRIBUTION.txt';
  async function makeStage(){
   const [T,{GLTFLoader},{OrbitControls},{MeshoptDecoder}]=await Promise.all([
@@ -63,9 +63,9 @@ export function installAnatomyViewer({initial=26,translate=k=>k}={}){
    camera.position.setFromSphericalCoords(radius,phi,theta);orbit.target.set(0,0,0);orbit.update();render();
   }
   const colors={enamel:0xfff7e6,dentin:0xe9b97b,cementum:0xd9c4a0,pulp:0xd94e42,pdl:0xc2a58a,other:0xece7da};
-  function applyLayers(which,section){
+  function applyLayers(which,section,flags=tissueFlags){
    if(!object)return;
-   object.traverse(m=>{if(!m.isMesh)return;m.visible=visibleTissue(m.userData.tissue,which);m.material.clippingPlanes=section&&which!=='pulp'?[plane]:[];m.material.needsUpdate=true;});
+   object.traverse(m=>{if(!m.isMesh)return;m.visible=flags?Boolean(flags[m.userData.tissue]):visibleTissue(m.userData.tissue,which);m.material.clippingPlanes=section&&(flags?flags.enamel||flags.dentin||flags.cementum:which!=='pulp')?[plane]:[];m.material.needsUpdate=true;});
    render();
   }
   function disposeTree(root){root.traverse(m=>{if(!m.isMesh)return;m.geometry?.dispose();if(Array.isArray(m.material))m.material.forEach(x=>x.dispose());else m.material?.dispose();});}
@@ -90,7 +90,7 @@ export function installAnatomyViewer({initial=26,translate=k=>k}={}){
   return {load,setView,applyLayers,resize};
  }
  async function start(){
-  if(pending)return;
+  if(pending||(stage&&currentFile===layeredModelFileForTooth(selected)))return;
   pending=true;button.disabled=true;error.hidden=true;
   try{
    if(!stage)stage=await makeStage();
@@ -103,8 +103,9 @@ export function installAnatomyViewer({initial=26,translate=k=>k}={}){
  button.addEventListener('click',start);
  function select(n){selected=n;if(stage&&currentFile===layeredModelFileForTooth(n))return;if(stage&&!pending)start();}
  function setView(v){view={...view,...v};stage?.setView(view);}
- function setLayer(which,section=cut){layer=which;cut=section;stage?.applyLayers(layer,cut);}
+ function setLayer(which,section=cut){layer=which;cut=section;tissueFlags=null;stage?.applyLayers(layer,cut);}
+ function setTissues(flags,section=cut){tissueFlags={...flags};cut=section;stage?.applyLayers(layer,cut,tissueFlags);}
  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start();}},{rootMargin:'160px'});
  observer.observe(poster);
- return {select,setView,setLayer,start};
+ return {select,setView,setLayer,setTissues,start};
 }
