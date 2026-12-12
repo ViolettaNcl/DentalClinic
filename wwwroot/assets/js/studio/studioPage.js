@@ -120,14 +120,36 @@ function installArtwork(){
 function boot(){
   initTeeth('studio-teeth');initTeeth('studio-passport-teeth',true);
   const dropdown=$('studio-tooth-select');for(const n of DENTITION){const option=document.createElement('option');option.value=String(n);option.textContent=String(n)+' · '+tr(toothType(n));dropdown.append(option);}dropdown.value=String(selected);dropdown.addEventListener('change',()=>selectTooth(Number(dropdown.value)));
-  function openPanel(id,focus=false){
-    const target=$('studio-'+id);if(!target)return;
+  const dialog=$('studio-detail-dialog'),dialogBody=$('studio-dialog-body'),dialogTitle=$('studio-detail-title'),close=$('studio-dialog-close');
+  let active=null,origin=null,trigger=null;
+  function setActive(id){
     document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.panel===id)));
     document.querySelectorAll('.studio-feature').forEach(card=>card.toggleAttribute('data-active',card.dataset.feature===id));
-    if(focus){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',behavior:'auto'});if(id==='anatomy')anatomyViewer?.start();}
   }
-  document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.panel,true)));
-  document.querySelectorAll('[data-open-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.openPanel,true)));
+  function restore(){
+    if(!active)return;
+    const target=$('studio-'+active);
+    if(target&&origin){origin.append(target);target.classList.remove('studio-expanded');}
+    const previous=trigger;active=null;origin=null;trigger=null;setActive(null);
+    document.documentElement.classList.remove('studio-dialog-open');
+    if(previous?.isConnected)previous.focus({preventScroll:true});
+  }
+  function openPanel(id,source){
+    const target=$('studio-'+id);if(!target||!dialog||dialog.open)return;
+    active=id;origin=target.parentElement;trigger=source;setActive(id);
+    dialogTitle.textContent=tr(id);
+    dialogBody.append(target);target.classList.add('studio-expanded');
+    try{dialog.showModal();}catch(e){restore();throw e;}
+    document.documentElement.classList.add('studio-dialog-open');dialog.scrollTop=0;close.focus();
+    if(id==='anatomy')anatomyViewer?.start();
+  }
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',restore);
+  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
+  onLanguageChange(()=>{if(active)dialogTitle.textContent=tr(active);});
+  document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.panel,button)));
+  document.querySelectorAll('[data-open-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.openPanel,button)));
+  document.querySelectorAll('[data-studio-launch]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openPanel(link.dataset.studioLaunch,link);}));
   for(const key of ['yaw','pitch','zoom'])controls[key].addEventListener('input',()=>{renderSelection();drawTooth();anatomyViewer?.setView({yaw:Number(controls.yaw.value),pitch:Number(controls.pitch.value),zoom:Number(controls.zoom.value)});});
   const tissueInputs=[...document.querySelectorAll('[data-tissue]')];
   function syncPreset(){const layer=controls.layer.value;for(const input of tissueInputs)input.checked=layer==='outer'||layer==='dentin'&&['dentin','pulp'].includes(input.dataset.tissue)||layer==='pulp'&&input.dataset.tissue==='pulp';}

@@ -3,6 +3,8 @@ import {test,expect} from '@playwright/test';
 test.skip(!process.env.DC_STUDIO_PREVIEW,'Run against a locally hosted or approved 2.0 preview');
 test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await page.goto('/pages/dental-studio.html');
+  await page.locator('[data-open-panel="anatomy"]').click();
+  await expect(page.locator('#studio-detail-dialog')).toBeVisible();
   await expect(page.locator('#studio-teeth button')).toHaveCount(32);
   await page.locator('#studio-tooth-select').selectOption('26');
   await expect(page.locator('#studio-tooth-label')).toContainText('26');
@@ -11,6 +13,8 @@ test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await page.locator('#studio-reset').click();
   await expect(page.locator('#studio-layer')).toHaveValue('outer');
   await expect(page.locator('[data-tissue="enamel"]')).toBeChecked();
+  await page.locator('#studio-dialog-close').click();
+  await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
   await page.locator('[data-panel="passport"]').click();
   await expect(page.locator('#studio-card-passport')).toHaveAttribute('data-active','');
   await expect(page.locator('#studio-passport')).toBeVisible();
@@ -18,13 +22,19 @@ test('studio anatomy, passport, smile, twin and analytics',async({page})=>{
   await expect(page.locator('.studio-feature')).toHaveCount(6);
   await expect(page.locator('.studio-feature[data-feature="smile"] .studio-primary')).toHaveAttribute('href','/pages/services/cosmetic-treatments.html#smile-meter');
   await expect(page.locator('#studio-braces')).toHaveCount(0);
+  await page.locator('#studio-dialog-close').click();
+  await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
   await page.locator('[data-panel="twin"]').click();
   await page.locator('#studio-rooms [data-room="imaging"]').click();
   await expect(page.locator('#studio-room-usage')).toContainText('0 / 1');
+  await page.locator('#studio-dialog-close').click();
+  await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
   await page.locator('[data-panel="analytics"]').click();
   await expect(page.locator('#studio-trend circle')).toHaveCount(14);
   await expect(page.locator('#studio-ring strong')).toHaveText('53%');
   await expect(page.locator('#studio-occupancy')).toHaveText('53%');
+  await page.locator('#studio-dialog-close').click();
+  await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
   await page.locator('[data-panel="vision"]').click();
   await expect(page.locator('#vision-iou')).toContainText('%');
   await expect(page.locator('#vision-training-count')).toHaveText('48');
@@ -77,10 +87,33 @@ test('published artwork is real WebP, not missing fallback paths',async({page,re
     await page.locator('#studio-twin-picture').scrollIntoViewIfNeeded();
     await expect(page.locator('#studio-twin-picture img')).toBeVisible();
     await expect.poll(()=>page.locator('#studio-twin-picture img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+    await page.locator('[data-open-panel="twin"]').click();
     await page.locator('[data-twin-view="plan"]').click();
     await expect(page.locator('#studio-floorplan')).toBeVisible();
     await page.locator('[data-twin-view="photo"]').click();
     await expect(page.locator('#studio-twin-picture')).toBeVisible();
+    await page.locator('#studio-dialog-close').click();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  }
+});
+
+test('compact cards have equal desktop row height and open full tools without duplication',async({page})=>{
+  for(const width of [1440,1280,1024,820,390,320]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/pages/dental-studio.html');
+    await expect(page.locator('.studio-feature')).toHaveCount(6);
+    await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
+    await expect(page.locator('#studio-anatomy .studio-controls')).not.toBeVisible();
+    const geometry=await page.locator('.studio-feature').evaluateAll(cards=>cards.map(c=>({height:c.getBoundingClientRect().height,width:c.getBoundingClientRect().width,scrollWidth:c.scrollWidth,clientWidth:c.clientWidth})));
+    if(width>820)expect(Math.max(...geometry.map(x=>x.height))-Math.min(...geometry.map(x=>x.height))).toBeLessThan(3);
+    expect(geometry.every(x=>x.scrollWidth<=x.clientWidth+2)).toBeTruthy();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+    await page.locator('[data-open-panel="anatomy"]').click();
+    await expect(page.locator('#studio-detail-dialog')).toBeVisible();
+    await expect(page.locator('#studio-dialog-body #studio-anatomy .studio-controls')).toBeVisible();
+    await expect(page.locator('#studio-anatomy')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#studio-detail-dialog')).not.toBeVisible();
+    await expect(page.locator('#studio-card-anatomy #studio-anatomy')).toHaveCount(1);
   }
 });
