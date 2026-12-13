@@ -65,6 +65,12 @@ A modular ASP.NET Core 10 application with EF Core, SQL Server, a vanilla JavaSc
 |---|---|
 | ![Cosmetic Treatments](showcase/cosmetic-desktop.jpg) | ![Cosmetic Treatments mobile](showcase/cosmetic-mobile.jpg) |
 
+### Dental Studio modules
+
+| Desktop | Mobile |
+|---|---|
+| ![Dental Studio modules](showcase/studio-gallery-desktop.jpg) | ![Dental Studio modules mobile](showcase/studio-gallery-mobile.jpg) |
+
 ### Studio workspaces
 
 ![anatomy](showcase/studio-anatomy.jpg)
@@ -76,6 +82,8 @@ A modular ASP.NET Core 10 application with EF Core, SQL Server, a vanilla JavaSc
 ![analytics](showcase/studio-analytics.jpg)
 
 ![vision](showcase/studio-vision.jpg)
+
+![vision-experiment](showcase/studio-vision-experiment.jpg)
 <!-- case-showcase:end -->
 
 | User journey | Product implementation |

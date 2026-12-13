@@ -1,9 +1,10 @@
 {
-  "capturedAt": "2026-12-13T17:40:58.181Z",
+  "capturedAt": "2026-12-13T17:44:13.748Z",
   "origin": "https://dental-clinic-vjux.onrender.com",
-  "checkoutRevision": "dae61740013c16d7d7e5a001c9887c651f866552",
+  "checkoutRevision": "b29cf64613392fdd5194c9da1dce4a1f594bbd06",
   "verification": "Exact normalized source parity for the listed public HTML and selected static files; not whole deployed backend identity.",
   "language": "en",
+  "consent": "Essential only, selected via normal interface",
   "desktop": [
     1280,
     800
@@ -40,6 +41,10 @@
     {
       "id": "cosmetic",
       "title": "Cosmetic Treatments"
+    },
+    {
+      "id": "studio-gallery",
+      "title": "Dental Studio modules"
     }
   ],
   "optional": [
@@ -47,7 +52,8 @@
     "passport",
     "twin",
     "analytics",
-    "vision"
+    "vision",
+    "vision-experiment"
   ],
   "optionalFailures": [],
   "evidence": [
@@ -150,6 +156,16 @@
       "route": "/pages/services/cosmetic-treatments.html",
       "path": "wwwroot/pages/services/cosmetic-treatments.html",
       "sha256": "7be240255dc217125cc0e67ad88ef30d6b768653976d46160073222ed404a185"
+    },
+    {
+      "route": "/pages/dental-studio.html",
+      "path": "wwwroot/pages/dental-studio.html",
+      "sha256": "3555dd65a81d98e4ffa250cbdf51e3a2caabe6b4aa7022a9c46afc6253452597"
+    },
+    {
+      "route": "/pages/dental-studio.html",
+      "path": "wwwroot/pages/dental-studio.html",
+      "sha256": "3555dd65a81d98e4ffa250cbdf51e3a2caabe6b4aa7022a9c46afc6253452597"
     },
     {
       "route": "/pages/dental-studio.html",
