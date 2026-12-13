@@ -56,6 +56,22 @@ jobs:
           test -s site-docs/vendor/mermaid/mermaid.esm.min.mjs
           test -s site-docs/vendor/mermaid/LICENSE.txt
       - run: npm install
+      # Temporary capture of the generated public dependency locks, for the maintainer to commit.
+      - name: Capture dependency lockfiles for review
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          for (const file of ['package-lock.json','portal/package-lock.json']) {
+            const lock=JSON.parse(readFileSync(file,'utf8'));
+            for(const item of Object.values(lock.packages||{})){
+              if(item.resolved && !item.resolved.startsWith('https://registry.npmjs.org/')) throw new Error('Unexpected non-public resolution');
+            }
+            const raw=JSON.stringify(lock);
+            console.log('DC_LOCK_BEGIN '+file);
+            for(let i=0;i<raw.length;i+=1000)console.log('DC_LOCK_PART '+raw.slice(i,i+1000));
+            console.log('DC_LOCK_END '+file);
+          }
+          JS
       - run: npx playwright install --with-deps chromium
       - name: Browser acceptance of documentation portal
         run: |
