@@ -48,3 +48,5 @@ portal/node_modules/
 # Disposable SQL laboratory reports
 /sql-lab-*.json
 /sql-lab-version.txt
+
+/sql-browser-results/
