@@ -44,3 +44,7 @@ portal/node_modules/
 /test-results/
 /playwright-report/
 /portal-preview/
+
+# Disposable SQL laboratory reports
+/sql-lab-*.json
+/sql-lab-version.txt

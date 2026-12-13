@@ -14,6 +14,8 @@ on:
       - 'DentalClinic.Tests/SqlLab/**'
       - 'scripts/sql-lab-http.mjs'
       - 'scripts/benchmark-public-api.mjs'
+      - 'scripts/summarize-sql-lab-evidence.mjs'
+      - 'tests/js/sqlLabEvidence.test.js'
       - '.github/workflows/sql-lab.yml'
   push:
     branches: [main]
@@ -29,6 +31,8 @@ on:
       - 'DentalClinic.Tests/SqlLab/**'
       - 'scripts/sql-lab-http.mjs'
       - 'scripts/benchmark-public-api.mjs'
+      - 'scripts/summarize-sql-lab-evidence.mjs'
+      - 'tests/js/sqlLabEvidence.test.js'
       - '.github/workflows/sql-lab.yml'
   workflow_dispatch:
 permissions:
@@ -38,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
-      SQL_LAB_IMAGE: mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04
+      SQL_LAB_IMAGE: mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04@sha256:db9a8fe3098b7e8bbde41106bdc7caee942e97124e5fdb71b872ca208de3092d
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-dotnet@v6.0.0
@@ -102,11 +106,8 @@ jobs:
           if [ "$ready" != 1 ]; then tail -n 60 "$RUNNER_TEMP/sql-lab-app.log"; exit 1; fi
           node scripts/benchmark-public-api.mjs --fixture sql-server-2022-seeded-v1 > sql-lab-benchmark.json
           node scripts/sql-lab-http.mjs
-          node --input-type=module <<'JS'
-          import {readFileSync} from 'node:fs';
-          const p=JSON.parse(readFileSync('sql-lab-benchmark.json','utf8'));
-          console.log('SQL_LAB_BENCHMARK '+JSON.stringify({environment:p.environment,checkoutRevision:p.checkoutRevision,results:p.results.map(({route,repeat,summary})=>({route,repeat,...summary}))}));
-          JS
+          node scripts/summarize-sql-lab-evidence.mjs
+
       - uses: actions/upload-artifact@v7.0.1
         if: always()
         with:
@@ -116,6 +117,7 @@ jobs:
             sql-lab-version.txt
             sql-lab-benchmark.json
             sql-lab-http.json
+            sql-lab-summary.json
             ${{ runner.temp }}/sql-lab-tests/*.trx
           if-no-files-found: ignore
           retention-days: 7

@@ -1,4 +1,11 @@
+using System.Data;
+using DentalClinic.Controllers;
 using DentalClinic.Data;
+using DentalClinic.Services;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging.Abstractions;
 using DentalClinic.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -188,6 +195,53 @@ public sealed class SqlServerIntegrationTests
         var admin = await db.Admins.AsNoTracking().SingleAsync();
         Assert.False(admin.IsSuperAdmin);
         Assert.True(BCrypt.Net.BCrypt.Verify(password!, admin.PasswordHash));
+    }
+
+    [Fact]
+    public async Task Scheduling_lock_timeout_disposes_transaction_and_allows_later_retry()
+    {
+        var lab = await SqlLabDatabase.OpenAsync();
+        await using var holder = lab.CreateContext();
+        await holder.Database.MigrateAsync();
+        var doctor = new Doctor { FullName = "Synthetic doctor", IsActive = true };
+        holder.Doctors.Add(doctor);
+        await holder.SaveChangesAsync();
+        await using var held = await holder.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted);
+        await holder.Database.ExecuteSqlRawAsync("""
+            DECLARE @result int;
+            EXEC @result = sys.sp_getapplock
+                @Resource = N'DentalClinic.AppointmentScheduling',
+                @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 5000;
+            IF @result < 0 THROW 51040, 'Scheduling lock temporarily unavailable.', 1;
+            """);
+
+        await using var contender = lab.CreateContext();
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(
+            new Dictionary<string, string?> { ["Scheduling:TimeZoneId"] = "UTC" }).Build();
+        var clock = new ClinicClock(configuration, TimeProvider.System);
+        var scheduling = new AppointmentSchedulingService(contender, configuration, clock);
+        var controller = new AppointmentRequestController(contender,
+            NullLogger<AppointmentRequestController>.Instance, null!, scheduling, configuration)
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
+        };
+        var day = clock.Now.Date.AddDays(4);
+        while (day.DayOfWeek == DayOfWeek.Sunday) day = day.AddDays(1);
+        var dto = new CreateAppointmentRequest
+        {
+            FirstName = "Synthetic", Phone = "+70000000000",
+            DoctorId = doctor.Id, AppointmentDate = day.AddHours(10)
+        };
+        var failure = await Assert.ThrowsAsync<SqlException>(
+            () => controller.Create(dto, CancellationToken.None));
+        Assert.Equal(51040, failure.Number);
+        Assert.True(DatabaseTransientError.IsTransient(failure));
+        Assert.Null(contender.Database.CurrentTransaction);
+        Assert.Empty(await contender.AppointmentRequests.AsNoTracking().ToArrayAsync());
+
+        await held.CommitAsync();
+        Assert.IsType<OkObjectResult>(await controller.Create(dto, CancellationToken.None));
+        Assert.Single(await contender.AppointmentRequests.AsNoTracking().ToArrayAsync());
     }
 
     [Fact]
