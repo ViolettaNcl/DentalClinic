@@ -12,6 +12,8 @@ Verified repair baseline: PR #209 head `7f60242`, [CI](https://github.com/Violet
 
 Additional evidence: [Local browser regression #49158223012](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158223012) ran the dedicated review test, six pricing scenarios across eight pages and an isolation test: 8/8 passed. See [local browser lab](LOCAL_BROWSER_REGRESSION.md) and [Research Lab](RESEARCH_LAB.md). This does not replace authenticated or SQL acceptance.
 
+Real relational evidence: [SQL Server lab #49162607011](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49162607011) passed 10/10 SQL tests, 36 actual local HTTP requests and 360 measured reads. The separate [SQL Lab](SQL_SERVER_LAB.md) establishes the tested synthetic migration/constraint and HTTP concurrency behavior, not production schema or full authenticated browser acceptance.
+
 ## 2. Test layers (historical file-count snapshot)
 
 | Suite | Source files | Scope |

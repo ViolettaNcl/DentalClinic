@@ -26,7 +26,7 @@ flowchart LR
 | Research | [Frozen holdout report](RESEARCH_LAB.md), exact reproducibility | Clinical validity |
 | Documentation | Strict MkDocs build, search, Mermaid, mobile, site artifact | GitHub Pages deployment |
 | Deployment | Intended deployed revision and public smoke | Full browser acceptance or real patient readiness |
-| SQL and operations | Isolated fresh/upgrade migration, booking concurrency, recovery evidence | Legal and clinical approval |
+| SQL and operations | [SQL Lab](SQL_SERVER_LAB.md): isolated fresh/upgrade migration, booking concurrency and lock recovery | Production schema, backup/restore, legal and clinical approval |
 
 ## Candidate checklist
 

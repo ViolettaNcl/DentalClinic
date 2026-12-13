@@ -43,6 +43,7 @@
 - [Архитектурные решения](ENGINEERING_DECISIONS.ru.md)
 - [Стратегия тестирования](TEST_STRATEGY.ru.md)
 - [Локальная браузерная регрессия](LOCAL_BROWSER_REGRESSION.ru.md)
+- [SQL Server Integration Lab](SQL_SERVER_LAB.ru.md)
 - [Эксплуатационный runbook](OPERATIONS_RUNBOOK.ru.md)
 
 ## Инженерный справочник

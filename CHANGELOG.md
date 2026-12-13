@@ -4,6 +4,16 @@ All notable changes to DentalClinic are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by release date because
 the project ships continuously from `main`. Russian summary is provided for each release.
 
+## 2026-12-13 — SQL Server integration and performance evidence
+
+- Added disposable SQL Server Developer lab with independent relational test project, fresh/upgrade migration checks, real filtered indexes, foreign keys and notification constraints.
+- Added an additive guard for legacy administrator tables missing CreatedAt; preserve existing timestamps, backfill only missing schema with migration time.
+- Serialized explicit scheduling writes with a transaction-owned SQL application lock; include cancellation and classify bounded lock/DB contention as temporary failure.
+- Real local patient/admin HTTP scenarios verify cookies, roles, concurrent overlap and confirmation/cancellation, moderation replay, notification ownership and completed-visit publication policy.
+- [Verified run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49162607011): 10/10 relational tests, 36 HTTP scenario requests and 360/360 measured read requests. No production data or paid provider calls.
+
+> **RU:** SQL-лаборатория, проверка миграций, ограничений и конкурентной записи, реальные HTTP-сценарии, измерения API. Рабочая база не использовалась.
+
 ## 2026-12-13 — Reproducibility, browser regression and research
 
 - Restored JavaScript quality gates and hardened public review rendering; synchronized the 270-asset provenance inventory without assigning unverified usage rights.
