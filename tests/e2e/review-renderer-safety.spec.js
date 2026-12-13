@@ -1,6 +1,8 @@
 import {test,expect} from '@playwright/test';
+import {isolateBrowser,LOCAL_BROWSER_ORIGIN} from '../local-browser/fixtures.js';
 
-test('review text and translations round-trip as literal text without injected attributes',async({page})=>{
+test('review text and translations round-trip as literal text without injected attributes',async({page,baseURL})=>{
+    if(baseURL===LOCAL_BROWSER_ORIGIN)await isolateBrowser(page,'en');
     const original = 'Synthetic " data-dc-probe="sentinel <b>literal</b> & apostrophe \'';
     const translated = 'Translated <em>literal</em> & "quotes"';
     await page.addInitScript(()=>{

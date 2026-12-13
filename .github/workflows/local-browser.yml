@@ -1,0 +1,46 @@
+name: Local browser regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'wwwroot/**'
+      - 'tests/local-browser/**'
+      - 'tests/e2e/review-renderer-safety.spec.js'
+      - 'playwright.local.config.js'
+      - 'scripts/serve-browser-fixtures.mjs'
+      - 'package-lock.json'
+      - '.github/workflows/local-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'wwwroot/**'
+      - 'tests/local-browser/**'
+      - 'tests/e2e/review-renderer-safety.spec.js'
+      - 'playwright.local.config.js'
+      - 'scripts/serve-browser-fixtures.mjs'
+      - 'package-lock.json'
+      - '.github/workflows/local-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser:local
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: local-browser-regression
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -41,6 +41,7 @@ Public browser capture: 22 current screenshots, ready-state WebGL views and sele
 - [Domain workflows](DOMAIN_WORKFLOWS.md)
 - [Engineering decisions](ENGINEERING_DECISIONS.md)
 - [Test strategy](TEST_STRATEGY.md)
+- [Local browser regression](LOCAL_BROWSER_REGRESSION.md)
 - [Operations runbook](OPERATIONS_RUNBOOK.md)
 
 ## Engineering reference
