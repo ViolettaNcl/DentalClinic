@@ -1,0 +1,160 @@
+{
+  "capturedAt": "2026-12-13T17:40:58.181Z",
+  "origin": "https://dental-clinic-vjux.onrender.com",
+  "checkoutRevision": "dae61740013c16d7d7e5a001c9887c651f866552",
+  "verification": "Exact normalized source parity for the listed public HTML and selected static files; not whole deployed backend identity.",
+  "language": "en",
+  "desktop": [
+    1280,
+    800
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "title": "Home"
+    },
+    {
+      "id": "services",
+      "title": "Services"
+    },
+    {
+      "id": "doctors",
+      "title": "Doctors"
+    },
+    {
+      "id": "contact",
+      "title": "Contact"
+    },
+    {
+      "id": "studio",
+      "title": "Dental Studio"
+    },
+    {
+      "id": "fillings",
+      "title": "Fillings"
+    },
+    {
+      "id": "cosmetic",
+      "title": "Cosmetic Treatments"
+    }
+  ],
+  "optional": [
+    "anatomy",
+    "passport",
+    "twin",
+    "analytics",
+    "vision"
+  ],
+  "optionalFailures": [],
+  "evidence": [
+    {
+      "route": "/assets/css/pages/home-premium.css",
+      "path": "wwwroot/assets/css/pages/home-premium.css",
+      "sha256": "46ce55ba3a8d4f9962f0338f44d6bb157b659529b67270a9929265f267f6435a"
+    },
+    {
+      "route": "/assets/css/pages/dental-studio-layout.css",
+      "path": "wwwroot/assets/css/pages/dental-studio-layout.css",
+      "sha256": "b9607fd7d45f793d24eaee8656e8678e9d45b9714c3ded45381d94373ee7f638"
+    },
+    {
+      "route": "/assets/js/studio/studioPage.js",
+      "path": "wwwroot/assets/js/studio/studioPage.js",
+      "sha256": "4ab6bc2394a35dc107caa508162bf454ec116ee0181bc6730f9649b3c6709ecd"
+    },
+    {
+      "route": "/assets/js/core/i18n.js",
+      "path": "wwwroot/assets/js/core/i18n.js",
+      "sha256": "e2b05eca2e3c269930d1e428cc7fda377073f094534f61147c69a48d1aeebc9f"
+    },
+    {
+      "route": "/assets/i18n/en.json",
+      "path": "wwwroot/assets/i18n/en.json",
+      "sha256": "126ecced0fd076ec2263746e3ab45f7c076a288c41b5e3ac28498c29ca5faa3b"
+    },
+    {
+      "route": "/pages/header.html",
+      "path": "wwwroot/pages/header.html",
+      "sha256": "c06f9d585cf1390c97f3c017425d6cf0c08b9f56c8234b060da2bce1dfef639d"
+    },
+    {
+      "route": "/",
+      "path": "wwwroot/index.html",
+      "sha256": "522b35edf8d432bc0cdd30a01124929c3f669c8d6984c8b5fb145f34afa01812"
+    },
+    {
+      "route": "/",
+      "path": "wwwroot/index.html",
+      "sha256": "522b35edf8d432bc0cdd30a01124929c3f669c8d6984c8b5fb145f34afa01812"
+    },
+    {
+      "route": "/pages/services.html",
+      "path": "wwwroot/pages/services.html",
+      "sha256": "da892af0df048e86f6e553d0ba71fb72aa452c29fe9283f78e366b57f63f25f5"
+    },
+    {
+      "route": "/pages/services.html",
+      "path": "wwwroot/pages/services.html",
+      "sha256": "da892af0df048e86f6e553d0ba71fb72aa452c29fe9283f78e366b57f63f25f5"
+    },
+    {
+      "route": "/pages/doctors.html",
+      "path": "wwwroot/pages/doctors.html",
+      "sha256": "86738bb65fddee5a28b7690219aab52aef584641c0aa669527fae74964f9309d"
+    },
+    {
+      "route": "/pages/doctors.html",
+      "path": "wwwroot/pages/doctors.html",
+      "sha256": "86738bb65fddee5a28b7690219aab52aef584641c0aa669527fae74964f9309d"
+    },
+    {
+      "route": "/pages/contact.html",
+      "path": "wwwroot/pages/contact.html",
+      "sha256": "52b4e26205844a87101c723453ff51657861bb4c9b55a0eb3cae4c6b7fbaedb3"
+    },
+    {
+      "route": "/pages/contact.html",
+      "path": "wwwroot/pages/contact.html",
+      "sha256": "52b4e26205844a87101c723453ff51657861bb4c9b55a0eb3cae4c6b7fbaedb3"
+    },
+    {
+      "route": "/pages/dental-studio.html",
+      "path": "wwwroot/pages/dental-studio.html",
+      "sha256": "3555dd65a81d98e4ffa250cbdf51e3a2caabe6b4aa7022a9c46afc6253452597"
+    },
+    {
+      "route": "/pages/dental-studio.html",
+      "path": "wwwroot/pages/dental-studio.html",
+      "sha256": "3555dd65a81d98e4ffa250cbdf51e3a2caabe6b4aa7022a9c46afc6253452597"
+    },
+    {
+      "route": "/pages/services/fillings.html",
+      "path": "wwwroot/pages/services/fillings.html",
+      "sha256": "62267dcc5c704706ebe1e3b5ad42466f8d6fdb8d2c2960c7e112e5d906835f0a"
+    },
+    {
+      "route": "/pages/services/fillings.html",
+      "path": "wwwroot/pages/services/fillings.html",
+      "sha256": "62267dcc5c704706ebe1e3b5ad42466f8d6fdb8d2c2960c7e112e5d906835f0a"
+    },
+    {
+      "route": "/pages/services/cosmetic-treatments.html",
+      "path": "wwwroot/pages/services/cosmetic-treatments.html",
+      "sha256": "7be240255dc217125cc0e67ad88ef30d6b768653976d46160073222ed404a185"
+    },
+    {
+      "route": "/pages/services/cosmetic-treatments.html",
+      "path": "wwwroot/pages/services/cosmetic-treatments.html",
+      "sha256": "7be240255dc217125cc0e67ad88ef30d6b768653976d46160073222ed404a185"
+    },
+    {
+      "route": "/pages/dental-studio.html",
+      "path": "wwwroot/pages/dental-studio.html",
+      "sha256": "3555dd65a81d98e4ffa250cbdf51e3a2caabe6b4aa7022a9c46afc6253452597"
+    }
+  ]
+}

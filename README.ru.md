@@ -17,11 +17,11 @@
 ## Showcase
 
 <!-- showcase:start -->
-![Dental Studio — оригинальная иллюстрация](wwwroot/assets/images/dental-studio/studio-hero.webp)
+![DentalClinic — актуальная английская витрина](docs/showcase/showcase.svg)
 
-*Иллюстрация из актуального проекта, не скриншот. Старые кадры убраны из витрины; для публикации необходимы новые английские скриншоты.*
+*Реальные браузерные кадры сайта. Время и проверка соответствия исходников — в [манифесте](docs/showcase/manifest.json).*
 
-[Открыть сайт](https://dental-clinic-vjux.onrender.com/) · [Dental Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html) · [Происхождение кадров](docs/screenshots/README.md)
+[Отдельные экраны](docs/CASE_STUDY.md#product-showcase) · [Демо](https://dental-clinic-vjux.onrender.com/)
 <!-- showcase:end -->
 
 ## Возможности

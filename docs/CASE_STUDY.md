@@ -19,7 +19,63 @@ A modular ASP.NET Core 10 application with EF Core, SQL Server, a vanilla JavaSc
 ## Product showcase
 
 <!-- case-showcase:start -->
-[Open the current application](https://dental-clinic-vjux.onrender.com/) and [Dental Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html). The previous screenshots are archived in [screenshots](screenshots/README.md) and removed from the current showcase. Fresh browser captures have not yet been verified.
+![DentalClinic live showcase](showcase/showcase.svg)
+
+*Actual public English browser captures; see [capture manifest](showcase/manifest.json) for provenance.*
+
+### Home
+
+| Desktop | Mobile |
+|---|---|
+| ![Home](showcase/home-desktop.jpg) | ![Home mobile](showcase/home-mobile.jpg) |
+
+### Services
+
+| Desktop | Mobile |
+|---|---|
+| ![Services](showcase/services-desktop.jpg) | ![Services mobile](showcase/services-mobile.jpg) |
+
+### Doctors
+
+| Desktop | Mobile |
+|---|---|
+| ![Doctors](showcase/doctors-desktop.jpg) | ![Doctors mobile](showcase/doctors-mobile.jpg) |
+
+### Contact
+
+| Desktop | Mobile |
+|---|---|
+| ![Contact](showcase/contact-desktop.jpg) | ![Contact mobile](showcase/contact-mobile.jpg) |
+
+### Dental Studio
+
+| Desktop | Mobile |
+|---|---|
+| ![Dental Studio](showcase/studio-desktop.jpg) | ![Dental Studio mobile](showcase/studio-mobile.jpg) |
+
+### Fillings
+
+| Desktop | Mobile |
+|---|---|
+| ![Fillings](showcase/fillings-desktop.jpg) | ![Fillings mobile](showcase/fillings-mobile.jpg) |
+
+### Cosmetic Treatments
+
+| Desktop | Mobile |
+|---|---|
+| ![Cosmetic Treatments](showcase/cosmetic-desktop.jpg) | ![Cosmetic Treatments mobile](showcase/cosmetic-mobile.jpg) |
+
+### Studio workspaces
+
+![anatomy](showcase/studio-anatomy.jpg)
+
+![passport](showcase/studio-passport.jpg)
+
+![twin](showcase/studio-twin.jpg)
+
+![analytics](showcase/studio-analytics.jpg)
+
+![vision](showcase/studio-vision.jpg)
 <!-- case-showcase:end -->
 
 | User journey | Product implementation |

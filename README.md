@@ -17,11 +17,11 @@ Public website · patient portal · clinic operations · AI assistant · WebGL &
 ## Showcase
 
 <!-- showcase:start -->
-![Dental Studio — original concept artwork](wwwroot/assets/images/dental-studio/studio-hero.webp)
+![DentalClinic — live desktop/mobile showcase](docs/showcase/showcase.svg)
 
-*Current project artwork, not a browser screenshot. Earlier screenshots have been retired from this showcase; fresh English desktop/mobile captures are required before publication.*
+*English browser captures of the live application. Source parity and capture time are recorded in the [manifest](docs/showcase/manifest.json).*
 
-[Explore the live application](https://dental-clinic-vjux.onrender.com/) · [Dental Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html) · [Capture provenance](docs/screenshots/README.md)
+[Individual screens](docs/CASE_STUDY.md#product-showcase) · [Live demo](https://dental-clinic-vjux.onrender.com/)
 <!-- showcase:end -->
 
 ## Product
