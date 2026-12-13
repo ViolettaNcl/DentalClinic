@@ -59,6 +59,10 @@ jobs:
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: '22'
+      - name: Check browser suite syntax before provisioning SQL
+        run: |
+          node --check playwright.sql.config.js
+          node --check tests/sql-browser/authenticated.spec.js
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Start disposable SQL Server Developer container

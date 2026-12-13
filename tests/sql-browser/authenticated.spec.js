@@ -117,7 +117,15 @@ test('real patient and admin browser journey on SQL Server',async({browser})=>{
             await page.locator('input[name="bookingNotice"]').check();
             await page.locator('input[name="bookingAdult"]').check();
             await responseFor(page,'/api/appointmentrequest','POST',()=>page.locator('.contact-form-block form button[type="submit"]').click());
-            await expect(page).toHaveURL(new RegExp(patientPath+'
+            await expect(page).toHaveURL(origin+patientPath);
+            // Navigation can discard the POST response body; find the committed
+            // appointment by its unique synthetic comment instead.
+            const session=await (await pc.request.get('/api/auth/session')).json();
+            const records=await (await pc.request.get('/api/appointmentrequest/patient/'+session.id)).json();
+            const created=records.filter(x=>x.comment===comment);
+            expect(created).toHaveLength(1);
+            appointmentId=created[0].id;
+            expect(Number.isInteger(appointmentId)).toBe(true);
             await nav(page,'active');
             await expect(page.locator('#active-appointments tr[data-appointment-row="'+appointmentId+'"] .status-pending')).toBeVisible();
         });
