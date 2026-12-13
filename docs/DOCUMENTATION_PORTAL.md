@@ -1,0 +1,34 @@
+# Documentation portal
+
+[Documentation hub](README.md) · [Architecture atlas](ARCHITECTURE_ATLAS.md) · [Cookbook](cookbook/README.md)
+
+Material for MkDocs provides searchable English/Russian content, grouped navigation, code-copy controls, Mermaid diagrams and light/dark palettes. The portal uses curated Markdown sources, not a second hand-maintained manual. It does not modify the live clinic or access its database.
+
+## Preview locally
+
+Run from the repository root with Python 3.12 and Git:
+
+```bash
+python -m venv .venv-docs
+source .venv-docs/bin/activate
+python -m pip install -r portal/requirements.txt
+python scripts/prepare-docs-portal.py
+mkdocs serve -f .portal-mkdocs.yml
+```
+
+On Windows PowerShell, activate with `.venv-docs\Scripts\Activate.ps1`. Open http://127.0.0.1:8000. Re-run the prepare script after editing a canonical source. The build copies only selected public documents, styles and referenced images; links to unselected source and code target the Git revision. No appsettings, database or credentials are copied.
+
+## Build and publish
+
+```bash
+python scripts/prepare-docs-portal.py
+mkdocs build --strict -f .portal-mkdocs.yml
+```
+
+The [Documentation portal workflow](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/docs-portal.yml) builds on documentation changes and uploads a static site artifact. Public deployment is a separate manual workflow invocation with `publish=true` on main. Before enabling publication, a maintainer must select **Settings → Pages → Build and deployment → Source: GitHub Actions**. The intended project Pages URL is https://violettancl.github.io/DentalClinic/; do not treat it as live until deployment succeeds. Render is unaffected.
+
+## Maintain the portal
+
+Edit the canonical file in docs/, not the generated .portal-src/ or site-docs/. Add the page to [navigation](../portal/navigation.json) if it belongs in the searchable handbook. Review both languages, source links, mobile layout and diagram rendering. The portal does not replace the original README, Showcase or Case Study.
+
+References: [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

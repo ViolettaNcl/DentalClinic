@@ -1,0 +1,59 @@
+site_name: DentalClinic Documentation
+site_description: Engineering handbook, architecture atlas and practical recipes for DentalClinic
+site_url: https://violettancl.github.io/DentalClinic/
+repo_url: https://github.com/ViolettaNcl/DentalClinic
+repo_name: ViolettaNcl/DentalClinic
+docs_dir: .portal-src
+site_dir: site-docs
+use_directory_urls: true
+theme:
+  name: material
+  language: en
+  font: false
+  logo: media/wwwroot/assets/images/logo/apple-touch-icon.png
+  favicon: media/wwwroot/assets/images/logo/apple-touch-icon.png
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search:
+      lang: [en, ru]
+extra_css:
+  - stylesheets/brand.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  links:
+    not_found: warn
+    anchors: info
+    absolute_links: info

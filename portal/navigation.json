@@ -1,0 +1,338 @@
+[
+  {
+    "section": "Overview",
+    "title": "Start here",
+    "dest": "index.md",
+    "source": "portal/index.md"
+  },
+  {
+    "section": "Overview",
+    "title": "Project handbook",
+    "dest": "handbook.md",
+    "source": "docs/README.md"
+  },
+  {
+    "section": "Overview",
+    "title": "Reviewer guide",
+    "dest": "REVIEWER_GUIDE.md",
+    "source": "docs/REVIEWER_GUIDE.md"
+  },
+  {
+    "section": "Overview",
+    "title": "Product map",
+    "dest": "PRODUCT_MAP.md",
+    "source": "docs/PRODUCT_MAP.md"
+  },
+  {
+    "section": "Overview",
+    "title": "Case study",
+    "dest": "CASE_STUDY.md",
+    "source": "docs/CASE_STUDY.md"
+  },
+  {
+    "section": "Overview",
+    "title": "Screenshots",
+    "dest": "showcase/index.md",
+    "source": "docs/showcase/README.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Architecture atlas",
+    "dest": "ARCHITECTURE_ATLAS.md",
+    "source": "docs/ARCHITECTURE_ATLAS.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Architecture",
+    "dest": "en/ARCHITECTURE.md",
+    "source": "docs/en/ARCHITECTURE.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Domain workflows",
+    "dest": "DOMAIN_WORKFLOWS.md",
+    "source": "docs/DOMAIN_WORKFLOWS.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Engineering decisions",
+    "dest": "ENGINEERING_DECISIONS.md",
+    "source": "docs/ENGINEERING_DECISIONS.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "API reference",
+    "dest": "en/API.md",
+    "source": "docs/en/API.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Data dictionary",
+    "dest": "en/DATA_DICTIONARY.md",
+    "source": "docs/en/DATA_DICTIONARY.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Development",
+    "dest": "en/DEVELOPER_GUIDE.md",
+    "source": "docs/en/DEVELOPER_GUIDE.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Test strategy",
+    "dest": "TEST_STRATEGY.md",
+    "source": "docs/TEST_STRATEGY.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Security",
+    "dest": "en/SECURITY.md",
+    "source": "docs/en/SECURITY.md"
+  },
+  {
+    "section": "Cookbook",
+    "title": "Overview",
+    "dest": "cookbook/index.md",
+    "source": "docs/cookbook/README.md"
+  },
+  {
+    "section": "Cookbook",
+    "title": "Booking integrity",
+    "dest": "cookbook/booking-integrity.md",
+    "source": "docs/cookbook/booking-integrity.md"
+  },
+  {
+    "section": "Cookbook",
+    "title": "Session and access",
+    "dest": "cookbook/session-and-access.md",
+    "source": "docs/cookbook/session-and-access.md"
+  },
+  {
+    "section": "Cookbook",
+    "title": "Durable notifications",
+    "dest": "cookbook/durable-notifications.md",
+    "source": "docs/cookbook/durable-notifications.md"
+  },
+  {
+    "section": "Cookbook",
+    "title": "SQL-first AI",
+    "dest": "cookbook/sql-first-ai.md",
+    "source": "docs/cookbook/sql-first-ai.md"
+  },
+  {
+    "section": "Cookbook",
+    "title": "Distributed quota",
+    "dest": "cookbook/distributed-quota.md",
+    "source": "docs/cookbook/distributed-quota.md"
+  },
+  {
+    "section": "Cookbook",
+    "title": "Browser ML",
+    "dest": "cookbook/browser-ml.md",
+    "source": "docs/cookbook/browser-ml.md"
+  },
+  {
+    "section": "Operations",
+    "title": "User guide",
+    "dest": "en/USER_GUIDE.md",
+    "source": "docs/en/USER_GUIDE.md"
+  },
+  {
+    "section": "Operations",
+    "title": "Administrator guide",
+    "dest": "en/ADMIN_GUIDE.md",
+    "source": "docs/en/ADMIN_GUIDE.md"
+  },
+  {
+    "section": "Operations",
+    "title": "Deployment",
+    "dest": "en/DEPLOYMENT.md",
+    "source": "docs/en/DEPLOYMENT.md"
+  },
+  {
+    "section": "Operations",
+    "title": "Operations runbook",
+    "dest": "OPERATIONS_RUNBOOK.md",
+    "source": "docs/OPERATIONS_RUNBOOK.md"
+  },
+  {
+    "section": "Operations",
+    "title": "Release evidence",
+    "dest": "FINAL_RELEASE.md",
+    "source": "docs/FINAL_RELEASE.md"
+  },
+  {
+    "section": "Operations",
+    "title": "Commercial gate",
+    "dest": "COMPLIANCE_RELEASE_GATE.md",
+    "source": "docs/COMPLIANCE_RELEASE_GATE.md"
+  },
+  {
+    "section": "Dental Studio",
+    "title": "Studio reference",
+    "dest": "DENTAL_STUDIO.md",
+    "source": "docs/DENTAL_STUDIO.md"
+  },
+  {
+    "section": "Dental Studio",
+    "title": "Vision training",
+    "dest": "DENTAL_VISION_TRAINING.md",
+    "source": "docs/DENTAL_VISION_TRAINING.md"
+  },
+  {
+    "section": "Dental Studio",
+    "title": "Asset provenance",
+    "dest": "DENTAL_STUDIO_ASSETS.md",
+    "source": "docs/DENTAL_STUDIO_ASSETS.md"
+  },
+  {
+    "section": "Dental Studio",
+    "title": "Fillings migration",
+    "dest": "DENTAL_STUDIO_FILLINGS_FIX.md",
+    "source": "docs/DENTAL_STUDIO_FILLINGS_FIX.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Обзор",
+    "dest": "README.ru.md",
+    "source": "docs/README.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Маршрут ревьюера",
+    "dest": "REVIEWER_GUIDE.ru.md",
+    "source": "docs/REVIEWER_GUIDE.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Карта продукта",
+    "dest": "PRODUCT_MAP.ru.md",
+    "source": "docs/PRODUCT_MAP.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Архитектурный атлас",
+    "dest": "ARCHITECTURE_ATLAS.ru.md",
+    "source": "docs/ARCHITECTURE_ATLAS.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Архитектура",
+    "dest": "ARCHITECTURE.md",
+    "source": "docs/ARCHITECTURE.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Бизнес-процессы",
+    "dest": "DOMAIN_WORKFLOWS.ru.md",
+    "source": "docs/DOMAIN_WORKFLOWS.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Инженерные решения",
+    "dest": "ENGINEERING_DECISIONS.ru.md",
+    "source": "docs/ENGINEERING_DECISIONS.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "API",
+    "dest": "API.md",
+    "source": "docs/API.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Словарь данных",
+    "dest": "DATA_DICTIONARY.md",
+    "source": "docs/DATA_DICTIONARY.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Разработка",
+    "dest": "DEVELOPER_GUIDE.md",
+    "source": "docs/DEVELOPER_GUIDE.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Тестирование",
+    "dest": "TEST_STRATEGY.ru.md",
+    "source": "docs/TEST_STRATEGY.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Безопасность",
+    "dest": "SECURITY.md",
+    "source": "docs/SECURITY.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Пользователь",
+    "dest": "USER_GUIDE.md",
+    "source": "docs/USER_GUIDE.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Администратор",
+    "dest": "ADMIN_GUIDE.md",
+    "source": "docs/ADMIN_GUIDE.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Развёртывание",
+    "dest": "DEPLOYMENT.md",
+    "source": "docs/DEPLOYMENT.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Эксплуатация",
+    "dest": "OPERATIONS_RUNBOOK.ru.md",
+    "source": "docs/OPERATIONS_RUNBOOK.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Dental Studio",
+    "dest": "DENTAL_STUDIO.ru.md",
+    "source": "docs/DENTAL_STUDIO.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Cookbook",
+    "dest": "cookbook/README.ru.md",
+    "source": "docs/cookbook/README.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Целостность записи",
+    "dest": "cookbook/booking-integrity.ru.md",
+    "source": "docs/cookbook/booking-integrity.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Сессии и доступ",
+    "dest": "cookbook/session-and-access.ru.md",
+    "source": "docs/cookbook/session-and-access.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Уведомления",
+    "dest": "cookbook/durable-notifications.ru.md",
+    "source": "docs/cookbook/durable-notifications.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "SQL-first AI",
+    "dest": "cookbook/sql-first-ai.ru.md",
+    "source": "docs/cookbook/sql-first-ai.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Квоты",
+    "dest": "cookbook/distributed-quota.ru.md",
+    "source": "docs/cookbook/distributed-quota.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "ML в браузере",
+    "dest": "cookbook/browser-ml.ru.md",
+    "source": "docs/cookbook/browser-ml.ru.md"
+  }
+]

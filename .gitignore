@@ -29,3 +29,9 @@ wwwroot/uploads/*
 .env
 .env.*
 !.env.example
+
+# Generated documentation portal
+.portal-src/
+.portal-mkdocs.yml
+site-docs/
+.venv-docs/

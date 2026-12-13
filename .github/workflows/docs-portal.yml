@@ -1,0 +1,66 @@
+name: Documentation portal
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'portal/**'
+      - 'scripts/prepare-docs-portal.py'
+      - '.github/workflows/docs-portal.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to GitHub Pages (requires Pages source = GitHub Actions)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-portal
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r portal/requirements.txt
+      - run: python scripts/prepare-docs-portal.py
+      - run: mkdocs build --strict -f .portal-mkdocs.yml
+      - name: Validate generated handbook
+        run: |
+          test -s site-docs/index.html
+          test -s site-docs/search/search_index.json
+          test -s site-docs/ARCHITECTURE_ATLAS/index.html
+          test -s site-docs/cookbook/index.html
+          test -s site-docs/README.ru/index.html
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: dentalclinic-documentation-site
+          path: site-docs/
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        with:
+          path: site-docs
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment

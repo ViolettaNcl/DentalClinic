@@ -289,6 +289,7 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | Engineering decisions | [Open](docs/ENGINEERING_DECISIONS.md) | [Открыть](docs/ENGINEERING_DECISIONS.ru.md) |
 | Architecture atlas | [Open](docs/ARCHITECTURE_ATLAS.md) | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) |
 | Engineering cookbook | [Open](docs/cookbook/README.md) | [Открыть](docs/cookbook/README.ru.md) |
+| Documentation portal — preview and publication | [Open](docs/DOCUMENTATION_PORTAL.md) | [Открыть](docs/DOCUMENTATION_PORTAL.ru.md) |
 | Test strategy | [Open](docs/TEST_STRATEGY.md) | [Открыть](docs/TEST_STRATEGY.ru.md) |
 | Operations runbook | [Open](docs/OPERATIONS_RUNBOOK.md) | [Открыть](docs/OPERATIONS_RUNBOOK.ru.md) |
 | Architecture — components, trust boundaries, data flow | [Open](docs/en/ARCHITECTURE.md) | [Открыть](docs/ARCHITECTURE.md) |

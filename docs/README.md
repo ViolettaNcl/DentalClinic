@@ -78,3 +78,5 @@ When product behavior changes, update the English document and its Russian count
 
 - [Architecture atlas](ARCHITECTURE_ATLAS.md)
 - [Engineering Cookbook](cookbook/README.md)
+
+- [Documentation portal](DOCUMENTATION_PORTAL.md)

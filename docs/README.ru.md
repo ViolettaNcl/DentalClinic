@@ -78,3 +78,5 @@
 
 - [Архитектурный атлас](ARCHITECTURE_ATLAS.ru.md)
 - [Engineering Cookbook](cookbook/README.ru.md)
+
+- [Портал документации](DOCUMENTATION_PORTAL.ru.md)
