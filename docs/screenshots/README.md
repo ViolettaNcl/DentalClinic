@@ -1,10 +1,10 @@
 # Screenshot provenance
 
-The original screenshots and the earlier animated SVGs remain historical archives. They are no longer displayed as the current product. The English README and case study use only current project illustrations until a fresh browser capture succeeds.
+The original screenshots and the earlier animated SVGs remain historical archives. They are no longer displayed as the current product. The English/Russian README and case study display current browser captures from docs/showcase/; earlier SVGs and screenshots are retained only as historical archives.
 
 ## Refresh the active showcase
 
-[Portfolio showcase capture](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/portfolio-showcase.yml) runs manually, or when this workflow file is updated on main. It opens the public site in Chromium with English desktop and mobile contexts, checks live HTML and selected static files against the checked-out source, captures seven public routes, and attempts the five Studio workspaces. It saves the actual screenshots, animated SVG and a provenance manifest in docs/showcase/. It does not authenticate, mock APIs or fabricate screens.
+[Portfolio showcase capture](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/portfolio-showcase.yml) runs manually, or when this workflow file is updated on main. It opens the public site in Chromium with English desktop and mobile contexts, checks live HTML and selected static files against the checked-out source, captures seven public routes plus the Studio module gallery, and attempts the five Studio workspaces and the segmentation experiment. The script makes the normal essential-only privacy choice and waits for visible images and the privacy stylesheet before capture. It saves the actual screenshots, animated SVG and a provenance manifest in docs/showcase/. It does not authenticate, mock APIs or fabricate screens.
 
 ```sh
 npm install
