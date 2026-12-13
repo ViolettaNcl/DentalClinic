@@ -17,9 +17,12 @@ try {
  await page.locator('.md-content img').first().waitFor({state:'visible'});
  assert.equal(await page.locator('.md-content img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
  await page.screenshot({path:out+'/home-desktop.png',animations:'disabled'});
- await page.locator('label[for="__search"]:visible').first().click();
- await page.locator('[data-md-component="search-query"]').fill('booking');
- await page.locator('.md-search-result__list a').first().waitFor({state:'visible',timeout:30000});
+ const search=page.locator('[data-md-component="search-query"]');
+ await search.click();
+ await search.fill('booking');
+ const result=page.locator('.md-search-result__list a').first();
+ await result.waitFor({state:'visible',timeout:30000});
+ assert.ok(await result.getAttribute('href'),'Search result has no destination');
  await open('ARCHITECTURE_ATLAS/');
  assert.match(await page.locator('.md-content h1').innerText(),/Architecture Atlas/);
  // Material converts Mermaid code to a visual SVG; verify every atlas diagram.
@@ -32,6 +35,15 @@ try {
  await page.screenshot({path:out+'/atlas-dark.png',animations:'disabled'});
  await open('cookbook/booking-integrity/');
  assert.match(await page.locator('.md-content h1').innerText(),/overlapping appointments/i);
+ for (const [route, heading] of [
+  ['PRODUCT_TOUR/', /Interactive product tour/], ['API_RECIPES/', /API recipes/],
+  ['THREAT_MODEL/', /STRIDE threat model/], ['BENCHMARKS/', /Performance and ML evidence/],
+  ['PRODUCT_TOUR.ru/', /Интерактивный обзор/], ['API_RECIPES.ru/', /Практические сценарии/],
+  ['THREAT_MODEL.ru/', /Модель угроз STRIDE/], ['BENCHMARKS.ru/', /Производительность и исследования/],
+ ]) {
+  await open(route);
+  assert.match(await page.locator('.md-content h1').innerText(),heading);
+ }
  await open('README.ru/');
  assert.match(await page.locator('.md-content h1').innerText(),/документац/i);
  const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
@@ -39,5 +51,5 @@ try {
  assert(response?.ok());
  assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
  await phone.screenshot({path:out+'/home-mobile.png',animations:'disabled'});
- console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, Russian guide, mobile width.');
+ console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, eight new bilingual pages, Russian guide, mobile width.');
 } finally { await browser.close(); }

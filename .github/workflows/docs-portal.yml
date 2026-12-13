@@ -8,6 +8,14 @@ on:
       - 'scripts/prepare-docs-portal.py'
       - 'scripts/check-docs-portal.mjs'
       - '.github/workflows/docs-portal.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'portal/**'
+      - 'scripts/prepare-docs-portal.py'
+      - 'scripts/check-docs-portal.mjs'
+      - '.github/workflows/docs-portal.yml'
   workflow_dispatch:
     inputs:
       publish:
@@ -19,7 +27,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: docs-portal
+  group: docs-portal-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
