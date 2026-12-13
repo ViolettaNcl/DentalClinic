@@ -184,6 +184,8 @@ export function showError(message, options = {}) {
  * Красивое модальное окно подтверждения взамен нативного confirm().
  * Возвращает Promise<boolean> — true, если пользователь нажал "подтвердить".
  */
+let confirmSequence = 0;
+
 export function showConfirm(message, options = {}) {
     const {
         title = t('ui_confirm_title', 'Подтверждение'),
@@ -194,14 +196,16 @@ export function showConfirm(message, options = {}) {
     } = options;
 
     return new Promise(resolve => {
+        const previousFocus = document.activeElement;
+        const dialogId = 'dc-confirm-' + (++confirmSequence);
         const wrap = document.createElement('div');
         wrap.className = 'panel-modal panel-confirm-modal';
         wrap.innerHTML = `
             <div class="panel-modal-backdrop"></div>
-            <div class="panel-modal-dialog panel-confirm-dialog${danger ? ' panel-confirm-danger' : ''}">
+            <div class="panel-modal-dialog panel-confirm-dialog${danger ? ' panel-confirm-danger' : ''}" role="dialog" aria-modal="true" aria-labelledby="${dialogId}-title" aria-describedby="${dialogId}-message">
                 <div class="panel-confirm-icon">${escapeHtml(icon)}</div>
-                <h3 class="panel-confirm-title">${escapeHtml(title)}</h3>
-                <p class="panel-confirm-message">${escapeHtml(message)}</p>
+                <h3 class="panel-confirm-title" id="${dialogId}-title">${escapeHtml(title)}</h3>
+                <p class="panel-confirm-message" id="${dialogId}-message">${escapeHtml(message)}</p>
                 <div class="panel-modal-footer panel-confirm-footer">
                     <button type="button" class="panel-btn-secondary" data-action="cancel">${escapeHtml(cancelText)}</button>
                     <button type="button" class="panel-btn-primary${danger ? ' panel-btn-danger' : ''}" data-action="confirm">${escapeHtml(confirmText)}</button>
@@ -209,6 +213,11 @@ export function showConfirm(message, options = {}) {
             </div>
         `;
         document.body.appendChild(wrap);
+        const cancel = wrap.querySelector('[data-action="cancel"]');
+        const confirm = wrap.querySelector('[data-action="confirm"]');
+        // Focus the non-destructive choice and keep keyboard navigation within
+        // the dialog until the user decides.
+        cancel.focus({ preventScroll: true });
 
         let settled = false;
         const close = (result) => {
@@ -216,17 +225,36 @@ export function showConfirm(message, options = {}) {
             settled = true;
             document.removeEventListener('keydown', onKeyDown);
             wrap.classList.add('panel-modal-closing');
-            wrap.addEventListener('animationend', () => wrap.remove(), { once: true });
+            wrap.style.pointerEvents = 'none';
+            wrap.setAttribute('aria-hidden', 'true');
+            wrap.inert = true;
+            // animationend may never fire when reduced motion disables animations.
+            // Bounded cleanup prevents an invisible modal from trapping controls.
+            let cleanupTimer;
+            const cleanup = () => {
+                clearTimeout(cleanupTimer);
+                wrap.remove();
+            };
+            cleanupTimer = setTimeout(cleanup, 350);
+            wrap.addEventListener('animationend', event => {
+                if (event.target === wrap || event.target.classList.contains('panel-modal-dialog')) cleanup();
+            });
+            if (previousFocus?.isConnected && typeof previousFocus.focus === 'function')
+                previousFocus.focus({ preventScroll: true });
             resolve(result);
         };
 
         const onKeyDown = (e) => {
-            if (e.key === 'Escape') close(false);
+            if (e.key === 'Escape') { e.preventDefault(); close(false); }
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                (document.activeElement === cancel ? confirm : cancel).focus({ preventScroll: true });
+            }
         };
         document.addEventListener('keydown', onKeyDown);
 
-        wrap.querySelector('[data-action="confirm"]').addEventListener('click', () => close(true));
-        wrap.querySelector('[data-action="cancel"]').addEventListener('click', () => close(false));
+        confirm.addEventListener('click', () => close(true));
+        cancel.addEventListener('click', () => close(false));
         wrap.querySelector('.panel-modal-backdrop').addEventListener('click', () => close(false));
     });
 }

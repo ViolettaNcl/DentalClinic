@@ -344,3 +344,64 @@ test('real patient and admin browser journey on SQL Server',async({browser})=>{
         });
     }finally{await pc.close();await ac.close();}
 });
+
+
+test('cookie-only contact form, keyboard cancellation and owner isolation',async({browser})=>{
+    const context=await isolatedContext(browser,'en');
+    const page=await context.newPage();
+    const address='cancel-'+randomUUID()+'@example.test';
+    const fixturePassword='Lab!aA9'+randomBytes(18).toString('hex');
+    const registered=await context.request.post('/api/auth/register',{data:{
+        firstName:'Synthetic cancellation',email:address,password:fixturePassword,
+        termsAccepted:true,adultConfirmed:true,legalVersion:'2026-12-10-v1'
+    }});
+    expect(registered.status()).toBe(200);
+    const account=await registered.json();
+    try{
+        expect((await context.request.put('/api/auth/profile',{data:{firstName:'Synthetic cancellation',phone}})).status()).toBe(200);
+        // No sessionStorage injection. The browser has only the cookie returned
+        // by the real registration endpoint.
+        await page.goto('/pages/contact.html');
+        await expect(page.locator('#use-profile-phone-btn')).toBeVisible();
+        await page.locator('#use-profile-phone-btn').click();
+        await expect(page.locator('#form-phone')).toHaveValue(phone);
+        await page.locator('#form-name').fill('Synthetic cancellation');
+        await page.locator('#form-date').fill(localDate(12));
+        const note='Synthetic keyboard cancellation '+randomUUID();
+        await page.locator('#form-comment').fill(note);
+        await page.locator('input[name="bookingNotice"]').check();
+        await page.locator('input[name="bookingAdult"]').check();
+        await responseFor(page,'/api/appointmentrequest','POST',()=>page.locator('.contact-form-block form button[type="submit"]').click());
+        await expect(page).toHaveURL(new RegExp(patientPath+'$'));
+        const records=await (await context.request.get('/api/appointmentrequest/patient/'+account.id)).json();
+        const matches=records.filter(x=>x.comment===note);
+        expect(matches).toHaveLength(1);
+        const id=matches[0].id;
+        const row=page.locator('#active-appointments tr[data-appointment-row="'+id+'"]');
+        const trigger=row.locator('[data-action="cancel"]');
+        await expect(trigger).toBeVisible();
+        await trigger.click();
+        const modal=page.getByRole('dialog',{name:/cancel/i});
+        await expect(modal).toBeVisible();
+        await expect(modal.locator('[data-action="cancel"]')).toBeFocused();
+        await page.keyboard.press('Tab');
+        await expect(modal.locator('[data-action="confirm"]')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(page.locator('.panel-confirm-modal')).toHaveCount(0);
+        await expect(trigger).toBeFocused();
+        await expect(row.locator('.status-pending')).toBeVisible();
+        await trigger.click();
+        await responseFor(page,'/api/appointmentrequest/'+id+'/cancel','PUT',()=>page.locator('.panel-confirm-modal [data-action="confirm"]').click());
+        await expect(page.locator('.panel-confirm-modal')).toHaveCount(0);
+        await expect(row).toHaveCount(0);
+        await nav(page,'history');
+        await expect(page.locator('#history-appointments tr[data-appointment-row="'+id+'"] .status-cancelled')).toBeVisible();
+        const updated=await (await context.request.get('/api/appointmentrequest/patient/'+account.id)).json();
+        expect(updated.find(x=>x.id===id)?.status).toBe('cancelled');
+
+        // Direct visit to the admin page cannot expose the privileged workspace.
+        await page.goto(adminPath);
+        await expect(page).toHaveURL(/\/index\.html$/);
+        expect((await context.request.get('/api/appointmentrequest/admin/all')).status()).toBe(403);
+    }finally{await context.close();}
+});
