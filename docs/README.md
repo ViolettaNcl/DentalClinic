@@ -26,6 +26,14 @@ Public browser capture: 22 current screenshots, ready-state WebGL views and sele
 | [QA checklist](QA_CHECKLIST.md) | QA, reviewers | Release checks across security, responsive UI, localization, and accessibility |
 | [Changelog](../CHANGELOG.md) | Everyone | What changed and why, release by release |
 
+## Task-oriented references
+
+- [Reviewer guide](REVIEWER_GUIDE.md)
+- [Domain workflows](DOMAIN_WORKFLOWS.md)
+- [Engineering decisions](ENGINEERING_DECISIONS.md)
+- [Test strategy](TEST_STRATEGY.md)
+- [Operations runbook](OPERATIONS_RUNBOOK.md)
+
 ## Engineering reference
 
 | Document | Purpose |

@@ -73,6 +73,8 @@ English is canonical at `README.md` and `docs/en/`. Russian translations live at
 
 When behavior changes, update the relevant English reference and its Russian counterpart in the same pull request. Keep commands copyable, distinguish current behavior from plans, and avoid claims that are not enforced by code or CI.
 
+For review navigation, use the [reviewer guide](docs/REVIEWER_GUIDE.md), [domain workflows](docs/DOMAIN_WORKFLOWS.md), [engineering decisions](docs/ENGINEERING_DECISIONS.md), [test strategy](docs/TEST_STRATEGY.md) and [operations runbook](docs/OPERATIONS_RUNBOOK.md). Preserve original README visual assets and use real captures for Showcase updates.
+
 ## Pull request checklist
 
 - [ ] The pull request explains the problem, approach, risk, and verification evidence.

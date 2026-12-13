@@ -57,9 +57,11 @@
 <p align="center"><a href="docs/showcase/README.md">All screenshots</a> · <a href="docs/CASE_STUDY.md">Portfolio Case Study</a> · <a href="docs/showcase/manifest.json">Capture manifest</a></p>
 <!-- showcase:end -->
 
-## Portfolio: core platform and Dental Studio
+## About the project
 
-The 1.0 core remains the baseline; Studio is now in main. The live site is a demonstration; do not enter real personal or medical information. Privacy, legal and operational tooling are implemented as engineering foundations, not proof of clinical or legal readiness. See [final acceptance and limitations](docs/FINAL_RELEASE.md) and [commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md).
+DentalClinic brings service discovery, patient booking and clinic operations into one ASP.NET Core application. It demonstrates end-to-end software engineering, from domain invariants and data protection to interactive UI and delivery. The live site is a demonstration; do not enter real personal or medical information. Privacy, legal and operational tooling are implemented as engineering foundations, not proof of clinical or legal readiness. See [final acceptance and limitations](docs/FINAL_RELEASE.md) and [commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md).
+
+**Start here:** [5/15-minute reviewer guide](docs/REVIEWER_GUIDE.md) · [capability map](docs/PRODUCT_MAP.md) · [domain workflows](docs/DOMAIN_WORKFLOWS.md).
 
 <a id="features"></a>
 ## Features
@@ -191,7 +193,7 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 <a id="quality"></a>
 ## Quality gates
 
-> The [public browser capture](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210373), [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073612) and [production smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073683) passed. The [CI run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073687) on `d8d87aa` failed. Full authenticated E2E and database migration verification remain open. See [release evidence](docs/FINAL_RELEASE.md).
+> [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081707) on `b092a91`: build, container, migration discovery and .NET passed; JS 286/290 (four failures). [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081716) and [smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081679) passed. [Evidence and limitations](docs/FINAL_RELEASE.md).
 
 | Workflow | Scope |
 |---|---|
@@ -203,6 +205,8 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 | **CD** | Test gate, GHCR image publication, optional FTPS fallback delivery |
 
 <img src="docs/assets/readme-divider.svg" width="100%" alt="" aria-hidden="true">
+
+[Test strategy](docs/TEST_STRATEGY.md) · [Operations runbook](docs/OPERATIONS_RUNBOOK.md)
 
 <a id="quick-start"></a>
 ## Quick start
@@ -280,6 +284,11 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | Guide | English | Русский |
 |---|:-:|:-:|
 | Product capabilities and source map | [Open](docs/PRODUCT_MAP.md) | [Открыть](docs/PRODUCT_MAP.ru.md) |
+| Reviewer guide | [Open](docs/REVIEWER_GUIDE.md) | [Открыть](docs/REVIEWER_GUIDE.ru.md) |
+| Domain workflows | [Open](docs/DOMAIN_WORKFLOWS.md) | [Открыть](docs/DOMAIN_WORKFLOWS.ru.md) |
+| Engineering decisions | [Open](docs/ENGINEERING_DECISIONS.md) | [Открыть](docs/ENGINEERING_DECISIONS.ru.md) |
+| Test strategy | [Open](docs/TEST_STRATEGY.md) | [Открыть](docs/TEST_STRATEGY.ru.md) |
+| Operations runbook | [Open](docs/OPERATIONS_RUNBOOK.md) | [Открыть](docs/OPERATIONS_RUNBOOK.ru.md) |
 | Architecture — components, trust boundaries, data flow | [Open](docs/en/ARCHITECTURE.md) | [Открыть](docs/ARCHITECTURE.md) |
 | REST API — routes, access rules, limits, errors | [Open](docs/en/API.md) | [Открыть](docs/API.md) |
 | Data dictionary — entities, constraints, retention | [Open](docs/en/DATA_DICTIONARY.md) | [Открыть](docs/DATA_DICTIONARY.md) |

@@ -57,9 +57,11 @@
 <p align="center"><a href="docs/showcase/README.md">Все скриншоты</a> · <a href="docs/CASE_STUDY.md">Portfolio Case Study</a> · <a href="docs/showcase/manifest.json">Манифест съёмки</a></p>
 <!-- showcase:end -->
 
-## Портфолио: основная система и Dental Studio
+## О проекте
 
-Основная версия 1.0 сохранена; расширение Studio уже входит в main. Сайт предназначен для демонстрации; не вводите реальные персональные и медицинские данные. Правовые и технические модули не подтверждают готовность к медицинской практике. См. [финальную приёмку и ограничения](docs/FINAL_RELEASE.md) и [условия коммерческого запуска](docs/COMPLIANCE_RELEASE_GATE.md).
+DentalClinic объединяет публичный сайт, запись пациентов и управление клиникой в одном приложении ASP.NET Core. Проект демонстрирует полный цикл разработки: от бизнес-правил и защиты данных до интерактивного интерфейса и развёртывания. Сайт предназначен для демонстрации; не вводите реальные персональные и медицинские данные. Правовые и технические модули не подтверждают готовность к медицинской практике. См. [финальную приёмку и ограничения](docs/FINAL_RELEASE.md) и [условия коммерческого запуска](docs/COMPLIANCE_RELEASE_GATE.md).
+
+**С чего начать:** [маршрут знакомства за 5/15 минут](docs/REVIEWER_GUIDE.ru.md) · [карта возможностей](docs/PRODUCT_MAP.ru.md) · [бизнес-процессы](docs/DOMAIN_WORKFLOWS.ru.md).
 
 <a id="features"></a>
 ## Возможности
@@ -191,7 +193,7 @@ sequenceDiagram
 <a id="quality"></a>
 ## Контроль качества
 
-> [Браузерная съёмка](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210373), [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073612) и [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073683) прошли успешно. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073687) для `d8d87aa` завершился ошибкой. Полная проверка авторизованных сценариев и миграции остаётся открытой. [Результаты приёмки](docs/FINAL_RELEASE.md).
+> [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081707) для `b092a91`: сборка, контейнер, обнаружение миграций и .NET прошли, JS 286/290 (4 ошибки). [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081716) и [Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081679) успешны. [Результаты и ограничения](docs/FINAL_RELEASE.md).
 
 | Workflow | Что проверяет |
 |---|---|
@@ -203,6 +205,8 @@ sequenceDiagram
 | **CD** | Тестовый барьер, публикацию образа в GHCR, опциональную доставку по FTPS |
 
 <img src="docs/assets/readme-divider.svg" width="100%" alt="" aria-hidden="true">
+
+[Стратегия тестирования](docs/TEST_STRATEGY.ru.md) · [Эксплуатационный runbook](docs/OPERATIONS_RUNBOOK.ru.md)
 
 <a id="quick-start"></a>
 ## Быстрый старт
@@ -280,6 +284,11 @@ BASE_URL=http://localhost:5192 DC_STUDIO_PREVIEW=1 npx playwright test tests/e2e
 | Руководство | Русский | English |
 |---|:-:|:-:|
 | Карта возможностей и исходников | [Открыть](docs/PRODUCT_MAP.ru.md) | [Open](docs/PRODUCT_MAP.md) |
+| Маршрут знакомства | [Открыть](docs/REVIEWER_GUIDE.ru.md) | [Open](docs/REVIEWER_GUIDE.md) |
+| Бизнес-процессы | [Открыть](docs/DOMAIN_WORKFLOWS.ru.md) | [Open](docs/DOMAIN_WORKFLOWS.md) |
+| Архитектурные решения | [Открыть](docs/ENGINEERING_DECISIONS.ru.md) | [Open](docs/ENGINEERING_DECISIONS.md) |
+| Стратегия тестирования | [Открыть](docs/TEST_STRATEGY.ru.md) | [Open](docs/TEST_STRATEGY.md) |
+| Эксплуатационный runbook | [Открыть](docs/OPERATIONS_RUNBOOK.ru.md) | [Open](docs/OPERATIONS_RUNBOOK.md) |
 | Архитектура — компоненты, границы доверия, потоки данных | [Открыть](docs/ARCHITECTURE.md) | [Open](docs/en/ARCHITECTURE.md) |
 | REST API — маршруты, права доступа, лимиты, ошибки | [Открыть](docs/API.md) | [Open](docs/en/API.md) |
 | Словарь данных — сущности, ограничения, хранение | [Открыть](docs/DATA_DICTIONARY.md) | [Open](docs/en/DATA_DICTIONARY.md) |

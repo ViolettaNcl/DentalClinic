@@ -2,6 +2,10 @@
 
 The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
 
+## Latest checked CI baseline — 2026-12-13
+
+[CI for b092a91](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081707) passed application build, container build, EF migration discovery and .NET test steps. JS: 286 passed, 4 failed of 290. [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081716) and [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081679) passed. The four JS contracts and SQL/browser acceptance gaps are mapped in the [test strategy](TEST_STRATEGY.md). Documentation changes do not repair test failures.
+
 ## Current browser showcase — 2026-12-13 17:44 UTC
 
 | Evidence | Result |
