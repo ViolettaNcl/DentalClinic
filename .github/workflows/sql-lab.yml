@@ -53,8 +53,11 @@ jobs:
           set -euo pipefail
           password="Aa9!$(openssl rand -hex 24)"
           marker="$(openssl rand -hex 16)"
+          admin_password="Aa9!$(openssl rand -hex 24)"
           echo "::add-mask::$password"
           echo "::add-mask::$marker"
+          echo "::add-mask::$admin_password"
+          echo "DC_SQL_LAB_ADMIN_PASSWORD=$admin_password" >> "$GITHUB_ENV"
           echo "DC_SQL_LAB_PASSWORD=$password" >> "$GITHUB_ENV"
           echo "DC_SQL_LAB_TOKEN=$marker" >> "$GITHUB_ENV"
           export MSSQL_SA_PASSWORD="$password"
@@ -85,7 +88,7 @@ jobs:
           export Jwt__Key="$(openssl rand -hex 32)" Jwt__Issuer=DentalClinicSqlLab Jwt__Audience=DentalClinicSqlLab
           echo "::add-mask::$Jwt__Key"
           export ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://127.0.0.1:5192
-          export BackgroundJobs__EnableHostedServices=false Compliance__RequireRegistrationAcknowledgment=true Compliance__RequireBookingAcknowledgment=true
+          export BackgroundJobs__EnableHostedServices=false Compliance__RequireRegistrationAcknowledgment=true Compliance__RequireBookingAcknowledgment=true Compliance__RequireCompletedVisitForPublicReviews=true
           export Gemini__ApiKey='' ElevenLabs__ApiKey='' AllowedOrigins__0=http://127.0.0.1:5192
           dotnet run --project DentalClinic.csproj --configuration Release --no-build --no-launch-profile > "$RUNNER_TEMP/sql-lab-app.log" 2>&1 &
           app=$!

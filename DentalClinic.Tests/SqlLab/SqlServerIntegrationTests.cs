@@ -94,8 +94,8 @@ public sealed class SqlServerIntegrationTests
         await db.Database.ExecuteSqlRawAsync("""
             INSERT INTO dbo.Patients (FirstName, Email, PasswordHash, CreatedAt)
               VALUES ('Synthetic','collision@example.test','not-a-login-hash', SYSUTCDATETIME());
-            INSERT INTO dbo.Admins (Email, PasswordHash)
-              VALUES ('collision@example.test','not-a-login-hash');
+            INSERT INTO dbo.Admins (Email, PasswordHash, CreatedAt)
+              VALUES ('collision@example.test','not-a-login-hash', SYSUTCDATETIME());
             """);
         var error = await Assert.ThrowsAsync<SqlException>(() => db.Database.MigrateAsync());
         Assert.Equal(51030, error.Number);
@@ -146,10 +146,19 @@ public sealed class SqlServerIntegrationTests
         await using var db = lab.CreateContext();
         await db.GetService<IMigrator>().MigrateAsync("20261213001000_AddMissingFillingsPriceSlots");
         if (existing)
-            await db.Database.ExecuteSqlRawAsync("ALTER TABLE dbo.Admins ADD CreatedAt datetime2 NOT NULL DEFAULT ('2020-01-02T03:04:05') WITH VALUES;");
-        await db.Database.ExecuteSqlRawAsync("""
-            INSERT INTO dbo.Admins (Email, PasswordHash) VALUES ('admin@example.test','not-a-login-hash');
-            """);
+            await db.Database.ExecuteSqlRawAsync("""
+                INSERT INTO dbo.Admins (Email, PasswordHash, CreatedAt)
+                  VALUES ('admin@example.test','not-a-login-hash','2020-01-02T03:04:05');
+                """);
+        else
+        {
+            // Simulate a pre-EF legacy table that lacked the timestamp.
+            // This DROP is confined to the random, marker-validated test database.
+            await db.Database.ExecuteSqlRawAsync("ALTER TABLE dbo.Admins DROP COLUMN CreatedAt;");
+            await db.Database.ExecuteSqlRawAsync("""
+                INSERT INTO dbo.Admins (Email, PasswordHash) VALUES ('admin@example.test','not-a-login-hash');
+                """);
+        }
         var before = DateTime.UtcNow.AddSeconds(-5);
         await db.Database.MigrateAsync();
         var admin = await db.Admins.AsNoTracking().SingleAsync();
@@ -157,6 +166,28 @@ public sealed class SqlServerIntegrationTests
         Assert.False(admin.IsSuperAdmin);
         if (existing) Assert.Equal(new DateTime(2020, 1, 2, 3, 4, 5), admin.CreatedAt);
         else Assert.InRange(admin.CreatedAt, before, DateTime.UtcNow.AddSeconds(5));
+    }
+
+    [Fact]
+    public async Task Provision_http_fixture_with_one_regular_admin()
+    {
+        var password = Environment.GetEnvironmentVariable("DC_SQL_LAB_ADMIN_PASSWORD");
+        Assert.False(string.IsNullOrWhiteSpace(password));
+        var lab = await SqlLabDatabase.OpenAsync(httpFixture: true);
+        await using var db = lab.CreateContext();
+        await db.Database.MigrateAsync();
+        await DbSeeder.SeedAsync(db);
+        Assert.Empty(await db.Admins.AsNoTracking().ToArrayAsync());
+        db.Admins.Add(new Admin
+        {
+            Email = "lab-admin@example.test",
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(password!),
+            IsSuperAdmin = false
+        });
+        await db.SaveChangesAsync();
+        var admin = await db.Admins.AsNoTracking().SingleAsync();
+        Assert.False(admin.IsSuperAdmin);
+        Assert.True(BCrypt.Net.BCrypt.Verify(password!, admin.PasswordHash));
     }
 
     [Fact]

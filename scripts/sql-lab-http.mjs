@@ -6,6 +6,8 @@ import {writeFileSync} from 'node:fs';
 const base='http://127.0.0.1:5192';
 const marker=process.env.DC_SQL_LAB_TOKEN;
 if(!/^[a-f0-9]{32}$/.test(marker||''))throw new Error('Disposable SQL Lab marker required');
+const adminPassword=process.env.DC_SQL_LAB_ADMIN_PASSWORD;
+if(!adminPassword)throw new Error('Disposable SQL Lab admin password required');
 const steps=[];
 const password='Lab!aA9'+randomBytes(18).toString('hex');
 const suffix=randomUUID();
@@ -55,6 +57,12 @@ async function main(){
     assert.equal(session.data.id,a.id);
     await request('/api/appointmentrequest/admin/all',{cookie:a.cookie,status:403,label:'patient cannot read admin appointments'});
     await request('/api/appointmentrequest/patient/'+b.id,{cookie:a.cookie,status:403,label:'foreign patient list denied'});
+    const adminLogin=await request('/api/auth/admin/login',{method:'POST',body:{email:'lab-admin@example.test',password:adminPassword},label:'isolated admin login'});
+    const adminCookie=sessionCookie(adminLogin.cookie);
+    const adminSession=await request('/api/auth/session',{cookie:adminCookie,label:'admin session'});
+    assert.equal(adminSession.data.role,'admin');
+    await request('/api/auth/profile',{cookie:adminCookie,status:403,label:'admin cannot access patient profile'});
+    await request('/api/auth/admin/profile',{cookie:adminCookie,label:'admin profile'});
     const doctors=await request('/api/doctor',{label:'seeded public doctors'});
     assert.ok(Array.isArray(doctors.data)&&doctors.data.length>0);
     const doctorId=doctors.data[0].id;
@@ -75,9 +83,37 @@ async function main(){
     assert.equal(theirs.data.length,0);
     await request('/api/appointmentrequest/'+id+'/cancel',{method:'PUT',cookie:loser.cookie,status:403,label:'foreign cancellation denied'});
     await request('/api/appointmentrequest/'+id+'/reschedule',{method:'PUT',cookie:winner.cookie,body:{appointmentDate:nextOpenDate(12,0,6)},label:'owner reschedules pending booking'});
-    await request('/api/appointmentrequest/'+id+'/cancel',{method:'PUT',cookie:winner.cookie,label:'owner cancels pending booking'});
-    const after=await request('/api/appointmentrequest/patient/'+winner.id,{cookie:winner.cookie,label:'cancellation persisted'});
-    assert.equal(after.data.find(x=>x.id===id)?.status,'cancelled');
+    // Confirm/cancel race: one transition wins. The losing request must see
+    // current state and reject it instead of mutating stale status.
+    const transition=await Promise.all([
+        request('/api/appointmentrequest/'+id,{method:'PUT',cookie:adminCookie,body:{status:'confirmed'},status:[200,400],label:'admin confirms during cancellation race'}),
+        request('/api/appointmentrequest/'+id+'/cancel',{method:'PUT',cookie:winner.cookie,status:[200,400],label:'owner cancels during confirmation race'})
+    ]);
+    assert.deepEqual(transition.map(x=>x.status).sort((a,b)=>a-b),[200,400]);
+    const after=await request('/api/appointmentrequest/patient/'+winner.id,{cookie:winner.cookie,label:'transition winner persisted'});
+    const status=after.data.find(x=>x.id===id)?.status;
+    assert.equal(status,transition[0].status===200?'confirmed':'cancelled');
+    if(status==='confirmed'){
+        await request('/api/appointmentrequest/'+id+'/cancel',{method:'PUT',cookie:winner.cookie,status:400,label:'confirmed patient cancellation blocked'});
+        await request('/api/appointmentrequest/'+id,{method:'PUT',cookie:adminCookie,body:{status:'cancelled'},label:'admin cancellation'});
+    }
+    const adminList=await request('/api/appointmentrequest/admin/all',{cookie:adminCookie,label:'admin reads durable appointment'});
+    assert.equal(adminList.data.find(x=>x.id===id)?.status,'cancelled');
+    const review=await request('/api/review',{method:'POST',cookie:winner.cookie,body:{rating:5,text:'Synthetic fixture review for moderation.'},label:'patient submits review'});
+    const reviewId=review.data.id;
+    assert.ok(Number.isInteger(reviewId));
+    await request('/api/review/admin/'+reviewId+'/moderate',{method:'PUT',cookie:winner.cookie,body:{status:'approved'},status:403,label:'patient moderation denied'});
+    const moderation=await request('/api/review/admin/'+reviewId+'/moderate',{method:'PUT',cookie:adminCookie,body:{status:'approved'},label:'admin moderates review'});
+    assert.equal(moderation.data.idempotent,false);
+    const replay=await request('/api/review/admin/'+reviewId+'/moderate',{method:'PUT',cookie:adminCookie,body:{status:'approved'},label:'moderation replay idempotent'});
+    assert.equal(replay.data.idempotent,true);
+    const notifications=await request('/api/notification',{cookie:winner.cookie,label:'patient reads durable moderation notification'});
+    const matches=notifications.data.filter(x=>x.type==='review_approved'&&x.relatedId===reviewId);
+    assert.equal(matches.length,1);
+    await request('/api/notification/'+matches[0].id+'/read',{method:'PUT',cookie:loser.cookie,status:404,label:'foreign notification read denied'});
+    await request('/api/notification/'+matches[0].id+'/read',{method:'PUT',cookie:winner.cookie,label:'owner marks notification read'});
+    const publicReviews=await request('/api/review/approved',{label:'unverified review hidden from public'});
+    assert.equal(publicReviews.data.reviews.some(x=>x.id===reviewId),false);
     await request('/api/auth/logout',{method:'POST',cookie:a.cookie,label:'logout'});
     await request('/api/auth/session',{status:401,label:'guest after clearing cookie'});
     const login=await request('/api/auth/login',{method:'POST',body:{email:a.email,password},label:'patient re-login'});

@@ -9,8 +9,12 @@ namespace DentalClinic.SqlLab;
 internal sealed class SqlLabDatabase
 {
     private readonly string _password;
-    private readonly string _database = $"DentalClinicLab_{Guid.NewGuid():N}";
-    private SqlLabDatabase(string password) => _password = password;
+    private readonly string _database;
+    private SqlLabDatabase(string password, string database)
+    {
+        _password = password;
+        _database = database;
+    }
 
     private string Connection(string catalog) => new SqlConnectionStringBuilder
     {
@@ -24,14 +28,14 @@ internal sealed class SqlLabDatabase
         ApplicationName = "DentalClinic.SqlLab"
     }.ConnectionString;
 
-    public static async Task<SqlLabDatabase> OpenAsync()
+    public static async Task<SqlLabDatabase> OpenAsync(bool httpFixture = false)
     {
         var password = Environment.GetEnvironmentVariable("DC_SQL_LAB_PASSWORD");
         var marker = Environment.GetEnvironmentVariable("DC_SQL_LAB_TOKEN");
         if (string.IsNullOrEmpty(password) || string.IsNullOrEmpty(marker) ||
             !Guid.TryParseExact(marker, "N", out _))
             throw new InvalidOperationException("Run SQL Lab through its disposable container workflow.");
-        var lab = new SqlLabDatabase(password);
+        var lab = new SqlLabDatabase(password, httpFixture ? $"DentalClinicLab_Http_{marker}" : $"DentalClinicLab_{Guid.NewGuid():N}");
         await using var master = new SqlConnection(lab.Connection("master"));
         await master.OpenAsync();
         await using var command = master.CreateCommand();

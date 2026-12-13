@@ -405,6 +405,7 @@ public class AppointmentRequestController : ControllerBase
     [Authorize]
     public async Task<IActionResult> CancelOwn(int id, CancellationToken cancellationToken)
     {
+        await using var transaction = await BeginSchedulingTransactionAsync(cancellationToken);
         var request = await _context.AppointmentRequests.FindAsync([id], cancellationToken);
         if (request == null) return NotFound();
 
@@ -421,6 +422,7 @@ public class AppointmentRequestController : ControllerBase
 
         request.Status = AppointmentStatuses.Cancelled;
         await _context.SaveChangesAsync(cancellationToken);
+        if (transaction != null) await transaction.CommitAsync(cancellationToken);
 
         _logger.LogInformation("Пациент отменил свою запись #{Id}", request.Id);
 
