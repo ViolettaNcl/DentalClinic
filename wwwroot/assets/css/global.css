@@ -5572,3 +5572,18 @@ details.dc-price-disclosure::before{display:none!important;content:none}
  content:"";display:inline-block;width:6px;height:6px;margin-inline-start:5px;border-radius:50%;
  background:#8a491d;vertical-align:middle;
 }
+
+
+/* Independent read/delete actions: keep the original visual row layout. */
+.notification-item > .notification-read {
+    display:flex; align-items:flex-start; gap:10px; flex:1; min-width:0;
+    background:transparent; color:inherit; border:0; padding:0;
+    text-align:start; cursor:pointer; font:inherit;
+}
+.notification-item > button.notification-delete {
+    background:transparent; color:inherit; border:0; padding:0;
+    cursor:pointer; margin-inline-start:auto;
+}
+.notification-item > button:focus-visible {
+    outline:2px solid var(--primary); outline-offset:3px; border-radius:6px;
+}

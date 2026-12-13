@@ -1,6 +1,7 @@
 import { apiFetch } from '../../services/apiClient.js';
 import { showSuccess, showError } from '../../services/ui.js';
 import { getLang } from '../../core/i18n.js';
+import { getServerSession } from '../../core/sessionBootstrap.js';
 import { VERSION } from '../../core/privacyPreferences.js';
 import { localizedFeedback } from '../../core/localizedFeedback.js';
 
@@ -16,7 +17,8 @@ function appointmentMessage(key) {
 
 class AppointmentForm {
     constructor() {
-        this.patientId = sessionStorage.getItem('patientId');
+        this.sessionReady = null;
+        this.submitting = false;
         this.form = document.querySelector('.contact-form-block form');
         this.useProfilePhoneBtn = document.getElementById('use-profile-phone-btn');
 
@@ -24,15 +26,20 @@ class AppointmentForm {
             this.form.addEventListener('submit', e => this.submit(e));
         }
 
-        this._setupProfilePhoneHint();
+        if (this.form) {
+            this.sessionReady = getServerSession().catch(() => undefined);
+            void this._setupProfilePhoneHint();
+        }
     }
 
     // Если пациент авторизован и у него в профиле сохранён телефон — показываем
     // кнопку "подставить номер из профиля", чтобы не вводить его вручную каждый раз.
     async _setupProfilePhoneHint() {
-        if (!this.patientId || !this.useProfilePhoneBtn) return;
+        if (!this.useProfilePhoneBtn) return;
 
         try {
+            const session = await this.sessionReady;
+            if (session?.role?.toLowerCase() !== 'patient') return;
             const profile = await apiFetch('/auth/profile');
             if (!profile.phone) return;
 
@@ -48,6 +55,7 @@ class AppointmentForm {
 
     async submit(e) {
         e.preventDefault();
+        if (this.submitting) return;
 
         if (!this.form.elements.bookingNotice?.checked || !this.form.elements.bookingAdult?.checked) { this.form.reportValidity(); return; }
 
@@ -71,7 +79,15 @@ class AppointmentForm {
             return;
         }
 
+        this.submitting = true;
+        const submitButton = this.form.querySelector('button[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
         try {
+            // A new tab can have a valid HttpOnly cookie with empty sessionStorage.
+            // Verify role before deciding the post-booking destination; do not
+            // guess that a temporarily unavailable session is an anonymous one.
+            let session = await this.sessionReady;
+            if (session === undefined) session = await getServerSession({ force: true });
             await apiFetch('/appointmentrequest', {
                 method: 'POST',
                 body: JSON.stringify(formData)
@@ -80,7 +96,7 @@ class AppointmentForm {
             showSuccess(appointmentMessage('success'));
             this.form.reset();
 
-            if (this.patientId) {
+            if (session?.role?.toLowerCase() === 'patient') {
                 window.location.href = '/pages/patient-dashboard.html';
             }
         } catch (err) {
@@ -89,6 +105,9 @@ class AppointmentForm {
             // implementation details. Keep the public toast predictable and in the
             // currently selected UI language instead of surfacing raw server text.
             showError(appointmentMessage('submitError'));
+        } finally {
+            this.submitting = false;
+            if (submitButton) submitButton.disabled = false;
         }
     }
 }

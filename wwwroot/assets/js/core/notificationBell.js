@@ -18,6 +18,7 @@ class NotificationBell {
         this.markAllBtn = document.getElementById('notification-mark-all');
 
         this.pollInterval = null;
+        this.initialized = false;
         this._lastItems = null;
 
         this.icons = {
@@ -32,13 +33,14 @@ class NotificationBell {
     }
 
     init() {
-        if (!this.wrap || !this.btn) return;
+        if (this.initialized || !this.wrap || !this.btn) return;
 
         const patientId = sessionStorage.getItem('patientId');
         const role = sessionStorage.getItem('userRole');
 
         // Колокольчик только для вошедшего пациента (не гостя, не админа)
         if (!patientId || role?.toLowerCase() !== 'patient') return;
+        this.initialized = true;
 
         // Плавное появление: сначала переводим в поток (display), затем на
         // следующем кадре добавляем класс — иначе браузер не анимирует переход
@@ -57,6 +59,18 @@ class NotificationBell {
             if (!this.wrap.contains(e.target)) this.wrap.classList.remove('open');
         });
 
+        // Delegate to the stable list; rendering/realtime/locale changes replace
+        // individual rows, not their action handlers. Read and delete are
+        // separate native buttons, including for keyboard users.
+        this.list?.addEventListener('click', event => {
+            const button = event.target.closest('button[data-notification-action]');
+            const row = button?.closest('.notification-item');
+            if (!row || !this.list.contains(row)) return;
+            const id = Number(row.dataset.id);
+            if (!Number.isSafeInteger(id) || id <= 0) return;
+            if (button.dataset.notificationAction === 'read') this.markRead(id, row);
+            else if (button.dataset.notificationAction === 'delete') this.deleteOne(id, row);
+        });
         this.markAllBtn?.addEventListener('click', () => this.markAllRead());
         this._ensureDeleteAllButton();
 
@@ -117,29 +131,12 @@ class NotificationBell {
         this._renderBadge((this.badge?.style.display === 'flex' ? current : 0) + 1);
         this._playArriveAnimation();
 
-        if (this.wrap.classList.contains('open') && this.list) {
-            const item = document.createElement('button');
-            item.type = 'button';
-            item.className = 'notification-item unread';
-            item.dataset.id = n.id;
-            item.innerHTML = `
-                <span class="notification-icon">${this.icons[n.type] || '🔔'}</span>
-                <span class="notification-text">
-                    <span class="notification-message">${escapeHtml(n.message)}</span>
-                    <span class="notification-time">${this._formatTime(n.createdAt)}</span>
-                </span>
-                <span class="notification-delete" title="${escapeHtml(t('notif_delete', 'Удалить'))}">🗑️</span>`;
-            item.addEventListener('click', (e) => {
-                if (e.target.closest('.notification-delete')) return;
-                this.markRead(n.id, item);
-            });
-            item.querySelector('.notification-delete').addEventListener('click', (e) => {
-                e.stopPropagation();
-                this.deleteOne(n.id, item);
-            });
-            this.list.prepend(item);
+        if (this._lastItems) {
+            this._lastItems = [n, ...this._lastItems.filter(item => item.id !== n.id)].slice(0, 30);
+            if (this.wrap.classList.contains('open') && this.list) this._renderList(this._lastItems);
+        } else if (this.wrap.classList.contains('open') && this.list) {
+            void this.loadList();
         }
-        if (this._lastItems) this._lastItems.unshift(n);
     }
 
     async loadUnreadCount() {
@@ -194,27 +191,18 @@ class NotificationBell {
             return;
         }
 
-        this.list.innerHTML = items.map(n => `
-            <button type="button" class="notification-item ${n.isRead ? '' : 'unread'}" data-id="${n.id}">
-                <span class="notification-icon">${this.icons[n.type] || '🔔'}</span>
-                <span class="notification-text">
-                    <span class="notification-message">${escapeHtml(n.message)}</span>
-                    <span class="notification-time">${this._formatTime(n.createdAt)}</span>
-                </span>
-                <span class="notification-delete" title="${escapeHtml(t('notif_delete', 'Удалить'))}">🗑️</span>
-            </button>
+        this.list.innerHTML = items.filter(n => Number.isSafeInteger(n.id) && n.id > 0).map(n => `
+            <div class="notification-item ${n.isRead ? '' : 'unread'}" data-id="${n.id}">
+                <button type="button" class="notification-read" data-notification-action="read">
+                    <span class="notification-icon" aria-hidden="true">${this.icons[n.type] || '🔔'}</span>
+                    <span class="notification-text">
+                        <span class="notification-message">${escapeHtml(n.message)}</span>
+                        <span class="notification-time">${this._formatTime(n.createdAt)}</span>
+                    </span>
+                </button>
+                <button type="button" class="notification-delete" data-notification-action="delete" aria-label="${escapeHtml(t('notif_delete', 'Удалить'))}" title="${escapeHtml(t('notif_delete', 'Удалить'))}">🗑️</button>
+            </div>
         `).join('');
-
-        this.list.querySelectorAll('.notification-item').forEach(el => {
-            el.addEventListener('click', (e) => {
-                if (e.target.closest('.notification-delete')) return;
-                this.markRead(Number(el.dataset.id), el);
-            });
-            el.querySelector('.notification-delete')?.addEventListener('click', (e) => {
-                e.stopPropagation();
-                this.deleteOne(Number(el.dataset.id), el);
-            });
-        });
     }
 
     _formatTime(iso) {
@@ -228,9 +216,11 @@ class NotificationBell {
     }
 
     async markRead(id, el) {
-        el?.classList.remove('unread');
         try {
             await apiFetch(`/notification/${id}/read`, { method: 'PUT' });
+            el?.classList.remove('unread');
+            if (this._lastItems) this._lastItems = this._lastItems.map(item =>
+                item.id === id ? { ...item, isRead: true } : item);
             this.loadUnreadCount();
         } catch (err) {
             console.error('mark-read error:', err);
@@ -241,6 +231,7 @@ class NotificationBell {
         try {
             await apiFetch('/notification/read-all', { method: 'PUT' });
             this.list?.querySelectorAll('.notification-item.unread').forEach(el => el.classList.remove('unread'));
+            if (this._lastItems) this._lastItems = this._lastItems.map(item => ({ ...item, isRead: true }));
             this._renderBadge(0);
         } catch (err) {
             console.error('mark-all-read error:', err);

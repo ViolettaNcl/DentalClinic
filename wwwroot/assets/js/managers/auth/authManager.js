@@ -29,11 +29,12 @@ class AuthManager {
         // the background. Awaiting the session here used to block the burger menu,
         // language switcher and chat for up to 25 s on a slow database.
         this.updateHeader();
-        getServerSession({ force: true })
-            .then(() => this.updateHeader())
+        this.sessionReady = getServerSession({ force: true })
+            .then(session => { this.updateHeader(); return session; })
             .catch(err => {
                 // A temporary network/server problem must not be treated as a logout.
                 console.warn('Не удалось проверить серверную сессию:', err?.message || err);
+                return null;
             });
 
         onLanguageChange(() => {

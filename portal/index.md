@@ -24,6 +24,8 @@ DentalClinic combines service discovery, appointment booking, patient self-servi
 | Operate and verify the service | [Runbook](../docs/OPERATIONS_RUNBOOK.md), [test strategy](../docs/TEST_STRATEGY.md) |
 | Study the 3D and ML experiments | [Dental Studio](../docs/DENTAL_STUDIO.md), [Research Lab](../docs/RESEARCH_LAB.md) |
 | Contribute | [Community hub](../docs/COMMUNITY_HUB.md) |
+| Exercise patient/admin browser workflows | [Authenticated browser lab](../docs/AUTHENTICATED_BROWSER_LAB.md) |
+| Verify backup restoration | [Backup & Recovery Lab](../docs/RECOVERY_LAB.md) |
 | Verify SQL and local API performance | [SQL Server Integration Lab](../docs/SQL_SERVER_LAB.md) |
 | Prepare a release | [Release Center](../docs/RELEASE_CENTER.md) |
 

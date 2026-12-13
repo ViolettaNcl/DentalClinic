@@ -20,11 +20,11 @@ flowchart LR
 |---|---|---|
 | CI приложения | Release, контейнер, обнаружение миграций, .NET и JS | Применение миграций SQL Server |
 | Безопасность | CodeQL, проверка секретов и зависимостей | Полный аудит |
-| Локальный браузер | [Chromium с фикстурами](LOCAL_BROWSER_REGRESSION.ru.md) | Production и авторизованный backend |
+| Локальный браузер | [Chromium с фикстурами](LOCAL_BROWSER_REGRESSION.ru.md); [авторизованный SQL-стенд](AUTHENTICATED_BROWSER_LAB.ru.md) | Production и полную браузерную матрицу |
 | Research | [Holdout и воспроизводимость](RESEARCH_LAB.ru.md) | Клиническую валидность |
 | Документация | MkDocs strict, поиск, диаграммы, мобильный вид | Публикацию GitHub Pages |
 | Деплой | Проверенная ревизия и smoke | Полную браузерную и клиническую приёмку |
-| SQL | [SQL Lab](SQL_SERVER_LAB.ru.md): изолированные миграции, конкурентная запись и восстановление после блокировки | Production-схему, backup/restore, юридическое одобрение |
+| SQL | [SQL Lab](SQL_SERVER_LAB.ru.md), [Recovery Lab](RECOVERY_LAB.ru.md): изолированные миграции, конкурентная запись, восстановление после блокировки и restore снимка | Production-схему, фактическое резервирование, RPO/RTO, юридическое одобрение |
 
 ## Кандидат на релиз
 

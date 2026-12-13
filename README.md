@@ -213,6 +213,8 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 <a id="quick-start"></a>
 ## Quick start
 
+> [PR #218 authenticated browser and recovery lab](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127054), head `6e1821b`: **11/11 SQL tests** including backup/restore and **2/2 actual Chromium scenarios** with synthetic patient/admin sessions. 36 HTTP scenarios and 360 measured reads also passed. [Browser evidence](docs/AUTHENTICATED_BROWSER_LAB.md) · [Recovery](docs/RECOVERY_LAB.md). Local only, not production acceptance.
+
 > **Prerequisites:** [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0) · SQL Server 2019+ or Azure SQL · Git · optional Node.js 22 (tests) and Docker Desktop
 
 ```bash
@@ -296,6 +298,8 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | Research Lab | [Open](docs/RESEARCH_LAB.md) | [Открыть](docs/RESEARCH_LAB.ru.md) |
 | Local browser regression | [Open](docs/LOCAL_BROWSER_REGRESSION.md) | [Открыть](docs/LOCAL_BROWSER_REGRESSION.ru.md) |
 | SQL Server Integration Lab | [Open](docs/SQL_SERVER_LAB.md) | [Открыть](docs/SQL_SERVER_LAB.ru.md) |
+| Authenticated browser lab | [Open](docs/AUTHENTICATED_BROWSER_LAB.md) | [Открыть](docs/AUTHENTICATED_BROWSER_LAB.ru.md) |
+| Backup & Recovery Lab | [Open](docs/RECOVERY_LAB.md) | [Открыть](docs/RECOVERY_LAB.ru.md) |
 | Community hub | [Open](docs/COMMUNITY_HUB.md) | [Открыть](docs/COMMUNITY_HUB.ru.md) |
 | Release Center | [Open](docs/RELEASE_CENTER.md) | [Открыть](docs/RELEASE_CENTER.ru.md) |
 | Architecture atlas | [Open](docs/ARCHITECTURE_ATLAS.md) | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) |

@@ -9,7 +9,8 @@
     "assets:sync": "node scripts/sync-asset-register.mjs --write",
     "benchmark:public": "node scripts/benchmark-public-api.mjs",
     "research:vision": "node scripts/evaluate-dental-vision.mjs",
-    "test:browser:local": "playwright test -c playwright.local.config.js"
+    "test:browser:local": "playwright test -c playwright.local.config.js",
+    "test:browser:sql": "playwright test -c playwright.sql.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

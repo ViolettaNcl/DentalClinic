@@ -213,6 +213,8 @@ sequenceDiagram
 <a id="quick-start"></a>
 ## Быстрый старт
 
+> [PR #218: браузер и восстановление](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127054), head `6e1821b`: **11/11 SQL-тестов**, включая backup/restore, и **2/2 реальных Chromium-сценария** с синтетическими аккаунтами. Также прошли 36 HTTP-запросов сценариев и 360 измеренных запросов. [Браузер](docs/AUTHENTICATED_BROWSER_LAB.ru.md) · [Восстановление](docs/RECOVERY_LAB.ru.md). Только локальная приёмка.
+
 > **Нужно:** [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0) · SQL Server 2019+ или Azure SQL · Git · по желанию Node.js 22 (тесты) и Docker Desktop
 
 ```bash
@@ -296,6 +298,8 @@ BASE_URL=http://localhost:5192 DC_STUDIO_PREVIEW=1 npx playwright test tests/e2e
 | Research Lab | [Открыть](docs/RESEARCH_LAB.ru.md) | [Open](docs/RESEARCH_LAB.md) |
 | Локальная браузерная регрессия | [Открыть](docs/LOCAL_BROWSER_REGRESSION.ru.md) | [Open](docs/LOCAL_BROWSER_REGRESSION.md) |
 | SQL Server Integration Lab | [Открыть](docs/SQL_SERVER_LAB.ru.md) | [Open](docs/SQL_SERVER_LAB.md) |
+| Авторизованный браузер | [Открыть](docs/AUTHENTICATED_BROWSER_LAB.ru.md) | [Open](docs/AUTHENTICATED_BROWSER_LAB.md) |
+| Backup & Recovery Lab | [Открыть](docs/RECOVERY_LAB.ru.md) | [Open](docs/RECOVERY_LAB.md) |
 | Центр сообщества | [Открыть](docs/COMMUNITY_HUB.ru.md) | [Open](docs/COMMUNITY_HUB.md) |
 | Release Center | [Открыть](docs/RELEASE_CENTER.ru.md) | [Open](docs/RELEASE_CENTER.md) |
 | Архитектурный атлас | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) | [Open](docs/ARCHITECTURE_ATLAS.md) |

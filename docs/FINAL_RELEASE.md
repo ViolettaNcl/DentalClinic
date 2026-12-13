@@ -2,6 +2,20 @@
 
 The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
 
+## Local authenticated browser and recovery acceptance — 2026-12-13 UTC
+
+[PR #218](https://github.com/ViolettaNcl/DentalClinic/pull/218), tested head `6e1821b`:
+
+| Evidence | Verified result |
+|---|---|
+| [SQL lab](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127054) | 11/11 SQL tests, including checksum backup/restore and DBCC CHECKDB; 36 HTTP scenario requests; 360/360 measured reads; authenticated Chromium 2/2 (eight named journey steps plus keyboard cancellation) |
+| [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127055) | 518 .NET and 308 JS tests; build passed |
+| [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127042) | Passed |
+| [Static browser](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127039) | Passed |
+| [Portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127079) | Passed |
+
+[Authenticated lab](AUTHENTICATED_BROWSER_LAB.md) · [Recovery lab](RECOVERY_LAB.md). Synthetic loopback only. No production recovery policy, current Render revision, actual Pages publication, or commercial clearance established. NuGet restore reports a moderate-severity advisory for System.Security.Cryptography.Pkcs 9.0.11; passing CodeQL is not dependency clearance.
+
 ## SQL and HTTP acceptance — 2026-12-13
 
 [PR #217 SQL Server integration lab](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49162607011), head `7c935e3`: 10/10 SQL tests, 36 actual loopback HTTP scenario requests and 360 measured public reads with no errors. Fresh/upgrade paths, constraints, lock timeout recovery, concurrent booking, confirmation/cancellation, patient/admin cookies and moderation/notification ownership were exercised on disposable SQL Server 16.0.4225.2. [Full evidence and limits](SQL_SERVER_LAB.md). Current production data, deployed migrations and authenticated browser journeys were not exercised.

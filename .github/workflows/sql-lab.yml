@@ -13,6 +13,10 @@ on:
       - '**/*.csproj'
       - 'DentalClinic.Tests/SqlLab/**'
       - 'scripts/sql-lab-http.mjs'
+      - 'wwwroot/**'
+      - 'tests/sql-browser/**'
+      - 'playwright.sql.config.js'
+      - 'package-lock.json'
       - 'scripts/benchmark-public-api.mjs'
       - 'scripts/summarize-sql-lab-evidence.mjs'
       - 'tests/js/sqlLabEvidence.test.js'
@@ -30,6 +34,10 @@ on:
       - '**/*.csproj'
       - 'DentalClinic.Tests/SqlLab/**'
       - 'scripts/sql-lab-http.mjs'
+      - 'wwwroot/**'
+      - 'tests/sql-browser/**'
+      - 'playwright.sql.config.js'
+      - 'package-lock.json'
       - 'scripts/benchmark-public-api.mjs'
       - 'scripts/summarize-sql-lab-evidence.mjs'
       - 'tests/js/sqlLabEvidence.test.js'
@@ -40,7 +48,7 @@ permissions:
 jobs:
   sql:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     env:
       SQL_LAB_IMAGE: mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04@sha256:db9a8fe3098b7e8bbde41106bdc7caee942e97124e5fdb71b872ca208de3092d
     steps:
@@ -51,6 +59,13 @@ jobs:
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: '22'
+      - name: Check browser suite syntax before provisioning SQL
+        run: |
+          node --check playwright.sql.config.js
+          node --check tests/sql-browser/authenticated.spec.js
+          node --check tests/sql-browser/evidenceReporter.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
       - name: Start disposable SQL Server Developer container
         shell: bash
         run: |
@@ -107,6 +122,7 @@ jobs:
           node scripts/benchmark-public-api.mjs --fixture sql-server-2022-seeded-v1 > sql-lab-benchmark.json
           node scripts/sql-lab-http.mjs
           node scripts/summarize-sql-lab-evidence.mjs
+          npm run test:browser:sql
 
       - uses: actions/upload-artifact@v7.0.1
         if: always()
@@ -118,6 +134,7 @@ jobs:
             sql-lab-benchmark.json
             sql-lab-http.json
             sql-lab-summary.json
+            sql-lab-browser.json
             ${{ runner.temp }}/sql-lab-tests/*.trx
           if-no-files-found: ignore
           retention-days: 7
