@@ -26,6 +26,14 @@ Public browser capture: 22 current screenshots, ready-state WebGL views and sele
 | [QA checklist](QA_CHECKLIST.md) | QA, reviewers | Release checks across security, responsive UI, localization, and accessibility |
 | [Changelog](../CHANGELOG.md) | Everyone | What changed and why, release by release |
 
+## Product tour and reproducible evidence
+
+- [Interactive product tour](PRODUCT_TOUR.md)
+- [API recipes](API_RECIPES.md)
+- [STRIDE threat model](THREAT_MODEL.md)
+- [Performance and ML evidence](BENCHMARKS.md)
+- [Community code of conduct](../CODE_OF_CONDUCT.md)
+
 ## Task-oriented references
 
 - [Reviewer guide](REVIEWER_GUIDE.md)
