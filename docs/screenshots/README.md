@@ -1,18 +1,17 @@
-# Screenshot provenance and refresh
+# Screenshot provenance
 
-Files in this directory (home, services, doctors, contact, patient/admin dashboards and mobile views) are earlier repository captures. They are **not verified screenshots of the 2026-12-13 source revision**. The [English case study](../CASE_STUDY.md) labels them accordingly. Concept images from the Studio assets are never treated as screenshots.
+The original screenshots and the earlier animated SVGs remain historical archives. They are no longer displayed as the current product. The English README and case study use only current project illustrations until a fresh browser capture succeeds.
 
-## Capture current public UI
+## Refresh the active showcase
 
-1. Confirm the exact deployed revision in Render (or use an approved local test deployment).
-2. Install dependencies and Chromium, then execute:
+[Portfolio showcase capture](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/portfolio-showcase.yml) runs manually, or when this workflow file is updated on main. It opens the public site in Chromium with English desktop and mobile contexts, checks live HTML and selected static files against the checked-out source, captures seven public routes, and attempts the five Studio workspaces. It saves the actual screenshots, animated SVG and a provenance manifest in docs/showcase/. It does not authenticate, mock APIs or fabricate screens.
 
 ```sh
-npm ci
+npm install
 npx playwright install chromium
-BASE_URL=https://dental-clinic-vjux.onrender.com VERIFIED_DEPLOYED_SHA=YOUR_CONFIRMED_40_CHARACTER_SHA node scripts/capture-portfolio.mjs
+node scripts/capture-showcase.mjs
 ```
 
-For PowerShell set BASE_URL and VERIFIED_DEPLOYED_SHA via environment variables separately. The script is designed to capture public desktop/mobile pages and five Studio workspaces, including a visible WebGL canvas check for anatomy and twin. It writes revision-specific files under current/ with a manifest. The supplied revision is an operator assertion, not automatically inferred from HTTP. Review every screenshot visually before linking it in the case study. Failure removes the partial set; no archive is silently replaced.
+Source parity is not proof of the complete backend revision. If required pages or static sources differ, the current capture is not published. Optional workspace failures are recorded in the manifest. The workflow uploads artifacts and publishes the scoped documentation commit only if main has not moved; there is no force push. Inspect captures for visual quality. Authenticated screenshots require a separate synthetic account and are not captured by this public workflow.
 
-Capture authenticated dashboards separately using synthetic accounts in a test environment, without credentials or personal data in images. Review language, overlays, clipping, consent prompts and image integrity. No actual new captures were obtained during the documentation sync because the live endpoint was unreachable in the authoring environment. The capture script has not been run against the application.
+Current [case study](../CASE_STUDY.md) · [documentation design](../DOCUMENTATION_STYLE.md).

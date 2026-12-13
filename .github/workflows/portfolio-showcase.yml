@@ -1,0 +1,46 @@
+name: Portfolio showcase capture
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-showcase.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-showcase
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Capture current public UI and validate source parity
+        run: node scripts/capture-showcase.mjs
+      - name: Upload screenshots for inspection
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: current-portfolio-showcase
+          path: docs/showcase/
+          retention-days: 7
+      - name: Publish only to unchanged main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD)" || { echo "main changed; inspect uploaded capture artifact instead"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md README.ru.md docs/CASE_STUDY.md docs/showcase/
+          git diff --cached --quiet && exit 0
+          git commit -m "docs: publish verified-source live portfolio screenshots"
+          git push origin HEAD:main
