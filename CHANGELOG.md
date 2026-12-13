@@ -4,6 +4,13 @@ All notable changes to DentalClinic are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by release date because
 the project ships continuously from `main`. Russian summary is provided for each release.
 
+## 2026-12-13 — GitHub portfolio presentation
+
+- Rebuilt both README landing pages around concise product positioning, current English browser showcase, architecture and reproducible setup.
+- Replaced historical gallery frames with 22 live captures from the public site, plus an animated eight-view desktop/mobile SVG and capture manifest.
+- Added scoped GitHub Actions capture workflow and evidence policy; updated English case study with actual public and Studio screens.
+- Live capture passed; full CI remains failing and authenticated acceptance is separate.
+
 ## 2026-12-13 — Documentation, Studio and catalogue
 
 - Studio is in main: six image-led modules, five native-dialog workspaces, canonical Smile Meter, local layered WebGL, conceptual 3D twin, OLS forecast, trained synthetic MLP and separate six-image atlas.

@@ -15,6 +15,10 @@ Studio входит в main. Образовательная страница /pa
 | Analytics | Синтетическая история, загрузка, прогноз, MAE | bookingML.js |
 | Vision Lab | Атлас шести иллюстраций и отдельный эксперимент | visionNeural.js, visionWeights.js, visionPage.js |
 
+## Визуальная проверка
+
+[Съёмка Render](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210373) 13.12.2026 прошла успешно: получены реальные экраны Studio, включая WebGL анатомии/двойника и атлас/эксперимент. [Скриншоты и манифест](showcase/README.md). Это не полная клиническая, функциональная или многоязычная приёмка.
+
 ## Архитектура
 
 ES-модули: wwwroot/assets/js/studio/. CSS: dental-studio.css → dental-studio-next.css → dental-studio-layout.css. Для Studio нет новых серверных клинических API, хранилища пациентов и платных AI-провайдеров.

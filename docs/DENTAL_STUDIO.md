@@ -17,6 +17,10 @@ Studio is in main, not a separate branch. The public educational page /pages/den
 | Analytics | Synthetic history, occupancy, forecast, MAE, chart/table | bookingML.js |
 | Vision Lab | Six illustrative atlas images; independent segmentation experiment | visionNeural.js, visionWeights.js, visionPage.js |
 
+## Browser evidence
+
+The [Render screenshot run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210373) passed on 2026-12-13. Actual Studio views include ready-state anatomy/twin WebGL and separate atlas/experiment screens. [Screenshots and manifest](showcase/README.md). This is not complete functional, clinical or multilingual acceptance.
+
 ## Architecture
 
 ```mermaid

@@ -2,7 +2,22 @@
 
 The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
 
-## Latest checked source revision
+## Current browser showcase — 2026-12-13 17:44 UTC
+
+| Evidence | Result |
+|---|---|
+| [Live capture workflow](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210373) | Passed; 22 screenshots, no optional workspace capture failures |
+| [Capture manifest](showcase/manifest.json) | English interface, 1280×800 desktop, 390×844 mobile; 23 recorded normalized HTML/static-source checks |
+| WebGL | Anatomy and Clinic Twin reached ready state in the captured browser |
+| Vision Lab | Illustrative atlas and independent synthetic inference experiment captured |
+| [Published screenshot commit](https://github.com/ViolettaNcl/DentalClinic/commit/f61d90af36af024e4e1d8ed3c717469bda87d519) | Actual browser files, animated SVG, README and case study updated |
+| [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210493) | Failed; not a green release |
+| [Previous CI log](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49141853420) | Four JS failures: asset provenance, Doctors banner contract, review-renderer escaping contract, service pricing alignment contract |
+| Authenticated workflows / migration | Not exercised or verified by the public screenshot run |
+
+A screenshot is not an assertion that every UI element is defect-free. Full multilingual E2E, backend revision identity, admin/patient synthetic-account flows and migration application remain open. No real patient records were used. Earlier evidence below is historical.
+
+## Earlier source snapshot
 
 Source snapshot: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 2026-12-13. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) failed at the JavaScript test step; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) and [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) passed. Smoke does not establish exact deployed revision, WebGL or visual acceptance. Migration application and a fresh full test run are not confirmed.
 
@@ -42,6 +57,7 @@ No further feature packages are required for portfolio acceptance. Real clinic u
 
 - [ ] Verify all five Studio workspaces, canonical Smile Meter, full artwork and responsive gallery.
 - [ ] Verify Fillings data migration and live active prices.
-- [ ] Capture fresh screenshots after deployed-version verification.
+- [x] Capture fresh public English desktop/mobile and Studio screenshots after selected source parity verification (see current browser showcase).
+- [ ] Capture authenticated dashboards only using synthetic test accounts if needed.
 
 Срез исходников: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 13.12.2026. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) завершился ошибкой на JS-тестах; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) и [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) успешны. Версия на Render, применение миграции, WebGL и визуальная приёмка отдельно не подтверждены.
