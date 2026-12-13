@@ -73,3 +73,8 @@ When product behavior changes, update the English document and its Russian count
 - Never include production credentials, real patient data, private clinic records, or unredacted logs/screenshots.
 - Validate internal links and JSON examples before merging.
 - Follow [CONTRIBUTING.md](../CONTRIBUTING.md) for review and verification expectations.
+
+## Architecture atlas and reusable patterns
+
+- [Architecture atlas](ARCHITECTURE_ATLAS.md)
+- [Engineering Cookbook](cookbook/README.md)

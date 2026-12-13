@@ -73,3 +73,8 @@
 - Следуйте требованиям [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 [Правила оформления документации и подтверждения скриншотов (EN)](DOCUMENTATION_STYLE.md).
+
+## Архитектурные схемы и практические примеры
+
+- [Архитектурный атлас](ARCHITECTURE_ATLAS.ru.md)
+- [Engineering Cookbook](cookbook/README.ru.md)

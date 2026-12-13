@@ -287,6 +287,8 @@ BASE_URL=http://localhost:5192 DC_STUDIO_PREVIEW=1 npx playwright test tests/e2e
 | Маршрут знакомства | [Открыть](docs/REVIEWER_GUIDE.ru.md) | [Open](docs/REVIEWER_GUIDE.md) |
 | Бизнес-процессы | [Открыть](docs/DOMAIN_WORKFLOWS.ru.md) | [Open](docs/DOMAIN_WORKFLOWS.md) |
 | Архитектурные решения | [Открыть](docs/ENGINEERING_DECISIONS.ru.md) | [Open](docs/ENGINEERING_DECISIONS.md) |
+| Архитектурный атлас | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) | [Open](docs/ARCHITECTURE_ATLAS.md) |
+| Инженерный Cookbook | [Открыть](docs/cookbook/README.ru.md) | [Open](docs/cookbook/README.md) |
 | Стратегия тестирования | [Открыть](docs/TEST_STRATEGY.ru.md) | [Open](docs/TEST_STRATEGY.md) |
 | Эксплуатационный runbook | [Открыть](docs/OPERATIONS_RUNBOOK.ru.md) | [Open](docs/OPERATIONS_RUNBOOK.md) |
 | Архитектура — компоненты, границы доверия, потоки данных | [Открыть](docs/ARCHITECTURE.md) | [Open](docs/en/ARCHITECTURE.md) |

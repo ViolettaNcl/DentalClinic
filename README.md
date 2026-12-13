@@ -287,6 +287,8 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | Reviewer guide | [Open](docs/REVIEWER_GUIDE.md) | [Открыть](docs/REVIEWER_GUIDE.ru.md) |
 | Domain workflows | [Open](docs/DOMAIN_WORKFLOWS.md) | [Открыть](docs/DOMAIN_WORKFLOWS.ru.md) |
 | Engineering decisions | [Open](docs/ENGINEERING_DECISIONS.md) | [Открыть](docs/ENGINEERING_DECISIONS.ru.md) |
+| Architecture atlas | [Open](docs/ARCHITECTURE_ATLAS.md) | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) |
+| Engineering cookbook | [Open](docs/cookbook/README.md) | [Открыть](docs/cookbook/README.ru.md) |
 | Test strategy | [Open](docs/TEST_STRATEGY.md) | [Открыть](docs/TEST_STRATEGY.ru.md) |
 | Operations runbook | [Open](docs/OPERATIONS_RUNBOOK.md) | [Открыть](docs/OPERATIONS_RUNBOOK.ru.md) |
 | Architecture — components, trust boundaries, data flow | [Open](docs/en/ARCHITECTURE.md) | [Открыть](docs/ARCHITECTURE.md) |
