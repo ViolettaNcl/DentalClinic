@@ -1,0 +1,154 @@
+{
+  "workflowRun": "https://github.com/ViolettaNcl/DentalClinic/actions/runs/49162607011",
+  "prHead": "7c935e38640b53f471b02d7c501cb4924cb759fe",
+  "sqlTests": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "schemaVersion": 1,
+  "scope": "Local SQL Server + ASP.NET Core sequential public API benchmark; no production SLA",
+  "checkoutRevision": "453b066479bcfe406415bf6747230fceb99494e6",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "logicalCpu": 4,
+    "ramMiB": 15982
+  },
+  "startedAt": "2026-12-13T20:56:05.027Z",
+  "finishedAt": "2026-12-13T20:56:06.088Z",
+  "measuredRequests": 360,
+  "warmups": 60,
+  "routes": [
+    {
+      "route": "/health",
+      "attempted": 90,
+      "successes": 90,
+      "failures": {},
+      "errorRate": 0,
+      "p50Ms": 1.963,
+      "p95Ms": 2.845,
+      "minMs": 1.746,
+      "maxMs": 15.048,
+      "warmups": 15,
+      "series": [
+        {
+          "repeat": 1,
+          "p50Ms": 1.936,
+          "p95Ms": 2.845
+        },
+        {
+          "repeat": 2,
+          "p50Ms": 2.063,
+          "p95Ms": 2.727
+        },
+        {
+          "repeat": 3,
+          "p50Ms": 1.929,
+          "p95Ms": 3.291
+        }
+      ]
+    },
+    {
+      "route": "/api/clinic/profile",
+      "attempted": 90,
+      "successes": 90,
+      "failures": {},
+      "errorRate": 0,
+      "p50Ms": 0.828,
+      "p95Ms": 1.037,
+      "minMs": 0.693,
+      "maxMs": 2.63,
+      "warmups": 15,
+      "series": [
+        {
+          "repeat": 1,
+          "p50Ms": 0.738,
+          "p95Ms": 0.942
+        },
+        {
+          "repeat": 2,
+          "p50Ms": 0.764,
+          "p95Ms": 1.271
+        },
+        {
+          "repeat": 3,
+          "p50Ms": 0.898,
+          "p95Ms": 1.45
+        }
+      ]
+    },
+    {
+      "route": "/api/doctor",
+      "attempted": 90,
+      "successes": 90,
+      "failures": {},
+      "errorRate": 0,
+      "p50Ms": 2.423,
+      "p95Ms": 2.806,
+      "minMs": 2.1,
+      "maxMs": 4.728,
+      "warmups": 15,
+      "series": [
+        {
+          "repeat": 1,
+          "p50Ms": 2.222,
+          "p95Ms": 2.806
+        },
+        {
+          "repeat": 2,
+          "p50Ms": 2.405,
+          "p95Ms": 2.57
+        },
+        {
+          "repeat": 3,
+          "p50Ms": 2.531,
+          "p95Ms": 2.902
+        }
+      ]
+    },
+    {
+      "route": "/api/service",
+      "attempted": 90,
+      "successes": 90,
+      "failures": {},
+      "errorRate": 0,
+      "p50Ms": 2.407,
+      "p95Ms": 2.673,
+      "minMs": 2.216,
+      "maxMs": 7.078,
+      "warmups": 15,
+      "series": [
+        {
+          "repeat": 1,
+          "p50Ms": 2.415,
+          "p95Ms": 2.615
+        },
+        {
+          "repeat": 2,
+          "p50Ms": 2.472,
+          "p95Ms": 2.684
+        },
+        {
+          "repeat": 3,
+          "p50Ms": 2.298,
+          "p95Ms": 2.576
+        }
+      ]
+    }
+  ],
+  "sqlServerVersion": "16.0.4225.2",
+  "imageDigests": [
+    "mcr.microsoft.com/mssql/server@sha256:db9a8fe3098b7e8bbde41106bdc7caee942e97124e5fdb71b872ca208de3092d"
+  ],
+  "httpRequests": 36,
+  "httpStatuses": {
+    "200": 24,
+    "400": 2,
+    "401": 2,
+    "403": 5,
+    "404": 1,
+    "409": 2
+  }
+}
