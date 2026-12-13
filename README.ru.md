@@ -213,6 +213,8 @@ sequenceDiagram
 <a id="quick-start"></a>
 ## Быстрый старт
 
+> [PR #218: браузер и восстановление](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127054), head `6e1821b`: **11/11 SQL-тестов**, включая backup/restore, и **2/2 реальных Chromium-сценария** с синтетическими аккаунтами. Также прошли 36 HTTP-запросов сценариев и 360 измеренных запросов. [Браузер](docs/AUTHENTICATED_BROWSER_LAB.ru.md) · [Восстановление](docs/RECOVERY_LAB.ru.md). Только локальная приёмка.
+
 > **Нужно:** [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0) · SQL Server 2019+ или Azure SQL · Git · по желанию Node.js 22 (тесты) и Docker Desktop
 
 ```bash

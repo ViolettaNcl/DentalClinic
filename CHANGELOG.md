@@ -4,6 +4,15 @@ All notable changes to DentalClinic are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by release date because
 the project ships continuously from `main`. Russian summary is provided for each release.
 
+## 2026-12-13 — Authenticated browser and recovery acceptance
+
+- Added real Chromium patient/admin and mobile RTL journeys against isolated ASP.NET Core and SQL Server, including keyboard cancellation, moderation and persisted notification read state.
+- Added checksum backup, VERIFYONLY, restore to a fresh database and DBCC CHECKDB test; source and recovered snapshot are independently checked.
+- Repaired cookie-only session restoration, booking submit guards, native notification controls and accessible confirmation dialog cleanup.
+- [Verified run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127054): 11/11 SQL tests, 36 HTTP scenario requests, 360/360 measured reads and 2/2 authenticated browser scenarios. Synthetic data only; no production recovery guarantee.
+
+> **RU:** Реальная локальная браузерная приёмка, backup/restore, исправления сессии, записи и уведомлений. Production отдельно.
+
 ## 2026-12-13 — SQL Server integration and performance evidence
 
 - Added disposable SQL Server Developer lab with independent relational test project, fresh/upgrade migration checks, real filtered indexes, foreign keys and notification constraints.

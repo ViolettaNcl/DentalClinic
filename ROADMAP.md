@@ -12,7 +12,7 @@ The 1.0 core remains the baseline. The explicitly requested Studio extension is 
 - [x] Apply migrations to disposable SQL Server, verify tested fresh/upgrade paths and concurrent booking; measure local public API performance on seeded fixtures ([SQL Lab](docs/SQL_SERVER_LAB.md)).
 - [x] Exercise synthetic patient/admin HTTP journeys in the local SQL lab.
 - [x] Verify checksum backup and restore to a fresh synthetic database ([Recovery Lab](docs/RECOVERY_LAB.md)); actual backup policy and RPO/RTO remain operator tasks.
-- Complete [authenticated Chromium acceptance](docs/AUTHENTICATED_BROWSER_LAB.md); verify deployed identity separately.
+- [x] Complete local [authenticated Chromium acceptance](docs/AUTHENTICATED_BROWSER_LAB.md): 2/2 on PR #218; verify deployed identity separately.
 - Publish the documentation portal only after GitHub Pages configuration is verified.
 - Verify Render serves the intended commit, migration and three Fillings prices.
 - Verify Studio WebGL, six cards, five workspaces, atlas/experiment, charts, locales, RTL, reduced motion and mobile.

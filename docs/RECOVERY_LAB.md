@@ -35,7 +35,7 @@ The source, restored database and backup file are created inside the disposable 
 
 ## Executed evidence
 
-The SQL step in [run 49164317448](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49164317448), head `e44a518`, passed **11/11** relational tests including backup/restore. That workflow subsequently failed its browser step; it is not an all-green workflow. A later successful complete run should be used for release acceptance.
+The SQL step in [run 49164317448](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49164317448), head `e44a518`, passed **11/11** relational tests including backup/restore. That workflow subsequently failed its browser step; it is not an all-green workflow. The later [complete run 49166127054](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49166127054) on head `6e1821b` passed 11/11 SQL tests, 36 HTTP scenarios, 360 measured reads and 2/2 authenticated browser scenarios.
 
 ## Operator boundary
 

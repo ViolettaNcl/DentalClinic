@@ -9,7 +9,7 @@ export default class EvidenceReporter {
         const collect=nodes=>{
             for(const step of nodes||[]){
                 if(step.category==='test.step')
-                    steps.push({title:step.title,durationMs:step.duration,passed:!step.error});
+                    steps.push({title:step.title,durationMs:step.duration>=0?step.duration:null,passed:step.duration>=0&&!step.error});
                 collect(step.steps);
             }
         };
