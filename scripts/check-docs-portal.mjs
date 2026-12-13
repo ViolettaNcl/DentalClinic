@@ -30,7 +30,9 @@ try {
    // Material initializes Lunr in a worker. Typing before its ready message
    // races the first index build and may leave the results empty.
    await target.waitForFunction(()=>document.querySelector('.md-search-result__meta')?.textContent.trim()==='Type to start searching',null,{timeout:45000});
+   // fill emits input but not keyup, exercising the paste/IME compatibility bridge.
    await search.fill(query);
+   assert.equal(await search.inputValue(),query);
    const result=target.locator('.md-search-result__list a').first();
    await result.waitFor({state:'visible',timeout:30000});
    const href=await result.getAttribute('href');
@@ -42,7 +44,7 @@ try {
    await target.waitForURL(url=>url.pathname===destination.pathname,{timeout:30000});
    await target.locator('.md-content h1').waitFor({state:'visible'});
   }catch(error){
-   console.error('Search diagnostics:',{query,meta:await meta.textContent().catch(()=>null),url:target.url()});
+   console.error('Search diagnostics:',{query,meta:await meta.textContent().catch(()=>null),value:await search.inputValue().catch(()=>null),url:target.url()});
    await target.screenshot({path:out+'/search-'+name+'-failure.png',animations:'disabled'});
    throw error;
   }
