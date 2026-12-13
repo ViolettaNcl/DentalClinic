@@ -24,9 +24,9 @@ try {
  const verifySearch=async (target,query,name,mobile=false)=>{
   const search=target.locator('[data-md-component="search-query"]');
   const meta=target.locator('.md-search-result__meta');
-  if(mobile) await target.locator('header label[for="__search"]:visible').click();
-  else await search.click();
   try{
+   if(mobile) await target.locator('header label.md-header__button[for="__search"]').click();
+   else await search.click();
    // Material initializes Lunr in a worker. Typing before its ready message
    // races the first index build and may leave the results empty.
    await target.waitForFunction(()=>document.querySelector('.md-search-result__meta')?.textContent.trim()==='Type to start searching',null,{timeout:45000});

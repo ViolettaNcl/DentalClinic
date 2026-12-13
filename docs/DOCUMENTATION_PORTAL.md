@@ -12,7 +12,7 @@ Run from the repository root with Python 3.12, Node.js 22 and Git:
 python -m venv .venv-docs
 source .venv-docs/bin/activate
 python -m pip install -r portal/requirements.txt
-npm install --prefix portal --ignore-scripts
+npm ci --prefix portal --ignore-scripts
 python scripts/prepare-docs-portal.py
 mkdocs serve -f .portal-mkdocs.yml
 ```
@@ -40,4 +40,4 @@ The workflow also checks the generated site in Chromium: home, search, all seven
 
 ## Local diagram runtime
 
-Mermaid is pinned to 12.4.1 in the portal-only npm package. The staging script copies its browser distribution and license to the generated site. The custom fence renderer loads that same-origin module only on pages with diagrams, uses strict security mode and leaves the original code visible if rendering fails. No Mermaid CDN is required at runtime. Material may fetch the public repository and latest-release metadata from GitHub for its repository header; the browser check allowlists only these two external requests. Both light and dark palettes use a readable neutral diagram background. References: [Mermaid usage](https://mermaid.js.org/config/usage), [MkDocs extra JavaScript](https://www.mkdocs.org/user-guide/configuration/#extra_javascript). The direct package is pinned; the complete transitive dependency lockfile is not yet committed.
+Mermaid is pinned to 12.4.1 in the portal-only npm package. The staging script copies its browser distribution and license to the generated site. The custom fence renderer loads that same-origin module only on pages with diagrams, uses strict security mode and leaves the original code visible if rendering fails. No Mermaid CDN is required at runtime. Material may fetch the public repository and latest-release metadata from GitHub for its repository header; the browser check allowlists only these two external requests. Both light and dark palettes use a readable neutral diagram background. References: [Mermaid usage](https://mermaid.js.org/config/usage), [MkDocs extra JavaScript](https://www.mkdocs.org/user-guide/configuration/#extra_javascript). The direct and transitive dependencies are locked in `portal/package-lock.json`; the CI installation uses `npm ci` and integrity-checked registry packages. Browser acceptance waits for the search index to initialize and follows actual English desktop and Russian mobile search results.

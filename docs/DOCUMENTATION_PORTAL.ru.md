@@ -10,7 +10,7 @@ Material for MkDocs: поиск по английским и русским до
 python -m venv .venv-docs
 .venv-docs\Scripts\Activate.ps1
 python -m pip install -r portal/requirements.txt
-npm install --prefix portal --ignore-scripts
+npm ci --prefix portal --ignore-scripts
 python scripts/prepare-docs-portal.py
 mkdocs serve -f .portal-mkdocs.yml
 ```
@@ -29,4 +29,4 @@ mkdocs serve -f .portal-mkdocs.yml
 
 ## Локальный движок диаграмм
 
-Mermaid 12.4.1 закреплён в отдельном npm-пакете портала (Node.js 22). Prepare копирует браузерную сборку и лицензию; диаграммы загружаются с того же домена, без CDN, в strict-режиме. При ошибке исходный код схемы остаётся видимым. Material может обращаться к двум публичным endpoint GitHub за метаданными репозитория и последнего релиза; другие внешние ресурсы запрещены браузерной проверкой. Прямая версия закреплена, полный lockfile транзитивных зависимостей пока не добавлен. Проверка Chromium выполняется также на pull request.
+Mermaid 12.4.1 закреплён в отдельном npm-пакете портала (Node.js 22). Prepare копирует браузерную сборку и лицензию; диаграммы загружаются с того же домена, без CDN, в strict-режиме. При ошибке исходный код схемы остаётся видимым. Material может обращаться к двум публичным endpoint GitHub за метаданными репозитория и последнего релиза; другие внешние ресурсы запрещены браузерной проверкой. Прямые и транзитивные зависимости зафиксированы в `portal/package-lock.json`; CI использует `npm ci` с проверкой integrity. Браузерный сценарий дожидается готовности поискового индекса и переходит по найденным результатам на компьютере и телефоне. Проверка Chromium выполняется также на pull request.

@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install test dependencies
-        run: npm install
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Wait for production deployment

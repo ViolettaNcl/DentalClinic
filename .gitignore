@@ -38,3 +38,9 @@ site-docs/
 
 # Local documentation runtime dependencies
 portal/node_modules/
+
+# Root JavaScript tooling and browser reports
+/node_modules/
+/test-results/
+/playwright-report/
+/portal-preview/
