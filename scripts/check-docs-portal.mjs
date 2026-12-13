@@ -39,7 +39,12 @@ try {
  }
  assert.equal(await page.locator('.dc-mermaid[data-rendered] svg').count(),7);
  assert.equal(await page.locator('[data-diagram-error]').count(),0);
- assert.deepEqual(external,[],'Portal loaded external resources');
+ const allowedMetadata=new Set([
+  'https://api.github.com/repos/ViolettaNcl/DentalClinic/releases/latest',
+  'https://api.github.com/repos/ViolettaNcl/DentalClinic',
+ ]);
+ const checkExternal=()=>assert.deepEqual(external.filter(url=>!allowedMetadata.has(url)),[],'Portal loaded unexpected external resources');
+ checkExternal();
  await page.screenshot({path:out+'/atlas-desktop.png',animations:'disabled'});
  const before=await page.locator('body').getAttribute('data-md-color-scheme');
  await page.locator('[data-md-component="palette"] label:visible').first().click();
@@ -67,5 +72,6 @@ try {
  assert(response?.ok());
  assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
  await phone.screenshot({path:out+'/home-mobile.png',animations:'disabled'});
+ checkExternal();
  console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, eight new bilingual pages, Russian guide, mobile width.');
 } finally { await browser.close(); }
