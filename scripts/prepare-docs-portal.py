@@ -82,6 +82,21 @@ for source, dest in MAPPING.items():
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(convert((ROOT/source).read_text(encoding="utf-8-sig"), source, dest), encoding="utf-8")
 shutil.copytree(ROOT/"portal/stylesheets", STAGE/"stylesheets")
+shutil.copytree(ROOT/"portal/javascripts", STAGE/"javascripts")
+# Copy only the installed diagram runtime, not node_modules or app configuration.
+package = ROOT/"portal/node_modules/mermaid"
+dist = package/"dist"
+if not (dist/"mermaid.esm.min.mjs").is_file():
+    raise FileNotFoundError("Install the pinned portal runtime: npm install --prefix portal --ignore-scripts")
+vendor = STAGE/"vendor/mermaid"
+shutil.copytree(dist, vendor, ignore=shutil.ignore_patterns(
+    "*.map", "*.md", "*.d.ts", "*.d.mts", "*.ts", "*.mts",
+    "mermaid.js", "mermaid.min.js", "mermaid.esm.mjs"))
+license_file = next((p for p in (package/"LICENSE", package/"LICENSE.md", package/"LICENSE.txt") if p.is_file()), None)
+if license_file is None:
+    raise FileNotFoundError("Mermaid package license is missing")
+shutil.copyfile(license_file, vendor/"LICENSE.txt")
+
 groups = defaultdict(list)
 for entry in ENTRIES:
     groups[entry["section"]].append({entry["title"]: entry["dest"]})

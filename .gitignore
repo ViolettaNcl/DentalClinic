@@ -35,3 +35,6 @@ wwwroot/uploads/*
 .portal-mkdocs.yml
 site-docs/
 .venv-docs/
+
+# Local documentation runtime dependencies
+portal/node_modules/
