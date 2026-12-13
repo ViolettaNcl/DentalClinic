@@ -20,6 +20,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="SqlLab/**/*.cs" />
+    <Content Remove="SqlLab/**" />
+    <None Remove="SqlLab/**" />
+    <EmbeddedResource Remove="SqlLab/**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\DentalClinic.csproj" />
   </ItemGroup>
 

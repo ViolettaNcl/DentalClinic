@@ -1,0 +1,156 @@
+using DentalClinic.Data;
+using DentalClinic.Models;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Xunit;
+
+namespace DentalClinic.SqlLab;
+
+public sealed class SqlServerIntegrationTests
+{
+    private const string Fillings = "/pages/services/fillings.html";
+    private const string BeforeFillings = "20261210220000_AddAdminAuditAndKnowledgeReview";
+    private const string BeforeCrossRole = "20260908211500_ConstrainChatLogDomains";
+
+    [Fact]
+    public async Task Fresh_database_applies_every_migration_and_seeds_idempotently()
+    {
+        var lab = await SqlLabDatabase.OpenAsync();
+        await using var db = lab.CreateContext();
+        await db.Database.MigrateAsync();
+        Assert.Equal(db.Database.GetMigrations().ToArray(),
+            (await db.Database.GetAppliedMigrationsAsync()).ToArray());
+        Assert.Empty(await db.Database.GetPendingMigrationsAsync());
+        // Concurrent invocations use separate contexts and the real SQL seeder.
+        await using var other = lab.CreateContext();
+        await Task.WhenAll(DbSeeder.SeedAsync(db), DbSeeder.SeedAsync(other));
+        db.ChangeTracker.Clear();
+        var counts = (await db.Doctors.CountAsync(), await db.Services.CountAsync(),
+            await db.ClinicKnowledgeItems.CountAsync());
+        Assert.True(counts.Item1 > 0 && counts.Item2 > 0 && counts.Item3 > 0);
+        await DbSeeder.SeedAsync(db);
+        Assert.Equal(counts, (await db.Doctors.CountAsync(), await db.Services.CountAsync(),
+            await db.ClinicKnowledgeItems.CountAsync()));
+        var prices = await db.Services.Where(s => s.PageUrl == Fillings && s.IsActive)
+            .OrderBy(s => s.SortOrder).Select(s => s.PriceFrom).ToArrayAsync();
+        Assert.Equal(new decimal[] { 2500, 3500, 5000 }, prices);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Fillings_upgrade_preserves_existing_admin_slot_and_fills_only_absent_slot(bool active)
+    {
+        var lab = await SqlLabDatabase.OpenAsync();
+        await using var db = lab.CreateContext();
+        await db.GetService<IMigrator>().MigrateAsync(BeforeFillings);
+        db.Services.Add(new Service
+        {
+            Category = "Synthetic", Name = "Administrator override",
+            PriceFrom = 4321.25m, PriceTo = 4567.89m, PageUrl = Fillings,
+            SortOrder = 2, IsActive = active
+        });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+        await db.Database.MigrateAsync();
+        await db.Database.MigrateAsync();
+        var rows = await db.Services.AsNoTracking().Where(s => s.PageUrl == Fillings)
+            .OrderBy(s => s.SortOrder).ToArrayAsync();
+        Assert.Equal(2, rows.Length);
+        Assert.Equal(2, rows[0].SortOrder);
+        Assert.Equal("Administrator override", rows[0].Name);
+        Assert.Equal(4321.25m, rows[0].PriceFrom);
+        Assert.Equal(4567.89m, rows[0].PriceTo);
+        Assert.Equal(active, rows[0].IsActive);
+        Assert.Equal(3, rows[1].SortOrder);
+        Assert.Equal(5000m, rows[1].PriceFrom);
+        Assert.True(rows[1].IsActive);
+    }
+
+    [Fact]
+    public async Task Cross_role_preflight_refuses_legacy_collision_without_deleting_accounts()
+    {
+        var lab = await SqlLabDatabase.OpenAsync();
+        await using var db = lab.CreateContext();
+        await db.GetService<IMigrator>().MigrateAsync(BeforeCrossRole);
+        // Use the historical schema, not the current EF model with newer columns.
+        await db.Database.ExecuteSqlRawAsync("""
+            INSERT INTO dbo.Patients (FirstName, Email, PasswordHash, CreatedAt)
+              VALUES ('Synthetic','collision@example.test','not-a-login-hash', SYSUTCDATETIME());
+            INSERT INTO dbo.Admins (Email, PasswordHash)
+              VALUES ('collision@example.test','not-a-login-hash');
+            """);
+        var error = await Assert.ThrowsAsync<SqlException>(() => db.Database.MigrateAsync());
+        Assert.Equal(51030, error.Number);
+        Assert.DoesNotContain("20260909002000_EnforceCrossRoleEmailUniqueness",
+            await db.Database.GetAppliedMigrationsAsync());
+        var patients = await db.Database.SqlQueryRaw<int>(
+            "SELECT COUNT(*) AS [Value] FROM dbo.Patients WHERE Email = 'collision@example.test'").SingleAsync();
+        var admins = await db.Database.SqlQueryRaw<int>(
+            "SELECT COUNT(*) AS [Value] FROM dbo.Admins WHERE Email = 'collision@example.test'").SingleAsync();
+        Assert.Equal(1, patients);
+        Assert.Equal(1, admins);
+    }
+
+    [Fact]
+    public async Task Real_filtered_unique_index_and_price_constraints_reject_invalid_catalogue_rows()
+    {
+        var lab = await SqlLabDatabase.OpenAsync();
+        await using var db = lab.CreateContext();
+        await db.Database.MigrateAsync();
+        Service NewSlot(bool active, decimal from = 100, decimal? to = null) => new()
+        {
+            Category = "Synthetic", Name = "Fixture", PageUrl = "/pages/services/sql-lab.html",
+            SortOrder = 1, IsActive = active, PriceFrom = from, PriceTo = to
+        };
+        db.Services.AddRange(NewSlot(true), NewSlot(false));
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+        db.Services.Add(NewSlot(true));
+        var duplicate = await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+        Assert.Contains(((SqlException)duplicate.InnerException!).Number, new[] { 2601, 2627 });
+        db.ChangeTracker.Clear();
+        var invalid = NewSlot(true, 200, 100);
+        invalid.SortOrder = 2;
+        db.Services.Add(invalid);
+        var constraint = await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+        Assert.Equal(547, ((SqlException)constraint.InnerException!).Number);
+        db.ChangeTracker.Clear();
+        Assert.Equal(2, await db.Services.CountAsync());
+        Assert.Single(await db.Services.Where(s => s.IsActive).ToArrayAsync());
+    }
+
+    [Fact]
+    public async Task Foreign_keys_and_notification_idempotency_are_enforced_by_SQL_Server()
+    {
+        var lab = await SqlLabDatabase.OpenAsync();
+        await using var db = lab.CreateContext();
+        await db.Database.MigrateAsync();
+        var patient = new Patient { FirstName = "Synthetic", Email = "notify@example.test", PasswordHash = "not-a-login-hash" };
+        db.Patients.Add(patient);
+        await db.SaveChangesAsync();
+        Notification NewNotification(int patientId, string? key) => new()
+        {
+            PatientId = patientId, Type = "welcome", Message = "Synthetic message", IdempotencyKey = key
+        };
+        db.Notifications.AddRange(NewNotification(patient.Id, null), NewNotification(patient.Id, null),
+            NewNotification(patient.Id, "synthetic-once"));
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+        db.Notifications.Add(NewNotification(patient.Id, "synthetic-once"));
+        var duplicate = await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+        Assert.Contains(((SqlException)duplicate.InnerException!).Number, new[] { 2601, 2627 });
+        db.ChangeTracker.Clear();
+        db.Notifications.Add(NewNotification(int.MaxValue, null));
+        var fk = await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+        Assert.Equal(547, ((SqlException)fk.InnerException!).Number);
+        db.ChangeTracker.Clear();
+        Assert.Equal(3, await db.Notifications.CountAsync());
+        var stored = await db.Patients.SingleAsync();
+        db.Patients.Remove(stored);
+        await db.SaveChangesAsync();
+        Assert.Empty(await db.Notifications.AsNoTracking().ToArrayAsync());
+    }
+}
