@@ -18,8 +18,9 @@ sequenceDiagram
     D-->>S: Commit
     S->>H: Best-effort publish
     H-->>B: Authorized group event
-    B->>D: Reconcile via API
-    Note over B,D: Logical read through notification controller
+    B->>S: Reconcile via notification API
+    S->>D: Read durable state
+    S-->>B: Notifications
 ```
 ## Verification
 Disconnect a synthetic browser, perform a test operation, reconnect and reload notifications through the API. Confirm unauthorized users do not receive another patient's data. Repeat reminder jobs and inspect duplicates.

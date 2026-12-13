@@ -32,3 +32,7 @@ The [Documentation portal workflow](https://github.com/ViolettaNcl/DentalClinic/
 Edit the canonical file in docs/, not the generated .portal-src/ or site-docs/. Add the page to [navigation](../portal/navigation.json) if it belongs in the searchable handbook. Review both languages, source links, mobile layout and diagram rendering. The portal does not replace the original README, Showcase or Case Study.
 
 References: [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+## Browser acceptance
+
+The workflow also checks the generated site in Chromium: home, search, all seven atlas diagrams, palette toggle, cookbook, Russian guide and mobile width. Portal screenshots are uploaded as a separate artifact.

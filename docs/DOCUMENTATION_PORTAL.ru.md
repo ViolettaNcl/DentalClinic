@@ -21,3 +21,7 @@ mkdocs serve -f .portal-mkdocs.yml
 [Workflow Documentation portal](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/docs-portal.yml) собирает портал и сохраняет артефакт. Для публичного сайта владелец должен выбрать Settings → Pages → Source: GitHub Actions, затем запустить workflow вручную с publish=true на main. Адрес проекта https://violettancl.github.io/DentalClinic/ считается рабочим только после успешного деплоя.
 
 Изменять исходники docs/, а не сгенерированный сайт. Навигация: [navigation.json](../portal/navigation.json). Проверять ссылки, два языка, диаграммы и адаптив. README, Showcase и Case Study остаются самостоятельными материалами GitHub.
+
+## Браузерная проверка
+
+В workflow добавлена проверка Chromium: главная страница, поиск, семь диаграмм атласа, тема, Cookbook, русское руководство и мобильная ширина. Скриншоты портала сохраняются отдельным артефактом.

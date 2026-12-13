@@ -6,6 +6,7 @@ on:
       - 'docs/**'
       - 'portal/**'
       - 'scripts/prepare-docs-portal.py'
+      - 'scripts/check-docs-portal.mjs'
       - '.github/workflows/docs-portal.yml'
   workflow_dispatch:
     inputs:
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -40,6 +41,27 @@ jobs:
           test -s site-docs/ARCHITECTURE_ATLAS/index.html
           test -s site-docs/cookbook/index.html
           test -s site-docs/README.ru/index.html
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Browser acceptance of documentation portal
+        run: |
+          mkdir -p "$RUNNER_TEMP/portal-http"
+          ln -s "$PWD/site-docs" "$RUNNER_TEMP/portal-http/DentalClinic"
+          python -m http.server 8765 --directory "$RUNNER_TEMP/portal-http" &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/DentalClinic/ >/dev/null && break; sleep 1; done
+          DOCS_SCREENSHOTS="$RUNNER_TEMP/portal-preview" node scripts/check-docs-portal.mjs
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: documentation-browser-preview
+          path: ${{ runner.temp }}/portal-preview/
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v7.0.1
         with:
           name: dentalclinic-documentation-site
