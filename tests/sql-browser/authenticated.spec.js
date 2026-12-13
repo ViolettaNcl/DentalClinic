@@ -49,7 +49,9 @@ async function responseFor(page,path,method,action,status=200){
     return response;
 }
 async function openLogin(page){
+    const session=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/auth/session');
     await page.goto('/');
+    await session;
     await page.locator('#header-buttons .btn-login').click();
     await expect(page.locator('#login-modal')).toBeVisible();
 }
@@ -114,10 +116,127 @@ test('real patient and admin browser journey on SQL Server',async({browser})=>{
             await page.locator('#form-comment').fill(comment);
             await page.locator('input[name="bookingNotice"]').check();
             await page.locator('input[name="bookingAdult"]').check();
-            const response=await responseFor(page,'/api/appointmentrequest','POST',()=>page.locator('.contact-form-block form button[type="submit"]').click());
-            appointmentId=(await response.json()).id;
+            await responseFor(page,'/api/appointmentrequest','POST',()=>page.locator('.contact-form-block form button[type="submit"]').click());
+            await expect(page).toHaveURL(new RegExp(patientPath+'
+            await nav(page,'active');
+            await expect(page.locator('#active-appointments tr[data-appointment-row="'+appointmentId+'"] .status-pending')).toBeVisible();
+        });
+        await test.step('patient reschedules via modal',async()=>{
+            const row=page.locator('#active-appointments tr[data-appointment-row="'+appointmentId+'"]');
+            await row.locator('[data-action="reschedule"]').click();
+            await expect(page.locator('#reschedule-modal')).toBeVisible();
+            await page.locator('#reschedule-datetime').fill(localDate(9,11));
+            await responseFor(page,'/api/appointmentrequest/'+appointmentId+'/reschedule','PUT',()=>page.locator('#reschedule-form button[type="submit"]').click());
+            await expect(page.locator('#reschedule-modal')).toBeHidden();
+            await expect(row.locator('.status-pending')).toBeVisible();
+        });
+        await test.step('admin login, assign doctor, confirm appointment',async()=>{
+            await openLogin(admin);
+            const login=admin.locator('#login-modal');
+            await login.locator('input[type="email"]').fill('lab-admin@example.test');
+            await login.locator('[data-auth-password]').fill(adminPassword);
+            await responseFor(admin,'/api/auth/admin/login','POST',()=>login.locator('button[type="submit"]').click());
+            await expect(admin).toHaveURL(new RegExp(adminPath+'$'));
+            await assertCookie(ac,admin,'admin');
+            await nav(admin,'requests');
+            const row=admin.locator('#admin-requests-registered-body tr[data-id="'+appointmentId+'"]');
+            await expect(row).toContainText(comment);
+            await row.locator('[data-action="edit"]').click();
+            await expect(admin.locator('#edit-appointment-modal')).toBeVisible();
+            await expect.poll(()=>admin.locator('#edit-doctor option').count()).toBeGreaterThan(1);
+            await admin.locator('#edit-doctor').selectOption({index:1});
+            await admin.locator('#edit-datetime').fill(localDate(10,11));
+            await responseFor(admin,'/api/appointmentrequest/'+appointmentId,'PUT',()=>admin.locator('#edit-appointment-form button[type="submit"]').click());
+            await expect(admin.locator('#edit-appointment-modal')).toBeHidden();
+            await row.locator('[data-action="confirm"]').click();
+            await expect(row).toHaveCount(0);
+            await nav(admin,'schedule');
+            await expect(admin.locator('#admin-schedule-registered-body tr[data-id="'+appointmentId+'"] .status-confirmed')).toBeVisible();
+        });
+        await test.step('patient sees confirmed slot and cannot self-cancel',async()=>{
+            await page.reload();
+            await nav(page,'active');
+            const row=page.locator('#active-appointments tr[data-appointment-row="'+appointmentId+'"]');
+            await expect(row.locator('.status-confirmed')).toBeVisible();
+            await expect(row.locator('[data-action="call-hint"]')).toBeVisible();
+            await expect(row.locator('[data-action="cancel"],[data-action="reschedule"]')).toHaveCount(0);
+            expect((await pc.request.put('/api/appointmentrequest/'+appointmentId+'/cancel')).status()).toBe(400);
+            expect((await pc.request.get('/api/appointmentrequest/admin/all')).status()).toBe(403);
+        });
+        await test.step('patient review, safe markup and admin moderation',async()=>{
+            await nav(page,'reviews');
+            await page.locator('#section-reviews .btn-leave-review').click();
+            await expect(page.locator('#review-modal')).toBeVisible();
+            await page.locator('#review-rating-picker .star[data-value="5"]').click();
+            await page.locator('#review-text').fill(reviewText);
+            const response=await responseFor(page,'/api/review','POST',()=>page.locator('#review-form button[type="submit"]').click());
+            reviewId=(await response.json()).id;
+            const text=page.locator('[data-review-text-id="'+reviewId+'"]');
+            await expect(text).toHaveText(reviewText);
+            await expect(text).toHaveAttribute('data-original-text',reviewText);
+            await expect(text.locator('fixture')).toHaveCount(0);
+            await nav(admin,'reviews');
+            const approve=admin.locator('#admin-reviews-pending-body .btn-approve-review[data-id="'+reviewId+'"]');
+            await expect(approve).toBeVisible();
+            admin.once('dialog',dialog=>dialog.accept());
+            await responseFor(admin,'/api/review/admin/'+reviewId+'/moderate','PUT',()=>approve.click());
+            await expect(approve).toHaveCount(0);
+            await admin.locator('#section-reviews [data-tab="reviews-approved"]').click();
+            await expect(admin.locator('#admin-reviews-approved-body')).toContainText(reviewText);
+            const publicReviews=await (await pc.request.get('/api/review/approved')).json();
+            expect(publicReviews.reviews.some(x=>x.id===reviewId)).toBe(false);
+        });
+        await test.step('persisted notification, profile, role guards and logout',async()=>{
+            await page.evaluate(()=>sessionStorage.clear());
+            await page.reload();
+            await expect(page.locator('#patient-name')).toHaveText(name);
+            const notifications=await (await pc.request.get('/api/notification')).json();
+            const notice=notifications.find(n=>n.type==='review_approved'&&n.relatedId===reviewId);
+            expect(Boolean(notice)).toBe(true);
+            await page.locator('#notification-bell-btn').click();
+            const item=page.locator('#notification-list .notification-item[data-id="'+notice.id+'"]');
+            await expect(item).toBeVisible();
+            await responseFor(page,'/api/notification/'+notice.id+'/read','PUT',()=>item.click());
+            await expect(item).not.toHaveClass(/unread/);
+            await nav(admin,'profile');
+            await expect(admin.locator('#admin-profile-email')).toHaveValue('lab-admin@example.test');
+            await logout(admin,ac,'#btn-logout');
+            await admin.goto(adminPath);
+            await expect(admin).toHaveURL(/\/index\.html$/);
+            await logout(page,pc,'#btn-patient-logout');
+            await page.goto(patientPath);
+            await expect(page).toHaveURL(/\/index\.html$/);
+        });
+        await test.step('mobile Arabic patient login and responsive navigation',async()=>{
+            const mc=await isolatedContext(browser,'ar',true);
+            try{
+                // Authenticate via the real server; this second scenario tests
+                // session restoration and mobile cabinet, not mobile login UI.
+                const login=await mc.request.post('/api/auth/login',{data:{email,password}});
+                expect(login.status()).toBe(200);
+                const mobile=await mc.newPage();
+                await mobile.goto(patientPath);
+                await expect(mobile.locator('#patient-name')).toHaveText(name);
+                await expect(mobile.locator('html')).toHaveAttribute('dir','rtl');
+                await expect(mobile.locator('#notification-bell-btn')).toBeVisible();
+                await nav(mobile,'profile',true);
+                await expect(mobile.locator('#profile-email')).toHaveValue(email);
+                expect(await mobile.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
+                await mobile.locator('.panel-mobile-nav-toggle').click();
+                await logout(mobile,mc,'#btn-patient-logout');
+            }finally{await mc.close();}
+        });
+    }finally{await pc.close();await ac.close();}
+});
+));
+            // Chromium can discard a response body during immediate navigation.
+            // Find the actual persisted booking through the authenticated read.
+            const session=await (await pc.request.get('/api/auth/session')).json();
+            const records=await (await pc.request.get('/api/appointmentrequest/patient/'+session.id)).json();
+            const created=records.filter(x=>x.comment===comment);
+            expect(created).toHaveLength(1);
+            appointmentId=created[0].id;
             expect(Number.isInteger(appointmentId)).toBe(true);
-            await expect(page).toHaveURL(new RegExp(patientPath+'$'));
             await nav(page,'active');
             await expect(page.locator('#active-appointments tr[data-appointment-row="'+appointmentId+'"] .status-pending')).toBeVisible();
         });

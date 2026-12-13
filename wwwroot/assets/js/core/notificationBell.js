@@ -18,6 +18,7 @@ class NotificationBell {
         this.markAllBtn = document.getElementById('notification-mark-all');
 
         this.pollInterval = null;
+        this.initialized = false;
         this._lastItems = null;
 
         this.icons = {
@@ -32,13 +33,14 @@ class NotificationBell {
     }
 
     init() {
-        if (!this.wrap || !this.btn) return;
+        if (this.initialized || !this.wrap || !this.btn) return;
 
         const patientId = sessionStorage.getItem('patientId');
         const role = sessionStorage.getItem('userRole');
 
         // Колокольчик только для вошедшего пациента (не гостя, не админа)
         if (!patientId || role?.toLowerCase() !== 'patient') return;
+        this.initialized = true;
 
         // Плавное появление: сначала переводим в поток (display), затем на
         // следующем кадре добавляем класс — иначе браузер не анимирует переход

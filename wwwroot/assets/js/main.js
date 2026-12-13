@@ -58,7 +58,12 @@ async function initializePage() {
         await i18nReady;
 
         const auth = new AuthManager(); await auth.init();
-        const bell = new NotificationBell(); bell.init();
+        const bell = new NotificationBell();
+        // Wait for cookie-backed session metadata without delaying navigation or chat.
+        // On a fresh tab, sessionStorage is initially empty even with a valid cookie.
+        void auth.sessionReady?.then(session => {
+            if (session?.role?.toLowerCase() === 'patient') bell.init();
+        });
         await langReady;
 
         // Install the reply-avatar observer before Denta renders any messages.
