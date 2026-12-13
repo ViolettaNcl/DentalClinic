@@ -87,7 +87,7 @@ shutil.copytree(ROOT/"portal/javascripts", STAGE/"javascripts")
 package = ROOT/"portal/node_modules/mermaid"
 dist = package/"dist"
 if not (dist/"mermaid.esm.min.mjs").is_file():
-    raise FileNotFoundError("Install the pinned portal runtime: npm install --prefix portal --ignore-scripts")
+    raise FileNotFoundError("Install the pinned portal runtime: npm ci --prefix portal --ignore-scripts")
 vendor = STAGE/"vendor/mermaid"
 shutil.copytree(dist, vendor, ignore=shutil.ignore_patterns(
     "*.map", "*.md", "*.d.ts", "*.d.mts", "*.ts", "*.mts",

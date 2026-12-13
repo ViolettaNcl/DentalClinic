@@ -8,7 +8,9 @@ Verify observable behavior, domain invariants, access boundaries, data integrity
 
 Historical source baseline: `b092a91`, 2026-12-13. [CI run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081707): build, container, migration discovery and .NET steps passed; JavaScript **286/290**, four failures. This is a run result, not coverage.
 
-## 2. Test layers
+Verified repair baseline: PR #209 head `7f60242`, [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656783): **518/518 .NET**, **297/297 JS**; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656775) and [Documentation portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656756) passed. The dedicated review-renderer Playwright spec is checked in but was not executed by those workflows. Full SQL Server and deployed E2E acceptance remain separate.
+
+## 2. Test layers (historical file-count snapshot)
 
 | Suite | Source files | Scope |
 |---|---:|---|
@@ -60,7 +62,7 @@ The historical CI reported four failing contracts. The quality-gate repair adds 
 | Review renderer escaping | Renderer owns escaping directly, no bootstrap patch; test literal-text translation round-trip in Chromium. |
 | Detail pricing alignment | Assert the current four-region subgrid, fallback alignment and full wrapping amounts. |
 
-Re-run the full JS suite and CI for the new revision. Browser test and portal acceptance must pass independently; historical results are not updated until verified. Run `npm run assets:check` after staging asset changes.
+The full JS suite, CI and documentation portal acceptance passed at the verified repair baseline above. Run the dedicated review browser spec and deployed E2E independently; re-run CI for subsequent code changes. Run `npm run assets:check` after staging asset changes.
 
 ## 6. Release acceptance
 
