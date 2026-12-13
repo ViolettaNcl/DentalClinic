@@ -7,6 +7,8 @@ The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. 
 | Evidence | Result |
 |---|---|
 | [Main after PR #210](https://github.com/ViolettaNcl/DentalClinic/commit/199be7c1056f0b5c17df31f708e7d120878895e4) | [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158016258), [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158016467), [portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158016524), [smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158016306) passed |
+| [CI on c957848](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158224569) | .NET 518/518; JS 306/306; application/container build and migration discovery passed |
+| [CodeQL on c957848](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222917) | Passed |
 | [Research evidence](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222898) | Reproduced frozen synthetic report and SVG; three methods, 48 conditions |
 | [Local browser regression](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158223012) | 8/8 tests, 48 service-page visits, five languages, review round-trip, no real backend |
 | [Portal on c957848](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222868) | Strict build and browser checks passed |

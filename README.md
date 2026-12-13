@@ -193,7 +193,7 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 <a id="quality"></a>
 ## Quality gates
 
-> Verified PR #209 head `7f60242`: [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656783) passed application/container build, migration discovery, **518/518 .NET** and **297/297 JS** tests; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656775) and [Documentation portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656756) passed. These checks do not establish production deployment identity, SQL Server migration application or full clinical/browser acceptance. [Evidence and limitations](docs/FINAL_RELEASE.md).
+> Verified PR #216 head `c957848`: [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158224569) passed application/container build, migration discovery, **518/518 .NET** and **306/306 JS** tests; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222917), [portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222868), [local browser 8/8](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158223012) and [research reproduction](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222898) passed. These checks do not establish production deployment identity, SQL Server migration application or full clinical acceptance. [Evidence and limitations](docs/FINAL_RELEASE.md).
 
 | Workflow | Scope |
 |---|---|
