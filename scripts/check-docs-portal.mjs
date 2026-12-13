@@ -21,12 +21,35 @@ try {
  await page.locator('.md-content img').first().waitFor({state:'visible'});
  assert.equal(await page.locator('.md-content img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
  await page.screenshot({path:out+'/home-desktop.png',animations:'disabled'});
- const search=page.locator('[data-md-component="search-query"]');
- await search.click();
- await search.fill('booking');
- const result=page.locator('.md-search-result__list a').first();
- await result.waitFor({state:'visible',timeout:30000});
- assert.ok(await result.getAttribute('href'),'Search result has no destination');
+ const verifySearch=async (target,query,name,mobile=false)=>{
+  const search=target.locator('[data-md-component="search-query"]');
+  const meta=target.locator('.md-search-result__meta');
+  try{
+   if(mobile) await target.locator('header label.md-header__button[for="__search"]').click();
+   else await search.click();
+   // Material initializes Lunr in a worker. Typing before its ready message
+   // races the first index build and may leave the results empty.
+   await target.waitForFunction(()=>document.querySelector('.md-search-result__meta')?.textContent.trim()==='Type to start searching',null,{timeout:45000});
+   // fill emits input but not keyup, exercising the paste/IME compatibility bridge.
+   await search.fill(query);
+   assert.equal(await search.inputValue(),query);
+   const result=target.locator('.md-search-result__list a').first();
+   await result.waitFor({state:'visible',timeout:30000});
+   const href=await result.getAttribute('href');
+   assert.ok(href,'Search result has no destination');
+   const destination=new URL(href,target.url());
+   assert.equal(destination.origin,base.origin);
+   assert.ok(destination.pathname.startsWith(base.pathname),'Result points outside the handbook');
+   await result.click();
+   await target.waitForURL(url=>url.pathname===destination.pathname,{timeout:30000});
+   await target.locator('.md-content h1').waitFor({state:'visible'});
+  }catch(error){
+   console.error('Search diagnostics:',{query,meta:await meta.textContent().catch(()=>null),value:await search.inputValue().catch(()=>null),url:target.url()});
+   await target.screenshot({path:out+'/search-'+name+'-failure.png',animations:'disabled'});
+   throw error;
+  }
+ };
+ await verifySearch(page,'booking','desktop');
  await open('ARCHITECTURE_ATLAS/');
  assert.match(await page.locator('.md-content h1').innerText(),/Architecture Atlas/);
  // The local Mermaid renderer must produce every atlas SVG without a CDN.
@@ -68,10 +91,12 @@ try {
  await open('README.ru/');
  assert.match(await page.locator('.md-content h1').innerText(),/документац/i);
  const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ phone.on('request',request=>{if(/^https?:/.test(request.url())&&new URL(request.url()).origin!==base.origin)external.push(request.url());});
  const response=await phone.goto(base.href,{waitUntil:'load'});
  assert(response?.ok());
  assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
  await phone.screenshot({path:out+'/home-mobile.png',animations:'disabled'});
+ await verifySearch(phone,'архитектурный атлас','mobile',true);
  checkExternal();
  console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, eight new bilingual pages, Russian guide, mobile width.');
 } finally { await browser.close(); }
