@@ -32,6 +32,7 @@
 - [Практические сценарии API](API_RECIPES.ru.md)
 - [Модель угроз STRIDE](THREAT_MODEL.ru.md)
 - [Производительность и ML](BENCHMARKS.ru.md)
+- [Research Lab — сравнение моделей](RESEARCH_LAB.ru.md)
 - [Правила сообщества (EN)](../CODE_OF_CONDUCT.md)
 
 ## Дополнительные руководства

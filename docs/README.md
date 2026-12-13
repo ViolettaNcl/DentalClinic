@@ -32,6 +32,7 @@ Public browser capture: 22 current screenshots, ready-state WebGL views and sele
 - [API recipes](API_RECIPES.md)
 - [STRIDE threat model](THREAT_MODEL.md)
 - [Performance and ML evidence](BENCHMARKS.md)
+- [Research Lab — synthetic model comparison](RESEARCH_LAB.md)
 - [Community code of conduct](../CODE_OF_CONDUCT.md)
 
 ## Task-oriented references

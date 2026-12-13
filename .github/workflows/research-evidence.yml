@@ -1,0 +1,48 @@
+name: Research evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/evaluate-dental-vision.mjs'
+      - 'scripts/lib/vision-research.mjs'
+      - 'tests/js/visionResearch.test.js'
+      - 'wwwroot/assets/js/studio/vision*.js'
+      - 'docs/research/**'
+      - '.github/workflows/research-evidence.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/evaluate-dental-vision.mjs'
+      - 'scripts/lib/vision-research.mjs'
+      - 'tests/js/visionResearch.test.js'
+      - 'wwwroot/assets/js/studio/vision*.js'
+      - 'docs/research/**'
+      - '.github/workflows/research-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '22'
+      - run: node --test tests/js/dentalVisionNeural.test.js tests/js/visionResearch.test.js
+      - run: node scripts/evaluate-dental-vision.mjs --output vision-research.json
+      - name: Capture report for reproducibility review
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          const raw=JSON.stringify(JSON.parse(readFileSync('vision-research.json','utf8')));
+          console.log('DC_RESEARCH_BEGIN');
+          for(let i=0;i<raw.length;i+=1000)console.log('DC_RESEARCH_PART '+raw.slice(i,i+1000));
+          console.log('DC_RESEARCH_END');
+          JS
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: synthetic-vision-comparison
+          path: vision-research.json
+          retention-days: 30
