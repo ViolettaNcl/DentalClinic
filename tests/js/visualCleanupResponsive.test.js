@@ -6,13 +6,18 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-test('service detail pricing cards keep header, price and CTA rows aligned', () => {
+test('service detail pricing cards align responsive regions and preserve full amounts', () => {
     const css = read('wwwroot/assets/css/services/services-all.css');
-    assert.match(css, /CONSISTENT SERVICE PRICING CARDS/);
-    assert.match(css, /\.service-detail-page \.card--pricing \.card__header\s*\{[\s\S]*min-height:\s*136px/);
-    assert.match(css, /\.service-detail-page \.card--pricing \.card__price\s*\{[\s\S]*min-height:\s*108px/);
-    assert.match(css, /\.service-detail-page \.card--pricing \.card__price \.amount\s*\{[\s\S]*white-space:\s*nowrap/);
-    assert.match(css, /\.service-detail-page \.card--pricing > \.btn-primary\s*\{[\s\S]*margin-top:\s*auto/);
+    assert.match(css, /\.service-detail-page \.card-grid--pricing\s*,[^{}]*\{[^}]*display:grid;[^}]*align-items:stretch/);
+    assert.match(css, /\.service-detail-page \.card-grid--pricing \.card--pricing\s*\{[^}]*display:flex;flex-direction:column/);
+    assert.match(css, /\.service-detail-page \.card--pricing \.card__header\s*\{[^}]*min-height:\s*164px/);
+    assert.match(css, /\.service-detail-page \.card-grid--pricing \.card--pricing \.card__price\s*,[^{}]*\{[^}]*min-height:\s*176px/);
+    assert.match(css, /\.service-detail-page \.card--pricing \.card__price \.amount\s*\{[^}]*white-space:normal;overflow-wrap:anywhere/);
+    assert.match(css, /\.service-detail-page \.card--pricing > \.btn-primary\s*\{[^}]*margin-top:auto/);
+    const subgrid = css.slice(css.indexOf('@supports(grid-template-rows:subgrid)'));
+    assert.match(subgrid, /\.card--pricing\s*\{[^}]*grid-template-rows:subgrid;grid-row:span 4/);
+    assert.match(subgrid, /\.card--pricing>\.btn-primary\s*\{[^}]*align-self:end/);
+    assert.match(css, /@media\(max-width:640px\)\s*\{[^}]*--dc-price-columns:1/);
 });
 
 test('all service detail pages use the shared pricing grid contract', () => {

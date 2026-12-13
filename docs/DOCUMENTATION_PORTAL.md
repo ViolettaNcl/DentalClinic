@@ -6,12 +6,13 @@ Material for MkDocs provides searchable English/Russian content, grouped navigat
 
 ## Preview locally
 
-Run from the repository root with Python 3.12 and Git:
+Run from the repository root with Python 3.12, Node.js 22 and Git:
 
 ```bash
 python -m venv .venv-docs
 source .venv-docs/bin/activate
 python -m pip install -r portal/requirements.txt
+npm install --prefix portal --ignore-scripts
 python scripts/prepare-docs-portal.py
 mkdocs serve -f .portal-mkdocs.yml
 ```
@@ -25,7 +26,7 @@ python scripts/prepare-docs-portal.py
 mkdocs build --strict -f .portal-mkdocs.yml
 ```
 
-The [Documentation portal workflow](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/docs-portal.yml) builds on documentation changes and uploads a static site artifact. Public deployment is a separate manual workflow invocation with `publish=true` on main. Before enabling publication, a maintainer must select **Settings → Pages → Build and deployment → Source: GitHub Actions**. The intended project Pages URL is https://violettancl.github.io/DentalClinic/; do not treat it as live until deployment succeeds. Render is unaffected.
+The [Documentation portal workflow](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/docs-portal.yml) builds on documentation pushes and pull requests and uploads a static site artifact. Public deployment is a separate manual workflow invocation with `publish=true` on main. Before enabling publication, a maintainer must select **Settings → Pages → Build and deployment → Source: GitHub Actions**. The intended project Pages URL is https://violettancl.github.io/DentalClinic/; do not treat it as live until deployment succeeds. Render is unaffected.
 
 ## Maintain the portal
 
@@ -36,3 +37,7 @@ References: [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/),
 ## Browser acceptance
 
 The workflow also checks the generated site in Chromium: home, search, all seven atlas diagrams, palette toggle, cookbook, Russian guide and mobile width. Portal screenshots are uploaded as a separate artifact.
+
+## Local diagram runtime
+
+Mermaid is pinned to 12.4.1 in the portal-only npm package. The staging script copies its browser distribution and license to the generated site. The custom fence renderer loads that same-origin module only on pages with diagrams, uses strict security mode and leaves the original code visible if rendering fails. No Mermaid CDN is required at runtime. Material may fetch the public repository and latest-release metadata from GitHub for its repository header; the browser check allowlists only these two external requests. Both light and dark palettes use a readable neutral diagram background. References: [Mermaid usage](https://mermaid.js.org/config/usage), [MkDocs extra JavaScript](https://www.mkdocs.org/user-guide/configuration/#extra_javascript). The direct package is pinned; the complete transitive dependency lockfile is not yet committed.

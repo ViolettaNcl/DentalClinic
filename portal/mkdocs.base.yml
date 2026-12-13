@@ -38,6 +38,8 @@ plugins:
       lang: [en, ru]
 extra_css:
   - stylesheets/brand.css
+extra_javascript:
+  - javascripts/diagram-renderer.mjs
 markdown_extensions:
   - admonition
   - attr_list
@@ -50,7 +52,7 @@ markdown_extensions:
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
-          class: mermaid
+          class: dc-mermaid-source
           format: !!python/name:pymdownx.superfences.fence_code_format
 validation:
   links:

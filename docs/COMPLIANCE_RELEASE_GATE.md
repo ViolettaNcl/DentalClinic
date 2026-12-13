@@ -50,3 +50,9 @@ See [medical claim register](compliance/medical-claim-register.json) and [securi
 
 ## Operational monitoring
 See [System health](compliance/SYSTEM_HEALTH.md) and [Admin audit and knowledge](compliance/ADMIN_AUDIT_KNOWLEDGE.md). The super-admin dashboard now provides read-only aggregate integrity diagnostics. No repair, backups, verified scheduler execution or legal clearance are implied.
+
+## Public media inventory maintenance
+
+The source inventory was reconciled against 270 tracked public image, model, font and media blobs; 54 newly tracked paths were added, and matching previous records were retained. All newly inventoried files are unverified pending an actual rights review, even where an attribution file is present. This does not grant commercial-use clearance.
+
+After adding an asset to Git's index, run `npm run assets:sync` and review the register diff. `npm run assets:check` reports stale entries without writing. Replaced files do not inherit approval; missing tracked files fail the script. Existing CI still checks every public file's Git blob SHA, inventory coverage and verified metadata. Do not mark an asset verified without source, license, evidence and reviewer.

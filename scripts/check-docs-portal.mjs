@@ -7,6 +7,10 @@ await mkdir(out,{recursive:true});
 const browser=await chromium.launch();
 try {
  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+ page.on('pageerror',error=>console.error('Portal browser error:',error.message));
+ page.on('console',message=>{if(message.type()==='error')console.error('Portal console:',message.text());});
+ const external=[];
+ page.on('request',request=>{if(/^https?:/.test(request.url())&&new URL(request.url()).origin!==base.origin)external.push(request.url());});
  const open=async route=>{
   const response=await page.goto(new URL(route,base).href,{waitUntil:'load'});
   assert(response?.ok(), 'Page unavailable: '+route);
@@ -17,14 +21,30 @@ try {
  await page.locator('.md-content img').first().waitFor({state:'visible'});
  assert.equal(await page.locator('.md-content img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0)),true);
  await page.screenshot({path:out+'/home-desktop.png',animations:'disabled'});
- await page.locator('label[for="__search"]:visible').first().click();
- await page.locator('[data-md-component="search-query"]').fill('booking');
- await page.locator('.md-search-result__list a').first().waitFor({state:'visible',timeout:30000});
+ const search=page.locator('[data-md-component="search-query"]');
+ await search.click();
+ await search.fill('booking');
+ const result=page.locator('.md-search-result__list a').first();
+ await result.waitFor({state:'visible',timeout:30000});
+ assert.ok(await result.getAttribute('href'),'Search result has no destination');
  await open('ARCHITECTURE_ATLAS/');
  assert.match(await page.locator('.md-content h1').innerText(),/Architecture Atlas/);
- // Material converts Mermaid code to a visual SVG; verify every atlas diagram.
- await page.waitForFunction(()=>document.querySelectorAll('.mermaid svg').length===7,{},{timeout:30000});
- assert.equal(await page.locator('.mermaid svg').count(),7);
+ // The local Mermaid renderer must produce every atlas SVG without a CDN.
+ try{
+  await page.waitForFunction(()=>document.querySelectorAll('.dc-mermaid[data-rendered] svg').length===7,null,{timeout:45000});
+ }catch(error){
+  console.error('Diagram diagnostics:',await page.locator('.dc-mermaid-source').evaluateAll(nodes=>nodes.map(n=>({error:n.dataset.diagramError||null,source:n.textContent.slice(0,120)}))));
+  await page.screenshot({path:out+'/atlas-failure.png',animations:'disabled'});
+  throw error;
+ }
+ assert.equal(await page.locator('.dc-mermaid[data-rendered] svg').count(),7);
+ assert.equal(await page.locator('[data-diagram-error]').count(),0);
+ const allowedMetadata=new Set([
+  'https://api.github.com/repos/ViolettaNcl/DentalClinic/releases/latest',
+  'https://api.github.com/repos/ViolettaNcl/DentalClinic',
+ ]);
+ const checkExternal=()=>assert.deepEqual(external.filter(url=>!allowedMetadata.has(url)),[],'Portal loaded unexpected external resources');
+ checkExternal();
  await page.screenshot({path:out+'/atlas-desktop.png',animations:'disabled'});
  const before=await page.locator('body').getAttribute('data-md-color-scheme');
  await page.locator('[data-md-component="palette"] label:visible').first().click();
@@ -32,6 +52,19 @@ try {
  await page.screenshot({path:out+'/atlas-dark.png',animations:'disabled'});
  await open('cookbook/booking-integrity/');
  assert.match(await page.locator('.md-content h1').innerText(),/overlapping appointments/i);
+ for (const [route, heading] of [
+  ['PRODUCT_TOUR/', /Interactive product tour/], ['API_RECIPES/', /API recipes/],
+  ['THREAT_MODEL/', /STRIDE threat model/], ['BENCHMARKS/', /Performance and ML evidence/],
+  ['PRODUCT_TOUR.ru/', /Интерактивный обзор/], ['API_RECIPES.ru/', /Практические сценарии/],
+  ['THREAT_MODEL.ru/', /Модель угроз STRIDE/], ['BENCHMARKS.ru/', /Производительность и исследования/],
+ ]) {
+  await open(route);
+  assert.match(await page.locator('.md-content h1').innerText(),heading);
+  if(route.startsWith('THREAT_MODEL')){
+   await page.locator('.dc-mermaid[data-rendered] svg').waitFor({state:'visible',timeout:45000});
+   assert.equal(await page.locator('[data-diagram-error]').count(),0);
+  }
+ }
  await open('README.ru/');
  assert.match(await page.locator('.md-content h1').innerText(),/документац/i);
  const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
@@ -39,5 +72,6 @@ try {
  assert(response?.ok());
  assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
  await phone.screenshot({path:out+'/home-mobile.png',animations:'disabled'});
- console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, Russian guide, mobile width.');
+ checkExternal();
+ console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, eight new bilingual pages, Russian guide, mobile width.');
 } finally { await browser.close(); }

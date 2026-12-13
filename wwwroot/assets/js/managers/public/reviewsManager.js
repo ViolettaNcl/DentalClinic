@@ -4,6 +4,7 @@ import { showSuccess, showError } from '../../services/ui.js';
 import { formatDate } from '../../services/dateUtils.js';
 import { t, getLang, onLanguageChange } from '../../core/i18n.js';
 import { translateReviewText } from '../../services/reviewTranslate.js';
+import { escapeHtmlAttribute } from '../../services/htmlAttributeSafety.js';
 
 /**
  * Управляет секцией "Отзывы наших пациентов" на главной странице:
@@ -221,6 +222,7 @@ class PublicReviewsManager {
     _reviewCardHtml(r) {
         const name = r.patientName || t('reviews_default_patient', 'Пациент');
         const initial = name.trim().charAt(0).toUpperCase() || '?';
+        const reviewId = this._escape(r.id);
         const stars = Array.from({ length: 5 }, (_, i) =>
             `<span class="star ${i < r.rating ? 'filled' : ''}">★</span>`
         ).join('');
@@ -230,7 +232,7 @@ class PublicReviewsManager {
         // себя незачем). Перевод запускается только по клику, а не автоматически
         // для всех карточек сразу — это бережёт дневной лимит переводческого API.
         const translateBtn = getLang() !== 'ru'
-            ? `<button type="button" class="review-translate-btn" data-review-id="${r.id}">🌐 ${t('review_translate_btn', 'Перевести')}</button>`
+            ? `<button type="button" class="review-translate-btn" data-review-id="${reviewId}">🌐 ${t('review_translate_btn', 'Перевести')}</button>`
             : '';
 
         return `
@@ -245,7 +247,7 @@ class PublicReviewsManager {
                         </div>
                     </div>
                 </div>
-                <p class="review-text"><span class="review-quote-mark">&#8220;</span><span data-review-text-id="${r.id}" data-original-text="${this._escape(r.text)}">${this._escape(r.text)}</span></p>
+                <p class="review-text"><span class="review-quote-mark">&#8220;</span><span data-review-text-id="${reviewId}" data-original-text="${this._escape(r.text)}">${this._escape(r.text)}</span></p>
                 ${translateBtn}
             </div>
         `;
@@ -259,8 +261,8 @@ class PublicReviewsManager {
         container?.querySelectorAll('.review-translate-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const id = btn.dataset.reviewId;
-                const textEl = container.querySelector(`[data-review-text-id="${id}"]`);
-                if (!textEl) return;
+                const textEl = btn.closest('.review-card')?.querySelector('[data-review-text-id]');
+                if (!textEl || textEl.dataset.reviewTextId !== id) return;
 
                 if (btn.dataset.state === 'translated') {
                     textEl.textContent = textEl.dataset.originalText;
@@ -456,9 +458,8 @@ class PublicReviewsManager {
     }
 
     _escape(str) {
-        const div = document.createElement('div');
-        div.textContent = str || '';
-        return div.innerHTML;
+        // Review text appears in both text and quoted attribute contexts.
+        return escapeHtmlAttribute(str);
     }
 }
 

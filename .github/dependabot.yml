@@ -24,3 +24,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+
+  # Independent documentation portal runtime
+  - package-ecosystem: "npm"
+    directory: "/portal"
+    schedule:
+      interval: "weekly"

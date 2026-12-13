@@ -5,6 +5,8 @@
 .md-typeset h2{font-weight:600;letter-spacing:-.015em}
 .md-typeset table:not([class]) th{background:#103e34;color:#fff}
 .md-typeset img{border-radius:8px;max-width:100%;height:auto}
-.md-typeset .mermaid{overflow-x:auto}
+.md-typeset .dc-mermaid{margin:1.2em 0;overflow-x:auto;padding:16px;background:#fff;border:1px solid #c9a87866;border-radius:10px;color:#163d34}
+.md-typeset .dc-mermaid svg{display:block;max-width:100%;height:auto;margin-inline:auto}
+.md-typeset .dc-mermaid-source[data-diagram-error]{border:2px solid #b85040}
 .md-typeset a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important}}

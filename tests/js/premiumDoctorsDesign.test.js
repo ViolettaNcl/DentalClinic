@@ -75,7 +75,7 @@ test('education and certificates have separate bullet and text columns',()=>{
  assert.ok(c.includes('overflow-wrap:anywhere'));
 });
 
-test('approved Doctors banners are the original 2048 × 682 PNG assets and are used by the page',()=>{
+test('Doctors preserves the approved originals and uses the independent emerald finale',()=>{
  const media=read('wwwroot/assets/css/pages/doctors-media.css');
  const html=read('wwwroot/pages/doctors.html');
  for(const name of ['doctors-hero-approved.png','doctors-finale-approved.png']){
@@ -83,12 +83,17 @@ test('approved Doctors banners are the original 2048 × 682 PNG assets and are u
   assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(bytes.readUInt32BE(16),2048);
   assert.equal(bytes.readUInt32BE(20),682);
-  assert.ok(media.includes('/assets/images/Page_doctors/'+name));
  }
- assert.ok(html.includes('doctors-media.css?v=20261211-approved'));
- assert.ok(media.includes('aspect-ratio:2048 / 682'));
- assert.ok(media.includes('background-size:contain'));
+ const finale=readFileSync(new URL('../../wwwroot/assets/images/Page_doctors/doctors-finale-emerald.webp',import.meta.url));
+ assert.equal(finale.subarray(0,4).toString(),'RIFF');
+ assert.equal(finale.subarray(8,12).toString(),'WEBP');
+ assert.match(media,/--dc-doctors-hero-art:\s*url\('\/assets\/images\/Page_doctors\/doctors-hero-approved\.png'\)/);
+ assert.match(media,/--dc-finale-art:\s*url\('\/assets\/images\/Page_doctors\/doctors-finale-emerald\.webp'\)/);
+ assert.match(media,/\.dc-doctors-finale-art\s*\{[^}]*background-image:\s*var\(--dc-finale-art\)[^}]*background-size:\s*auto 100%/s);
+ assert.match(html,/doctors-media\.css\?v=[^"]*emerald-finale/);
+ assert.match(html,/class="dc-doctors-finale-art" aria-hidden="true"/);
  assert.ok(media.includes('> .dc-doctors-ribbons'));
  assert.ok(media.includes('.dc-doctors-tooth'));
+ assert.ok(media.includes('prefers-reduced-motion: reduce'));
  assert.ok(!media.includes('Page_index/home-technology.webp'));
 });

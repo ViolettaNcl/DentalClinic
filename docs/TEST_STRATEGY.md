@@ -6,7 +6,7 @@
 
 Verify observable behavior, domain invariants, access boundaries, data integrity and browser journeys. A checked-in test is not a passing test; a successful smoke run is not complete acceptance.
 
-Source baseline: `b092a91`, 2026-12-13. [CI run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081707): build, container, migration discovery and .NET steps passed; JavaScript **286/290**, four failures. This is a run result, not coverage.
+Historical source baseline: `b092a91`, 2026-12-13. [CI run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081707): build, container, migration discovery and .NET steps passed; JavaScript **286/290**, four failures. This is a run result, not coverage.
 
 ## 2. Test layers
 
@@ -49,18 +49,18 @@ BASE_URL=http://localhost:5192 DC_STUDIO_PREVIEW=1 npx playwright test tests/e2e
 
 PowerShell: set `$env:BASE_URL='http://localhost:5192'` and `$env:DC_STUDIO_PREVIEW='1'`, then execute the Playwright command. E2E defaults to public Render; some assertions expect the canonical public URL. Use targeted specs for local investigation. Failure traces may contain sensitive input; inspect before sharing.
 
-## 5. Open regressions
+## 5. Regression repair and verification
 
-The referenced CI reports four failing contracts:
+The historical CI reported four failing contracts. The quality-gate repair adds the following code and test changes:
 
 | Contract | Investigation |
 |---|---|
-| Public asset provenance | Reconcile actual content hashes and rights; do not fabricate provenance. |
-| Doctors banners | Verify approved source images and real responsive composition. |
-| Review renderer escaping | Verify attribute escaping and hostile user input; do not weaken the assertion to obtain a green badge. |
-| Detail pricing alignment | Verify header/price/CTA rows in five languages and responsive layouts. |
+| Public asset provenance | 270 exact Git blobs, 54 added unverified entries, deterministic inventory synchronization and tests. |
+| Doctors banners | Preserve original approved PNGs and assert the current independent emerald WebP finale. |
+| Review renderer escaping | Renderer owns escaping directly, no bootstrap patch; test literal-text translation round-trip in Chromium. |
+| Detail pricing alignment | Assert the current four-region subgrid, fallback alignment and full wrapping amounts. |
 
-Reproduce each failure, fix its cause, run the focused test, then the full JS suite and CI. This documentation change does not fix those failures.
+Re-run the full JS suite and CI for the new revision. Browser test and portal acceptance must pass independently; historical results are not updated until verified. Run `npm run assets:check` after staging asset changes.
 
 ## 6. Release acceptance
 

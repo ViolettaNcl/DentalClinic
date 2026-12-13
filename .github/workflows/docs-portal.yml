@@ -8,6 +8,14 @@ on:
       - 'scripts/prepare-docs-portal.py'
       - 'scripts/check-docs-portal.mjs'
       - '.github/workflows/docs-portal.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'portal/**'
+      - 'scripts/prepare-docs-portal.py'
+      - 'scripts/check-docs-portal.mjs'
+      - '.github/workflows/docs-portal.yml'
   workflow_dispatch:
     inputs:
       publish:
@@ -19,7 +27,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: docs-portal
+  group: docs-portal-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -31,6 +39,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install --prefix portal --ignore-scripts --no-audit --no-fund
       - run: python -m pip install -r portal/requirements.txt
       - run: python scripts/prepare-docs-portal.py
       - run: mkdocs build --strict -f .portal-mkdocs.yml
@@ -41,9 +53,8 @@ jobs:
           test -s site-docs/ARCHITECTURE_ATLAS/index.html
           test -s site-docs/cookbook/index.html
           test -s site-docs/README.ru/index.html
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '22'
+          test -s site-docs/vendor/mermaid/mermaid.esm.min.mjs
+          test -s site-docs/vendor/mermaid/LICENSE.txt
       - run: npm install
       - run: npx playwright install --with-deps chromium
       - name: Browser acceptance of documentation portal

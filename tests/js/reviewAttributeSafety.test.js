@@ -21,18 +21,19 @@ test('attribute escaping neutralizes quote breakout and event handlers', () => {
     assert.doesNotMatch(escaped, /</);
 });
 
-test('public review renderer uses attribute-safe escaping before DOMContentLoaded', async () => {
+test('public review renderer owns its attribute-safe escaping without bootstrap patches', async () => {
     const main = await source('wwwroot/assets/js/main.js');
     const reviews = await source('wwwroot/assets/js/managers/public/reviewsManager.js');
-
+    assert.match(main, /import ['"]\/assets\/js\/managers\/public\/reviewsManager\.js['"]/);
+    assert.doesNotMatch(main, /PublicReviewsManager\.prototype\._escape\s*=/);
+    assert.match(reviews, /import\s+\{\s*escapeHtmlAttribute\s*\}\s+from/);
+    assert.match(reviews, /_escape\(str\)\s*\{[^}]*return escapeHtmlAttribute\(str\)/);
     assert.match(reviews, /data-original-text="\$\{this\._escape\(r\.text\)\}"/);
-    assert.match(main, /import\s+\{\s*PublicReviewsManager\s*\}/);
-    assert.match(main, /import\s+\{\s*escapeHtmlAttribute\s*\}/);
-    assert.match(main, /PublicReviewsManager\.prototype\._escape\s*=\s*escapeHtmlAttribute/);
-    assert.ok(
-        main.indexOf('PublicReviewsManager.prototype._escape') <
-        main.indexOf("document.addEventListener('DOMContentLoaded'")
-    );
+    assert.match(reviews, /const reviewId = this\._escape\(r\.id\)/);
+    assert.match(reviews, /data-review-id="\$\{reviewId\}"/);
+    assert.match(reviews, /data-review-text-id="\$\{reviewId\}"/);
+    assert.match(reviews, /btn\.closest\('\.review-card'\)\?\.querySelector\('\[data-review-text-id\]'\)/);
+    assert.match(reviews, /textEl\.dataset\.reviewTextId !== id/);
 });
 
 test('patient review renderer is patched after server session bootstrap', async () => {

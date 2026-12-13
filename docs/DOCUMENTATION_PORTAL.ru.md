@@ -10,6 +10,7 @@ Material for MkDocs: поиск по английским и русским до
 python -m venv .venv-docs
 .venv-docs\Scripts\Activate.ps1
 python -m pip install -r portal/requirements.txt
+npm install --prefix portal --ignore-scripts
 python scripts/prepare-docs-portal.py
 mkdocs serve -f .portal-mkdocs.yml
 ```
@@ -25,3 +26,7 @@ mkdocs serve -f .portal-mkdocs.yml
 ## Браузерная проверка
 
 В workflow добавлена проверка Chromium: главная страница, поиск, семь диаграмм атласа, тема, Cookbook, русское руководство и мобильная ширина. Скриншоты портала сохраняются отдельным артефактом.
+
+## Локальный движок диаграмм
+
+Mermaid 12.4.1 закреплён в отдельном npm-пакете портала (Node.js 22). Prepare копирует браузерную сборку и лицензию; диаграммы загружаются с того же домена, без CDN, в strict-режиме. При ошибке исходный код схемы остаётся видимым. Material может обращаться к двум публичным endpoint GitHub за метаданными репозитория и последнего релиза; другие внешние ресурсы запрещены браузерной проверкой. Прямая версия закреплена, полный lockfile транзитивных зависимостей пока не добавлен. Проверка Chromium выполняется также на pull request.
