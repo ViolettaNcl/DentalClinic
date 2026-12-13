@@ -78,12 +78,21 @@ try {
  for (const [route, heading] of [
   ['PRODUCT_TOUR/', /Interactive product tour/], ['API_RECIPES/', /API recipes/],
   ['THREAT_MODEL/', /STRIDE threat model/], ['BENCHMARKS/', /Performance and ML evidence/],
+  ['RESEARCH_LAB/', /Research Lab/], ['RESEARCH_LAB.ru/', /Research Lab/],
+  ['LOCAL_BROWSER_REGRESSION/', /Local browser regression/], ['LOCAL_BROWSER_REGRESSION.ru/', /Лаборатория локальной браузерной регрессии/],
+  ['COMMUNITY_HUB/', /Community hub/], ['COMMUNITY_HUB.ru/', /Центр сообщества/],
+  ['RELEASE_CENTER/', /Release Center/], ['RELEASE_CENTER.ru/', /Release Center/],
   ['PRODUCT_TOUR.ru/', /Интерактивный обзор/], ['API_RECIPES.ru/', /Практические сценарии/],
   ['THREAT_MODEL.ru/', /Модель угроз STRIDE/], ['BENCHMARKS.ru/', /Производительность и исследования/],
  ]) {
   await open(route);
   assert.match(await page.locator('.md-content h1').innerText(),heading);
-  if(route.startsWith('THREAT_MODEL')){
+  if(route.startsWith('RESEARCH_LAB')){
+   const graph=page.locator('.md-content img[src$="vision-noise.svg"]');
+   await graph.waitFor({state:'visible'});
+   await page.waitForFunction(()=>{const img=document.querySelector('.md-content img[src$="vision-noise.svg"]');return img?.complete&&img.naturalWidth>0;});
+  }
+  if(route.startsWith('THREAT_MODEL')||route.startsWith('RELEASE_CENTER')){
    await page.locator('.dc-mermaid[data-rendered] svg').waitFor({state:'visible',timeout:45000});
    assert.equal(await page.locator('[data-diagram-error]').count(),0);
   }
@@ -98,5 +107,5 @@ try {
  await phone.screenshot({path:out+'/home-mobile.png',animations:'disabled'});
  await verifySearch(phone,'архитектурный атлас','mobile',true);
  checkExternal();
- console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, eight new bilingual pages, Russian guide, mobile width.');
+ console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, sixteen bilingual guide pages, Russian guide, mobile width.');
 } finally { await browser.close(); }
