@@ -291,6 +291,10 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | API recipes | [Open](docs/API_RECIPES.md) | [Открыть](docs/API_RECIPES.ru.md) |
 | STRIDE threat model | [Open](docs/THREAT_MODEL.md) | [Открыть](docs/THREAT_MODEL.ru.md) |
 | Performance and ML evidence | [Open](docs/BENCHMARKS.md) | [Открыть](docs/BENCHMARKS.ru.md) |
+| Research Lab | [Open](docs/RESEARCH_LAB.md) | [Открыть](docs/RESEARCH_LAB.ru.md) |
+| Local browser regression | [Open](docs/LOCAL_BROWSER_REGRESSION.md) | [Открыть](docs/LOCAL_BROWSER_REGRESSION.ru.md) |
+| Community hub | [Open](docs/COMMUNITY_HUB.md) | [Открыть](docs/COMMUNITY_HUB.ru.md) |
+| Release Center | [Open](docs/RELEASE_CENTER.md) | [Открыть](docs/RELEASE_CENTER.ru.md) |
 | Architecture atlas | [Open](docs/ARCHITECTURE_ATLAS.md) | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) |
 | Engineering cookbook | [Open](docs/cookbook/README.md) | [Открыть](docs/cookbook/README.ru.md) |
 | Documentation portal — preview and publication | [Open](docs/DOCUMENTATION_PORTAL.md) | [Открыть](docs/DOCUMENTATION_PORTAL.ru.md) |

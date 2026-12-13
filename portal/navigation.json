@@ -406,5 +406,29 @@
     "title": "Локальная браузерная регрессия",
     "dest": "LOCAL_BROWSER_REGRESSION.ru.md",
     "source": "docs/LOCAL_BROWSER_REGRESSION.ru.md"
+  },
+  {
+    "section": "Overview",
+    "title": "Community hub",
+    "dest": "COMMUNITY_HUB.md",
+    "source": "docs/COMMUNITY_HUB.md"
+  },
+  {
+    "section": "Operations",
+    "title": "Release Center",
+    "dest": "RELEASE_CENTER.md",
+    "source": "docs/RELEASE_CENTER.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Центр сообщества",
+    "dest": "COMMUNITY_HUB.ru.md",
+    "source": "docs/COMMUNITY_HUB.ru.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Release Center",
+    "dest": "RELEASE_CENTER.ru.md",
+    "source": "docs/RELEASE_CENTER.ru.md"
   }
 ]

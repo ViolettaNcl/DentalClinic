@@ -33,7 +33,8 @@
 - [Модель угроз STRIDE](THREAT_MODEL.ru.md)
 - [Производительность и ML](BENCHMARKS.ru.md)
 - [Research Lab — сравнение моделей](RESEARCH_LAB.ru.md)
-- [Правила сообщества (EN)](../CODE_OF_CONDUCT.md)
+- [Центр сообщества](COMMUNITY_HUB.ru.md) · [Правила (EN)](../CODE_OF_CONDUCT.md)
+- [Release Center](RELEASE_CENTER.ru.md)
 
 ## Дополнительные руководства
 

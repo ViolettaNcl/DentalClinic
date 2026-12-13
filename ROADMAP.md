@@ -6,7 +6,11 @@ The 1.0 core remains the baseline. The explicitly requested Studio extension is 
 
 ## Remaining acceptance
 
-- Resolve the recorded JavaScript CI failure; rerun CI for the intended revision.
+- [x] Repair historical JavaScript regressions; CI passed in PR #209 and subsequent main builds.
+- [x] Lock portal/npm dependencies, fix multilingual search and verify portal build (PR #210).
+- [x] Run synthetic Research Lab comparison and local review/pricing browser suite; see [Research Lab](docs/RESEARCH_LAB.md) and [browser evidence](docs/LOCAL_BROWSER_REGRESSION.md).
+- Apply migrations to disposable SQL Server, verify fresh/upgrade paths and concurrent booking; measure local API performance on fixed fixtures.
+- Publish the documentation portal only after GitHub Pages configuration is verified.
 - Verify Render serves the intended commit, migration and three Fillings prices.
 - Verify Studio WebGL, six cards, five workspaces, atlas/experiment, charts, locales, RTL, reduced motion and mobile.
 - Exercise synthetic patient/admin flows and Denta. Public English desktop/mobile and Studio screenshots were refreshed on 2026-12-13; capture authenticated views separately with synthetic test accounts if required.

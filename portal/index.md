@@ -24,6 +24,9 @@ DentalClinic combines service discovery, appointment booking, patient self-servi
 | Operate and verify the service | [Runbook](../docs/OPERATIONS_RUNBOOK.md), [test strategy](../docs/TEST_STRATEGY.md) |
 | Study the 3D and ML experiments | [Dental Studio](../docs/DENTAL_STUDIO.md), [Research Lab](../docs/RESEARCH_LAB.md) |
 
+| Contribute | [Community hub](../docs/COMMUNITY_HUB.md) |
+| Prepare a release | [Release Center](../docs/RELEASE_CENTER.md) |
+
 ## Scope
 
 This is a portfolio demonstration, not a clinically validated system. Use artificial records and isolated development databases. Studio models are trained and evaluated on generated data. The [release evidence](../docs/FINAL_RELEASE.md) distinguishes checked-in implementation from verified runtime behavior.

@@ -33,7 +33,8 @@ Public browser capture: 22 current screenshots, ready-state WebGL views and sele
 - [STRIDE threat model](THREAT_MODEL.md)
 - [Performance and ML evidence](BENCHMARKS.md)
 - [Research Lab — synthetic model comparison](RESEARCH_LAB.md)
-- [Community code of conduct](../CODE_OF_CONDUCT.md)
+- [Community hub](COMMUNITY_HUB.md) · [Code of conduct](../CODE_OF_CONDUCT.md)
+- [Release Center](RELEASE_CENTER.md)
 
 ## Task-oriented references
 

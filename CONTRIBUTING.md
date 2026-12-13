@@ -4,6 +4,8 @@ Thank you for considering a contribution. DentalClinic handles authentication, c
 
 Community participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
+Start at the [Community hub](docs/COMMUNITY_HUB.md) for contribution paths and existing issue labels.
+
 ## Before you start
 
 1. Search existing [issues](https://github.com/ViolettaNcl/DentalClinic/issues) and pull requests.
@@ -18,7 +20,7 @@ cd DentalClinic
 git checkout -b type/short-description
 dotnet tool restore
 dotnet restore
-npm install
+npm ci --ignore-scripts
 ```
 
 Recommended branch prefixes are `feature/`, `fix/`, `docs/`, `test/`, and `chore/`.
@@ -45,14 +47,16 @@ dotnet test DentalClinic.Tests/DentalClinic.Tests.csproj --configuration Release
 npm run test:js
 ```
 
-For browser-facing work:
+For browser-facing work, prefer the isolated checkout fixture suite (no external services):
 
 ```bash
 npx playwright install chromium
-BASE_URL=http://localhost:5192 npm run test:e2e
+npm run test:browser:local
 ```
 
-Changing `BASE_URL` does not change all canonical-URL assertions; some still expect the production domain.
+For authenticated/backend browser journeys, explicitly configure an isolated running application and targeted specs. The legacy E2E configuration defaults to public Render; do not run mutation scenarios there. Some canonical-URL assertions expect the production domain.
+
+For assets, run `npm run assets:sync` after staging new files and `npm run assets:check` before review. For ML research, reproduce the committed JSON and SVG using the [Research Lab](docs/RESEARCH_LAB.md) commands. For documentation, install the locked portal dependencies and follow the [portal guide](docs/DOCUMENTATION_PORTAL.md).
 
 Also review the [QA checklist](docs/QA_CHECKLIST.md) for responsive, localization, and accessibility coverage.
 

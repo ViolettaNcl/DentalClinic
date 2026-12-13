@@ -10,6 +10,8 @@
 
 Проверенное исправление: head PR #209 `7f60242`, [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656783): **518/518 .NET**, **297/297 JS**; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656775) и [портал документации](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656756) прошли. Отдельный браузерный тест рендера отзывов добавлен, но указанными workflow не запускался. Полная SQL Server и браузерная приёмка развёрнутого приложения остаются отдельными проверками.
 
+Дополнительные результаты: [локальная браузерная регрессия №49158223012](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158223012), 8/8: отдельный тест отзывов, шесть сценариев цен на восьми страницах и изоляция. См. [браузерную лабораторию](LOCAL_BROWSER_REGRESSION.ru.md) и [Research Lab](RESEARCH_LAB.ru.md). Это не замена SQL и авторизованной приёмки.
+
 ## 2. Уровни (исторический срез файлов)
 
 | Набор | Файлов в срезе | Что проверяет |

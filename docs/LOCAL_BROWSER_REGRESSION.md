@@ -23,4 +23,6 @@ npm run test:browser:local
 
 The pricing matrix uses six viewport/locale combinations (48 page visits) rather than every possible combination. Browser retries are disabled. The test checks measured DOM geometry, not only CSS source strings. A passing run establishes frontend behavior under these fixtures, not database integrity or production revision identity. Real SQL migration and authenticated end-to-end acceptance remain separate.
 
-The initial workflow must pass before these checks are claimed as executed.
+## Verified run
+
+[Local browser regression #49158223012](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158223012), source head `c957848`, passed **8/8** tests without retries: one review round-trip, six pricing-matrix scenarios (48 page visits) and one isolation test. The browser suite took 24.8 seconds in that run; this is test-run duration, not a performance benchmark. No live clinic was contacted.
