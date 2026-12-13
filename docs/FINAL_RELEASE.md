@@ -2,7 +2,21 @@
 
 The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
 
-## Latest checked CI baseline — 2026-12-13
+## Verified quality-gate repair — 2026-12-13
+
+[PR #209](https://github.com/ViolettaNcl/DentalClinic/pull/209), tested head `7f60242`, merged as [8451e1e](https://github.com/ViolettaNcl/DentalClinic/commit/8451e1e362aff2c5e917c060c1cf59a2ddb59465).
+
+| Evidence | Verified result |
+|---|---|
+| [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656783) | Application/container build, EF migration discovery; .NET 518/518; JS 297/297 |
+| [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656775) | Passed |
+| [Documentation portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656756) | MkDocs build and browser acceptance passed, including seven architecture diagrams and eight added pages |
+| Media inventory | 270 Git objects; 54 newly inventoried paths remain unverified for rights |
+| Local performance tooling | Four fixture tests passed; no production latency measurements claimed |
+
+Results belong to the PR head, not an assertion that the merge SHA is running on Render. SQL Server migration application, full deployed E2E and the new dedicated review browser spec are not established by these checks. The documentation portal build is not proof of public Pages deployment.
+
+## Historical failing CI baseline — 2026-12-13
 
 [CI for b092a91](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081707) passed application build, container build, EF migration discovery and .NET test steps. JS: 286 passed, 4 failed of 290. [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081716) and [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081679) passed. The four JS contracts and SQL/browser acceptance gaps are mapped in the [test strategy](TEST_STRATEGY.md). Documentation changes do not repair test failures.
 

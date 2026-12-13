@@ -193,7 +193,7 @@ sequenceDiagram
 <a id="quality"></a>
 ## Контроль качества
 
-> [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081707) для `b092a91`: сборка, контейнер, обнаружение миграций и .NET прошли, JS 286/290 (4 ошибки). [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081716) и [Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49144081679) успешны. [Результаты и ограничения](docs/FINAL_RELEASE.md).
+> Проверенный head PR #209 `7f60242`: [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656783) — сборка приложения и контейнера, обнаружение миграций, **518/518 .NET** и **297/297 JS** тестов успешны; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656775) и [портал документации](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656756) прошли. Проверки не подтверждают фактический деплой, применение миграций SQL Server и полную браузерную/клиническую приёмку. [Результаты и ограничения](docs/FINAL_RELEASE.md).
 
 | Workflow | Что проверяет |
 |---|---|
