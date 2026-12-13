@@ -8,20 +8,17 @@ Separate measured evidence from proposed performance targets. No fresh HTTP late
 
 Start the release build with a disposable SQL database, a fixed seed dataset and disabled paid integrations. Record Git SHA, runtime, CPU/RAM, SQL version, data size and configuration. Warm the instance before measuring; retain errors and report cold-start samples separately.
 
-The following Bash example performs 30 sequential read-only requests per route. It is intentionally not a load test and targets localhost only.
+The dependency-free Node.js 22 [Performance Lab runner](../scripts/benchmark-public-api.mjs) measures exactly four public read-only routes. Defaults: five warm-ups, 30 measured requests, three repeats per route. Requests are sequential; p50 is the median, p95 uses nearest rank. Successful requests include full response download; failures are counted separately.
 
 ```bash
-BASE=http://127.0.0.1:5192
-for route in health api/clinic/profile api/doctor api/service; do
-  for i in $(seq 1 5); do curl -fsS -o /dev/null "$BASE/$route" || exit 1; done
-  for i in $(seq 1 30); do
-    curl -sS --max-time 10 -o /dev/null \
-      -w "$route,%{http_code},%{time_total}\n" "$BASE/$route" || true
-  done
-done > baseline.csv
+node scripts/benchmark-public-api.mjs --fixture local-seed-v1 > baseline.json
+node scripts/benchmark-public-api.mjs --help
+node --test tests/js/publicApiBenchmark.test.js
 ```
 
-Report successful sample count, non-2xx and transport failures, median and p95 of successful samples (nearest-rank percentile), and units. Do not compare across changing hardware or dataset. Run at least three repeats; report variability. Never publish real records or benchmark public hosting without permission.
+The runner accepts only explicit HTTP loopback addresses (`127.0.0.1` or `[::1]`), refuses redirects, uses request deadlines, limits body reads to 2 MiB and never stores response bodies. It records Git checkout revision, environment, timings, status and byte counts in JSON. A failed warm-up skips the corresponding measurement group; any failed or incomplete group produces a nonzero exit code. This is not a load generator and must not be pointed at a port forwarding real production services.
+
+The four local fixture tests verify allowlists, percentiles, sequential execution, error reporting, redirects, response bounds and timeouts. They do not measure DentalClinic itself. The application must be started against an isolated SQL fixture; record SQL version, data size and configuration separately. Do not compare results across different environments or publish actual patient data.
 
 | Area | Metric | Current evidence |
 |---|---|---|
