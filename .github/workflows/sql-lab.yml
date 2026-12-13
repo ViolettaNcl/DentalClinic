@@ -63,6 +63,7 @@ jobs:
         run: |
           node --check playwright.sql.config.js
           node --check tests/sql-browser/authenticated.spec.js
+          node --check tests/sql-browser/evidenceReporter.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Start disposable SQL Server Developer container

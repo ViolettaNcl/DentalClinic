@@ -14,7 +14,7 @@ flowchart LR
     E --> G[Синтетические записи]
 ```
 
-[Конфигурация](../playwright.sql.config.js) требует переменные SQL Lab и фиксированный loopback. [Тесты](../tests/sql-browser/authenticated.spec.js) блокируют внешние HTTP/WebSocket, отключают service workers, используют отдельные браузерные контексты и настоящие cookie. Нет реальных пациентов, production-паролей и платных API. Видеозапись, трассы и скриншоты отключены.
+[Конфигурация](../playwright.sql.config.js) требует переменные SQL Lab и фиксированный loopback. [Тесты](../tests/sql-browser/authenticated.spec.js) блокируют внешние HTTP/WebSocket, отключают service workers, используют отдельные браузерные контексты и настоящие cookie. Нет реальных пациентов, production-паролей и платных API. Видеозапись, трассы и скриншоты отключены. Отдельный reporter сохраняет только названия сценариев, результаты и длительность; тела запросов, cookie, значения assertions и вложения исключены из JSON.
 
 ```bash
 npm ci --ignore-scripts

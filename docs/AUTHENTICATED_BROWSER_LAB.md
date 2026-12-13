@@ -16,7 +16,7 @@ flowchart LR
     E --> G[Persistent synthetic state]
 ```
 
-The [Playwright config](../playwright.sql.config.js) requires lab-only environment variables and a fixed loopback origin. The [suite](../tests/sql-browser/authenticated.spec.js) blocks external HTTP and WebSocket traffic, disables service workers, and uses separate browser contexts with their own real cookies. No production credentials, real patient data, paid APIs or external maps are used. Synthetic identities and passwords are generated for the run; no screenshots, video or traces are captured.
+The [Playwright config](../playwright.sql.config.js) requires lab-only environment variables and a fixed loopback origin. The [suite](../tests/sql-browser/authenticated.spec.js) blocks external HTTP and WebSocket traffic, disables service workers, and uses separate browser contexts with their own real cookies. No production credentials, real patient data, paid APIs or external maps are used. Synthetic identities and passwords are generated for the run; no screenshots, video or traces are captured. A dedicated evidence reporter stores only authored scenario names, outcomes and timings; request bodies, cookies, assertion values and attachments are excluded from that JSON.
 
 ```bash
 npm ci --ignore-scripts
