@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Synthetic segmentation robustness by noise amplitude</title>
+<desc id="chart-desc">Micro intersection over union, zero to one. Frozen MLP: 0.9005, 0.8892, 0.8560, 0.7992; Global threshold: 0.9531, 0.8827, 0.7241, 0.5543; Otsu: 0.9936, 0.8252, 0.5685, 0.4327. Synthetic paired conditions only; not clinical evidence.</desc>
+<rect width="920" height="470" rx="18" fill="#082820"/>
+<rect x="1" y="1" width="918" height="468" rx="17" fill="none" stroke="#b89961"/>
+<g font-family="system-ui,Segoe UI,sans-serif">
+<text x="34" y="43" fill="#f9f3e5" font-size="24" font-weight="650">Segmentation under synthetic noise</text>
+<text x="34" y="69" fill="#bad5c9" font-size="14">12 disjoint holdout seeds × 4 paired noise amplitudes · micro IoU</text>
+<path d="M36 100 h34" stroke="#f5d99b" stroke-width="3" stroke-dasharray="none"/>
+<text x="79" y="105" fill="#f9f3e5" font-size="14">Frozen MLP</text>
+<path d="M321 100 h34" stroke="#83e1d0" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="364" y="105" fill="#f9f3e5" font-size="14">Global threshold</text>
+<path d="M606 100 h34" stroke="#f0a8a2" stroke-width="3" stroke-dasharray="3 5"/>
+<text x="649" y="105" fill="#f9f3e5" font-size="14">Otsu</text>
+<path d="M110 370 H815" stroke="#34564b" stroke-width="1"/>
+<text x="96" y="375" text-anchor="end" fill="#bad5c9" font-size="13">0.0</text>
+<path d="M110 322 H815" stroke="#34564b" stroke-width="1"/>
+<text x="96" y="327" text-anchor="end" fill="#bad5c9" font-size="13">0.2</text>
+<path d="M110 274 H815" stroke="#34564b" stroke-width="1"/>
+<text x="96" y="279" text-anchor="end" fill="#bad5c9" font-size="13">0.4</text>
+<path d="M110 226 H815" stroke="#34564b" stroke-width="1"/>
+<text x="96" y="231" text-anchor="end" fill="#bad5c9" font-size="13">0.6</text>
+<path d="M110 178 H815" stroke="#34564b" stroke-width="1"/>
+<text x="96" y="183" text-anchor="end" fill="#bad5c9" font-size="13">0.8</text>
+<path d="M110 130 H815" stroke="#34564b" stroke-width="1"/>
+<text x="96" y="135" text-anchor="end" fill="#bad5c9" font-size="13">1.0</text>
+<text x="24" y="253" transform="rotate(-90 24 253)" text-anchor="middle" fill="#bad5c9" font-size="14">Micro IoU</text>
+<path d="M110 130 V370" stroke="#24483d" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="110" y="395" text-anchor="middle" fill="#bad5c9" font-size="14">0</text>
+<path d="M345 130 V370" stroke="#24483d" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="345" y="395" text-anchor="middle" fill="#bad5c9" font-size="14">20</text>
+<path d="M580 130 V370" stroke="#24483d" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="580" y="395" text-anchor="middle" fill="#bad5c9" font-size="14">40</text>
+<path d="M815 130 V370" stroke="#24483d" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="815" y="395" text-anchor="middle" fill="#bad5c9" font-size="14">60</text>
+<path d="M110 153.88 L345 156.59 L580 164.56 L815 178.19" stroke="#f5d99b" stroke-width="3.5" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<circle cx="110" cy="153.88" r="5" fill="#f5d99b" stroke="#082820" stroke-width="1.5"/>
+<circle cx="345" cy="156.59" r="5" fill="#f5d99b" stroke="#082820" stroke-width="1.5"/>
+<circle cx="580" cy="164.56" r="5" fill="#f5d99b" stroke="#082820" stroke-width="1.5"/>
+<circle cx="815" cy="178.19" r="5" fill="#f5d99b" stroke="#082820" stroke-width="1.5"/>
+<text x="835" y="183.19" fill="#f5d99b" font-size="13" font-weight="650">79.9%</text>
+<path d="M110 141.25 L345 158.15 L580 196.21 L815 236.97" stroke="#83e1d0" stroke-width="3.5" stroke-dasharray="10 6" fill="none" stroke-linejoin="round"/>
+<rect x="105" y="136.25" width="10" height="10" fill="#83e1d0" stroke="#082820" stroke-width="1.5"/>
+<rect x="340" y="153.15" width="10" height="10" fill="#83e1d0" stroke="#082820" stroke-width="1.5"/>
+<rect x="575" y="191.21" width="10" height="10" fill="#83e1d0" stroke="#082820" stroke-width="1.5"/>
+<rect x="810" y="231.97" width="10" height="10" fill="#83e1d0" stroke="#082820" stroke-width="1.5"/>
+<text x="835" y="241.97" fill="#83e1d0" font-size="13" font-weight="650">55.4%</text>
+<path d="M110 131.54 L345 171.95 L580 233.55 L815 266.14" stroke="#f0a8a2" stroke-width="3.5" stroke-dasharray="3 5" fill="none" stroke-linejoin="round"/>
+<path d="M110 125.54 l6 6 -6 6 -6 -6 Z" fill="#f0a8a2" stroke="#082820" stroke-width="1.5"/>
+<path d="M345 165.95 l6 6 -6 6 -6 -6 Z" fill="#f0a8a2" stroke="#082820" stroke-width="1.5"/>
+<path d="M580 227.55 l6 6 -6 6 -6 -6 Z" fill="#f0a8a2" stroke="#082820" stroke-width="1.5"/>
+<path d="M815 260.14 l6 6 -6 6 -6 -6 Z" fill="#f0a8a2" stroke="#082820" stroke-width="1.5"/>
+<text x="835" y="271.14" fill="#f0a8a2" font-size="13" font-weight="650">43.3%</text>
+<text x="462" y="424" text-anchor="middle" fill="#bad5c9" font-size="14">Generator noise amplitude</text>
+<text x="34" y="450" fill="#bad5c9" font-size="12">Synthetic research only · no clinical validation · y-axis 0–1</text></g></svg>

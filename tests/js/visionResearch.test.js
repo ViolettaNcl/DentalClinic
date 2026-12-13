@@ -58,3 +58,16 @@ test('paired holdout runs compare identical synthetic conditions without retrain
     assert.throws(()=>runVisionExperiment({...options,holdoutSeeds:[options.trainSeeds[0]]}),/overlapping/);
     assert.throws(()=>runVisionExperiment({...options,noiseLevels:[20,20]}),/unique/);
 });
+
+// The chart is a deterministic representation of measured metrics, not artwork.
+import {renderVisionChart} from '../../scripts/render-vision-research-chart.mjs';
+test('research chart validates measurements and uses an accessible full-range axis',()=>{
+    const fixture={byNoise:[0,20,40,60].map(noise=>({noise,methods:{mlp:{micro:{iou:.8}},globalThreshold:{micro:{iou:.6}},otsu:{micro:{iou:.4}}}}))};
+    const svg=renderVisionChart(fixture);
+    assert.match(svg,/role="img" aria-labelledby="chart-title chart-desc"/);
+    assert.match(svg,/Synthetic research only/);
+    assert.match(svg,/80\.0%/);
+    assert.doesNotMatch(svg,/NaN|undefined/);
+    fixture.byNoise[0].methods.mlp.micro.iou=1.1;
+    assert.throws(()=>renderVisionChart(fixture),/Invalid IoU/);
+});
