@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "test:js": "node --test tests/js/*.test.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "assets:check": "node scripts/sync-asset-register.mjs --check",
+    "assets:sync": "node scripts/sync-asset-register.mjs --write"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
