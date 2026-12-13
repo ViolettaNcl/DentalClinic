@@ -2,6 +2,8 @@
 
 Thank you for considering a contribution. DentalClinic handles authentication, clinic scheduling, patient data, and paid AI integrations, so changes are expected to preserve both product behavior and security boundaries.
 
+Community participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Before you start
 
 1. Search existing [issues](https://github.com/ViolettaNcl/DentalClinic/issues) and pull requests.

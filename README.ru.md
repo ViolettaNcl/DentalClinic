@@ -61,7 +61,7 @@
 
 DentalClinic объединяет публичный сайт, запись пациентов и управление клиникой в одном приложении ASP.NET Core. Проект демонстрирует полный цикл разработки: от бизнес-правил и защиты данных до интерактивного интерфейса и развёртывания. Сайт предназначен для демонстрации; не вводите реальные персональные и медицинские данные. Правовые и технические модули не подтверждают готовность к медицинской практике. См. [финальную приёмку и ограничения](docs/FINAL_RELEASE.md) и [условия коммерческого запуска](docs/COMPLIANCE_RELEASE_GATE.md).
 
-**С чего начать:** [маршрут знакомства за 5/15 минут](docs/REVIEWER_GUIDE.ru.md) · [карта возможностей](docs/PRODUCT_MAP.ru.md) · [бизнес-процессы](docs/DOMAIN_WORKFLOWS.ru.md).
+**С чего начать:** [интерактивный обзор](docs/PRODUCT_TOUR.ru.md) · [маршрут знакомства за 5/15 минут](docs/REVIEWER_GUIDE.ru.md) · [карта возможностей](docs/PRODUCT_MAP.ru.md) · [бизнес-процессы](docs/DOMAIN_WORKFLOWS.ru.md).
 
 <a id="features"></a>
 ## Возможности
@@ -287,6 +287,10 @@ BASE_URL=http://localhost:5192 DC_STUDIO_PREVIEW=1 npx playwright test tests/e2e
 | Маршрут знакомства | [Открыть](docs/REVIEWER_GUIDE.ru.md) | [Open](docs/REVIEWER_GUIDE.md) |
 | Бизнес-процессы | [Открыть](docs/DOMAIN_WORKFLOWS.ru.md) | [Open](docs/DOMAIN_WORKFLOWS.md) |
 | Архитектурные решения | [Открыть](docs/ENGINEERING_DECISIONS.ru.md) | [Open](docs/ENGINEERING_DECISIONS.md) |
+| Интерактивный обзор продукта | [Открыть](docs/PRODUCT_TOUR.ru.md) | [Open](docs/PRODUCT_TOUR.md) |
+| Практические сценарии API | [Открыть](docs/API_RECIPES.ru.md) | [Open](docs/API_RECIPES.md) |
+| Модель угроз STRIDE | [Открыть](docs/THREAT_MODEL.ru.md) | [Open](docs/THREAT_MODEL.md) |
+| Производительность и ML | [Открыть](docs/BENCHMARKS.ru.md) | [Open](docs/BENCHMARKS.md) |
 | Архитектурный атлас | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) | [Open](docs/ARCHITECTURE_ATLAS.md) |
 | Инженерный Cookbook | [Открыть](docs/cookbook/README.ru.md) | [Open](docs/cookbook/README.md) |
 | Портал документации — сборка и публикация | [Открыть](docs/DOCUMENTATION_PORTAL.ru.md) | [Open](docs/DOCUMENTATION_PORTAL.md) |

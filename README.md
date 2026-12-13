@@ -61,7 +61,7 @@
 
 DentalClinic brings service discovery, patient booking and clinic operations into one ASP.NET Core application. It demonstrates end-to-end software engineering, from domain invariants and data protection to interactive UI and delivery. The live site is a demonstration; do not enter real personal or medical information. Privacy, legal and operational tooling are implemented as engineering foundations, not proof of clinical or legal readiness. See [final acceptance and limitations](docs/FINAL_RELEASE.md) and [commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md).
 
-**Start here:** [5/15-minute reviewer guide](docs/REVIEWER_GUIDE.md) · [capability map](docs/PRODUCT_MAP.md) · [domain workflows](docs/DOMAIN_WORKFLOWS.md).
+**Start here:** [interactive product tour](docs/PRODUCT_TOUR.md) · [5/15-minute reviewer guide](docs/REVIEWER_GUIDE.md) · [capability map](docs/PRODUCT_MAP.md) · [domain workflows](docs/DOMAIN_WORKFLOWS.md).
 
 <a id="features"></a>
 ## Features
@@ -287,6 +287,10 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | Reviewer guide | [Open](docs/REVIEWER_GUIDE.md) | [Открыть](docs/REVIEWER_GUIDE.ru.md) |
 | Domain workflows | [Open](docs/DOMAIN_WORKFLOWS.md) | [Открыть](docs/DOMAIN_WORKFLOWS.ru.md) |
 | Engineering decisions | [Open](docs/ENGINEERING_DECISIONS.md) | [Открыть](docs/ENGINEERING_DECISIONS.ru.md) |
+| Interactive product tour | [Open](docs/PRODUCT_TOUR.md) | [Открыть](docs/PRODUCT_TOUR.ru.md) |
+| API recipes | [Open](docs/API_RECIPES.md) | [Открыть](docs/API_RECIPES.ru.md) |
+| STRIDE threat model | [Open](docs/THREAT_MODEL.md) | [Открыть](docs/THREAT_MODEL.ru.md) |
+| Performance and ML evidence | [Open](docs/BENCHMARKS.md) | [Открыть](docs/BENCHMARKS.ru.md) |
 | Architecture atlas | [Open](docs/ARCHITECTURE_ATLAS.md) | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) |
 | Engineering cookbook | [Open](docs/cookbook/README.md) | [Открыть](docs/cookbook/README.ru.md) |
 | Documentation portal — preview and publication | [Open](docs/DOCUMENTATION_PORTAL.md) | [Открыть](docs/DOCUMENTATION_PORTAL.ru.md) |
@@ -303,7 +307,7 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | Dental Studio — WebGL, ML and assets | [Open](docs/DENTAL_STUDIO.md) | [Открыть](docs/DENTAL_STUDIO.ru.md) |
 | Portfolio Case Study and showcase | [Case study](docs/CASE_STUDY.md) | [Галерея](docs/showcase/README.md) |
 
-Start at the [documentation hub](docs/README.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md) · plans: [ROADMAP.md](ROADMAP.md) · vulnerabilities: [SECURITY.md](SECURITY.md) · history: [CHANGELOG.md](CHANGELOG.md).
+Start at the [documentation hub](docs/README.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md) · [Community conduct](CODE_OF_CONDUCT.md) · plans: [ROADMAP.md](ROADMAP.md) · vulnerabilities: [SECURITY.md](SECURITY.md) · history: [CHANGELOG.md](CHANGELOG.md).
 
 <br>
 
