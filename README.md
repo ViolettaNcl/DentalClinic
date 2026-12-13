@@ -193,7 +193,7 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 <a id="quality"></a>
 ## Quality gates
 
-> Verified PR #209 head `7f60242`: [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656783) passed application/container build, migration discovery, **518/518 .NET** and **297/297 JS** tests; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656775) and [Documentation portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49153656756) passed. These checks do not establish production deployment identity, SQL Server migration application or full clinical/browser acceptance. [Evidence and limitations](docs/FINAL_RELEASE.md).
+> Verified PR #216 head `c957848`: [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158224569) passed application/container build, migration discovery, **518/518 .NET** and **306/306 JS** tests; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222917), [portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222868), [local browser 8/8](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158223012) and [research reproduction](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222898) passed. These checks do not establish production deployment identity, SQL Server migration application or full clinical acceptance. [Evidence and limitations](docs/FINAL_RELEASE.md).
 
 | Workflow | Scope |
 |---|---|
@@ -291,6 +291,10 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | API recipes | [Open](docs/API_RECIPES.md) | [Открыть](docs/API_RECIPES.ru.md) |
 | STRIDE threat model | [Open](docs/THREAT_MODEL.md) | [Открыть](docs/THREAT_MODEL.ru.md) |
 | Performance and ML evidence | [Open](docs/BENCHMARKS.md) | [Открыть](docs/BENCHMARKS.ru.md) |
+| Research Lab | [Open](docs/RESEARCH_LAB.md) | [Открыть](docs/RESEARCH_LAB.ru.md) |
+| Local browser regression | [Open](docs/LOCAL_BROWSER_REGRESSION.md) | [Открыть](docs/LOCAL_BROWSER_REGRESSION.ru.md) |
+| Community hub | [Open](docs/COMMUNITY_HUB.md) | [Открыть](docs/COMMUNITY_HUB.ru.md) |
+| Release Center | [Open](docs/RELEASE_CENTER.md) | [Открыть](docs/RELEASE_CENTER.ru.md) |
 | Architecture atlas | [Open](docs/ARCHITECTURE_ATLAS.md) | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) |
 | Engineering cookbook | [Open](docs/cookbook/README.md) | [Открыть](docs/cookbook/README.ru.md) |
 | Documentation portal — preview and publication | [Open](docs/DOCUMENTATION_PORTAL.md) | [Открыть](docs/DOCUMENTATION_PORTAL.ru.md) |

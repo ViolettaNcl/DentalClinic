@@ -1,0 +1,47 @@
+name: Research evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/evaluate-dental-vision.mjs'
+      - 'scripts/render-vision-research-chart.mjs'
+      - 'scripts/lib/vision-research.mjs'
+      - 'tests/js/visionResearch.test.js'
+      - 'wwwroot/assets/js/studio/vision*.js'
+      - 'docs/research/**'
+      - '.github/workflows/research-evidence.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/evaluate-dental-vision.mjs'
+      - 'scripts/render-vision-research-chart.mjs'
+      - 'scripts/lib/vision-research.mjs'
+      - 'tests/js/visionResearch.test.js'
+      - 'wwwroot/assets/js/studio/vision*.js'
+      - 'docs/research/**'
+      - '.github/workflows/research-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '22'
+      - run: node --test tests/js/dentalVisionNeural.test.js tests/js/visionResearch.test.js
+      - run: node scripts/evaluate-dental-vision.mjs --output vision-research.json
+      - name: Verify published research report and chart
+        run: |
+          node scripts/evaluate-dental-vision.mjs --check docs/research/vision-holdout.json
+          node scripts/render-vision-research-chart.mjs --check vision-research.json docs/research/vision-noise.svg
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: synthetic-vision-comparison
+          path: |
+            vision-research.json
+            docs/research/vision-noise.svg
+          retention-days: 30

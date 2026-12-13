@@ -44,7 +44,7 @@ node scripts/train-dental-vision.mjs
 node --test tests/js/dentalVisionNeural.test.js
 ```
 
-Record the before/after model diff and seed split; avoid tuning against validation seeds. Compare against a simple threshold baseline in a future experiment, and keep a separate held-out synthetic set. Report precision/recall together because background pixels are abundant. These scores say nothing about clinical images, diagnosis or treatment. The imaging atlas is artwork, not training data. Booking forecasting is a separate synthetic experiment; see [browser ML recipe](cookbook/browser-ml.md).
+Record the before/after model diff and seed split; avoid tuning against validation seeds. The [Research Lab](RESEARCH_LAB.md) implements fixed-threshold and Otsu comparisons on a disjoint paired synthetic holdout. Report precision/recall together because background pixels are abundant. These scores say nothing about clinical images, diagnosis or treatment. The imaging atlas is artwork, not training data. Booking forecasting is a separate synthetic experiment; see [browser ML recipe](cookbook/browser-ml.md).
 
 ## Publication template
 

@@ -4,6 +4,17 @@ All notable changes to DentalClinic are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by release date because
 the project ships continuously from `main`. Russian summary is provided for each release.
 
+## 2026-12-13 — Reproducibility, browser regression and research
+
+- Restored JavaScript quality gates and hardened public review rendering; synchronized the 270-asset provenance inventory without assigning unverified usage rights.
+- Added local HTTP performance tooling, bilingual product tour, API recipes, threat model and searchable handbook.
+- Locked npm dependencies, bundled Mermaid locally, and fixed desktop/mobile search paste and composition input.
+- Executed a frozen MLP versus global threshold/Otsu comparison on 48 paired synthetic conditions; committed reproducible JSON and SVG.
+- Added an isolated Chromium suite; [first run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158223012) passed eight tests, including 48 service-page visits across six locale/viewport combinations and review translation round-trip.
+- Added community and release-center guidance. SQL migration application, authenticated deployed E2E and clinical/commercial acceptance remain separate; no new release tag is claimed.
+
+> **RU:** Воспроизводимая сборка портала, исправление поиска, ML-эксперимент с реальными результатами, локальная браузерная регрессия, Community Hub и Release Center. Полная SQL и production-приёмка остаются отдельными.
+
 ## 2026-12-13 — GitHub portfolio presentation
 
 - Rebuilt both README landing pages around concise product positioning, current English browser showcase, architecture and reproducible setup.

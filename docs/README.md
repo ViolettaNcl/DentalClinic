@@ -32,7 +32,9 @@ Public browser capture: 22 current screenshots, ready-state WebGL views and sele
 - [API recipes](API_RECIPES.md)
 - [STRIDE threat model](THREAT_MODEL.md)
 - [Performance and ML evidence](BENCHMARKS.md)
-- [Community code of conduct](../CODE_OF_CONDUCT.md)
+- [Research Lab — synthetic model comparison](RESEARCH_LAB.md)
+- [Community hub](COMMUNITY_HUB.md) · [Code of conduct](../CODE_OF_CONDUCT.md)
+- [Release Center](RELEASE_CENTER.md)
 
 ## Task-oriented references
 
@@ -40,6 +42,7 @@ Public browser capture: 22 current screenshots, ready-state WebGL views and sele
 - [Domain workflows](DOMAIN_WORKFLOWS.md)
 - [Engineering decisions](ENGINEERING_DECISIONS.md)
 - [Test strategy](TEST_STRATEGY.md)
+- [Local browser regression](LOCAL_BROWSER_REGRESSION.md)
 - [Operations runbook](OPERATIONS_RUNBOOK.md)
 
 ## Engineering reference

@@ -1,0 +1,1790 @@
+{
+  "schemaVersion": 1,
+  "scope": "Generated grayscale phantoms only; not clinical validation.",
+  "design": "Paired noise sweep: identical holdout seed at each noise level; repeated conditions are not independent patients.",
+  "split": {
+    "trainSeeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047
+    ],
+    "calibrationSeeds": [
+      9000,
+      9001,
+      9002,
+      9003,
+      9004,
+      9005,
+      9006,
+      9007,
+      9008,
+      9009,
+      9010,
+      9011
+    ],
+    "holdoutSeeds": [
+      12000,
+      12001,
+      12002,
+      12003,
+      12004,
+      12005,
+      12006,
+      12007,
+      12008,
+      12009,
+      12010,
+      12011
+    ],
+    "noiseLevels": [
+      0,
+      20,
+      40,
+      60
+    ]
+  },
+  "calibration": {
+    "threshold": 108,
+    "calibrationIou": 0.7356098979666028,
+    "calibrationPixels": 184320,
+    "objective": "maximum pooled foreground IoU; lower threshold breaks ties"
+  },
+  "mlpConfidence": 0.5,
+  "summary": {
+    "mlp": {
+      "conditions": 48,
+      "pixels": 737280,
+      "confusion": {
+        "tp": 126631,
+        "fp": 5235,
+        "fn": 15373,
+        "tn": 590041
+      },
+      "micro": {
+        "iou": 0.8600370825664396,
+        "dice": 0.9247526198561361,
+        "precision": 0.9603006081931658,
+        "recall": 0.8917424861271513,
+        "specificity": 0.9912057600172021
+      },
+      "macro": {
+        "iou": 0.8587285170714977,
+        "dice": 0.9207551317056267,
+        "precision": 0.9658537652865569,
+        "recall": 0.8904534299520123,
+        "specificity": 0.9912127779472338
+      },
+      "macroCounts": {
+        "iou": 48,
+        "dice": 48,
+        "precision": 48,
+        "recall": 48,
+        "specificity": 48
+      }
+    },
+    "globalThreshold": {
+      "conditions": 48,
+      "pixels": 737280,
+      "confusion": {
+        "tp": 124106,
+        "fp": 21506,
+        "fn": 17898,
+        "tn": 573770
+      },
+      "micro": {
+        "iou": 0.7590116812427374,
+        "dice": 0.862997886070316,
+        "precision": 0.8523061286157734,
+        "recall": 0.873961296864877,
+        "specificity": 0.9638722206169911
+      },
+      "macro": {
+        "iou": 0.7758905836956221,
+        "dice": 0.8635633667242733,
+        "precision": 0.871535747410967,
+        "recall": 0.8730668924647081,
+        "specificity": 0.9638746960064207
+      },
+      "macroCounts": {
+        "iou": 48,
+        "dice": 48,
+        "precision": 48,
+        "recall": 48,
+        "specificity": 48
+      }
+    },
+    "otsu": {
+      "conditions": 48,
+      "pixels": 737280,
+      "confusion": {
+        "tp": 140667,
+        "fp": 78310,
+        "fn": 1337,
+        "tn": 516966
+      },
+      "micro": {
+        "iou": 0.6384841635120783,
+        "dice": 0.77935957848197,
+        "precision": 0.6423825333254177,
+        "recall": 0.9905847722599364,
+        "specificity": 0.8684475772582801
+      },
+      "macro": {
+        "iou": 0.7073088948843061,
+        "dice": 0.8084442986670282,
+        "precision": 0.7094245132077336,
+        "recall": 0.9905701539288825,
+        "specificity": 0.8685134993610962
+      },
+      "macroCounts": {
+        "iou": 48,
+        "dice": 48,
+        "precision": 48,
+        "recall": 48,
+        "specificity": 48
+      }
+    }
+  },
+  "byNoise": [
+    {
+      "noise": 0,
+      "methods": {
+        "mlp": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 32199,
+            "fp": 255,
+            "fn": 3302,
+            "tn": 148564
+          },
+          "micro": {
+            "iou": 0.9005201924152589,
+            "dice": 0.9476565374144654,
+            "precision": 0.9921427250878166,
+            "recall": 0.9069885355342103,
+            "specificity": 0.9982865091150995
+          },
+          "macro": {
+            "iou": 0.8988851625034889,
+            "dice": 0.9437099891365929,
+            "precision": 0.9930748743741661,
+            "recall": 0.9056999427210678,
+            "specificity": 0.9982874196139343
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        },
+        "globalThreshold": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 34109,
+            "fp": 285,
+            "fn": 1392,
+            "tn": 148534
+          },
+          "micro": {
+            "iou": 0.9531380986978147,
+            "dice": 0.9760068674440232,
+            "precision": 0.991713670989126,
+            "recall": 0.9607898369060026,
+            "specificity": 0.9980849219521701
+          },
+          "macro": {
+            "iou": 0.9523100931458678,
+            "dice": 0.9746835410699465,
+            "precision": 0.9922534094513162,
+            "recall": 0.9600566836945515,
+            "specificity": 0.9980918051742499
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        },
+        "otsu": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 35496,
+            "fp": 224,
+            "fn": 5,
+            "tn": 148595
+          },
+          "micro": {
+            "iou": 0.9935899230230931,
+            "dice": 0.996784656210949,
+            "precision": 0.9937290033594625,
+            "recall": 0.9998591588969324,
+            "specificity": 0.9984948158501267
+          },
+          "macro": {
+            "iou": 0.9936874708234509,
+            "dice": 0.9968101070325153,
+            "precision": 0.9938308697603625,
+            "recall": 0.9998566010630885,
+            "specificity": 0.9984940521335105
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        }
+      }
+    },
+    {
+      "noise": 20,
+      "methods": {
+        "mlp": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 32013,
+            "fp": 500,
+            "fn": 3488,
+            "tn": 148319
+          },
+          "micro": {
+            "iou": 0.8892252992972417,
+            "dice": 0.9413650130855412,
+            "precision": 0.9846215360009842,
+            "recall": 0.9017492465000986,
+            "specificity": 0.9966402139511756
+          },
+          "macro": {
+            "iou": 0.8871295093097601,
+            "dice": 0.9371556937182498,
+            "precision": 0.9863740512238497,
+            "recall": 0.9004338169597257,
+            "specificity": 0.9966515113842602
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        },
+        "globalThreshold": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 32663,
+            "fp": 1503,
+            "fn": 2838,
+            "tn": 147316
+          },
+          "micro": {
+            "iou": 0.8826883580153497,
+            "dice": 0.9376892933526634,
+            "precision": 0.95600889773459,
+            "recall": 0.9200585898988761,
+            "specificity": 0.9899004831372338
+          },
+          "macro": {
+            "iou": 0.8806719777233836,
+            "dice": 0.934510411130847,
+            "precision": 0.9614097691541379,
+            "recall": 0.9189650121924992,
+            "specificity": 0.9899078362151115
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        },
+        "otsu": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 35460,
+            "fp": 7471,
+            "fn": 41,
+            "tn": 141348
+          },
+          "micro": {
+            "iou": 0.8251884948338453,
+            "dice": 0.9042227662178702,
+            "precision": 0.8259765670494514,
+            "recall": 0.9988451029548463,
+            "specificity": 0.9497980768584656
+          },
+          "macro": {
+            "iou": 0.8257706394756982,
+            "dice": 0.9041755227436674,
+            "precision": 0.826541194393088,
+            "recall": 0.9988438529251519,
+            "specificity": 0.9498391765341269
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        }
+      }
+    },
+    {
+      "noise": 40,
+      "methods": {
+        "mlp": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 31533,
+            "fp": 1336,
+            "fn": 3968,
+            "tn": 147483
+          },
+          "micro": {
+            "iou": 0.8560143334147732,
+            "dice": 0.922422114962703,
+            "precision": 0.9593537984118774,
+            "recall": 0.8882285006056168,
+            "specificity": 0.9910226516775412
+          },
+          "macro": {
+            "iou": 0.8532279945096984,
+            "dice": 0.9179760324205807,
+            "precision": 0.9646281237466257,
+            "recall": 0.8869016367570296,
+            "specificity": 0.9910336411254005
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        },
+        "globalThreshold": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 30058,
+            "fp": 6009,
+            "fn": 5443,
+            "tn": 142810
+          },
+          "micro": {
+            "iou": 0.7241146711635751,
+            "dice": 0.8399843505477308,
+            "precision": 0.83339340671528,
+            "recall": 0.8466803752006986,
+            "specificity": 0.9596220912652282
+          },
+          "macro": {
+            "iou": 0.719358453133781,
+            "dice": 0.8354329231094503,
+            "precision": 0.8523490376156667,
+            "recall": 0.8456568045529003,
+            "specificity": 0.9596205608397086
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        },
+        "otsu": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 35280,
+            "fp": 26552,
+            "fn": 221,
+            "tn": 122267
+          },
+          "micro": {
+            "iou": 0.5685462427279906,
+            "dice": 0.724933989499964,
+            "precision": 0.5705783413119421,
+            "recall": 0.9937748232444157,
+            "specificity": 0.8215819216632285
+          },
+          "macro": {
+            "iou": 0.5742346119403259,
+            "dice": 0.7273132386765687,
+            "precision": 0.5761996476633607,
+            "recall": 0.9937904454089175,
+            "specificity": 0.8217213682367971
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        }
+      }
+    },
+    {
+      "noise": 60,
+      "methods": {
+        "mlp": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 30886,
+            "fp": 3144,
+            "fn": 4615,
+            "tn": 145675
+          },
+          "micro": {
+            "iou": 0.7992237029369905,
+            "dice": 0.8884094864161309,
+            "precision": 0.907610931531002,
+            "recall": 0.8700036618686797,
+            "specificity": 0.9788736653249921
+          },
+          "macro": {
+            "iou": 0.7956714019630446,
+            "dice": 0.8841788115470828,
+            "precision": 0.919338011801586,
+            "recall": 0.8687783233702255,
+            "specificity": 0.9788785396653402
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        },
+        "globalThreshold": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 27276,
+            "fp": 13709,
+            "fn": 8225,
+            "tn": 135110
+          },
+          "micro": {
+            "iou": 0.5542775858565332,
+            "dice": 0.7132285647046518,
+            "precision": 0.6655117725997316,
+            "recall": 0.7683163854539309,
+            "specificity": 0.9078813861133324
+          },
+          "macro": {
+            "iou": 0.5512218107794558,
+            "dice": 0.7096265915868495,
+            "precision": 0.6801307734227476,
+            "recall": 0.7675890694188813,
+            "specificity": 0.9078785817966137
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        },
+        "otsu": {
+          "conditions": 12,
+          "pixels": 184320,
+          "confusion": {
+            "tp": 34431,
+            "fp": 44063,
+            "fn": 1070,
+            "tn": 104756
+          },
+          "micro": {
+            "iou": 0.43274596551204064,
+            "dice": 0.6040791262774683,
+            "precision": 0.4386449919739088,
+            "recall": 0.9698600039435509,
+            "specificity": 0.7039154946613
+          },
+          "macro": {
+            "iou": 0.43554285729774883,
+            "dice": 0.6054783262153608,
+            "precision": 0.44112634101412235,
+            "recall": 0.9697897163183709,
+            "specificity": 0.7039994005399501
+          },
+          "macroCounts": {
+            "iou": 12,
+            "dice": 12,
+            "precision": 12,
+            "recall": 12,
+            "specificity": 12
+          }
+        }
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "seed": 12000,
+      "noise": 0,
+      "otsuThreshold": 83,
+      "methods": {
+        "mlp": {
+          "tp": 2600,
+          "fp": 0,
+          "fn": 440,
+          "tn": 12320
+        },
+        "globalThreshold": {
+          "tp": 2886,
+          "fp": 0,
+          "fn": 154,
+          "tn": 12320
+        },
+        "otsu": {
+          "tp": 3040,
+          "fp": 70,
+          "fn": 0,
+          "tn": 12250
+        }
+      }
+    },
+    {
+      "seed": 12001,
+      "noise": 0,
+      "otsuThreshold": 77,
+      "methods": {
+        "mlp": {
+          "tp": 1738,
+          "fp": 0,
+          "fn": 1030,
+          "tn": 12592
+        },
+        "globalThreshold": {
+          "tp": 2226,
+          "fp": 0,
+          "fn": 542,
+          "tn": 12592
+        },
+        "otsu": {
+          "tp": 2768,
+          "fp": 40,
+          "fn": 0,
+          "tn": 12552
+        }
+      }
+    },
+    {
+      "seed": 12002,
+      "noise": 0,
+      "otsuThreshold": 110,
+      "methods": {
+        "mlp": {
+          "tp": 2781,
+          "fp": 36,
+          "fn": 32,
+          "tn": 12511
+        },
+        "globalThreshold": {
+          "tp": 2813,
+          "fp": 97,
+          "fn": 0,
+          "tn": 12450
+        },
+        "otsu": {
+          "tp": 2813,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12547
+        }
+      }
+    },
+    {
+      "seed": 12003,
+      "noise": 0,
+      "otsuThreshold": 103,
+      "methods": {
+        "mlp": {
+          "tp": 2882,
+          "fp": 10,
+          "fn": 62,
+          "tn": 12406
+        },
+        "globalThreshold": {
+          "tp": 2944,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12416
+        },
+        "otsu": {
+          "tp": 2944,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12416
+        }
+      }
+    },
+    {
+      "seed": 12004,
+      "noise": 0,
+      "otsuThreshold": 98,
+      "methods": {
+        "mlp": {
+          "tp": 2721,
+          "fp": 0,
+          "fn": 159,
+          "tn": 12480
+        },
+        "globalThreshold": {
+          "tp": 2860,
+          "fp": 0,
+          "fn": 20,
+          "tn": 12480
+        },
+        "otsu": {
+          "tp": 2878,
+          "fp": 0,
+          "fn": 2,
+          "tn": 12480
+        }
+      }
+    },
+    {
+      "seed": 12005,
+      "noise": 0,
+      "otsuThreshold": 90,
+      "methods": {
+        "mlp": {
+          "tp": 2654,
+          "fp": 0,
+          "fn": 269,
+          "tn": 12437
+        },
+        "globalThreshold": {
+          "tp": 2804,
+          "fp": 0,
+          "fn": 119,
+          "tn": 12437
+        },
+        "otsu": {
+          "tp": 2920,
+          "fp": 0,
+          "fn": 3,
+          "tn": 12437
+        }
+      }
+    },
+    {
+      "seed": 12006,
+      "noise": 0,
+      "otsuThreshold": 82,
+      "methods": {
+        "mlp": {
+          "tp": 2371,
+          "fp": 0,
+          "fn": 593,
+          "tn": 12396
+        },
+        "globalThreshold": {
+          "tp": 2601,
+          "fp": 0,
+          "fn": 363,
+          "tn": 12396
+        },
+        "otsu": {
+          "tp": 2964,
+          "fp": 1,
+          "fn": 0,
+          "tn": 12395
+        }
+      }
+    },
+    {
+      "seed": 12007,
+      "noise": 0,
+      "otsuThreshold": 111,
+      "methods": {
+        "mlp": {
+          "tp": 2949,
+          "fp": 188,
+          "fn": 16,
+          "tn": 12207
+        },
+        "globalThreshold": {
+          "tp": 2965,
+          "fp": 188,
+          "fn": 0,
+          "tn": 12207
+        },
+        "otsu": {
+          "tp": 2965,
+          "fp": 87,
+          "fn": 0,
+          "tn": 12308
+        }
+      }
+    },
+    {
+      "seed": 12008,
+      "noise": 0,
+      "otsuThreshold": 106,
+      "methods": {
+        "mlp": {
+          "tp": 3001,
+          "fp": 19,
+          "fn": 56,
+          "tn": 12284
+        },
+        "globalThreshold": {
+          "tp": 3057,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12303
+        },
+        "otsu": {
+          "tp": 3057,
+          "fp": 26,
+          "fn": 0,
+          "tn": 12277
+        }
+      }
+    },
+    {
+      "seed": 12009,
+      "noise": 0,
+      "otsuThreshold": 100,
+      "methods": {
+        "mlp": {
+          "tp": 3109,
+          "fp": 2,
+          "fn": 100,
+          "tn": 12149
+        },
+        "globalThreshold": {
+          "tp": 3209,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12151
+        },
+        "otsu": {
+          "tp": 3209,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12151
+        }
+      }
+    },
+    {
+      "seed": 12010,
+      "noise": 0,
+      "otsuThreshold": 94,
+      "methods": {
+        "mlp": {
+          "tp": 2618,
+          "fp": 0,
+          "fn": 172,
+          "tn": 12570
+        },
+        "globalThreshold": {
+          "tp": 2763,
+          "fp": 0,
+          "fn": 27,
+          "tn": 12570
+        },
+        "otsu": {
+          "tp": 2790,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12570
+        }
+      }
+    },
+    {
+      "seed": 12011,
+      "noise": 0,
+      "otsuThreshold": 87,
+      "methods": {
+        "mlp": {
+          "tp": 2775,
+          "fp": 0,
+          "fn": 373,
+          "tn": 12212
+        },
+        "globalThreshold": {
+          "tp": 2981,
+          "fp": 0,
+          "fn": 167,
+          "tn": 12212
+        },
+        "otsu": {
+          "tp": 3148,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12212
+        }
+      }
+    },
+    {
+      "seed": 12000,
+      "noise": 20,
+      "otsuThreshold": 80,
+      "methods": {
+        "mlp": {
+          "tp": 2576,
+          "fp": 0,
+          "fn": 464,
+          "tn": 12320
+        },
+        "globalThreshold": {
+          "tp": 2617,
+          "fp": 0,
+          "fn": 423,
+          "tn": 12320
+        },
+        "otsu": {
+          "tp": 3036,
+          "fp": 549,
+          "fn": 4,
+          "tn": 11771
+        }
+      }
+    },
+    {
+      "seed": 12001,
+      "noise": 20,
+      "otsuThreshold": 72,
+      "methods": {
+        "mlp": {
+          "tp": 1715,
+          "fp": 0,
+          "fn": 1053,
+          "tn": 12592
+        },
+        "globalThreshold": {
+          "tp": 1843,
+          "fp": 0,
+          "fn": 925,
+          "tn": 12592
+        },
+        "otsu": {
+          "tp": 2767,
+          "fp": 879,
+          "fn": 1,
+          "tn": 11713
+        }
+      }
+    },
+    {
+      "seed": 12002,
+      "noise": 20,
+      "otsuThreshold": 105,
+      "methods": {
+        "mlp": {
+          "tp": 2779,
+          "fp": 190,
+          "fn": 34,
+          "tn": 12357
+        },
+        "globalThreshold": {
+          "tp": 2809,
+          "fp": 451,
+          "fn": 4,
+          "tn": 12096
+        },
+        "otsu": {
+          "tp": 2812,
+          "fp": 635,
+          "fn": 1,
+          "tn": 11912
+        }
+      }
+    },
+    {
+      "seed": 12003,
+      "noise": 20,
+      "otsuThreshold": 102,
+      "methods": {
+        "mlp": {
+          "tp": 2876,
+          "fp": 35,
+          "fn": 68,
+          "tn": 12381
+        },
+        "globalThreshold": {
+          "tp": 2933,
+          "fp": 218,
+          "fn": 11,
+          "tn": 12198
+        },
+        "otsu": {
+          "tp": 2942,
+          "fp": 474,
+          "fn": 2,
+          "tn": 11942
+        }
+      }
+    },
+    {
+      "seed": 12004,
+      "noise": 20,
+      "otsuThreshold": 94,
+      "methods": {
+        "mlp": {
+          "tp": 2710,
+          "fp": 1,
+          "fn": 170,
+          "tn": 12479
+        },
+        "globalThreshold": {
+          "tp": 2784,
+          "fp": 57,
+          "fn": 96,
+          "tn": 12423
+        },
+        "otsu": {
+          "tp": 2871,
+          "fp": 640,
+          "fn": 9,
+          "tn": 11840
+        }
+      }
+    },
+    {
+      "seed": 12005,
+      "noise": 20,
+      "otsuThreshold": 85,
+      "methods": {
+        "mlp": {
+          "tp": 2628,
+          "fp": 0,
+          "fn": 295,
+          "tn": 12437
+        },
+        "globalThreshold": {
+          "tp": 2664,
+          "fp": 1,
+          "fn": 259,
+          "tn": 12436
+        },
+        "otsu": {
+          "tp": 2916,
+          "fp": 756,
+          "fn": 7,
+          "tn": 11681
+        }
+      }
+    },
+    {
+      "seed": 12006,
+      "noise": 20,
+      "otsuThreshold": 77,
+      "methods": {
+        "mlp": {
+          "tp": 2318,
+          "fp": 0,
+          "fn": 646,
+          "tn": 12396
+        },
+        "globalThreshold": {
+          "tp": 2343,
+          "fp": 0,
+          "fn": 621,
+          "tn": 12396
+        },
+        "otsu": {
+          "tp": 2961,
+          "fp": 709,
+          "fn": 3,
+          "tn": 11687
+        }
+      }
+    },
+    {
+      "seed": 12007,
+      "noise": 20,
+      "otsuThreshold": 108,
+      "methods": {
+        "mlp": {
+          "tp": 2940,
+          "fp": 226,
+          "fn": 25,
+          "tn": 12169
+        },
+        "globalThreshold": {
+          "tp": 2964,
+          "fp": 373,
+          "fn": 1,
+          "tn": 12022
+        },
+        "otsu": {
+          "tp": 2964,
+          "fp": 373,
+          "fn": 1,
+          "tn": 12022
+        }
+      }
+    },
+    {
+      "seed": 12008,
+      "noise": 20,
+      "otsuThreshold": 102,
+      "methods": {
+        "mlp": {
+          "tp": 3000,
+          "fp": 43,
+          "fn": 57,
+          "tn": 12260
+        },
+        "globalThreshold": {
+          "tp": 3053,
+          "fp": 239,
+          "fn": 4,
+          "tn": 12064
+        },
+        "otsu": {
+          "tp": 3057,
+          "fp": 488,
+          "fn": 0,
+          "tn": 11815
+        }
+      }
+    },
+    {
+      "seed": 12009,
+      "noise": 20,
+      "otsuThreshold": 98,
+      "methods": {
+        "mlp": {
+          "tp": 3100,
+          "fp": 5,
+          "fn": 109,
+          "tn": 12146
+        },
+        "globalThreshold": {
+          "tp": 3189,
+          "fp": 142,
+          "fn": 20,
+          "tn": 12009
+        },
+        "otsu": {
+          "tp": 3209,
+          "fp": 567,
+          "fn": 0,
+          "tn": 11584
+        }
+      }
+    },
+    {
+      "seed": 12010,
+      "noise": 20,
+      "otsuThreshold": 91,
+      "methods": {
+        "mlp": {
+          "tp": 2606,
+          "fp": 0,
+          "fn": 184,
+          "tn": 12570
+        },
+        "globalThreshold": {
+          "tp": 2691,
+          "fp": 22,
+          "fn": 99,
+          "tn": 12548
+        },
+        "otsu": {
+          "tp": 2786,
+          "fp": 700,
+          "fn": 4,
+          "tn": 11870
+        }
+      }
+    },
+    {
+      "seed": 12011,
+      "noise": 20,
+      "otsuThreshold": 85,
+      "methods": {
+        "mlp": {
+          "tp": 2765,
+          "fp": 0,
+          "fn": 383,
+          "tn": 12212
+        },
+        "globalThreshold": {
+          "tp": 2773,
+          "fp": 0,
+          "fn": 375,
+          "tn": 12212
+        },
+        "otsu": {
+          "tp": 3139,
+          "fp": 701,
+          "fn": 9,
+          "tn": 11511
+        }
+      }
+    },
+    {
+      "seed": 12000,
+      "noise": 40,
+      "otsuThreshold": 72,
+      "methods": {
+        "mlp": {
+          "tp": 2497,
+          "fp": 1,
+          "fn": 543,
+          "tn": 12319
+        },
+        "globalThreshold": {
+          "tp": 2176,
+          "fp": 94,
+          "fn": 864,
+          "tn": 12226
+        },
+        "otsu": {
+          "tp": 3022,
+          "fp": 2041,
+          "fn": 18,
+          "tn": 10279
+        }
+      }
+    },
+    {
+      "seed": 12001,
+      "noise": 40,
+      "otsuThreshold": 63,
+      "methods": {
+        "mlp": {
+          "tp": 1674,
+          "fp": 0,
+          "fn": 1094,
+          "tn": 12592
+        },
+        "globalThreshold": {
+          "tp": 1619,
+          "fp": 44,
+          "fn": 1149,
+          "tn": 12548
+        },
+        "otsu": {
+          "tp": 2758,
+          "fp": 2978,
+          "fn": 10,
+          "tn": 9614
+        }
+      }
+    },
+    {
+      "seed": 12002,
+      "noise": 40,
+      "otsuThreshold": 96,
+      "methods": {
+        "mlp": {
+          "tp": 2761,
+          "fp": 411,
+          "fn": 52,
+          "tn": 12136
+        },
+        "globalThreshold": {
+          "tp": 2791,
+          "fp": 1116,
+          "fn": 22,
+          "tn": 11431
+        },
+        "otsu": {
+          "tp": 2807,
+          "fp": 2015,
+          "fn": 6,
+          "tn": 10532
+        }
+      }
+    },
+    {
+      "seed": 12003,
+      "noise": 40,
+      "otsuThreshold": 91,
+      "methods": {
+        "mlp": {
+          "tp": 2873,
+          "fp": 183,
+          "fn": 71,
+          "tn": 12233
+        },
+        "globalThreshold": {
+          "tp": 2824,
+          "fp": 869,
+          "fn": 120,
+          "tn": 11547
+        },
+        "otsu": {
+          "tp": 2936,
+          "fp": 2316,
+          "fn": 8,
+          "tn": 10100
+        }
+      }
+    },
+    {
+      "seed": 12004,
+      "noise": 40,
+      "otsuThreshold": 84,
+      "methods": {
+        "mlp": {
+          "tp": 2688,
+          "fp": 53,
+          "fn": 192,
+          "tn": 12427
+        },
+        "globalThreshold": {
+          "tp": 2536,
+          "fp": 572,
+          "fn": 344,
+          "tn": 11908
+        },
+        "otsu": {
+          "tp": 2851,
+          "fp": 2533,
+          "fn": 29,
+          "tn": 9947
+        }
+      }
+    },
+    {
+      "seed": 12005,
+      "noise": 40,
+      "otsuThreshold": 77,
+      "methods": {
+        "mlp": {
+          "tp": 2558,
+          "fp": 5,
+          "fn": 365,
+          "tn": 12432
+        },
+        "globalThreshold": {
+          "tp": 2332,
+          "fp": 294,
+          "fn": 591,
+          "tn": 12143
+        },
+        "otsu": {
+          "tp": 2880,
+          "fp": 2369,
+          "fn": 43,
+          "tn": 10068
+        }
+      }
+    },
+    {
+      "seed": 12006,
+      "noise": 40,
+      "otsuThreshold": 69,
+      "methods": {
+        "mlp": {
+          "tp": 2208,
+          "fp": 1,
+          "fn": 756,
+          "tn": 12395
+        },
+        "globalThreshold": {
+          "tp": 1990,
+          "fp": 72,
+          "fn": 974,
+          "tn": 12324
+        },
+        "otsu": {
+          "tp": 2946,
+          "fp": 2408,
+          "fn": 18,
+          "tn": 9988
+        }
+      }
+    },
+    {
+      "seed": 12007,
+      "noise": 40,
+      "otsuThreshold": 102,
+      "methods": {
+        "mlp": {
+          "tp": 2918,
+          "fp": 357,
+          "fn": 47,
+          "tn": 12038
+        },
+        "globalThreshold": {
+          "tp": 2935,
+          "fp": 785,
+          "fn": 30,
+          "tn": 11610
+        },
+        "otsu": {
+          "tp": 2954,
+          "fp": 1100,
+          "fn": 11,
+          "tn": 11295
+        }
+      }
+    },
+    {
+      "seed": 12008,
+      "noise": 40,
+      "otsuThreshold": 95,
+      "methods": {
+        "mlp": {
+          "tp": 2987,
+          "fp": 191,
+          "fn": 70,
+          "tn": 12112
+        },
+        "globalThreshold": {
+          "tp": 3011,
+          "fp": 736,
+          "fn": 46,
+          "tn": 11567
+        },
+        "otsu": {
+          "tp": 3049,
+          "fp": 1500,
+          "fn": 8,
+          "tn": 10803
+        }
+      }
+    },
+    {
+      "seed": 12009,
+      "noise": 40,
+      "otsuThreshold": 90,
+      "methods": {
+        "mlp": {
+          "tp": 3095,
+          "fp": 107,
+          "fn": 114,
+          "tn": 12044
+        },
+        "globalThreshold": {
+          "tp": 3051,
+          "fp": 722,
+          "fn": 158,
+          "tn": 11429
+        },
+        "otsu": {
+          "tp": 3199,
+          "fp": 1951,
+          "fn": 10,
+          "tn": 10200
+        }
+      }
+    },
+    {
+      "seed": 12010,
+      "noise": 40,
+      "otsuThreshold": 81,
+      "methods": {
+        "mlp": {
+          "tp": 2571,
+          "fp": 23,
+          "fn": 219,
+          "tn": 12547
+        },
+        "globalThreshold": {
+          "tp": 2401,
+          "fp": 468,
+          "fn": 389,
+          "tn": 12102
+        },
+        "otsu": {
+          "tp": 2771,
+          "fp": 2675,
+          "fn": 19,
+          "tn": 9895
+        }
+      }
+    },
+    {
+      "seed": 12011,
+      "noise": 40,
+      "otsuThreshold": 76,
+      "methods": {
+        "mlp": {
+          "tp": 2703,
+          "fp": 4,
+          "fn": 445,
+          "tn": 12208
+        },
+        "globalThreshold": {
+          "tp": 2392,
+          "fp": 237,
+          "fn": 756,
+          "tn": 11975
+        },
+        "otsu": {
+          "tp": 3107,
+          "fp": 2666,
+          "fn": 41,
+          "tn": 9546
+        }
+      }
+    },
+    {
+      "seed": 12000,
+      "noise": 60,
+      "otsuThreshold": 66,
+      "methods": {
+        "mlp": {
+          "tp": 2398,
+          "fp": 18,
+          "fn": 642,
+          "tn": 12302
+        },
+        "globalThreshold": {
+          "tp": 1974,
+          "fp": 505,
+          "fn": 1066,
+          "tn": 11815
+        },
+        "otsu": {
+          "tp": 2931,
+          "fp": 3716,
+          "fn": 109,
+          "tn": 8604
+        }
+      }
+    },
+    {
+      "seed": 12001,
+      "noise": 60,
+      "otsuThreshold": 61,
+      "methods": {
+        "mlp": {
+          "tp": 1649,
+          "fp": 8,
+          "fn": 1119,
+          "tn": 12584
+        },
+        "globalThreshold": {
+          "tp": 1540,
+          "fp": 432,
+          "fn": 1228,
+          "tn": 12160
+        },
+        "otsu": {
+          "tp": 2620,
+          "fp": 4147,
+          "fn": 148,
+          "tn": 8445
+        }
+      }
+    },
+    {
+      "seed": 12002,
+      "noise": 60,
+      "otsuThreshold": 89,
+      "methods": {
+        "mlp": {
+          "tp": 2748,
+          "fp": 728,
+          "fn": 65,
+          "tn": 11819
+        },
+        "globalThreshold": {
+          "tp": 2623,
+          "fp": 1845,
+          "fn": 190,
+          "tn": 10702
+        },
+        "otsu": {
+          "tp": 2797,
+          "fp": 3410,
+          "fn": 16,
+          "tn": 9137
+        }
+      }
+    },
+    {
+      "seed": 12003,
+      "noise": 60,
+      "otsuThreshold": 85,
+      "methods": {
+        "mlp": {
+          "tp": 2858,
+          "fp": 452,
+          "fn": 86,
+          "tn": 11964
+        },
+        "globalThreshold": {
+          "tp": 2533,
+          "fp": 1727,
+          "fn": 411,
+          "tn": 10689
+        },
+        "otsu": {
+          "tp": 2889,
+          "fp": 3718,
+          "fn": 55,
+          "tn": 8698
+        }
+      }
+    },
+    {
+      "seed": 12004,
+      "noise": 60,
+      "otsuThreshold": 78,
+      "methods": {
+        "mlp": {
+          "tp": 2634,
+          "fp": 253,
+          "fn": 246,
+          "tn": 12227
+        },
+        "globalThreshold": {
+          "tp": 2221,
+          "fp": 1408,
+          "fn": 659,
+          "tn": 11072
+        },
+        "otsu": {
+          "tp": 2773,
+          "fp": 4043,
+          "fn": 107,
+          "tn": 8437
+        }
+      }
+    },
+    {
+      "seed": 12005,
+      "noise": 60,
+      "otsuThreshold": 71,
+      "methods": {
+        "mlp": {
+          "tp": 2445,
+          "fp": 83,
+          "fn": 478,
+          "tn": 12354
+        },
+        "globalThreshold": {
+          "tp": 2055,
+          "fp": 891,
+          "fn": 868,
+          "tn": 11546
+        },
+        "otsu": {
+          "tp": 2806,
+          "fp": 3922,
+          "fn": 117,
+          "tn": 8515
+        }
+      }
+    },
+    {
+      "seed": 12006,
+      "noise": 60,
+      "otsuThreshold": 64,
+      "methods": {
+        "mlp": {
+          "tp": 2098,
+          "fp": 18,
+          "fn": 866,
+          "tn": 12378
+        },
+        "globalThreshold": {
+          "tp": 1806,
+          "fp": 515,
+          "fn": 1158,
+          "tn": 11881
+        },
+        "otsu": {
+          "tp": 2832,
+          "fp": 4044,
+          "fn": 132,
+          "tn": 8352
+        }
+      }
+    },
+    {
+      "seed": 12007,
+      "noise": 60,
+      "otsuThreshold": 93,
+      "methods": {
+        "mlp": {
+          "tp": 2894,
+          "fp": 558,
+          "fn": 71,
+          "tn": 11837
+        },
+        "globalThreshold": {
+          "tp": 2824,
+          "fp": 1430,
+          "fn": 141,
+          "tn": 10965
+        },
+        "otsu": {
+          "tp": 2925,
+          "fp": 2513,
+          "fn": 40,
+          "tn": 9882
+        }
+      }
+    },
+    {
+      "seed": 12008,
+      "noise": 60,
+      "otsuThreshold": 87,
+      "methods": {
+        "mlp": {
+          "tp": 2978,
+          "fp": 429,
+          "fn": 79,
+          "tn": 11874
+        },
+        "globalThreshold": {
+          "tp": 2781,
+          "fp": 1377,
+          "fn": 276,
+          "tn": 10926
+        },
+        "otsu": {
+          "tp": 3027,
+          "fp": 2993,
+          "fn": 30,
+          "tn": 9310
+        }
+      }
+    },
+    {
+      "seed": 12009,
+      "noise": 60,
+      "otsuThreshold": 83,
+      "methods": {
+        "mlp": {
+          "tp": 3062,
+          "fp": 364,
+          "fn": 147,
+          "tn": 11787
+        },
+        "globalThreshold": {
+          "tp": 2695,
+          "fp": 1419,
+          "fn": 514,
+          "tn": 10732
+        },
+        "otsu": {
+          "tp": 3156,
+          "fp": 3434,
+          "fn": 53,
+          "tn": 8717
+        }
+      }
+    },
+    {
+      "seed": 12010,
+      "noise": 60,
+      "otsuThreshold": 76,
+      "methods": {
+        "mlp": {
+          "tp": 2521,
+          "fp": 166,
+          "fn": 269,
+          "tn": 12404
+        },
+        "globalThreshold": {
+          "tp": 2090,
+          "fp": 1260,
+          "fn": 700,
+          "tn": 11310
+        },
+        "otsu": {
+          "tp": 2698,
+          "fp": 4081,
+          "fn": 92,
+          "tn": 8489
+        }
+      }
+    },
+    {
+      "seed": 12011,
+      "noise": 60,
+      "otsuThreshold": 72,
+      "methods": {
+        "mlp": {
+          "tp": 2601,
+          "fp": 67,
+          "fn": 547,
+          "tn": 12145
+        },
+        "globalThreshold": {
+          "tp": 2134,
+          "fp": 900,
+          "fn": 1014,
+          "tn": 11312
+        },
+        "otsu": {
+          "tp": 2977,
+          "fp": 4042,
+          "fn": 171,
+          "tn": 8170
+        }
+      }
+    }
+  ],
+  "modelSha256": "ece31e520e17c05a1001146f9fe94238c3c4f8f549daaa79748e5c79333dfd9a"
+}

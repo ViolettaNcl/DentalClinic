@@ -32,7 +32,9 @@
 - [Практические сценарии API](API_RECIPES.ru.md)
 - [Модель угроз STRIDE](THREAT_MODEL.ru.md)
 - [Производительность и ML](BENCHMARKS.ru.md)
-- [Правила сообщества (EN)](../CODE_OF_CONDUCT.md)
+- [Research Lab — сравнение моделей](RESEARCH_LAB.ru.md)
+- [Центр сообщества](COMMUNITY_HUB.ru.md) · [Правила (EN)](../CODE_OF_CONDUCT.md)
+- [Release Center](RELEASE_CENTER.ru.md)
 
 ## Дополнительные руководства
 
@@ -40,6 +42,7 @@
 - [Бизнес-процессы](DOMAIN_WORKFLOWS.ru.md)
 - [Архитектурные решения](ENGINEERING_DECISIONS.ru.md)
 - [Стратегия тестирования](TEST_STRATEGY.ru.md)
+- [Локальная браузерная регрессия](LOCAL_BROWSER_REGRESSION.ru.md)
 - [Эксплуатационный runbook](OPERATIONS_RUNBOOK.ru.md)
 
 ## Инженерный справочник

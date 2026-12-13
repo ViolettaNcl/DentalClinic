@@ -7,7 +7,9 @@
     "test:e2e": "playwright test",
     "assets:check": "node scripts/sync-asset-register.mjs --check",
     "assets:sync": "node scripts/sync-asset-register.mjs --write",
-    "benchmark:public": "node scripts/benchmark-public-api.mjs"
+    "benchmark:public": "node scripts/benchmark-public-api.mjs",
+    "research:vision": "node scripts/evaluate-dental-vision.mjs",
+    "test:browser:local": "playwright test -c playwright.local.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security reporting
+    url: https://github.com/ViolettaNcl/DentalClinic/blob/main/SECURITY.md
+    about: Do not disclose vulnerability details or sensitive information in a public issue.
+  - name: Contributor guide
+    url: https://github.com/ViolettaNcl/DentalClinic/blob/main/docs/COMMUNITY_HUB.md
+    about: Find a contribution path and existing issue labels before opening a new issue.
