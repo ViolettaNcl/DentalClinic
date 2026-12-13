@@ -45,7 +45,7 @@
 <img src="docs/assets/readme-divider.svg" width="100%" alt="" aria-hidden="true">
 
 <a id="showcase"></a>
-## 🎬 Showcase
+## Showcase
 
 <!-- showcase:start -->
 <p align="center">
@@ -62,113 +62,87 @@
 The 1.0 core remains the baseline; Studio is now in main. The live site is a demonstration; do not enter real personal or medical information. Privacy, legal and operational tooling are implemented as engineering foundations, not proof of clinical or legal readiness. See [final acceptance and limitations](docs/FINAL_RELEASE.md) and [commercial release gate](docs/COMPLIANCE_RELEASE_GATE.md).
 
 <a id="features"></a>
-## ✨ What you get
+## Features
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
-### 🌐 Public site
-- Service catalogue with live prices
-- Doctor profiles and one-click booking
-- Guest appointment requests
-- **In-page routes** (car · walk · transit)
-- Reviews with moderation and translation
-- 5 languages incl. Arabic **RTL**
+### Public website
+
+- Service catalogue and database-backed reference prices
+- RUB, USD, EUR and DZD display currencies
+- Doctor profiles, guest appointment requests and in-page routes
+- Reviews, translation and five UI languages, including Arabic RTL
 
 </td>
 <td width="33%" valign="top">
 
-### 👤 Patient workspace
-- Registration and secure cookie sessions
-- Appointment history and status
-- Reschedule / cancel within clinic rules
-- Profile, avatar, password change
-- Reviews after completed visits
-- **Realtime** notifications (SignalR)
+### Patient portal
+
+- Registration, secure sessions and profile management
+- Appointment history, rescheduling and cancellation
+- Reviews for completed visits and realtime notifications
+- Password-confirmed data export, privacy requests and marketing preferences
 
 </td>
 <td width="33%" valign="top">
 
-### 🏥 Clinic operations
-- Appointment CRM and phone bookings
-- Doctors, services and schedules
-- Availability-aware calendar
-- Analytics, XLSX and printable reports
-- Multi-admin with super-admin safeguards
-- Reminders and follow-ups automation
+### Clinic operations
+
+- Appointment CRM, phone bookings and availability-aware schedules
+- Doctor and service management, review moderation
+- Analytics, XLSX exports and printable reports
+- Administrator access, knowledge review, audit and system health
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### 🤖 Denta assistant
-- Answers from SQL-backed clinic facts first
-- Gemini structured output for the rest
-- Allow-listed links, safe booking hand-off
-- Healthcare-safety rules, optional voice
+### Denta assistant
+
+- Clinic facts retrieved from SQL before optional Gemini generation
+- Validated structured answers, browser SSE and booking hand-off
+- Optional ElevenLabs speech and admin conversation statistics
 
 </td>
 <td valign="top">
 
-### 🛡 Security by design
-- JWT in `HttpOnly` + `SameSite=Strict` cookies
-- Per-token logout, token-version revocation
-- Same-origin checks, CORS allow-list
-- Rate limits + SQL-backed distributed quotas
+### Security and privacy
+
+- HttpOnly JWT cookies, token revocation and role/ownership checks
+- Same-origin validation, rate limits and SQL-backed quotas
+- Privacy request queue, consent records, retention and audit controls
 
 </td>
 <td valign="top">
 
-### ✨ Polished UX
-- Motion layer: reveals, tilt, ripple, glow
-- Symmetric header, mobile-first layouts
-- Responsive layouts from 320 px
-- Honours `prefers-reduced-motion`
+### Interactive experience
+
+- Responsive pages, keyboard navigation and reduced-motion support
+- Localized interface and native dialogs
+- Dental Studio: browser-side 3D, educational visualizations and synthetic ML
 
 </td>
 </tr>
 </table>
 
+[Full capability map](docs/PRODUCT_MAP.md) · [User guide](docs/en/USER_GUIDE.md) · [Administrator guide](docs/en/ADMIN_GUIDE.md)
+
 <a id="whats-new"></a>
-### 🦷 Dental Studio
+## What's new
 
-[Open Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html) · [Technical guide](docs/DENTAL_STUDIO.md) · [Portfolio Case Study](docs/CASE_STUDY.md)
+The latest extension includes **[Dental Studio](docs/DENTAL_STUDIO.md)**, a browser-based educational workspace with layered tooth anatomy, a fictional dental passport, the existing Smile Meter, a clinic digital twin, booking forecasts and a segmentation experiment. Three.js and the ML models run locally; the data and evaluation metrics are synthetic.
 
-| | Module | Capabilities |
-|:-:|---|---|
-| 🦷 | **3D Anatomy** | Eight layered GLBs, 32 representative FDI positions, orbit, cutaway and tissue controls |
-| 📋 | **Dental Passport** | Fictional odontogram and visit timeline |
-| ✨ | **Smile Studio** | Link to the existing interactive Smile Meter |
-| 🏥 | **Clinic Digital Twin** | Local six-room procedural 3D scene, room selection, perspective and floor plan |
-| 📊 | **Analytics** | OLS booking forecast on 28 synthetic observations with temporal validation |
-| 🧠 | **Vision Lab** | Six-image illustrative atlas and independent 5–10–1 MLP experiment |
+The service catalogue now includes the missing Fillings reference prices through a guarded database migration. The existing administrator-managed prices are preserved. [Price migration](docs/DENTAL_STUDIO_FILLINGS_FIX.md).
 
-<p align="center"><a href="docs/showcase/studio-anatomy.jpg"><img src="docs/showcase/studio-anatomy.jpg" width="48%" alt="Interactive anatomy"></a> <a href="docs/showcase/studio-twin.jpg"><img src="docs/showcase/studio-twin.jpg" width="48%" alt="Interactive clinic twin"></a></p>
-<p align="center"><a href="docs/showcase/studio-analytics.jpg"><img src="docs/showcase/studio-analytics.jpg" width="48%" alt="Analytics"></a> <a href="docs/showcase/studio-vision-experiment.jpg"><img src="docs/showcase/studio-vision-experiment.jpg" width="48%" alt="Segmentation experiment"></a></p>
-
-MLP: IoU **85.59%**, Dice **92.23%** on synthetic validation. Atlas images are not model input or output. Local Three.js, Meshopt, WebGL and ML require no paid Studio API. [Training record](docs/DENTAL_VISION_TRAINING.md) · [Asset licenses](docs/DENTAL_STUDIO_ASSETS.md).
-
-## 🚀 What's new
-
-| | Change | Why it matters |
-|:-:|---|---|
-| 🦷 | **Dental Studio and redesigned public pages.** Six modules, responsive gallery, 3D and ML. | Interactive technology demonstration separate from patient data. |
-| 💳 | **Fillings prices.** Migration adds missing 3,500 and 5,000 RUB slots without overwriting administrator records. | The server catalogue remains authoritative. [Details](docs/DENTAL_STUDIO_FILLINGS_FIX.md). |
-| 🎬 | **Current Showcase.** 22 live Render captures, including WebGL and mobile views. | [Successful capture](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210373) and [manifest](docs/showcase/manifest.json). |
-| 🔐 | **Reliable patient sign-in across instances.** Logout revokes only the current token (`jti`); database latency during session validation returns a retryable `503` instead of `401`. | Fresh logins and registrations are no longer rejected by another Vercel instance, and slow queries never log a patient out. |
-| 🗺 | **Routes inside the contact page.** The map moved to the Yandex Maps widget with real driving, walking and transit directions, plus an "open in navigator" link. | The legacy Google embed was no longer framable and rendered an empty map. |
-| ✨ | **Site-wide motion layer.** Scroll reveals, hero particles and cursor glow, 3D card tilt, ripple and shine, animated counters and modals. | A premium feel with one CSS file and one deferred script — no frameworks. |
-| 📐 | **Symmetric header and responsive hardening.** Centred desktop navigation; header controls work from the first paint. | Consistent layout on every screen; fixed an E2E race on the language switcher. |
-| ⚡ | **Cache-safe static assets.** HTML, JS, CSS and i18n revalidate via `ETag`. | Visitors never run a stale mix of ES modules after a deploy. |
-
-Full history: [CHANGELOG.md](CHANGELOG.md).
+[Explore Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html) · [Case study](docs/CASE_STUDY.md) · [Changelog](CHANGELOG.md)
 
 <img src="docs/assets/readme-divider.svg" width="100%" alt="" aria-hidden="true">
 
 <a id="architecture"></a>
-## 🏗 Architecture
+## Architecture
 
 <p align="center">
   <img src="docs/assets/readme-architecture.svg" alt="Animated architecture diagram: browser, ASP.NET Core 10 modular monolith, SQL Server, SignalR, Gemini, ElevenLabs, Yandex Maps and Vercel Cron" width="100%">
@@ -199,24 +173,9 @@ sequenceDiagram
 
 </details>
 
-<details>
-<summary><strong>Dental Studio — browser-side 3D and ML (Mermaid)</strong></summary>
-
-```mermaid
-flowchart LR
-    A[Studio gallery] --> B[Native dialog]
-    A --> C[Canonical Smile Meter]
-    B --> D[Three.js / GLB / procedural twin]
-    B --> E[Synthetic OLS forecast]
-    B --> F[Local MLP / synthetic phantoms]
-    B --> G[Illustrative imaging atlas]
-```
-
-</details>
-
 Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, request flows and design decisions.
 
-## 🧰 Technology stack
+## Technology stack
 
 | Layer | Stack |
 |---|---|
@@ -230,11 +189,11 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 | **Testing** | ![xUnit](https://img.shields.io/badge/xUnit-512BD4) ![Node test runner](https://img.shields.io/badge/node:test-339933?logo=nodedotjs&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white) ![axe-core](https://img.shields.io/badge/axe--core-663399) |
 
 <a id="quality"></a>
-## ✅ Quality gates
+## Quality gates
 
-> Evidence from December 13, 2026: [Showcase](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210373) passed, with 22 screenshots and ready-state anatomy/twin WebGL. [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142501996) and [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142501989) passed. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142502029) failed. Capture does not establish complete backend identity, migration application or authenticated E2E acceptance. [Release evidence](docs/FINAL_RELEASE.md).
+> The [public browser capture](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49142210373), [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073612) and [production smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073683) passed. The [CI run](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49143073687) on `d8d87aa` failed. Full authenticated E2E and database migration verification remain open. See [release evidence](docs/FINAL_RELEASE.md).
 
-| Workflow | What it proves |
+| Workflow | Scope |
 |---|---|
 | **CI** | Release build, JavaScript and .NET test suites |
 | **Production E2E** | Health, canonical URLs, accessibility (axe), languages + RTL, horizontal overflow, chat — on desktop and mobile |
@@ -246,7 +205,7 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 <img src="docs/assets/readme-divider.svg" width="100%" alt="" aria-hidden="true">
 
 <a id="quick-start"></a>
-## ⚡ Quick start
+## Quick start
 
 > **Prerequisites:** [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0) · SQL Server 2019+ or Azure SQL · Git · optional Node.js 22 (tests) and Docker Desktop
 
@@ -262,7 +221,7 @@ dotnet run --launch-profile http                # → http://localhost:5192 · S
 Replace the example database, JWT, origin and clinic values in `appsettings.json` first — real secrets must never be committed.
 
 <details>
-<summary><strong>🐳 Run with Docker Compose</strong></summary>
+<summary><strong>Run with Docker Compose</strong></summary>
 
 ```bash
 cp .env.example .env      # replace every placeholder
@@ -272,21 +231,22 @@ docker compose up --build # → http://localhost:8080 · SQL Server on localhost
 </details>
 
 <details>
-<summary><strong>🧪 Run the test suites</strong></summary>
+<summary><strong>Run the test suites</strong></summary>
 
 ```bash
 dotnet test DentalClinic.Tests/DentalClinic.Tests.csproj --configuration Release
 npm install
 npm run test:js
 npx playwright install chromium
-npm run test:e2e                      # targets the live site by default
+npm run test:e2e                      # public site by default
 BASE_URL=http://localhost:5192 npx playwright test   # or a local/approved environment
+BASE_URL=http://localhost:5192 DC_STUDIO_PREVIEW=1 npx playwright test tests/e2e/dental-studio-preview.spec.js tests/e2e/fillings-prices.spec.js
 ```
 
 </details>
 
 <details>
-<summary><strong>⚙️ Configuration reference</strong></summary>
+<summary><strong>Configuration reference</strong></summary>
 
 Environment variables use `__` for nested keys, e.g. `Jwt__Key`.
 
@@ -307,7 +267,7 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 
 </details>
 
-## 🧭 Operational boundaries
+## Operational boundaries
 
 - **Medical safety** — Denta, Smile Meter and Dental Studio are informational, never diagnostic or treatment-planning tools.
 - **Operations** — deployment needs operator-managed secrets, an external database and separately provisioned administrators.
@@ -315,20 +275,21 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 - **Deployment status** — production runs on **Render** (free plan) at [dental-clinic-vjux.onrender.com](https://dental-clinic-vjux.onrender.com/) via [`render.yaml`](render.yaml) with automatic deployment configured for `main`; the free instance sleeps when idle and wakes in ~30–60 s. The Vercel configuration is kept as an alternative. See the [deployment guide](docs/en/DEPLOYMENT.md#5a-free-hosting-on-render-alternative-to-vercel).
 
 <a id="documentation"></a>
-## 📚 Documentation
+## Documentation
 
-| | Guide | English | Русский |
-|:-:|---|:-:|:-:|
-| 🏗 | Architecture — components, trust boundaries, data flow | [Open](docs/en/ARCHITECTURE.md) | [Открыть](docs/ARCHITECTURE.md) |
-| 📡 | REST API — routes, access rules, limits, errors | [Open](docs/en/API.md) | [Открыть](docs/API.md) |
-| 🗃 | Data dictionary — entities, constraints, retention | [Open](docs/en/DATA_DICTIONARY.md) | [Открыть](docs/DATA_DICTIONARY.md) |
-| 👨‍💻 | Developer guide — setup, migrations, tests | [Open](docs/en/DEVELOPER_GUIDE.md) | [Открыть](docs/DEVELOPER_GUIDE.md) |
-| 🚀 | Deployment — Vercel, Docker, cron, release checks | [Open](docs/en/DEPLOYMENT.md) | [Открыть](docs/DEPLOYMENT.md) |
-| 🔒 | Security — controls, secrets, residual risks | [Open](docs/en/SECURITY.md) | [Открыть](docs/SECURITY.md) |
-| 👤 | User guide — visitors and patients | [Open](docs/en/USER_GUIDE.md) | [Открыть](docs/USER_GUIDE.md) |
-| 👑 | Administrator guide — clinic and super-admin | [Open](docs/en/ADMIN_GUIDE.md) | [Открыть](docs/ADMIN_GUIDE.md) |
-| 🦷 | Dental Studio — WebGL, ML and assets | [Open](docs/DENTAL_STUDIO.md) | [Открыть](docs/DENTAL_STUDIO.ru.md) |
-| 🎬 | Portfolio Case Study and showcase | [Case study](docs/CASE_STUDY.md) | [Галерея](docs/showcase/README.md) |
+| Guide | English | Русский |
+|---|:-:|:-:|
+| Product capabilities and source map | [Open](docs/PRODUCT_MAP.md) | [Открыть](docs/PRODUCT_MAP.ru.md) |
+| Architecture — components, trust boundaries, data flow | [Open](docs/en/ARCHITECTURE.md) | [Открыть](docs/ARCHITECTURE.md) |
+| REST API — routes, access rules, limits, errors | [Open](docs/en/API.md) | [Открыть](docs/API.md) |
+| Data dictionary — entities, constraints, retention | [Open](docs/en/DATA_DICTIONARY.md) | [Открыть](docs/DATA_DICTIONARY.md) |
+| Developer guide — setup, migrations, tests | [Open](docs/en/DEVELOPER_GUIDE.md) | [Открыть](docs/DEVELOPER_GUIDE.md) |
+| Deployment — Vercel, Docker, cron, release checks | [Open](docs/en/DEPLOYMENT.md) | [Открыть](docs/DEPLOYMENT.md) |
+| Security — controls, secrets, residual risks | [Open](docs/en/SECURITY.md) | [Открыть](docs/SECURITY.md) |
+| User guide — visitors and patients | [Open](docs/en/USER_GUIDE.md) | [Открыть](docs/USER_GUIDE.md) |
+| Administrator guide — clinic and super-admin | [Open](docs/en/ADMIN_GUIDE.md) | [Открыть](docs/ADMIN_GUIDE.md) |
+| Dental Studio — WebGL, ML and assets | [Open](docs/DENTAL_STUDIO.md) | [Открыть](docs/DENTAL_STUDIO.ru.md) |
+| Portfolio Case Study and showcase | [Case study](docs/CASE_STUDY.md) | [Галерея](docs/showcase/README.md) |
 
 Start at the [documentation hub](docs/README.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md) · plans: [ROADMAP.md](ROADMAP.md) · vulnerabilities: [SECURITY.md](SECURITY.md) · history: [CHANGELOG.md](CHANGELOG.md).
 
@@ -337,5 +298,5 @@ Start at the [documentation hub](docs/README.md). Contributions: [CONTRIBUTING.m
 <img src="docs/assets/readme-footer.svg" width="100%" alt="DentalClinic — engineered with care · MIT licensed">
 
 <div align="center">
-<sub>Built and maintained by <a href="https://github.com/ViolettaNcl">Violetta Nicolaou</a> · released under the <a href="LICENSE">MIT License</a> · if this project helped you, a ⭐ is appreciated.</sub>
+<sub>Built and maintained by <a href="https://github.com/ViolettaNcl">Violetta Nicolaou</a> · released under the <a href="LICENSE">MIT License</a> · If you find the project useful, consider starring the repository.</sub>
 </div>

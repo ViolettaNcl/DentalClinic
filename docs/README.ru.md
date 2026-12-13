@@ -6,13 +6,15 @@
 
 ## Актуальный срез — 13.12.2026
 
-Срез исходников: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a3c025953327ef0dc05d3cde2dd9e8796c604a5), 13.12.2026. [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337780) завершился ошибкой на JS-тестах; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337804) и [Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49029337801) успешны. Версия на Render, применение миграции, WebGL и визуальная приёмка отдельно не подтверждены.
+Браузерная съёмка: 22 актуальных скриншота, WebGL и сверка выбранных исходников. [Текущие результаты](FINAL_RELEASE.md).
 
 [Studio](DENTAL_STUDIO.ru.md) · [Кейс (EN)](CASE_STUDY.md) · [Лицензии](DENTAL_STUDIO_ASSETS.md) · [Vision ML](DENTAL_VISION_TRAINING.md) · [Цены Fillings](DENTAL_STUDIO_FILLINGS_FIX.md)
 
 ## Финальная приёмка портфолио
 
 [Границы релиза и результаты проверок](FINAL_RELEASE.md) · [Условия коммерческого запуска](COMPLIANCE_RELEASE_GATE.md)
+
+[Карта возможностей и исходников](PRODUCT_MAP.ru.md) · [Showcase](showcase/README.md)
 
 ## Продукт и эксплуатация
 
