@@ -10,7 +10,9 @@ The 1.0 core remains the baseline. The explicitly requested Studio extension is 
 - [x] Lock portal/npm dependencies, fix multilingual search and verify portal build (PR #210).
 - [x] Run synthetic Research Lab comparison and local review/pricing browser suite; see [Research Lab](docs/RESEARCH_LAB.md) and [browser evidence](docs/LOCAL_BROWSER_REGRESSION.md).
 - [x] Apply migrations to disposable SQL Server, verify tested fresh/upgrade paths and concurrent booking; measure local public API performance on seeded fixtures ([SQL Lab](docs/SQL_SERVER_LAB.md)).
-- [x] Exercise synthetic patient/admin HTTP journeys in the local SQL lab; authenticated browser journeys and deployed identity remain separate.
+- [x] Exercise synthetic patient/admin HTTP journeys in the local SQL lab.
+- [x] Verify checksum backup and restore to a fresh synthetic database ([Recovery Lab](docs/RECOVERY_LAB.md)); actual backup policy and RPO/RTO remain operator tasks.
+- Complete [authenticated Chromium acceptance](docs/AUTHENTICATED_BROWSER_LAB.md); verify deployed identity separately.
 - Publish the documentation portal only after GitHub Pages configuration is verified.
 - Verify Render serves the intended commit, migration and three Fillings prices.
 - Verify Studio WebGL, six cards, five workspaces, atlas/experiment, charts, locales, RTL, reduced motion and mobile.

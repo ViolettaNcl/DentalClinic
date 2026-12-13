@@ -22,11 +22,11 @@ flowchart LR
 |---|---|---|
 | Application CI | Release build, container, migrations discoverable, .NET and JS tests | Applying migrations to a real SQL Server |
 | Source security | CodeQL result, reviewed secrets and dependencies | Complete security audit |
-| Local browser | [Chromium fixture suite](LOCAL_BROWSER_REGRESSION.md) | Production or authenticated backend journeys |
+| Local browser | [Chromium fixture suite](LOCAL_BROWSER_REGRESSION.md); [authenticated SQL-backed browser lab](AUTHENTICATED_BROWSER_LAB.md) | Production deployment or full browser matrix |
 | Research | [Frozen holdout report](RESEARCH_LAB.md), exact reproducibility | Clinical validity |
 | Documentation | Strict MkDocs build, search, Mermaid, mobile, site artifact | GitHub Pages deployment |
 | Deployment | Intended deployed revision and public smoke | Full browser acceptance or real patient readiness |
-| SQL and operations | [SQL Lab](SQL_SERVER_LAB.md): isolated fresh/upgrade migration, booking concurrency and lock recovery | Production schema, backup/restore, legal and clinical approval |
+| SQL and operations | [SQL Lab](SQL_SERVER_LAB.md), [Recovery Lab](RECOVERY_LAB.md): isolated migrations, concurrency, lock recovery and synthetic snapshot restore | Production schema, actual backup policy, RPO/RTO, legal and clinical approval |
 
 ## Candidate checklist
 

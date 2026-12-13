@@ -19,7 +19,7 @@ Operator guidance, not a claim of 24/7 monitoring or a measured SLA. Keep creden
 ## Release procedure
 
 1. Identify source SHA and CI evidence; do not release with unreviewed failures.
-2. Verify SQL backup and test restoration; review migration effects.
+2. Verify SQL backup and test restoration; review migration effects. The [Recovery Lab](RECOVERY_LAB.md) provides a disposable checksum/restore drill, not a production backup schedule.
 3. Deploy through configured Render or separately authorized Vercel/Docker process.
 4. Check /health, public routes, live prices, synthetic roles, localization and Studio.
 5. Record sanitized evidence; refresh Showcase only from actual browser captures.

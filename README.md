@@ -296,6 +296,8 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | Research Lab | [Open](docs/RESEARCH_LAB.md) | [Открыть](docs/RESEARCH_LAB.ru.md) |
 | Local browser regression | [Open](docs/LOCAL_BROWSER_REGRESSION.md) | [Открыть](docs/LOCAL_BROWSER_REGRESSION.ru.md) |
 | SQL Server Integration Lab | [Open](docs/SQL_SERVER_LAB.md) | [Открыть](docs/SQL_SERVER_LAB.ru.md) |
+| Authenticated browser lab | [Open](docs/AUTHENTICATED_BROWSER_LAB.md) | [Открыть](docs/AUTHENTICATED_BROWSER_LAB.ru.md) |
+| Backup & Recovery Lab | [Open](docs/RECOVERY_LAB.md) | [Открыть](docs/RECOVERY_LAB.ru.md) |
 | Community hub | [Open](docs/COMMUNITY_HUB.md) | [Открыть](docs/COMMUNITY_HUB.ru.md) |
 | Release Center | [Open](docs/RELEASE_CENTER.md) | [Открыть](docs/RELEASE_CENTER.ru.md) |
 | Architecture atlas | [Open](docs/ARCHITECTURE_ATLAS.md) | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) |

@@ -296,6 +296,8 @@ BASE_URL=http://localhost:5192 DC_STUDIO_PREVIEW=1 npx playwright test tests/e2e
 | Research Lab | [Открыть](docs/RESEARCH_LAB.ru.md) | [Open](docs/RESEARCH_LAB.md) |
 | Локальная браузерная регрессия | [Открыть](docs/LOCAL_BROWSER_REGRESSION.ru.md) | [Open](docs/LOCAL_BROWSER_REGRESSION.md) |
 | SQL Server Integration Lab | [Открыть](docs/SQL_SERVER_LAB.ru.md) | [Open](docs/SQL_SERVER_LAB.md) |
+| Авторизованный браузер | [Открыть](docs/AUTHENTICATED_BROWSER_LAB.ru.md) | [Open](docs/AUTHENTICATED_BROWSER_LAB.md) |
+| Backup & Recovery Lab | [Открыть](docs/RECOVERY_LAB.ru.md) | [Open](docs/RECOVERY_LAB.md) |
 | Центр сообщества | [Открыть](docs/COMMUNITY_HUB.ru.md) | [Open](docs/COMMUNITY_HUB.md) |
 | Release Center | [Открыть](docs/RELEASE_CENTER.ru.md) | [Open](docs/RELEASE_CENTER.md) |
 | Архитектурный атлас | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) | [Open](docs/ARCHITECTURE_ATLAS.md) |
