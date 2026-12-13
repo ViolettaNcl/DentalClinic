@@ -334,5 +334,53 @@
     "title": "ML в браузере",
     "dest": "cookbook/browser-ml.ru.md",
     "source": "docs/cookbook/browser-ml.ru.md"
+  },
+  {
+    "section": "Overview",
+    "title": "Interactive product tour",
+    "dest": "PRODUCT_TOUR.md",
+    "source": "docs/PRODUCT_TOUR.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Интерактивный обзор продукта",
+    "dest": "PRODUCT_TOUR.ru.md",
+    "source": "docs/PRODUCT_TOUR.ru.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "API recipes",
+    "dest": "API_RECIPES.md",
+    "source": "docs/API_RECIPES.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Практические сценарии API",
+    "dest": "API_RECIPES.ru.md",
+    "source": "docs/API_RECIPES.ru.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "STRIDE threat model",
+    "dest": "THREAT_MODEL.md",
+    "source": "docs/THREAT_MODEL.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Модель угроз STRIDE",
+    "dest": "THREAT_MODEL.ru.md",
+    "source": "docs/THREAT_MODEL.ru.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Performance and ML evidence",
+    "dest": "BENCHMARKS.md",
+    "source": "docs/BENCHMARKS.md"
+  },
+  {
+    "section": "Русский",
+    "title": "Производительность и ML",
+    "dest": "BENCHMARKS.ru.md",
+    "source": "docs/BENCHMARKS.ru.md"
   }
 ]
