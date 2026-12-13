@@ -430,5 +430,17 @@
     "title": "Release Center",
     "dest": "RELEASE_CENTER.ru.md",
     "source": "docs/RELEASE_CENTER.ru.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "SQL Server Integration Lab",
+    "dest": "SQL_SERVER_LAB.md",
+    "source": "docs/SQL_SERVER_LAB.md"
+  },
+  {
+    "section": "Русский",
+    "title": "SQL Server Integration Lab",
+    "dest": "SQL_SERVER_LAB.ru.md",
+    "source": "docs/SQL_SERVER_LAB.ru.md"
   }
 ]

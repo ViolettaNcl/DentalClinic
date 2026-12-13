@@ -82,6 +82,7 @@ try {
   ['LOCAL_BROWSER_REGRESSION/', /Local browser regression/], ['LOCAL_BROWSER_REGRESSION.ru/', /Лаборатория локальной браузерной регрессии/],
   ['COMMUNITY_HUB/', /Community hub/], ['COMMUNITY_HUB.ru/', /Центр сообщества/],
   ['RELEASE_CENTER/', /Release Center/], ['RELEASE_CENTER.ru/', /Release Center/],
+  ['SQL_SERVER_LAB/', /SQL Server Integration Lab/], ['SQL_SERVER_LAB.ru/', /SQL Server Integration Lab/],
   ['PRODUCT_TOUR.ru/', /Интерактивный обзор/], ['API_RECIPES.ru/', /Практические сценарии/],
   ['THREAT_MODEL.ru/', /Модель угроз STRIDE/], ['BENCHMARKS.ru/', /Производительность и исследования/],
  ]) {
@@ -92,7 +93,7 @@ try {
    await graph.waitFor({state:'visible'});
    await page.waitForFunction(()=>{const img=document.querySelector('.md-content img[src$="vision-noise.svg"]');return img?.complete&&img.naturalWidth>0;});
   }
-  if(route.startsWith('THREAT_MODEL')||route.startsWith('RELEASE_CENTER')){
+  if(route.startsWith('THREAT_MODEL')||route.startsWith('RELEASE_CENTER')||route.startsWith('SQL_SERVER_LAB')){
    await page.locator('.dc-mermaid[data-rendered] svg').waitFor({state:'visible',timeout:45000});
    assert.equal(await page.locator('[data-diagram-error]').count(),0);
   }
@@ -107,5 +108,5 @@ try {
  await phone.screenshot({path:out+'/home-mobile.png',animations:'disabled'});
  await verifySearch(phone,'архитектурный атлас','mobile',true);
  checkExternal();
- console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, sixteen bilingual guide pages, Russian guide, mobile width.');
+ console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, eighteen bilingual guide pages, Russian guide, mobile width.');
 } finally { await browser.close(); }

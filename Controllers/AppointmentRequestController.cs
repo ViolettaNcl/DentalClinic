@@ -232,6 +232,10 @@ public class AppointmentRequestController : ControllerBase
         {
             throw;
         }
+        catch (Exception ex) when (DatabaseTransientError.IsTransient(ex))
+        {
+            throw; // MVC's transient database filter returns 503, not generic 500.
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка при создании заявки на приём");
@@ -401,6 +405,7 @@ public class AppointmentRequestController : ControllerBase
     [Authorize]
     public async Task<IActionResult> CancelOwn(int id, CancellationToken cancellationToken)
     {
+        await using var transaction = await BeginSchedulingTransactionAsync(cancellationToken);
         var request = await _context.AppointmentRequests.FindAsync([id], cancellationToken);
         if (request == null) return NotFound();
 
@@ -417,6 +422,7 @@ public class AppointmentRequestController : ControllerBase
 
         request.Status = AppointmentStatuses.Cancelled;
         await _context.SaveChangesAsync(cancellationToken);
+        if (transaction != null) await transaction.CommitAsync(cancellationToken);
 
         _logger.LogInformation("Пациент отменил свою запись #{Id}", request.Id);
 
@@ -499,6 +505,29 @@ public class AppointmentRequestController : ControllerBase
     private async Task<IDbContextTransaction?> BeginSchedulingTransactionAsync(CancellationToken cancellationToken)
     {
         if (!_context.Database.IsRelational()) return null;
-        return await _context.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
+        var transaction = await _context.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
+        try
+        {
+            // Serialize scheduling writers across app instances before any range read.
+            // Serializable alone can deadlock on competing read-to-insert upgrades.
+            // Coarse lock deliberately favors correctness over parallel slot throughput.
+            if (_context.Database.IsSqlServer())
+                await _context.Database.ExecuteSqlRawAsync("""
+                    DECLARE @result int;
+                    EXEC @result = sys.sp_getapplock
+                        @Resource = N'DentalClinic.AppointmentScheduling',
+                        @LockMode = 'Exclusive',
+                        @LockOwner = 'Transaction',
+                        @LockTimeout = 5000;
+                    IF @result < 0
+                        THROW 51040, 'Scheduling lock temporarily unavailable.', 1;
+                    """, cancellationToken);
+            return transaction;
+        }
+        catch
+        {
+            await transaction.DisposeAsync();
+            throw;
+        }
     }
 }

@@ -2,7 +2,7 @@
 
 [Handbook](README.md) · [Русский](BENCHMARKS.ru.md) · [Studio reference](DENTAL_STUDIO.md)
 
-Separate measured evidence from proposed performance targets. No fresh HTTP latency, throughput, memory or browser-performance measurements were obtained for this change. Render free-tier cold start is not a controlled benchmark.
+Separate measured evidence from proposed performance targets. The [SQL Server Integration Lab](SQL_SERVER_LAB.md) now records real local HTTP latency on a disposable seeded SQL database. Throughput, memory and browser performance remain unmeasured; Render free-tier cold start is not a controlled benchmark.
 
 ## Reproducible local HTTP baseline
 
@@ -22,8 +22,8 @@ The four local fixture tests verify allowlists, percentiles, sequential executio
 
 | Area | Metric | Current evidence |
 |---|---|---|
-| Public reads | p50/p95 latency, error rate | Not measured |
-| Concurrent booking | conflict rate, durable invariant, latency | Needs isolated real SQL run |
+| Public reads | p50/p95 latency, error rate | 360/360 successful measured local requests; [results](SQL_SERVER_LAB.md) |
+| Concurrent booking | conflict rate, durable invariant, latency | Two overlapping requests, one 200 and one 409 on real local SQL; no load/latency claim |
 | Browser | LCP, CLS, INP (field); lab trace separately | No new measurement |
 | Studio | render frame time, asset bytes, fallback behavior | No new measurement |
 | SQL | query duration, rows, locking and resource usage | No new measurement |

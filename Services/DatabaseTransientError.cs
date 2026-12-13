@@ -13,6 +13,9 @@ public static class DatabaseTransientError
     private static readonly HashSet<int> TransientSqlNumbers = new()
     {
         -2,     // timeout
+        1205,   // deadlock victim
+        1222,   // lock request timeout
+        51040,  // transaction-owned scheduling lock unavailable
         20,     // instance does not support encryption / transport level
         53,     // network path / server not found
         64,     // network name no longer available

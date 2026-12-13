@@ -195,6 +195,8 @@ Deep dive: [architecture guide](docs/en/ARCHITECTURE.md) — trust boundaries, r
 
 > Verified PR #216 head `c957848`: [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158224569) passed application/container build, migration discovery, **518/518 .NET** and **306/306 JS** tests; [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222917), [portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222868), [local browser 8/8](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158223012) and [research reproduction](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49158222898) passed. These checks do not establish production deployment identity, SQL Server migration application or full clinical acceptance. [Evidence and limitations](docs/FINAL_RELEASE.md).
 
+> Separate [SQL Server lab](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49162607011) on PR #217 head `7c935e3`: **10/10 SQL tests**, 36 actual local HTTP scenario requests and 360 benchmark reads with zero errors. [Methodology and measured results](docs/SQL_SERVER_LAB.md). Not production or clinical acceptance.
+
 | Workflow | Scope |
 |---|---|
 | **CI** | Release build, JavaScript and .NET test suites |
@@ -293,6 +295,7 @@ See [Security](docs/en/SECURITY.md) before configuring any shared or production 
 | Performance and ML evidence | [Open](docs/BENCHMARKS.md) | [Открыть](docs/BENCHMARKS.ru.md) |
 | Research Lab | [Open](docs/RESEARCH_LAB.md) | [Открыть](docs/RESEARCH_LAB.ru.md) |
 | Local browser regression | [Open](docs/LOCAL_BROWSER_REGRESSION.md) | [Открыть](docs/LOCAL_BROWSER_REGRESSION.ru.md) |
+| SQL Server Integration Lab | [Open](docs/SQL_SERVER_LAB.md) | [Открыть](docs/SQL_SERVER_LAB.ru.md) |
 | Community hub | [Open](docs/COMMUNITY_HUB.md) | [Открыть](docs/COMMUNITY_HUB.ru.md) |
 | Release Center | [Open](docs/RELEASE_CENTER.md) | [Открыть](docs/RELEASE_CENTER.ru.md) |
 | Architecture atlas | [Open](docs/ARCHITECTURE_ATLAS.md) | [Открыть](docs/ARCHITECTURE_ATLAS.ru.md) |

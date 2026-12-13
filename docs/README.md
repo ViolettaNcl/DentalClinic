@@ -43,6 +43,7 @@ Public browser capture: 22 current screenshots, ready-state WebGL views and sele
 - [Engineering decisions](ENGINEERING_DECISIONS.md)
 - [Test strategy](TEST_STRATEGY.md)
 - [Local browser regression](LOCAL_BROWSER_REGRESSION.md)
+- [SQL Server Integration Lab](SQL_SERVER_LAB.md)
 - [Operations runbook](OPERATIONS_RUNBOOK.md)
 
 ## Engineering reference
