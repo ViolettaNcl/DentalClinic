@@ -205,7 +205,8 @@ test('real patient and admin browser journey on SQL Server',async({browser})=>{
             const item=page.locator('#notification-list .notification-item[data-id="'+notice.id+'"]');
             await expect(item).toBeVisible();
             await expect(item).toHaveClass(/unread/);
-            await responseFor(page,'/api/notification/'+notice.id+'/read','PUT',()=>item.locator('.notification-message').click());
+            await expect(item.locator('button[data-notification-action="read"]')).toBeVisible();
+            await responseFor(page,'/api/notification/'+notice.id+'/read','PUT',()=>item.locator('button[data-notification-action="read"]').press('Enter'));
             await expect(item).not.toHaveClass(/unread/);
             const updated=await (await pc.request.get('/api/notification')).json();
             expect(updated.find(n=>n.id===notice.id)?.isRead).toBe(true);
