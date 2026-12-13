@@ -16,23 +16,18 @@ Build a coherent dental-service experience spanning discovery, appointment reque
 
 A modular ASP.NET Core 10 application with EF Core, SQL Server, a vanilla JavaScript frontend, five locales and RTL support. The core product combines public services and pricing, doctor profiles and maps, patient sessions, booking, administration, notifications and the Denta assistant. Studio extends the portfolio with local WebGL and synthetic machine learning without mixing demo records with patient operations.
 
-## Product gallery
+## Product showcase
 
-The following repository screenshots are archived captures from earlier builds, **not freshly verified screenshots of the December 13 revision**.
+<!-- case-showcase:start -->
+[Open the current application](https://dental-clinic-vjux.onrender.com/) and [Dental Studio](https://dental-clinic-vjux.onrender.com/pages/dental-studio.html). The previous screenshots are archived in [screenshots](screenshots/README.md) and removed from the current showcase. Fresh browser captures have not yet been verified.
+<!-- case-showcase:end -->
 
-| Public experience | Service discovery |
+| User journey | Product implementation |
 |---|---|
-| ![Home](screenshots/home.webp) | ![Services](screenshots/services.webp) |
-| ![Doctors](screenshots/doctors.webp) | ![Contact route](screenshots/contact-route.webp) |
-
-| Patient workspace | Clinic administration |
-|---|---|
-| ![Patient dashboard](screenshots/patient-dashboard.png) | ![Admin dashboard](screenshots/admin-dashboard.png) |
-| ![Assistant](screenshots/chat-bot.png) | ![Admin statistics](screenshots/admin-stats.png) |
-
-| Mobile home | Mobile contact |
-|---|---|
-| ![Mobile home](screenshots/mobile-home.webp) | ![Mobile contact](screenshots/mobile-contact.webp) |
+| Discover and compare | Public home, live service catalogue, doctor profiles, location and routing |
+| Request an appointment | Guest flow and authenticated patient appointments |
+| Operate the clinic | Admin booking, schedules, catalogue, moderation and analytics |
+| Explore technology | Educational Studio, local 3D and synthetic ML |
 
 ## Visual direction — Dental Studio
 
@@ -83,4 +78,4 @@ Source snapshot: [0a3c025](https://github.com/ViolettaNcl/DentalClinic/commit/0a
 
 Refresh public screenshots from the actual deployment after confirming the served revision. For private dashboards use a test database and synthetic accounts only, not real patient information. See [QA](QA_CHECKLIST.md) and [release evidence](FINAL_RELEASE.md). This is a portfolio demonstration, not a clinically validated product or commercial launch authorization.
 
-For a reproducible refresh of current public screenshots, see the [capture workflow](screenshots/README.md). Historical captures are retained until a reviewed replacement is available.
+For reproducible visual evidence, see the [capture workflow](screenshots/README.md). Historical captures are retained only as archive material.

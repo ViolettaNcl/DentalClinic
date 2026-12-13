@@ -56,6 +56,8 @@ When product behavior changes, update the English document and its Russian count
 
 ## Keeping documentation trustworthy
 
+[Documentation design and screenshot evidence policy](DOCUMENTATION_STYLE.md).
+
 - Describe behavior enforced by the current code, configuration, migrations, or CI.
 - Label plans and historical snapshots explicitly.
 - Never include production credentials, real patient data, private clinic records, or unredacted logs/screenshots.
