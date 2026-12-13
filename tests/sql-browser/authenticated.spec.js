@@ -41,7 +41,7 @@ async function isolatedContext(browser,lang='en',mobile=false){
     return context;
 }
 async function responseFor(page,path,method,action,status=200){
-    const pending=page.waitForResponse(r=>new URL(r.url()).pathname.toLowerCase()===path.toLowerCase()&&r.request().method()===method);
+    const pending=page.waitForResponse(r=>new URL(r.url()).pathname.toLowerCase()===path.toLowerCase()&&r.request().method()===method,{timeout:15000});
     await action();
     const response=await pending;
     // No request/response body or credential is logged by the assertion.
@@ -204,8 +204,13 @@ test('real patient and admin browser journey on SQL Server',async({browser})=>{
             await page.locator('#notification-bell-btn').click();
             const item=page.locator('#notification-list .notification-item[data-id="'+notice.id+'"]');
             await expect(item).toBeVisible();
-            await responseFor(page,'/api/notification/'+notice.id+'/read','PUT',()=>item.click());
+            await expect(item).toHaveClass(/unread/);
+            await responseFor(page,'/api/notification/'+notice.id+'/read','PUT',()=>item.locator('.notification-message').click());
             await expect(item).not.toHaveClass(/unread/);
+            const updated=await (await pc.request.get('/api/notification')).json();
+            expect(updated.find(n=>n.id===notice.id)?.isRead).toBe(true);
+            // Close the dropdown before moving to the profile/logout controls.
+            await page.locator('#notification-bell-btn').click();
             await nav(admin,'profile');
             await expect(admin.locator('#admin-profile-email')).toHaveValue('lab-admin@example.test');
             await logout(admin,ac,'#btn-logout');

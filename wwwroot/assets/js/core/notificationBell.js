@@ -230,9 +230,11 @@ class NotificationBell {
     }
 
     async markRead(id, el) {
-        el?.classList.remove('unread');
         try {
             await apiFetch(`/notification/${id}/read`, { method: 'PUT' });
+            el?.classList.remove('unread');
+            if (this._lastItems) this._lastItems = this._lastItems.map(item =>
+                item.id === id ? { ...item, isRead: true } : item);
             this.loadUnreadCount();
         } catch (err) {
             console.error('mark-read error:', err);
@@ -243,6 +245,7 @@ class NotificationBell {
         try {
             await apiFetch('/notification/read-all', { method: 'PUT' });
             this.list?.querySelectorAll('.notification-item.unread').forEach(el => el.classList.remove('unread'));
+            if (this._lastItems) this._lastItems = this._lastItems.map(item => ({ ...item, isRead: true }));
             this._renderBadge(0);
         } catch (err) {
             console.error('mark-all-read error:', err);
