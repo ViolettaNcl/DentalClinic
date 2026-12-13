@@ -33,6 +33,21 @@ public sealed class SqlServerIntegrationTests
         await DbSeeder.SeedAsync(db);
         Assert.Equal(counts, (await db.Doctors.CountAsync(), await db.Services.CountAsync(),
             await db.ClinicKnowledgeItems.CountAsync()));
+        // Materialize the mapped columns, not just COUNT(*). This catches drift
+        // that migration discovery and in-memory model checks cannot detect.
+        await db.Admins.AsNoTracking().Take(1).ToListAsync();
+        await db.Patients.AsNoTracking().Take(1).ToListAsync();
+        await db.Doctors.AsNoTracking().Take(1).ToListAsync();
+        await db.AppointmentRequests.AsNoTracking().Take(1).ToListAsync();
+        await db.Reviews.AsNoTracking().Take(1).ToListAsync();
+        await db.Notifications.AsNoTracking().Take(1).ToListAsync();
+        await db.Services.AsNoTracking().Take(1).ToListAsync();
+        await db.ChatMessageLogs.AsNoTracking().Take(1).ToListAsync();
+        await db.PaidApiUsageWindows.AsNoTracking().Take(1).ToListAsync();
+        await db.ClinicKnowledgeItems.AsNoTracking().Take(1).ToListAsync();
+        await db.PrivacyRequests.AsNoTracking().Take(1).ToListAsync();
+        await db.AdminAuditEvents.AsNoTracking().Take(1).ToListAsync();
+        await db.MarketingPreferenceEvents.AsNoTracking().Take(1).ToListAsync();
         var prices = await db.Services.Where(s => s.PageUrl == Fillings && s.IsActive)
             .OrderBy(s => s.SortOrder).Select(s => s.PriceFrom).ToArrayAsync();
         Assert.Equal(new decimal[] { 2500, 3500, 5000 }, prices);
@@ -120,6 +135,28 @@ public sealed class SqlServerIntegrationTests
         db.ChangeTracker.Clear();
         Assert.Equal(2, await db.Services.CountAsync());
         Assert.Single(await db.Services.Where(s => s.IsActive).ToArrayAsync());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Admin_timestamp_migration_preserves_existing_values_or_backfills_only_missing_schema(bool existing)
+    {
+        var lab = await SqlLabDatabase.OpenAsync();
+        await using var db = lab.CreateContext();
+        await db.GetService<IMigrator>().MigrateAsync("20261213001000_AddMissingFillingsPriceSlots");
+        if (existing)
+            await db.Database.ExecuteSqlRawAsync("ALTER TABLE dbo.Admins ADD CreatedAt datetime2 NOT NULL DEFAULT ('2020-01-02T03:04:05') WITH VALUES;");
+        await db.Database.ExecuteSqlRawAsync("""
+            INSERT INTO dbo.Admins (Email, PasswordHash) VALUES ('admin@example.test','not-a-login-hash');
+            """);
+        var before = DateTime.UtcNow.AddSeconds(-5);
+        await db.Database.MigrateAsync();
+        var admin = await db.Admins.AsNoTracking().SingleAsync();
+        Assert.Equal("admin@example.test", admin.Email);
+        Assert.False(admin.IsSuperAdmin);
+        if (existing) Assert.Equal(new DateTime(2020, 1, 2, 3, 4, 5), admin.CreatedAt);
+        else Assert.InRange(admin.CreatedAt, before, DateTime.UtcNow.AddSeconds(5));
     }
 
     [Fact]

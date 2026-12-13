@@ -1,0 +1,121 @@
+name: SQL Server integration lab
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Migrations/**'
+      - 'Data/**'
+      - 'Models/**'
+      - 'Services/**'
+      - 'Controllers/**'
+      - 'Filters/**'
+      - 'Program.cs'
+      - '**/*.csproj'
+      - 'DentalClinic.Tests/SqlLab/**'
+      - 'scripts/sql-lab-http.mjs'
+      - 'scripts/benchmark-public-api.mjs'
+      - '.github/workflows/sql-lab.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Migrations/**'
+      - 'Data/**'
+      - 'Models/**'
+      - 'Services/**'
+      - 'Controllers/**'
+      - 'Filters/**'
+      - 'Program.cs'
+      - '**/*.csproj'
+      - 'DentalClinic.Tests/SqlLab/**'
+      - 'scripts/sql-lab-http.mjs'
+      - 'scripts/benchmark-public-api.mjs'
+      - '.github/workflows/sql-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      SQL_LAB_IMAGE: mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.0.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '22'
+      - name: Start disposable SQL Server Developer container
+        shell: bash
+        run: |
+          set -euo pipefail
+          password="Aa9!$(openssl rand -hex 24)"
+          marker="$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          echo "::add-mask::$marker"
+          echo "DC_SQL_LAB_PASSWORD=$password" >> "$GITHUB_ENV"
+          echo "DC_SQL_LAB_TOKEN=$marker" >> "$GITHUB_ENV"
+          export MSSQL_SA_PASSWORD="$password"
+          docker pull "$SQL_LAB_IMAGE"
+          docker run -d --name dc-sql-lab --rm -p 127.0.0.1:15433:1433 \
+            -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD "$SQL_LAB_IMAGE"
+          ready=0
+          for i in {1..60}; do
+            if docker exec dc-sql-lab bash -c 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "SELECT 1"' >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          test "$ready" = 1
+          docker exec dc-sql-lab bash -c 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -d master -Q "$1"' _ \
+            "CREATE TABLE dbo.DentalClinicLabMarker (Token varchar(32) NOT NULL PRIMARY KEY); INSERT dbo.DentalClinicLabMarker VALUES ('$marker');"
+          docker image inspect "$SQL_LAB_IMAGE" --format '{{json .RepoDigests}}' > sql-lab-image.json
+          docker exec dc-sql-lab bash -c 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -h -1 -Q "SET NOCOUNT ON; SELECT CAST(SERVERPROPERTY('\''ProductVersion'\'') AS varchar(32));"' > sql-lab-version.txt
+      - name: Apply migrations and verify real relational invariants
+        run: dotnet test DentalClinic.Tests/SqlLab/DentalClinic.SqlLab.csproj --configuration Release --logger "trx;LogFileName=sql-lab.trx" --results-directory "$RUNNER_TEMP/sql-lab-tests"
+      - name: SQL-backed HTTP acceptance and real local API benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ConnectionStrings__DefaultConnection="Server=tcp:127.0.0.1,15433;Database=DentalClinicLab_Http_$DC_SQL_LAB_TOKEN;User Id=sa;Password=$DC_SQL_LAB_PASSWORD;TrustServerCertificate=True;Connect Timeout=5"
+          echo "::add-mask::$ConnectionStrings__DefaultConnection"
+          export Jwt__Key="$(openssl rand -hex 32)" Jwt__Issuer=DentalClinicSqlLab Jwt__Audience=DentalClinicSqlLab
+          echo "::add-mask::$Jwt__Key"
+          export ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://127.0.0.1:5192
+          export BackgroundJobs__EnableHostedServices=false Compliance__RequireRegistrationAcknowledgment=true Compliance__RequireBookingAcknowledgment=true
+          export Gemini__ApiKey='' ElevenLabs__ApiKey='' AllowedOrigins__0=http://127.0.0.1:5192
+          dotnet run --project DentalClinic.csproj --configuration Release --no-build --no-launch-profile > "$RUNNER_TEMP/sql-lab-app.log" 2>&1 &
+          app=$!
+          trap 'kill "$app" 2>/dev/null || true' EXIT
+          ready=0
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:5192/health >/dev/null 2>&1; then ready=1; break; fi
+            if ! kill -0 "$app" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          if [ "$ready" != 1 ]; then tail -n 60 "$RUNNER_TEMP/sql-lab-app.log"; exit 1; fi
+          node scripts/benchmark-public-api.mjs --fixture sql-server-2022-seeded-v1 > sql-lab-benchmark.json
+          node scripts/sql-lab-http.mjs
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          const p=JSON.parse(readFileSync('sql-lab-benchmark.json','utf8'));
+          console.log('SQL_LAB_BENCHMARK '+JSON.stringify({environment:p.environment,checkoutRevision:p.checkoutRevision,results:p.results.map(({route,repeat,summary})=>({route,repeat,...summary}))}));
+          JS
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: sql-server-lab-evidence
+          path: |
+            sql-lab-image.json
+            sql-lab-version.txt
+            sql-lab-benchmark.json
+            sql-lab-http.json
+            ${{ runner.temp }}/sql-lab-tests/*.trx
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove disposable container
+        if: always()
+        run: docker rm -f dc-sql-lab || true
