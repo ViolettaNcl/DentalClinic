@@ -31,7 +31,19 @@ jobs:
         run: dotnet build DentalClinic.csproj --no-restore --configuration Release
 
       - name: Build Vercel container image
-        run: docker build --file Dockerfile.vercel --tag dental-clinic:ci .
+        run: docker build --pull --file Dockerfile.vercel --tag dental-clinic:ci .
+
+      - name: Verify container .NET runtime security floor
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtimes="$(docker run --rm --entrypoint dotnet dental-clinic:ci --list-runtimes)"
+          printf '%s\n' "$runtimes"
+          for framework in Microsoft.NETCore.App Microsoft.AspNetCore.App; do
+            version="$(awk -v framework="$framework" '$1 == framework && $2 ~ /^10\.0\.[0-9]+$/ {print $2}' <<< "$runtimes" | sort -V | tail -n 1)"
+            test -n "$version"
+            test "$(printf '%s\n' 10.0.16 "$version" | sort -V | head -n 1)" = 10.0.16
+          done
 
       - name: Verify EF Core migrations are discoverable
         env:
