@@ -77,6 +77,10 @@ def convert(text, source, dest):
 if STAGE.exists():
     shutil.rmtree(STAGE)
 STAGE.mkdir()
+if re.fullmatch(r"[a-f0-9]{40}", REVISION) is None:
+    raise ValueError("Expected complete Git revision for the portal")
+# Public, reproducible provenance marker. No environment or deployment secrets.
+(STAGE / "revision.json").write_text(json.dumps({"schemaVersion": 1, "revision": REVISION}, sort_keys=True) + "\n", encoding="utf-8")
 for source, dest in MAPPING.items():
     target = STAGE / dest
     target.parent.mkdir(parents=True, exist_ok=True)

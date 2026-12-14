@@ -49,6 +49,7 @@ jobs:
       - name: Validate generated handbook
         run: |
           test -s site-docs/index.html
+          jq -e --arg sha "$GITHUB_SHA" '. == {schemaVersion: 1, revision: $sha}' site-docs/revision.json
           test -s site-docs/search/search_index.json
           test -s site-docs/ARCHITECTURE_ATLAS/index.html
           test -s site-docs/cookbook/index.html
@@ -65,6 +66,7 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/DentalClinic/ >/dev/null && break; sleep 1; done
+          curl --fail --silent --show-error http://127.0.0.1:8765/DentalClinic/revision.json | jq -e --arg sha "$GITHUB_SHA" '. == {schemaVersion: 1, revision: $sha}'
           DOCS_SCREENSHOTS="$RUNNER_TEMP/portal-preview" node scripts/check-docs-portal.mjs
       - uses: actions/upload-artifact@v7.0.1
         if: always()
@@ -97,3 +99,34 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  verify-publication:
+    name: Verify published handbook revision
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Require exact public marker and reachable handbook
+        shell: bash
+        env:
+          PAGES_ORIGIN: https://violettancl.github.io/DentalClinic
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          for attempt in $(seq 1 10); do
+            echo "Pages publication attempt $attempt/10 for $GITHUB_SHA"
+            marker="$(curl --fail --silent --show-error --max-time 10 --max-filesize 16384 -H 'Cache-Control: no-cache' "$PAGES_ORIGIN/revision.json?revision=$GITHUB_SHA" 2>/dev/null || true)"
+            if printf '%s' "$marker" | jq -e --arg sha "$GITHUB_SHA" '. == {schemaVersion: 1, revision: $sha}' >/dev/null 2>&1; then
+              home="$(curl --fail --silent --show-error --max-time 10 --max-filesize 2097152 "$PAGES_ORIGIN/?revision=$GITHUB_SHA" 2>/dev/null || true)"
+              if [[ "$home" == *"DentalClinic documentation"* ]] && curl --fail --silent --show-error --head --max-time 10 "$PAGES_ORIGIN/search/search_index.json" >/dev/null; then
+                echo "Public handbook revision confirmed: $GITHUB_SHA"
+                printf '### Public handbook verified\n\n- Revision: `%s`\n- URL: %s/\n' "$GITHUB_SHA" "$PAGES_ORIGIN" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "Pages publication is not verified for $GITHUB_SHA." >&2
+          exit 1
