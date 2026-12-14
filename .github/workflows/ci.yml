@@ -31,7 +31,10 @@ jobs:
         run: dotnet build DentalClinic.csproj --no-restore --configuration Release
 
       - name: Build Vercel container image
-        run: docker build --pull --file Dockerfile.vercel --tag dental-clinic:ci .
+        run: docker build --pull --build-arg SOURCE_REVISION="$GITHUB_SHA" --file Dockerfile.vercel --tag dental-clinic:ci .
+
+      - name: Verify baked source revision
+        run: test "$(docker run --rm --entrypoint cat dental-clinic:ci /app/deployment-revision.txt)" = "$GITHUB_SHA"
 
       - name: Verify container .NET runtime security floor
         shell: bash

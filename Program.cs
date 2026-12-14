@@ -495,6 +495,8 @@ builder.Services.AddResponseCompression(options =>
     options.EnableForHttps = true;
 });
 
+builder.Services.AddSingleton(DeploymentRevision.Read());
+
 var app = builder.Build();
 
 if (trustForwardedHeaders)
@@ -788,6 +790,13 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/health/revision", (HttpContext context, DeploymentRevision revision) =>
+{
+    context.Response.Headers.CacheControl = "no-store";
+    return Results.Json(new { revision = revision.Value },
+        statusCode: revision.Value is null ? StatusCodes.Status503ServiceUnavailable : StatusCodes.Status200OK);
+}).AllowAnonymous();
 
 app.MapHub<NotificationHub>(
     "/hubs/notifications");

@@ -2,6 +2,18 @@
 
 The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
 
+## Dependency and concurrent-load acceptance — 2026-12-14 UTC
+
+| Evidence | Verified result |
+|---|---|
+| [Security PR #219](https://github.com/ViolettaNcl/DentalClinic/pull/219), merged as [958f344](https://github.com/ViolettaNcl/DentalClinic/commit/958f34469fea93bd5697bca58161a087137e565a) | [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49353615358): no NU1900–NU1905 findings in logs, both container runtimes 10.0.16, 518 .NET and 308 JS tests; SQL, CodeQL and portal passed. |
+| [Load PR #220](https://github.com/ViolettaNcl/DentalClinic/pull/220), merged as [8cd27cb](https://github.com/ViolettaNcl/DentalClinic/commit/8cd27cb2a60e04c8d48e91d371b88fa9934683eb) | [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49354235136): 518 .NET and 313 JS tests; [SQL lab](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49354235352): 11 SQL tests, 36 HTTP scenario requests, 360 sequential and 480 bounded concurrent measured reads, 2 Chromium journeys. |
+| [CodeQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49354235129) and [documentation portal](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49354235111) for PR #220 | Passed. |
+
+[Dependency policy](DEPENDENCY_SECURITY.md) · [Concurrent load methodology](CONCURRENT_LOAD_LAB.md) · [Deployment revision verification](DEPLOYMENT_REVISION.md).
+
+The new load test is a bounded local concurrency smoke test, not production capacity or a sustained soak test. These are PR results; the actual current Render revision, Pages publication, and final tag remain separate gates. The historical NuGet warning below refers to the previous unpatched baseline.
+
 ## Local authenticated browser and recovery acceptance — 2026-12-13 UTC
 
 [PR #218](https://github.com/ViolettaNcl/DentalClinic/pull/218), tested head `6e1821b`:
