@@ -19,6 +19,8 @@ on:
       - 'playwright.sql.config.js'
       - 'package-lock.json'
       - 'scripts/benchmark-public-api.mjs'
+      - 'scripts/benchmark-concurrent-api.mjs'
+      - 'tests/js/concurrentBenchmark.test.js'
       - 'scripts/summarize-sql-lab-evidence.mjs'
       - 'tests/js/sqlLabEvidence.test.js'
       - '.github/workflows/sql-lab.yml'
@@ -41,6 +43,8 @@ on:
       - 'playwright.sql.config.js'
       - 'package-lock.json'
       - 'scripts/benchmark-public-api.mjs'
+      - 'scripts/benchmark-concurrent-api.mjs'
+      - 'tests/js/concurrentBenchmark.test.js'
       - 'scripts/summarize-sql-lab-evidence.mjs'
       - 'tests/js/sqlLabEvidence.test.js'
       - '.github/workflows/sql-lab.yml'
@@ -125,6 +129,7 @@ jobs:
           node scripts/sql-lab-http.mjs
           node scripts/summarize-sql-lab-evidence.mjs
           npm run test:browser:sql
+          node scripts/benchmark-concurrent-api.mjs --fixture sql-server-2022-seeded-v1 > sql-lab-concurrent.json
 
       - uses: actions/upload-artifact@v7.0.1
         if: always()
@@ -134,6 +139,7 @@ jobs:
             sql-lab-image.json
             sql-lab-version.txt
             sql-lab-benchmark.json
+            sql-lab-concurrent.json
             sql-lab-http.json
             sql-lab-summary.json
             sql-lab-browser.json
