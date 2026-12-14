@@ -25,9 +25,9 @@ public static class DatabaseStartupRetry
         for (Exception? current = exception; current != null; current = current.InnerException)
         {
             if (current is TimeoutException) return true;
-            if (current is Win32Exception native && TransportNumbers.Contains(native.NativeErrorCode))
+            if (current is SocketException socket && TransportNumbers.Contains((int)socket.SocketErrorCode))
                 return true;
-            if (current is SocketException socket && TransportNumbers.Contains(socket.ErrorCode))
+            if (current is Win32Exception native && TransportNumbers.Contains(native.NativeErrorCode))
                 return true;
         }
         return false;
