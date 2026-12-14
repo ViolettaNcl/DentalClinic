@@ -466,5 +466,23 @@
     "title": "Backup & Recovery Lab",
     "dest": "RECOVERY_LAB.ru.md",
     "source": "docs/RECOVERY_LAB.ru.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Dependency security",
+    "dest": "DEPENDENCY_SECURITY.md",
+    "source": "docs/DEPENDENCY_SECURITY.md"
+  },
+  {
+    "section": "Engineering",
+    "title": "Concurrent load lab",
+    "dest": "CONCURRENT_LOAD_LAB.md",
+    "source": "docs/CONCURRENT_LOAD_LAB.md"
+  },
+  {
+    "section": "Operations",
+    "title": "Deployment revision",
+    "dest": "DEPLOYMENT_REVISION.md",
+    "source": "docs/DEPLOYMENT_REVISION.md"
   }
 ]
