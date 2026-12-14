@@ -58,14 +58,18 @@ def inspect_state():
     if not raw:
         return None
     state = json.loads(raw)
-    return {key: state.get(key) for key in ("Running", "ExitCode", "OOMKilled", "Status")}
+    return {key: state.get(key) for key in ("Running", "ExitCode", "OOMKilled", "Status", "StartedAt")}
 
 
-def phases_seen():
-    raw = docker("logs", NAME, check=False)
+def parse_phases(raw):
     # Only output fixed allowlisted phase names, never log lines or payloads.
     return [phase for phase in PHASES if re.search(
-        r"DentalClinic (?:startup|lifecycle) phase=" + re.escape(phase) + r"\b", raw)]
+        r"DentalClinic (?:startup|lifecycle) phase=" + re.escape(phase) + r"(?=\s|$)", raw)]
+
+
+def phases_seen(since=None):
+    args = ("logs", "--since", since, NAME) if since else ("logs", NAME)
+    return parse_phases(docker(*args, check=False))
 
 
 def memory_peak():
@@ -198,6 +202,9 @@ def main():
             row = {"boot": boot, "verified": False}
             report["boots"].append(row)
             docker("start", NAME)
+            started_state = inspect_state()
+            require(started_state and started_state.get("StartedAt"), "boot start timestamp missing")
+            since = started_state["StartedAt"]
             row["healthyAfterMs"] = await_healthy()
             row["homeEncoding"] = probe(revision)
             # Exercise background-service startup on the first boot, then restart
@@ -205,13 +212,15 @@ def main():
             time.sleep(35 if boot == 1 else 5)
             require(health(), "database health failed after startup")
             row["memoryPeakBytes"] = memory_peak()
-            row["phases"] = phases_seen()
+            row["phases"] = phases_seen(since)
             require(all(phase in row["phases"] for phase in PHASES[:-1]),
                     "startup breadcrumbs incomplete")
             docker("stop", "--time", "30", NAME, timeout=45)
             row["stoppedState"] = inspect_state()
             require(row["stoppedState"] and row["stoppedState"]["ExitCode"] == 0
                     and not row["stoppedState"]["OOMKilled"], "non-graceful container shutdown")
+            row["phases"] = phases_seen(since)
+            require("stopping" in row["phases"], "shutdown breadcrumb missing")
             row["verified"] = True
         report["verified"] = True
     except (LabError, OSError, ValueError, http.client.HTTPException, AttributeError) as error:
