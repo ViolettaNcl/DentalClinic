@@ -3,7 +3,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY DentalClinic.csproj ./
+COPY DentalClinic.csproj Directory.Build.props ./
 RUN dotnet restore ./DentalClinic.csproj
 
 COPY . .
