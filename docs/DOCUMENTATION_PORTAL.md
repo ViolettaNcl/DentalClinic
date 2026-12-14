@@ -28,6 +28,12 @@ mkdocs build --strict -f .portal-mkdocs.yml
 
 The [Documentation portal workflow](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/docs-portal.yml) builds on documentation pushes and pull requests and uploads a static site artifact. Public deployment is a separate manual workflow invocation with `publish=true` on main. Before enabling publication, a maintainer must select **Settings → Pages → Build and deployment → Source: GitHub Actions**. The intended project Pages URL is https://violettancl.github.io/DentalClinic/; do not treat it as live until deployment succeeds. Render is unaffected.
 
+## Confirm actual publication
+
+Every build contains a small, deterministic `revision.json` with schema version and exact Git checkout SHA. The build job validates it against the Actions SHA and fetches it over the local preview. After the optional Pages deployment, the separate **Verify published handbook revision** job checks the public marker, home page and search index at the canonical Pages URL. A successful local build or uploaded artifact is not a public deployment. A stale public marker fails the publication check.
+
+To publish, first confirm the repository Pages source is GitHub Actions. Open [Documentation portal](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/docs-portal.yml), select Run workflow on main, and set publish=true. After the deploy and verification jobs both pass, record the run URL and SHA in the release evidence. No Render credentials or production database access are required. If the setting or environment approval is missing, keep the deployment gate open rather than publishing via an alternative path.
+
 ## Maintain the portal
 
 Edit the canonical file in docs/, not the generated .portal-src/ or site-docs/. Add the page to [navigation](../portal/navigation.json) if it belongs in the searchable handbook. Review both languages, source links, mobile layout and diagram rendering. The portal does not replace the original README, Showcase or Case Study.
