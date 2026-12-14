@@ -2,6 +2,14 @@
 
 The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
 
+## Exact deployment and handbook build — 2026-12-14 UTC
+
+- [PR #221](https://github.com/ViolettaNcl/DentalClinic/pull/221), merged as [776926e](https://github.com/ViolettaNcl/DentalClinic/commit/776926ecd62fe3993b2337a083c84004806d923e): [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49356779178) passed 526 .NET and 317 JS tests, including revision endpoint contracts and Docker build provenance. SQL Lab, CodeQL and documentation checks passed.
+- [Main Production Smoke](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49357360261): live health and two consecutive exact revision matches for 776926ecd62fe3993b2337a083c84004806d923e on December 14. This is historical evidence for that SHA, not a claim that every newer main revision is already deployed.
+- [PR #222](https://github.com/ViolettaNcl/DentalClinic/pull/222), merged as [5848335](https://github.com/ViolettaNcl/DentalClinic/commit/5848335f605c60adf6c7fd9e3492829c8b89a215): [portal build](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49357493836) verified the static revision marker and browser acceptance; actual Pages deploy and public verification were skipped. Repository Pages metadata was disabled when inspected. Enable Pages and run its manual publication workflow before claiming the public portal is live.
+
+No production patient data or paid AI services were exercised; the exact newest revision and owner-approved versioned release still require their own gates.
+
 ## Dependency and concurrent-load acceptance — 2026-12-14 UTC
 
 | Evidence | Verified result |
