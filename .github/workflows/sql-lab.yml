@@ -24,6 +24,9 @@ on:
       - 'scripts/summarize-sql-lab-evidence.mjs'
       - 'tests/js/sqlLabEvidence.test.js'
       - '.github/workflows/sql-lab.yml'
+      - '.github/workflows/release-preflight.yml'
+      - 'scripts/collect-release-evidence.mjs'
+      - 'tests/js/releaseEvidence.test.js'
   push:
     branches: [main]
     paths:
@@ -48,6 +51,9 @@ on:
       - 'scripts/summarize-sql-lab-evidence.mjs'
       - 'tests/js/sqlLabEvidence.test.js'
       - '.github/workflows/sql-lab.yml'
+      - '.github/workflows/release-preflight.yml'
+      - 'scripts/collect-release-evidence.mjs'
+      - 'tests/js/releaseEvidence.test.js'
   workflow_dispatch:
 permissions:
   contents: read
