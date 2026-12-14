@@ -4,6 +4,15 @@ All notable changes to DentalClinic are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by release date because
 the project ships continuously from `main`. Russian summary is provided for each release.
 
+## 2026-12-14 — Release evidence and registry resilience
+
+- Added bounded retries for the identical pinned SQL Server image, digest inspection, no implicit repull and sanitized pull evidence; tested transient and terminal outcomes.
+- Added exact-main release preflight v2 with required jobs, workflow paths and attempt numbers, fresh live observations and stable main verification.
+- [Corrected PR #223 CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49374509502): 526 .NET and 332 JS tests. [Main SQL](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49375106898): 11 SQL, 2 Chromium journeys and 840 measured public reads on an isolated fixture.
+- Prepared revision-bracketed production smoke with strict response validation and structured sanitized evidence; actual public checks must pass for its own merge revision. Pages and release publication remain separate.
+
+> **RU:** Устойчивость загрузки SQL Server, точная автоматизированная приёмка релиза, подтверждённая повторная SQL-проверка и подготовка проверки публичных маршрутов на точном SHA.
+
 ## 2026-12-14 — Dependency security and bounded concurrency
 
 - Patched the two cryptography package floors to 10.0.16 and enforced transitive NuGet audit across app/test projects; verify the container runtime floor in CI.
