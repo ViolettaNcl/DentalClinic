@@ -36,6 +36,11 @@ on:
       - 'tests/js/productionSmoke.test.js'
       - 'scripts/validate-sql-lab-artifacts.py'
       - 'tests/python/test_sql_lab_artifacts.py'
+      - 'scripts/render-runtime-lab.py'
+      - 'Dockerfile'
+      - 'Dockerfile.vercel'
+      - '.dockerignore'
+      - 'render.yaml'
   push:
     branches: [main]
     paths:
@@ -72,13 +77,18 @@ on:
       - 'tests/js/productionSmoke.test.js'
       - 'scripts/validate-sql-lab-artifacts.py'
       - 'tests/python/test_sql_lab_artifacts.py'
+      - 'scripts/render-runtime-lab.py'
+      - 'Dockerfile'
+      - 'Dockerfile.vercel'
+      - '.dockerignore'
+      - 'render.yaml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   sql:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       SQL_LAB_IMAGE: mcr.microsoft.com/mssql/server:2022-CU22-ubuntu-22.04@sha256:db9a8fe3098b7e8bbde41106bdc7caee942e97124e5fdb71b872ca208de3092d
     steps:
@@ -169,11 +179,16 @@ jobs:
             --expected-revision "$GITHUB_SHA" \
             --image "$SQL_LAB_IMAGE"
 
+      - name: Boot production image with Render free-plan resource limits
+        timeout-minutes: 18
+        run: python3 scripts/render-runtime-lab.py
+
       - uses: actions/upload-artifact@v7.0.1
         if: always()
         with:
           name: sql-server-lab-evidence
           path: |
+            render-runtime-lab.json
             sql-lab-acceptance.json
             sql-lab-pull.json
             sql-lab-image.json

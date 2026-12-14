@@ -23,3 +23,6 @@ release-evidence.json
 __pycache__/
 **/__pycache__/
 *.pyc
+
+# Generated constrained runtime evidence
+render-runtime-lab.json

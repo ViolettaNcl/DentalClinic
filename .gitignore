@@ -56,3 +56,6 @@ portal/node_modules/
 /release-evidence.json
 __pycache__/
 *.pyc
+
+# Generated constrained runtime evidence
+/render-runtime-lab.json

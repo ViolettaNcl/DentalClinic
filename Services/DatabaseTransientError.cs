@@ -20,6 +20,7 @@ public static class DatabaseTransientError
         53,     // network path / server not found
         64,     // network name no longer available
         233,    // no process on other end of pipe
+        258,    // connection attempt timed out (observed on Render)
         4060,   // cannot open database (can be transient during startup)
         10053,
         10054,
@@ -71,6 +72,7 @@ public static class DatabaseTransientError
         return message.Contains("transient failure", StringComparison.OrdinalIgnoreCase)
             || message.Contains("pre-login handshake", StringComparison.OrdinalIgnoreCase)
             || message.Contains("wait operation timed out", StringComparison.OrdinalIgnoreCase)
+            || message.Contains("connection attempt timed out", StringComparison.OrdinalIgnoreCase)
             || message.Contains("timeout", StringComparison.OrdinalIgnoreCase)
             || message.Contains("temporarily unavailable", StringComparison.OrdinalIgnoreCase)
             || message.Contains("transport-level error", StringComparison.OrdinalIgnoreCase);
