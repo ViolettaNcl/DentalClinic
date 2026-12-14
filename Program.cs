@@ -14,10 +14,23 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Data.SqlClient;
+using System.Diagnostics;
+using System.Runtime;
+using System.Runtime.InteropServices;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.RateLimiting;
 
+// Safe startup breadcrumbs: useful when the process exits before ASP.NET is listening.
+// Never include connection strings, environment values, request data or credentials.
+var startupClock = Stopwatch.StartNew();
+Console.WriteLine(
+    "DentalClinic startup phase=runtime framework={0} arch={1} processors={2} serverGc={3} gcAvailableBytes={4}",
+    RuntimeInformation.FrameworkDescription,
+    RuntimeInformation.ProcessArchitecture,
+    Environment.ProcessorCount,
+    GCSettings.IsServerGC,
+    GC.GetGCMemoryInfo().TotalAvailableMemoryBytes);
 var builder = WebApplication.CreateBuilder(args);
 
 var databaseCommandTimeoutSeconds = Math.Clamp(
@@ -498,6 +511,7 @@ builder.Services.AddResponseCompression(options =>
 builder.Services.AddSingleton(DeploymentRevision.Read());
 
 var app = builder.Build();
+app.Logger.LogInformation("DentalClinic startup phase=host-built elapsedMs={ElapsedMs}", startupClock.ElapsedMilliseconds);
 
 if (trustForwardedHeaders)
 {
@@ -819,12 +833,21 @@ using (var scope = app.Services.CreateScope())
     // before the application starts serving requests.
     if (db.Database.IsRelational())
     {
+        app.Logger.LogInformation("DentalClinic startup phase=migration-start elapsedMs={ElapsedMs}", startupClock.ElapsedMilliseconds);
         await db.Database.MigrateAsync();
+        app.Logger.LogInformation("DentalClinic startup phase=migration-complete elapsedMs={ElapsedMs}", startupClock.ElapsedMilliseconds);
     }
 
+    app.Logger.LogInformation("DentalClinic startup phase=seed-start elapsedMs={ElapsedMs}", startupClock.ElapsedMilliseconds);
     await DentalClinic.Data.DbSeeder
         .SeedAsync(db);
+    app.Logger.LogInformation("DentalClinic startup phase=seed-complete elapsedMs={ElapsedMs}", startupClock.ElapsedMilliseconds);
 }
+
+app.Lifetime.ApplicationStarted.Register(() =>
+    app.Logger.LogInformation("DentalClinic startup phase=listening elapsedMs={ElapsedMs}", startupClock.ElapsedMilliseconds));
+app.Lifetime.ApplicationStopping.Register(() =>
+    app.Logger.LogInformation("DentalClinic lifecycle phase=stopping"));
 
 app.Run();
 
