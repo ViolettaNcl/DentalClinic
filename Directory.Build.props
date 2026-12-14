@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Audit direct and transitive dependencies in the app and both test projects. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <!-- Low findings remain visible; moderate or worse and unavailable audit data block restore. -->
+    <WarningsAsErrors>$(WarningsAsErrors);NU1900;NU1902;NU1903;NU1904;NU1905</WarningsAsErrors>
+  </PropertyGroup>
+</Project>
