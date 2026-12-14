@@ -36,6 +36,23 @@ flowchart LR
 4. Only after owner review, create an appropriately named Git tag/release if wanted. Include upgrade prerequisites, rollback limitations and known issues. Do not advertise a live release before deployment is verified.
 5. The public documentation site is published separately through the [portal workflow](DOCUMENTATION_PORTAL.md). A successful build artifact is not a Pages publication.
 
+## Automated portfolio release preflight
+
+The [Portfolio release preflight](https://github.com/ViolettaNcl/DentalClinic/actions/workflows/release-preflight.yml) is read-only and manually dispatched on main after the candidate is frozen. It collects exact-revision CI, CodeQL, SQL Lab, Render revision and actual Pages publication evidence, not PR or scheduled-smoke substitutes. Missing, stale, pending, skipped or failed gates block eligibility. The workflow rechecks live health and the current Render and Pages revisions before it passes and uploads a 30-day JSON evidence artifact. It does not create tags or releases. The report schema v2 binds workflow paths, run attempts and every required job to the candidate, then checks the main ref before and after fresh public observations. `workflowEligible` is not final eligibility: `eligible` is true only after successful live health, Render SHA, Pages SHA and stable main checks. When Pages is disabled, available Render evidence is still collected, but final eligibility remains false.
+
+If the final candidate only changes documentation or workflows and SQL Lab does not automatically run, dispatch the SQL Server integration lab on main. To publish Pages, first enable its GitHub Actions source in repository settings, then dispatch the Documentation portal with publish=true. Dispatch Production Smoke on main if the expected Render revision has not been confirmed. Re-run preflight after all gates complete.
+
+### Proposed first versioned portfolio release (not published)
+
+Suggested tag: `v1.0.0`, subject to owner approval and confirmation that the tag does not already exist. The historic portfolio 1.0 scope freeze is not an actual GitHub release. Candidate notes should cover:
+
+- Public catalogue, appointments, patient and administrator workflows, five locales, Studio and illustrative research lab.
+- Verified dependency remediation, isolated SQL backup/recovery, authenticated browser scenarios and bounded concurrency measurements.
+- Exact candidate SHA, links to the preflight run and actual public documentation and application.
+- Deployment prerequisites and migration-aware rollback from the runbook; no claims of a production capacity SLA or real clinic readiness.
+
+Only after the live preflight and owner review, create a release for the exact verified SHA through GitHub Releases. Do not tag an unrelated moving main head. Retain the report link and explain any remaining limits. The release must be described as a portfolio demonstration, with commercial and clinical approval explicitly out of scope.
+
 ## Rollback and incidents
 
 Preserve the previous known-good application revision and configuration. Rollback of an application container is not a database rollback; use a verified backup and a migration-specific plan. Never automatically delete appointment, patient or admin-managed catalogue records. Record the incident, corrective PR and reverified gates in [release evidence](FINAL_RELEASE.md). See the [runbook](OPERATIONS_RUNBOOK.md).
