@@ -85,6 +85,7 @@ try {
   ['SQL_SERVER_LAB/', /SQL Server Integration Lab/], ['SQL_SERVER_LAB.ru/', /SQL Server Integration Lab/],
   ['AUTHENTICATED_BROWSER_LAB/', /Authenticated browser lab/], ['AUTHENTICATED_BROWSER_LAB.ru/', /Лаборатория авторизованного браузера/],
   ['RECOVERY_LAB/', /Backup & Recovery Lab/], ['RECOVERY_LAB.ru/', /Backup & Recovery Lab/],
+  ['DEPENDENCY_SECURITY/', /Dependency security/], ['CONCURRENT_LOAD_LAB/', /Concurrent API load lab/], ['DEPLOYMENT_REVISION/', /Deployment revision/],
   ['PRODUCT_TOUR.ru/', /Интерактивный обзор/], ['API_RECIPES.ru/', /Практические сценарии/],
   ['THREAT_MODEL.ru/', /Модель угроз STRIDE/], ['BENCHMARKS.ru/', /Производительность и исследования/],
  ]) {
@@ -110,5 +111,5 @@ try {
  await phone.screenshot({path:out+'/home-mobile.png',animations:'disabled'});
  await verifySearch(phone,'архитектурный атлас','mobile',true);
  checkExternal();
- console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, twenty-two bilingual guide pages, Russian guide, mobile width.');
+ console.log('Portal browser checks passed: home, images, search, 7 diagrams, theme, cookbook, twenty-five guide pages, Russian guide, mobile width.');
 } finally { await browser.close(); }
