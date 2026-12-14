@@ -1,0 +1,38 @@
+name: Portfolio release preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: release-preflight
+  cancel-in-progress: true
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '22'
+      - name: Validate release evidence logic
+        run: node --test tests/js/releaseEvidence.test.js
+      - name: Collect exact main workflow evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/collect-release-evidence.mjs
+      - name: Recheck current public service and documentation before tagging
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 https://dental-clinic-vjux.onrender.com/health | jq -e '.status == "Healthy" and any(.checks[]; .name == "db" and .status == "Healthy")'
+          node scripts/check-deployment-revision.mjs
+          curl --fail --silent --show-error --max-time 15 --max-filesize 16384 -H 'Cache-Control: no-cache' "https://violettancl.github.io/DentalClinic/revision.json?revision=$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" '. == {schemaVersion: 1, revision: $sha}'
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: portfolio-release-evidence
+          path: release-evidence.json
+          if-no-files-found: ignore
+          retention-days: 30
