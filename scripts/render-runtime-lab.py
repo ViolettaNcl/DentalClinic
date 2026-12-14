@@ -23,6 +23,7 @@ MEMORY = 512 * 1024 * 1024
 REPORT = Path("render-runtime-lab.json")
 PHASES = ("runtime", "host-built", "migration-start", "migration-complete",
           "seed-start", "seed-complete", "listening", "stopping")
+PROBE_PHASES = ("sql-probe-retry", "sql-probe-ready", "failed")
 MAX_BODY = 2 * 1024 * 1024
 
 
@@ -63,7 +64,7 @@ def inspect_state():
 
 def parse_phases(raw):
     # Only output fixed allowlisted phase names, never log lines or payloads.
-    return [phase for phase in PHASES if re.search(
+    return [phase for phase in PHASES + PROBE_PHASES if re.search(
         r"DentalClinic (?:startup|lifecycle) phase=" + re.escape(phase) + r"(?=\s|$)", raw)]
 
 
@@ -198,13 +199,30 @@ def main():
         limits = json.loads(docker("inspect", "--format", "{{json .HostConfig}}", NAME))
         require(limits.get("Memory") == MEMORY and limits.get("MemorySwap") == MEMORY
                 and limits.get("NanoCpus") == 100000000, "container resource limits not applied")
-        for boot in (1, 2):
+        for boot in (1, 2, 3):
             row = {"boot": boot, "verified": False}
             report["boots"].append(row)
+            if boot == 3:
+                # The only disconnected host is the marker-verified disposable SQL container.
+                docker("network", "disconnect", NETWORK, SQL)
+                connected = False
             docker("start", NAME)
             started_state = inspect_state()
             require(started_state and started_state.get("StartedAt"), "boot start timestamp missing")
             since = started_state["StartedAt"]
+            if boot == 3:
+                deadline = time.monotonic() + 35
+                while time.monotonic() < deadline:
+                    state = inspect_state()
+                    require(state and state["Running"], "app exited before SQL retry")
+                    if "sql-probe-retry" in phases_seen(since):
+                        break
+                    time.sleep(1)
+                require("sql-probe-retry" in phases_seen(since), "SQL retry not observed")
+                require("migration-start" not in phases_seen(since), "migration started during outage")
+                docker("network", "connect", NETWORK, SQL)
+                connected = True
+                row["transientOutageObserved"] = True
             row["healthyAfterMs"] = await_healthy()
             row["homeEncoding"] = probe(revision)
             # Exercise background-service startup on the first boot, then restart
@@ -213,7 +231,7 @@ def main():
             require(health(), "database health failed after startup")
             row["memoryPeakBytes"] = memory_peak()
             row["phases"] = phases_seen(since)
-            require(all(phase in row["phases"] for phase in PHASES[:-1]),
+            require(all(phase in row["phases"] for phase in PHASES[:-1]) and "sql-probe-ready" in row["phases"],
                     "startup breadcrumbs incomplete")
             docker("stop", "--time", "30", NAME, timeout=45)
             row["stoppedState"] = inspect_state()
@@ -222,6 +240,26 @@ def main():
             row["phases"] = phases_seen(since)
             require("stopping" in row["phases"], "shutdown breadcrumb missing")
             row["verified"] = True
+        # A persistent outage must not start migrations, announce readiness or crash with 139.
+        docker("network", "disconnect", NETWORK, SQL)
+        connected = False
+        docker("start", NAME)
+        started = inspect_state()
+        require(started and started.get("StartedAt"), "failure boot timestamp missing")
+        deadline = time.monotonic() + 100
+        while time.monotonic() < deadline:
+            state = inspect_state()
+            if state and not state["Running"]:
+                break
+            time.sleep(2)
+        phases = phases_seen(started["StartedAt"])
+        state = inspect_state()
+        report["persistentOutage"] = {"state": state, "phases": phases}
+        require(state and not state["Running"] and state["ExitCode"] == 1
+                and not state["OOMKilled"] and "sql-probe-retry" in phases
+                and "failed" in phases and "migration-start" not in phases
+                and "listening" not in phases, "persistent SQL outage did not fail closed")
+        report["persistentOutage"]["verified"] = True
         report["verified"] = True
     except (LabError, OSError, ValueError, http.client.HTTPException, AttributeError) as error:
         report["reason"] = str(error) if isinstance(error, LabError) else "runtime fixture or response invalid"
