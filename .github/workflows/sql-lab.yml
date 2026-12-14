@@ -30,6 +30,12 @@ on:
       - 'scripts/pull-sql-lab-image.sh'
       - 'tests/js/sqlImagePull.test.js'
       - 'HealthChecks/**'
+      - '.github/workflows/production-smoke.yml'
+      - 'scripts/check-production-smoke.mjs'
+      - 'scripts/check-deployment-revision.mjs'
+      - 'tests/js/productionSmoke.test.js'
+      - 'scripts/validate-sql-lab-artifacts.py'
+      - 'tests/python/test_sql_lab_artifacts.py'
   push:
     branches: [main]
     paths:
@@ -60,6 +66,12 @@ on:
       - 'scripts/pull-sql-lab-image.sh'
       - 'tests/js/sqlImagePull.test.js'
       - 'HealthChecks/**'
+      - '.github/workflows/production-smoke.yml'
+      - 'scripts/check-production-smoke.mjs'
+      - 'scripts/check-deployment-revision.mjs'
+      - 'tests/js/productionSmoke.test.js'
+      - 'scripts/validate-sql-lab-artifacts.py'
+      - 'tests/python/test_sql_lab_artifacts.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -86,6 +98,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Test SQL registry retry policy
         run: node --test tests/js/sqlImagePull.test.js
+      - name: Test release evidence validation
+        run: python3 -m unittest discover -s tests/python -p test_sql_lab_artifacts.py
       - name: Pull and verify pinned SQL Server image
         timeout-minutes: 14
         run: bash scripts/pull-sql-lab-image.sh
@@ -147,11 +161,20 @@ jobs:
           npm run test:browser:sql
           node scripts/benchmark-concurrent-api.mjs --fixture sql-server-2022-seeded-v1 > sql-lab-concurrent.json
 
+      - name: Require complete exact-revision SQL evidence
+        run: |
+          python3 scripts/validate-sql-lab-artifacts.py \
+            --root "$GITHUB_WORKSPACE" \
+            --trx "$RUNNER_TEMP/sql-lab-tests/sql-lab.trx" \
+            --expected-revision "$GITHUB_SHA" \
+            --image "$SQL_LAB_IMAGE"
+
       - uses: actions/upload-artifact@v7.0.1
         if: always()
         with:
           name: sql-server-lab-evidence
           path: |
+            sql-lab-acceptance.json
             sql-lab-pull.json
             sql-lab-image.json
             sql-lab-version.txt

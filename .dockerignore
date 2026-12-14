@@ -14,3 +14,12 @@ appsettings.Development.json
 appsettings.*.local.json
 wwwroot/uploads/*
 !wwwroot/uploads/.gitkeep
+
+# Local generated engineering evidence must not enter application images
+sql-lab-*.json
+sql-lab-version.txt
+production-smoke-evidence.json
+release-evidence.json
+__pycache__/
+**/__pycache__/
+*.pyc

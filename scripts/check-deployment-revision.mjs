@@ -76,7 +76,12 @@ export async function verifyDeployment(expected, {attempts = 20, intervalMs = 15
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
-    const result = await verifyDeployment(process.env.GITHUB_SHA);
+    const args=process.argv.slice(2);
+    if(args.length>1 || (args.length===1 && args[0]!=='--once')) throw Error('Use no arguments or --once');
+    const expected=expectedRevision(process.env.GITHUB_SHA);
+    const result=args.length===1
+      ? await (async()=>{const observed=await checkOnce(expected);return {expected,matched:observed.state==='matched'&&observed.observed===expected,...observed};})()
+      : await verifyDeployment(expected);
     console.log(JSON.stringify(result));
     if (!result.matched) process.exitCode = 1;
   } catch (error) {

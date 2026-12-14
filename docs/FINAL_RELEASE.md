@@ -4,7 +4,16 @@ The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. 
 
 ## SQL registry incident and release gate hardening — 2026-12-14 UTC
 
-[SQL run 49358327609](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49358327609) failed during the pinned image pull with a connection reset before the SQL server or tests started. This is an infrastructure failure, not a passing SQL test or a demonstrated application regression. The corrective branch adds bounded identical-digest retries, explicit digest verification and a pull evidence artifact. Release preflight v2 validates required jobs and attempts, fresh public observations and stable main; it cannot report final eligibility solely from green workflow conclusions. Corrected run results must be recorded separately.
+[SQL run 49358327609](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49358327609) failed during the pinned image pull with a connection reset before the SQL server or tests started. This is an infrastructure failure, not a passing SQL test or a demonstrated application regression. The corrective branch adds bounded identical-digest retries, explicit digest verification and a pull evidence artifact. Release preflight v2 validates required jobs and attempts, fresh public observations and stable main; it cannot report final eligibility solely from green workflow conclusions. Corrected [PR #223 CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49374509502), [SQL Lab](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49374509501), CodeQL and portal all passed. Merged as [367fd01](https://github.com/ViolettaNcl/DentalClinic/commit/367fd01c3c8e26985978f74de553a5e7e6f3c8f5). Its [main CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49375106904) and [main SQL Lab](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49375106898) also passed. The main SQL artifact (ID 16801736717) records a verified pinned digest on attempt 1, checkout SHA 367fd01c3c8e26985978f74de553a5e7e6f3c8f5, 11/11 SQL tests, 36 HTTP scenario requests, 360 sequential and 480 concurrent measured successes, and two browser scenarios. The five fake-command retry tests covered retries and digest rejection independently; the actual registry pull did not require a retry.
+
+| Route at 8 in flight | P95 (ms) | Successful requests/s |
+|---|---:|---:|
+| /health | 20.914 | 1224.116 |
+| /api/clinic/profile | 3.923 | 2687.272 |
+| /api/doctor | 6.388 | 1640.811 |
+| /api/service | 8.056 | 1327.001 |
+
+Isolated local fixture only. This table is extracted from the retained main artifact, not a production SLA. The new revision-bracketed smoke requires exact SHA before and after the public probes; it must pass for its own main revision. Pages publication and the actual versioned release still remain separate.
 
 ## Exact deployment and handbook build — 2026-12-14 UTC
 

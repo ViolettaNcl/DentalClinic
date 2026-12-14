@@ -36,6 +36,8 @@ On December 14, [run 49358327609](https://github.com/ViolettaNcl/DentalClinic/ac
 
 The retry logic has isolated fake-command regression tests (`node --test tests/js/sqlImagePull.test.js` on Linux). This verifies control flow, not registry availability. Actual SQL acceptance must still pass on the real disposable image.
 
+A final [artifact validator](../scripts/validate-sql-lab-artifacts.py) now checks the full expected SHA, pinned image and version, raw and summarized sequential data, all 12 concurrent route/level stages, warmups, the HTTP status histogram, authenticated browser steps and TRX counters. A missing file, stale SHA, duplicate stage, failed read or skipped SQL test blocks the SQL job. The generated `sql-lab-acceptance.json` records only validated aggregate counts, never request bodies or credentials. Ten Python fixture tests cover acceptance and rejection. The 360/480/36/2 counts are deliberately bound to the current seeded fixture; changes to its scope must update the contract and tests together.
+
 ## Actual relational coverage
 
 | Test group | Verified behavior |
