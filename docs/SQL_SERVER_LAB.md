@@ -30,6 +30,12 @@ dotnet test DentalClinic.Tests/SqlLab/DentalClinic.SqlLab.csproj --configuration
 
 The command intentionally fails without the isolated container and its generated environment variables. Do not supply an existing clinic database or port-forward one. Follow the workflow rather than repurposing it for production.
 
+## Registry transport resilience
+
+On December 14, [run 49358327609](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49358327609) failed while fetching the pinned SQL Server image: the registry connection reset before the database started. No SQL test executed in that run. The separate [pull script](../scripts/pull-sql-lab-image.sh) retries at most three times with a 240-second per-pull timeout and 10/20-second backoff, always using the same digest. It verifies the returned RepoDigests entry and fails immediately on mismatch or inspection failure. Startup uses `--pull=never`. The `sql-lab-pull.json` artifact records attempt count, expected digest and outcome, even when no SQL test result exists. No registry fallback, mutable tags, or failed-test suppression is allowed.
+
+The retry logic has isolated fake-command regression tests (`node --test tests/js/sqlImagePull.test.js` on Linux). This verifies control flow, not registry availability. Actual SQL acceptance must still pass on the real disposable image.
+
 ## Actual relational coverage
 
 | Test group | Verified behavior |

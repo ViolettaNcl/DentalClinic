@@ -2,6 +2,10 @@
 
 The 2026-12-10 core baseline was frozen; Studio was subsequently added to main. This is a feature-complete portfolio demonstration, not an authorization to operate a clinic or a claim that all acceptance gates passed.
 
+## SQL registry incident and release gate hardening — 2026-12-14 UTC
+
+[SQL run 49358327609](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49358327609) failed during the pinned image pull with a connection reset before the SQL server or tests started. This is an infrastructure failure, not a passing SQL test or a demonstrated application regression. The corrective branch adds bounded identical-digest retries, explicit digest verification and a pull evidence artifact. Release preflight v2 validates required jobs and attempts, fresh public observations and stable main; it cannot report final eligibility solely from green workflow conclusions. Corrected run results must be recorded separately.
+
 ## Exact deployment and handbook build — 2026-12-14 UTC
 
 - [PR #221](https://github.com/ViolettaNcl/DentalClinic/pull/221), merged as [776926e](https://github.com/ViolettaNcl/DentalClinic/commit/776926ecd62fe3993b2337a083c84004806d923e): [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49356779178) passed 526 .NET and 317 JS tests, including revision endpoint contracts and Docker build provenance. SQL Lab, CodeQL and documentation checks passed.
