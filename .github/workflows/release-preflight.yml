@@ -1,0 +1,31 @@
+name: Portfolio release preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: release-preflight
+  cancel-in-progress: true
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '22'
+      - name: Validate release evidence logic
+        run: node --test tests/js/releaseEvidence.test.js
+      - name: Collect exact main workflow and fresh live evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/collect-release-evidence.mjs
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: portfolio-release-evidence
+          path: release-evidence.json
+          if-no-files-found: ignore
+          retention-days: 30

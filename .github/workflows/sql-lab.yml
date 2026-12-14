@@ -24,6 +24,12 @@ on:
       - 'scripts/summarize-sql-lab-evidence.mjs'
       - 'tests/js/sqlLabEvidence.test.js'
       - '.github/workflows/sql-lab.yml'
+      - '.github/workflows/release-preflight.yml'
+      - 'scripts/collect-release-evidence.mjs'
+      - 'tests/js/releaseEvidence.test.js'
+      - 'scripts/pull-sql-lab-image.sh'
+      - 'tests/js/sqlImagePull.test.js'
+      - 'HealthChecks/**'
   push:
     branches: [main]
     paths:
@@ -48,6 +54,12 @@ on:
       - 'scripts/summarize-sql-lab-evidence.mjs'
       - 'tests/js/sqlLabEvidence.test.js'
       - '.github/workflows/sql-lab.yml'
+      - '.github/workflows/release-preflight.yml'
+      - 'scripts/collect-release-evidence.mjs'
+      - 'tests/js/releaseEvidence.test.js'
+      - 'scripts/pull-sql-lab-image.sh'
+      - 'tests/js/sqlImagePull.test.js'
+      - 'HealthChecks/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -72,6 +84,11 @@ jobs:
           node --check tests/sql-browser/evidenceReporter.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
+      - name: Test SQL registry retry policy
+        run: node --test tests/js/sqlImagePull.test.js
+      - name: Pull and verify pinned SQL Server image
+        timeout-minutes: 14
+        run: bash scripts/pull-sql-lab-image.sh
       - name: Start disposable SQL Server Developer container
         shell: bash
         run: |
@@ -86,8 +103,7 @@ jobs:
           echo "DC_SQL_LAB_PASSWORD=$password" >> "$GITHUB_ENV"
           echo "DC_SQL_LAB_TOKEN=$marker" >> "$GITHUB_ENV"
           export MSSQL_SA_PASSWORD="$password"
-          docker pull "$SQL_LAB_IMAGE"
-          docker run -d --name dc-sql-lab --rm -p 127.0.0.1:15433:1433 \
+          docker run --pull=never -d --name dc-sql-lab --rm -p 127.0.0.1:15433:1433 \
             -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD "$SQL_LAB_IMAGE"
           ready=0
           for i in {1..60}; do
@@ -136,6 +152,7 @@ jobs:
         with:
           name: sql-server-lab-evidence
           path: |
+            sql-lab-pull.json
             sql-lab-image.json
             sql-lab-version.txt
             sql-lab-benchmark.json
