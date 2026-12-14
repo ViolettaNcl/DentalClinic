@@ -50,3 +50,9 @@ portal/node_modules/
 /sql-lab-version.txt
 
 /sql-browser-results/
+
+# Generated release evidence and Python bytecode
+/production-smoke-evidence.json
+/release-evidence.json
+__pycache__/
+*.pyc
