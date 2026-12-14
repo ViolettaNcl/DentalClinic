@@ -30,6 +30,10 @@ on:
       - 'scripts/pull-sql-lab-image.sh'
       - 'tests/js/sqlImagePull.test.js'
       - 'HealthChecks/**'
+      - '.github/workflows/production-smoke.yml'
+      - 'scripts/check-production-smoke.mjs'
+      - 'scripts/check-deployment-revision.mjs'
+      - 'tests/js/productionSmoke.test.js'
   push:
     branches: [main]
     paths:
@@ -60,6 +64,10 @@ on:
       - 'scripts/pull-sql-lab-image.sh'
       - 'tests/js/sqlImagePull.test.js'
       - 'HealthChecks/**'
+      - '.github/workflows/production-smoke.yml'
+      - 'scripts/check-production-smoke.mjs'
+      - 'scripts/check-deployment-revision.mjs'
+      - 'tests/js/productionSmoke.test.js'
   workflow_dispatch:
 permissions:
   contents: read
