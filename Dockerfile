@@ -5,7 +5,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Кэшируем restore отдельным слоем: пересобирается только если поменялся .csproj
-COPY DentalClinic.csproj ./
+COPY DentalClinic.csproj Directory.Build.props ./
 RUN dotnet restore ./DentalClinic.csproj
 
 # Теперь копируем всё остальное и публикуем
