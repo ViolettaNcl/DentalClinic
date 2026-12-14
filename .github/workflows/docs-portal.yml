@@ -120,7 +120,7 @@ jobs:
             marker="$(curl --fail --silent --show-error --max-time 10 --max-filesize 16384 -H 'Cache-Control: no-cache' "$PAGES_ORIGIN/revision.json?revision=$GITHUB_SHA" 2>/dev/null || true)"
             if printf '%s' "$marker" | jq -e --arg sha "$GITHUB_SHA" '. == {schemaVersion: 1, revision: $sha}' >/dev/null 2>&1; then
               home="$(curl --fail --silent --show-error --max-time 10 --max-filesize 2097152 "$PAGES_ORIGIN/?revision=$GITHUB_SHA" 2>/dev/null || true)"
-              if printf '%s' "$home" | grep -q 'DentalClinic documentation' && curl --fail --silent --show-error --head --max-time 10 "$PAGES_ORIGIN/search/search_index.json" >/dev/null; then
+              if [[ "$home" == *"DentalClinic documentation"* ]] && curl --fail --silent --show-error --head --max-time 10 "$PAGES_ORIGIN/search/search_index.json" >/dev/null; then
                 echo "Public handbook revision confirmed: $GITHUB_SHA"
                 printf '### Public handbook verified\n\n- Revision: `%s`\n- URL: %s/\n' "$GITHUB_SHA" "$PAGES_ORIGIN" >> "$GITHUB_STEP_SUMMARY"
                 exit 0
