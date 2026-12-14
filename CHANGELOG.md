@@ -4,6 +4,14 @@ All notable changes to DentalClinic are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by release date because
 the project ships continuously from `main`. Russian summary is provided for each release.
 
+## 2026-12-14 — Dependency security and bounded concurrency
+
+- Patched the two cryptography package floors to 10.0.16 and enforced transitive NuGet audit across app/test projects; verify the container runtime floor in CI.
+- Added a bounded concurrent public-read benchmark at 1, 4 and 8 in-flight requests; [SQL evidence](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49354235352) confirms the 480 measured concurrent requests, 360 sequential requests, 11 SQL tests and 2 browser scenarios on a disposable fixture.
+- [CI](https://github.com/ViolettaNcl/DentalClinic/actions/runs/49354235136): 518 .NET and 313 JavaScript tests passed. No production capacity or real clinic readiness claim.
+
+> **RU:** Устранены предупреждения NuGet, добавлена проверка параллельной нагрузки на изолированном стенде. Публикация портала и фактическая версия Render проверяются отдельно.
+
 ## 2026-12-13 — Authenticated browser and recovery acceptance
 
 - Added real Chromium patient/admin and mobile RTL journeys against isolated ASP.NET Core and SQL Server, including keyboard cancellation, moderation and persisted notification read state.
