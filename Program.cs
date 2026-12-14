@@ -823,11 +823,22 @@ app.MapHealthChecks(
             HealthCheckJsonWriter.WriteResponse
     });
 
+try
+{
 using (var scope = app.Services.CreateScope())
 {
     var db =
         scope.ServiceProvider
             .GetRequiredService<ApplicationDbContext>();
+
+    // Render may start while the external SQL host is briefly unavailable.
+    // Retry only connection establishment; do not replay schema or seed writes.
+    if (isRender && db.Database.IsSqlServer())
+    {
+        await DatabaseStartupRetry.WaitAsync(
+            token => DatabaseStartupRetry.ProbeAsync(connectionStringBuilder.ConnectionString, token),
+            app.Logger);
+    }
 
     // Bring an existing SQL database schema up to date
     // before the application starts serving requests.
@@ -842,6 +853,17 @@ using (var scope = app.Services.CreateScope())
     await DentalClinic.Data.DbSeeder
         .SeedAsync(db);
     app.Logger.LogInformation("DentalClinic startup phase=seed-complete elapsedMs={ElapsedMs}", startupClock.ElapsedMilliseconds);
+}
+}
+catch (Exception error) when (isRender)
+{
+    // Do not advertise readiness on an uninitialized database. Avoid printing
+    // connection strings or provider error messages into hosting logs.
+    app.Logger.LogCritical("DentalClinic startup phase=failed errorType={ErrorType} sqlNumber={SqlNumber}",
+        error.GetType().Name, (error as SqlException)?.Number);
+    await app.DisposeAsync();
+    Environment.ExitCode = 1;
+    return;
 }
 
 app.Lifetime.ApplicationStarted.Register(() =>
