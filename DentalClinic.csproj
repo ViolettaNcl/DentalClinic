@@ -17,7 +17,7 @@
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.11" />
 		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.11" />
 		<!-- Explicit minimums for vulnerable transitive cryptography dependencies; see docs/DEPENDENCY_SECURITY.md. -->
-		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
 		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
 		<PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
 	</ItemGroup>
