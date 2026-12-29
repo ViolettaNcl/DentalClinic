@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Render free plan sleeps when idle; retain the six-hour availability cadence.
-    - cron: '5 */6 * * *'
+    # A daily lightweight public check is sufficient for the portfolio demo.
+    # Full release and manual checks remain available.
+    - cron: '5 6 * * *'
   workflow_dispatch:
 
 permissions:

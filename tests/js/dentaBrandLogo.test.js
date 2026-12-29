@@ -31,7 +31,7 @@ test('bot replies use the generated Denta operator portrait in both render paths
     const brandCss = await source('wwwroot/assets/css/components/denta-brand.css');
     const avatarModule = await source('wwwroot/assets/js/core/dentaReplyAvatar.js');
     const main = await source('wwwroot/assets/js/main.js');
-    const portrait = await stat(new URL('wwwroot/assets/images/denta-reply-avatar.png', root));
+    const portrait = await stat(new URL('wwwroot/assets/images/denta-reply-avatar.webp', root));
 
     // ChatBot still carries the lightweight emoji fallback in both streaming and
     // non-streaming replies. Branding upgrades those exact slots to a real image.
@@ -42,7 +42,7 @@ test('bot replies use the generated Denta operator portrait in both render paths
     assert.match(brandCss, /min-width:\s*52px/);
     assert.match(brandCss, /\.denta-reply-avatar-image[\s\S]*object-fit:\s*contain/);
 
-    assert.match(avatarModule, /DENTA_REPLY_AVATAR_URL\s*=\s*['"]\/assets\/images\/denta-reply-avatar\.png['"]/);
+    assert.match(avatarModule, /DENTA_REPLY_AVATAR_URL\s*=\s*['"]\/assets\/images\/denta-reply-avatar\.webp['"]/);
     assert.match(avatarModule, /replaceChildren\(buildAvatarImage\(documentRef\)\)/);
     assert.match(avatarModule, /new Observer\(/);
 

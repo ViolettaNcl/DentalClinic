@@ -1,4 +1,4 @@
-const DENTA_REPLY_AVATAR_URL = '/assets/images/denta-reply-avatar.png';
+const DENTA_REPLY_AVATAR_URL = '/assets/images/denta-reply-avatar.webp';
 const DENTA_REPLY_SELECTOR = '.chat-bubble--bot .chat-bubble-avatar';
 
 function collectReplyAvatars(root) {

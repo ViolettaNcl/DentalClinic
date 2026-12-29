@@ -14,9 +14,29 @@
       "reviewer": null
     },
     {
+      "path": "wwwroot/assets/images/Page_about/about-consultation-gold.webp",
+      "gitBlobSha": "b4b3c5942b27e8b2cbd89ef3b0c27e64675d9d5d",
+      "bytes": 211542,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
       "path": "wwwroot/assets/images/Page_about/about-hero-gold.png",
       "gitBlobSha": "ea319ddea8b58203364afb924fe6e1fd4b8de1e0",
       "bytes": 2111948,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/about-hero-gold.webp",
+      "gitBlobSha": "1c818329f0810bb0b497e5539a3f0b82a8556652",
+      "bytes": 189204,
       "status": "unverified",
       "source": null,
       "license": null,
@@ -34,9 +54,29 @@
       "reviewer": null
     },
     {
+      "path": "wwwroot/assets/images/Page_about/about-lounge-gold.webp",
+      "gitBlobSha": "93ebf6a22415db9dc07aa7ad49ed9377bddaaffc",
+      "bytes": 284222,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
       "path": "wwwroot/assets/images/Page_about/about-team-gold.png",
       "gitBlobSha": "963e3d0ca7075e7e08aec104192c53cf95d816c7",
       "bytes": 2335152,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/Page_about/about-team-gold.webp",
+      "gitBlobSha": "e654c7cebcfda5e916ffdc631fc19a64d165c862",
+      "bytes": 188566,
       "status": "unverified",
       "source": null,
       "license": null,
@@ -1654,6 +1694,16 @@
       "reviewer": null
     },
     {
+      "path": "wwwroot/assets/images/Page_doctors/doctors-hero-approved.webp",
+      "gitBlobSha": "f56304f1737f2064de899520aec8bd68f9c5e21a",
+      "bytes": 97698,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
       "path": "wwwroot/assets/images/Page_doctors/doctors-tooth-panorama.webp",
       "gitBlobSha": "beb855f53ec59d6bcca66d9dc81d6eda9509a259",
       "bytes": 2002,
@@ -2327,6 +2377,16 @@
       "path": "wwwroot/assets/images/denta-reply-avatar.png",
       "gitBlobSha": "4123545f3702a56f29b453afba58dd60ca616674",
       "bytes": 1302232,
+      "status": "unverified",
+      "source": null,
+      "license": null,
+      "evidence": null,
+      "reviewer": null
+    },
+    {
+      "path": "wwwroot/assets/images/denta-reply-avatar.webp",
+      "gitBlobSha": "30592069aa81a3787116142e99cea9dbe7f20f2a",
+      "bytes": 35568,
       "status": "unverified",
       "source": null,
       "license": null,

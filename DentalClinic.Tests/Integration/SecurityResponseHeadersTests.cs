@@ -64,6 +64,38 @@ public class SecurityResponseHeadersTests : IClassFixture<CustomWebApplicationFa
         Assert.Equal("no-referrer",Header(response,"Referrer-Policy"));
     }
 
+    [Theory]
+    [InlineData("/assets/images/Page_about/about-hero-gold.webp")]
+    [InlineData("/assets/models/dental-studio/layers/tooth-11.glb")]
+    public async Task PackagedPublicMedia_HasBoundedCacheLifetime(string url)
+    {
+        using var client = _factory.CreateClient();
+        using var response = await client.GetAsync(url);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotNull(response.Headers.CacheControl);
+        Assert.True(response.Headers.CacheControl!.Public);
+        Assert.Equal(TimeSpan.FromDays(1), response.Headers.CacheControl.MaxAge);
+        Assert.False(response.Headers.CacheControl.NoCache);
+        Assert.False(response.Headers.CacheControl.NoStore);
+    }
+
+    [Theory]
+    [InlineData("/pages/about.html")]
+    [InlineData("/assets/css/global.css")]
+    [InlineData("/assets/js/main.js")]
+    [InlineData("/assets/i18n/en.json")]
+    public async Task NonFingerprintableSiteFiles_StillRevalidate(string url)
+    {
+        using var client = _factory.CreateClient();
+        using var response = await client.GetAsync(url);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.NotNull(response.Headers.CacheControl);
+        Assert.True(response.Headers.CacheControl!.NoCache);
+        Assert.False(response.Headers.CacheControl.Public);
+    }
+
     private static string Header(HttpResponseMessage response, string name)
     {
         Assert.True(response.Headers.TryGetValues(name, out var values), $"Missing response header: {name}");

@@ -624,9 +624,11 @@ app.UseStaticFiles(new StaticFileOptions
         // HTML/JS/CSS/i18n are not fingerprinted, and ES modules import each other
         // by plain URL. Force revalidation (cheap 304 via ETag) so visitors never keep
         // a stale module mix after a deploy.
-        var extension = Path.GetExtension(staticFile.File.Name);
+        var extension = Path.GetExtension(staticFile.File.Name).ToLowerInvariant();
         if (extension is ".html" or ".js" or ".css" or ".json")
             staticFile.Context.Response.Headers.CacheControl = "no-cache";
+        else if (IsPackagedPublicMedia(staticFile.Context.Request.Path, extension))
+            staticFile.Context.Response.Headers.CacheControl = "public, max-age=86400";
     }
 });
 app.UseRouting();
@@ -872,6 +874,12 @@ app.Lifetime.ApplicationStopping.Register(() =>
     app.Logger.LogInformation("DentalClinic lifecycle phase=stopping"));
 
 app.Run();
+
+// Only version-controlled media is eligible; private API responses and /uploads
+// never receive the public caching policy. One day avoids long-lived stale artwork.
+static bool IsPackagedPublicMedia(PathString path, string extension) =>
+    (path.StartsWithSegments("/assets/images") && extension is (".png" or ".jpg" or ".jpeg" or ".webp" or ".avif" or ".svg" or ".gif" or ".ico"))
+    || (path.StartsWithSegments("/assets/models") && extension == ".glb");
 
 public partial class Program
 {
