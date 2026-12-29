@@ -84,10 +84,14 @@ test('Doctors preserves the approved originals and uses the independent emerald 
   assert.equal(bytes.readUInt32BE(16),2048);
   assert.equal(bytes.readUInt32BE(20),682);
  }
+ const hero=readFileSync(new URL('../../wwwroot/assets/images/Page_doctors/doctors-hero-approved.webp',import.meta.url));
+ assert.equal(hero.subarray(0,4).toString(),'RIFF');
+ assert.equal(hero.subarray(8,12).toString(),'WEBP');
+ assert.ok(hero.length<300000,'hero exceeds bandwidth budget');
  const finale=readFileSync(new URL('../../wwwroot/assets/images/Page_doctors/doctors-finale-emerald.webp',import.meta.url));
  assert.equal(finale.subarray(0,4).toString(),'RIFF');
  assert.equal(finale.subarray(8,12).toString(),'WEBP');
- assert.match(media,/--dc-doctors-hero-art:\s*url\('\/assets\/images\/Page_doctors\/doctors-hero-approved\.png'\)/);
+ assert.match(media,/--dc-doctors-hero-art:\s*url\('\/assets\/images\/Page_doctors\/doctors-hero-approved\.webp'\)/);
  assert.match(media,/--dc-finale-art:\s*url\('\/assets\/images\/Page_doctors\/doctors-finale-emerald\.webp'\)/);
  assert.match(media,/\.dc-doctors-finale-art\s*\{[^}]*background-image:\s*var\(--dc-finale-art\)[^}]*background-size:\s*auto 100%/s);
  assert.match(html,/doctors-media\.css\?v=[^"]*emerald-finale/);

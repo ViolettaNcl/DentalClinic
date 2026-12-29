@@ -16,7 +16,10 @@ test('original clinic photos, doctor portraits and all 32 gallery photos exist w
         for(const [,url] of images) {
             const file=path.join(root,url.slice(1));const bytes=fs.readFileSync(file);
             assert.ok(bytes.length>1000,url);
-            assert.ok(url.endsWith('.png')?bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):bytes[0]===255&&bytes[1]===216,url+' image signature');
+            const valid=url.endsWith('.png')?bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):
+                url.endsWith('.webp')?bytes.subarray(0,4).toString()==='RIFF'&&bytes.subarray(8,12).toString()==='WEBP':
+                bytes[0]===255&&bytes[1]===216;
+            assert.ok(valid,url+' image signature');
         }
     }
     assert.equal(count,32);

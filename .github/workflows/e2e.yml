@@ -1,11 +1,8 @@
 name: Production E2E
 
 on:
-  # Once a day (was every 6 h and on every push). While Vercel Git deployments
-  # are paused a push does not change production, so a push-triggered run only
-  # spent the Hobby plan's CPU/memory budget. Run it manually after a deploy.
-  schedule:
-    - cron: '20 4 * * *'
+  # Full browser runs download the site's assets and use the shared Render
+  # bandwidth allowance. Keep them on demand; local/CI checks remain automatic.
   workflow_dispatch:
 
 permissions:

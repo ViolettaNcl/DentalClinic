@@ -112,6 +112,16 @@ Notes:
 - `autoDeploy: true` redeploys on every push to `main`.
 - The scheduled checks already target the Render address. When the address changes again, replace it in `.github/workflows/production-smoke.yml`, `.github/workflows/e2e.yml` and the canonical URLs/sitemap, otherwise they keep testing the old deployment.
 
+## Render outbound bandwidth
+
+The Hobby 5 GB allowance is shared across the workspace. If exhausted without a payment method, Render suspends services until the next month; code changes alone do not lift that suspension. Do not delete services or databases or change plans for troubleshooting.
+
+- Dashboard → workspace Billing shows the aggregate; per-service Metrics → Outbound Bandwidth separates HTTP, WebSocket and service-initiated external traffic. Compare every project, including SQL and external API calls.
+- Production E2E is on demand; ordinary CI and local browser checks remain automatic. Production Smoke runs daily and on release.
+- About/Doctors artwork and the Denta reply avatar use optimized WebP derivatives; the originals are retained. Packaged public images and GLB files have a one-day cache lifetime, while HTML/JS/CSS/JSON still revalidate and sensitive APIs remain uncached.
+
+After service resumes, inspect seven days of bandwidth and transferred asset sizes in browser DevTools → Network with caching enabled. Savings depend on traffic and do not guarantee remaining below the shared quota. [Render outbound bandwidth rules](https://render.com/docs/outbound-bandwidth).
+
 ## 5. Scheduled maintenance
 
 Vercel containers may suspend, so hosted background services are disabled when `VERCEL=1`. `vercel.json` defines UTC cron schedules that call protected routes:
@@ -136,8 +146,8 @@ Reminder/follow-up delivery uses durable flags and unique idempotency keys so ov
 | `ci.yml` | Restore/build, Vercel container build, migration discovery, .NET tests, JS tests |
 | `codeql.yml` | C# and JavaScript/TypeScript static analysis on push/PR and weekly |
 | `cd.yml` | Post-CI test gate, optional FTPS fallback publish, GHCR image push |
-| `e2e.yml` | Daily and on demand (`workflow_dispatch`): Playwright desktop + mobile checks against **production**. Not triggered by pushes while Vercel Git deployments are paused — run it manually after each production deploy |
-| `production-smoke.yml` | Every 6 h and on push: health, canonical domain, routes, headers, public API, HTTP→HTTPS |
+| `e2e.yml` | On demand only (`workflow_dispatch`): Playwright desktop + mobile checks against **production**. The daily run is disabled to conserve shared Render bandwidth; run after a release as needed |
+| `production-smoke.yml` | Daily, on push and on demand: health, canonical domain, routes, headers, public API, HTTP→HTTPS |
 | `denta-live-smoke.yml` | Optional weekly live Gemini contract test when its secret is configured |
 | `vercel-vcr-retention.yml` | Safe retention of Vercel container-registry images |
 

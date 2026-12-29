@@ -1,7 +1,7 @@
 /* Doctors: edge-to-edge panoramic artwork, matching About/Contacts.
    Preserve the approved originals and crop vertically, never stretch. */
 .dc-doctors-premium {
-  --dc-doctors-hero-art: url('/assets/images/Page_doctors/doctors-hero-approved.png');
+  --dc-doctors-hero-art: url('/assets/images/Page_doctors/doctors-hero-approved.webp');
   --dc-doctors-finale-art: url('/assets/images/Page_doctors/doctors-tooth-panorama.webp');
   --dc-doctors-gutter: max(24px, calc((100% - 1360px) / 2));
 }
