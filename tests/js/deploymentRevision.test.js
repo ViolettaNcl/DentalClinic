@@ -36,3 +36,14 @@ test('requires consecutive matches, resets on stale/unreachable revision and bou
   assert.equal((await verifyDeployment(sha,{attempts:2,intervalMs:0,check:async()=>({state:'mismatch'}),wait:async()=>{},log:()=>{}})).matched,false);
   await assert.rejects(verifyDeployment(sha,{attempts:21}));
 });
+
+test('failed deployment polling records HTTP status without leaking the response body', async()=>{
+  const logs=[];
+  const result=await verifyDeployment(sha,{attempts:2,intervalMs:0,
+    check:expected=>checkOnce(expected,async()=>new Response('private response body',{status:503})),
+    wait:async()=>{},log:row=>logs.push(JSON.parse(row))});
+  assert.equal(result.matched,false);
+  assert.deepEqual(logs.map(row=>({state:row.state,status:row.status})),[
+    {state:'http_error',status:503},{state:'http_error',status:503}]);
+  assert.equal(JSON.stringify(logs).includes('private response body'),false);
+});

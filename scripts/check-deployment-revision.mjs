@@ -66,7 +66,7 @@ export async function verifyDeployment(expected, {attempts = 20, intervalMs = 15
   let consecutive = 0;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     const result = await check(sha);
-    log(JSON.stringify({attempt, state: result.state, observed: result.observed ?? null}));
+    log(JSON.stringify({attempt, state: result.state, status: result.status ?? null, observed: result.observed ?? null}));
     consecutive = result.state === 'matched' ? consecutive + 1 : 0;
     if (consecutive >= 2) return {matched: true, expected: sha, attempts: attempt};
     if (attempt < attempts) await wait(intervalMs);
