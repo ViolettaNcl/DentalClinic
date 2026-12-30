@@ -11,6 +11,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/global.css">
     <link rel="stylesheet" href="/assets/css/pages/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/pages/denta-os.css">
 </head>
 <body class="cabinet-body">
     <main class="panel-main">
@@ -113,6 +114,13 @@
                             <p data-i18n="history_section_desc">Завершённые и отменённые записи.</p>
                         </div>
 
+                        <section class="panel-card denta-os-block" id="patient-visit-timeline" aria-labelledby="patient-timeline-title">
+                            <h3 id="patient-timeline-title" data-denta-os-text="realHistory">My visit timeline</h3>
+                            <p data-denta-os-text="historyNote">Only your signed-in appointments. Not a medical record.</p>
+                            <p><strong data-denta-os-text="nextVisit">Upcoming appointment</strong> · <span id="patient-timeline-next">—</span></p>
+                            <ol class="denta-os-report-list" id="patient-timeline-list"><li data-i18n="cabinet_loading">Загрузка...</li></ol>
+                            <button type="button" class="panel-btn-secondary" id="patient-timeline-print" data-denta-os-text="print" disabled>Print / PDF</button>
+                        </section>
                         <div class="analytics-cards" id="history-stats-cards">
                             <div class="analytics-card">
                                 <div class="analytics-card-icon">🦷</div>

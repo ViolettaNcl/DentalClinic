@@ -10,11 +10,13 @@ public sealed class DentaAssistantService
 {
     private readonly DentaClinicRouter _router;
     private readonly DentaAiService _ai;
+    private readonly DentaSkillMetrics? _metrics;
 
-    public DentaAssistantService(DentaClinicRouter router, DentaAiService ai)
+    public DentaAssistantService(DentaClinicRouter router, DentaAiService ai, DentaSkillMetrics? metrics = null)
     {
         _router = router;
         _ai = ai;
+        _metrics = metrics;
     }
 
     public async Task<DentaProviderResult> AnswerAsync(
@@ -23,19 +25,18 @@ public sealed class DentaAssistantService
         string language,
         CancellationToken cancellationToken)
     {
+        var started = System.Diagnostics.Stopwatch.GetTimestamp();
         var direct = await _router.TryAnswerAsync(
             message,
             history,
             language,
             cancellationToken);
 
-        if (direct is not null)
-            return DentaProviderResult.Ok(direct, model: null);
+        var result = direct is not null
+            ? DentaProviderResult.Ok(direct, model: null)
+            : await _ai.GenerateAsync(message, history, language, cancellationToken);
 
-        return await _ai.GenerateAsync(
-            message,
-            history,
-            language,
-            cancellationToken);
+        _metrics?.Record(result, System.Diagnostics.Stopwatch.GetElapsedTime(started));
+        return result;
     }
 }

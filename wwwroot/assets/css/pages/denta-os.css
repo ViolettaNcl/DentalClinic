@@ -1,0 +1,42 @@
+/* Existing teal/cream Dental Studio language, compact controls, accessible text. */
+.denta-os-deck{margin-block:1.75rem 2rem;padding:clamp(1rem,3vw,2rem);border:1px solid rgba(19,179,155,.32);border-inline-start:4px solid #10a58b;border-radius:1rem;background:var(--studio-panel,rgba(19,179,155,.055));scroll-margin-top:6rem}
+.denta-os-deck h2,.denta-os-block h3{margin:0 0 .45rem}
+.denta-os-deck p,.denta-os-block p{margin-block:.35rem .85rem;max-width:70ch;line-height:1.5}
+.denta-os-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-block:.8rem}
+.denta-os-block{margin-block:1.1rem;padding:clamp(.85rem,2.4vw,1.35rem);border:1px solid rgba(19,179,155,.24);border-radius:.85rem;min-width:0}
+.denta-os-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.9rem;margin-block:1rem}
+.denta-os-controls label{display:grid;gap:.4rem;font-size:.88rem;font-weight:600;min-width:0}
+.denta-os-controls input,.denta-os-controls select{width:100%;min-width:0;accent-color:#0a8a77}
+.denta-os-controls select{color:inherit;background:var(--surface,#f2faf7);border:1px solid #83b9aa;padding:.5rem;border-radius:.5rem}
+.denta-os-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr));gap:.75rem;margin:.9rem 0}
+.denta-os-metrics div{padding:.75rem;border-block-start:2px solid rgba(19,179,155,.4);min-width:0;background:rgba(19,179,155,.045)}
+.denta-os-metrics dt{font-size:.84rem;line-height:1.35}
+.denta-os-metrics dd{margin:.35rem 0 0;font-size:clamp(1.05rem,2.5vw,1.6rem);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.denta-os-rooms{display:flex;gap:.55rem;flex-wrap:wrap;padding:0;list-style:none}
+.denta-os-rooms li{padding:.45rem .7rem;border:1px solid #79b4a5;border-radius:.4rem}
+.denta-os-rooms li[data-busy="true"]{border-color:#b77e39;background:rgba(211,159,61,.14)}
+.denta-os-queue{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:.22rem;min-height:110px;margin-block:.8rem;direction:ltr}
+.denta-os-queue div{display:grid;grid-template-rows:auto 68px auto;text-align:center;align-items:end;justify-items:center;min-width:0;gap:.2rem}
+.denta-os-queue i{display:block;width:60%;min-height:2px;background:#128d77;border-radius:.2rem .2rem 0 0}
+.denta-os-queue small{font-size:clamp(.48rem,1.4vw,.7rem);font-variant-numeric:tabular-nums}
+.denta-os-queue span{font-size:.75rem}
+.denta-os-table-wrap{overflow-x:auto;max-width:100%}
+.denta-os-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:start}
+.denta-os-table th,.denta-os-table td{padding:.55rem;border-block-end:1px solid rgba(19,179,155,.2);text-align:start}
+.denta-os-loss{display:flex;gap:.28rem;flex-wrap:wrap;padding:0;list-style:none}
+.denta-os-loss li{font-size:.75rem;font-variant-numeric:tabular-nums;padding:.3rem .45rem;border:1px solid rgba(19,179,155,.3);border-radius:.3rem}
+.denta-os-report-list{margin:.75rem 0;padding-inline-start:1.15rem;display:grid;gap:.6rem;line-height:1.45}
+.denta-os-report-list li{overflow-wrap:anywhere}
+.denta-os-bar{display:inline-block;width:var(--share,0%);min-height:.38rem;background:#0b8d78;border-radius:.25rem;vertical-align:middle}
+.denta-os-route-count{font-variant-numeric:tabular-nums;font-weight:600}
+[data-theme="dark"] .denta-os-controls select{background:#193b35;color:#e5f4ed}
+.denta-print-sheet{display:none}
+@media(max-width:500px){.denta-os-actions>button,.denta-os-actions>a{max-width:100%;white-space:normal}.denta-os-queue{gap:.1rem}.denta-os-table th,.denta-os-table td{padding:.35rem;font-size:.8rem}}
+@media print{
+ body.denta-printing> :not(.denta-print-sheet){display:none!important}
+ body.denta-printing{display:block!important;overflow:visible!important;background:#fff!important;color:#111!important}
+ body.denta-printing>.denta-print-sheet{display:block!important;position:static!important;padding:1cm;color:#111!important;background:#fff!important;font:12pt/1.5 system-ui,sans-serif}
+ .denta-print-sheet li{break-inside:avoid;margin-block:.25cm}
+}
+
+#os-vision-baseline{width:100%;height:auto;display:block;image-rendering:pixelated;background:#111;border-radius:.5rem}#os-vision-threshold{width:100%;accent-color:#0a8a77}

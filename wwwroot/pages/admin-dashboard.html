@@ -11,6 +11,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/global.css">
     <link rel="stylesheet" href="/assets/css/pages/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/pages/denta-os.css">
     <style>
         .hidden {
             display: none !important;
@@ -506,6 +507,25 @@
                                 <div class="analytics-card-value" id="an-chat-sessions">—</div>
                                 <div class="analytics-card-label">Диалогов за 30 дней</div>
                             </div>
+                        </div>
+                        <div class="panel-card">
+                            <h3 class="analytics-chart-title">Denta AI Command Center</h3>
+                            <dl class="denta-os-metrics" aria-live="polite">
+                                <div><dt>Всего ответов / ошибок</dt><dd id="os-admin-total">—</dd></div>
+                                <div><dt>Локальные ответы (без Gemini)</dt><dd id="os-admin-local">—</dd></div>
+                                <div><dt>Ответы Gemini</dt><dd id="os-admin-gemini">—</dd></div>
+                                <div><dt>Ошибки провайдера</dt><dd id="os-admin-failures">—</dd></div>
+                                <div><dt>Средняя задержка маршрута, мс</dt><dd id="os-admin-latency">—</dd></div>
+                                <div><dt>Оценка managed heap, MiB</dt><dd id="os-admin-memory">—</dd></div>
+                            </dl>
+                            <div class="denta-os-actions"><button type="button" class="panel-btn-secondary" id="os-admin-refresh">Обновить показатели</button><span id="os-admin-started" role="status">—</span></div>
+                            <h4>Локальные диагностические проверки</h4>
+                            <p>Проверяются разрешённые переходы, даты и границы безопасности. Это не оценка медицинской точности или внешнего API.</p>
+                            <ul class="denta-os-report-list" id="os-admin-diagnostics"><li>—</li></ul>
+                            <h4>Ошибки провайдера по категориям</h4><ul class="denta-os-report-list" id="os-admin-failure-kinds"><li>—</li></ul>
+                            <h4>Использование навыков</h4>
+                            <p>Счётчики текущего процесса (сбрасываются при перезапуске). Ошибки провайдера не измеряют качество медицинских ответов.</p>
+                            <div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>Навык / источник</th><th>Ответов</th></tr></thead><tbody id="denta-skill-metrics"><tr><td colspan="2">—</td></tr></tbody></table></div>
                         </div>
                         <div class="analytics-charts">
                             <div class="panel-card analytics-chart-card analytics-chart-wide">
