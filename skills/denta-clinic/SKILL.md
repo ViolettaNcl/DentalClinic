@@ -13,3 +13,5 @@ Read `docs/DENTA_SKILLS.md` before editing. Treat the runtime skills as C# handl
 5. Respect the administrator-reviewed knowledge policy. Do not diagnose or prescribe, and label demonstration content accurately.
 6. Add deterministic xUnit and JS evals first; run the existing CI suite. Avoid paid dependencies, background polling, or model calls unless separately approved.
 7. Update the docs with capabilities, verification and limitations; leave deployed/live status unclaimed until observed.
+
+8. For Studio navigation, simulation, Vision Lab, patient timeline or Command Center, read `docs/DENTA_AI_OS.md`. Use the fixed server/browser panel allowlist, separate fictional simulation from real authorized data, and run both deterministic and browser tests. Never execute arbitrary model-selected URLs or show real patient records in public chat.

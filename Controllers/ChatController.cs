@@ -525,7 +525,9 @@ namespace DentalClinic.Controllers
                 byDay,
                 analyzedMessages = topicMessages.Count,
                 topicsSampled = totalMessages > topicMessages.Count,
-                skillMetrics = _skillMetrics?.Snapshot()
+                skillMetrics = _skillMetrics?.Snapshot(),
+                diagnostics = DentaSkillDiagnostics.Run(),
+                managedMemoryBytes = GC.GetTotalMemory(forceFullCollection: false)
             });
         }
 

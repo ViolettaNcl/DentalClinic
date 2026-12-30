@@ -5,6 +5,9 @@ import {installVisionLab} from './visionPage.js';
 import {installAnatomyViewer} from './anatomyViewer.js';
 import {fitBookingModel,predictBookings,validateBookings} from './bookingML.js';
 import {createTwin} from './twinViewer.js';
+import {installDentaOs} from './dentaOsPage.js';
+import {visibleDemoEvents} from './dentaOsModel.js';
+import {osText} from '../core/dentaOsLocales.js';
 let twinScene=null;
 const $=id=>document.getElementById(id);
 const tr=k=>studioText(getLang(),k);
@@ -12,7 +15,7 @@ const svgNS='http://www.w3.org/2000/svg';
 function svg(tag,attrs={},parent){const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(parent)parent.append(e);return e;}
 let selected=26,room=ROOMS[0],mesh=null,meshKey='',anatomyViewer=null;
 const controls={yaw:$('studio-yaw'),pitch:$('studio-pitch'),zoom:$('studio-zoom'),layer:$('studio-layer')};
-function selectTooth(number){selected=number;const dropdown=$('studio-tooth-select');if(dropdown)dropdown.value=String(number);renderSelection();drawTooth();anatomyViewer?.select(number);}
+function selectTooth(number){if(!DENTITION.includes(number))return;selected=number;const dropdown=$('studio-tooth-select');if(dropdown)dropdown.value=String(number);renderSelection();renderTimeline();drawTooth();anatomyViewer?.select(number);}
 function renderSelection(){
   document.querySelectorAll('.studio-teeth button').forEach(b=>{b.setAttribute('aria-pressed',String(Number(b.dataset.tooth)===selected));b.setAttribute('aria-label',tr('tooth')+' '+b.dataset.tooth);});
   $('studio-tooth-label').textContent=tr('tooth')+' '+selected+' · '+tr(toothType(selected))+' · '+tr(controls.layer.value);
@@ -41,7 +44,9 @@ function drawTooth(){
 }
 function renderTimeline(){
   const root=$('studio-timeline');root.replaceChildren();
-  for(const event of DEMO_EVENTS){const li=document.createElement('li');li.dataset.tooth=event.tooth??'';const date=document.createElement('time');date.dateTime=event.date;date.textContent=new Intl.DateTimeFormat(getLang(),{dateStyle:'medium',timeZone:'UTC'}).format(new Date(event.date+'T12:00:00Z'));const title=document.createElement('strong');title.textContent=tr(event.kind)+(event.tooth?' · '+tr('tooth')+' '+event.tooth:'');li.append(date,title);root.append(li);}
+  const events=visibleDemoEvents(DEMO_EVENTS,selected,$('os-passport-filter')?.checked===true);
+  if(!events.length){const li=document.createElement('li');li.textContent=osText(getLang(),'emptyEvents');root.append(li);}
+  for(const event of events){const li=document.createElement('li');li.dataset.tooth=event.tooth??'';const date=document.createElement('time');date.dateTime=event.date;date.textContent=new Intl.DateTimeFormat(getLang(),{dateStyle:'medium',timeZone:'UTC'}).format(new Date(event.date+'T12:00:00Z'));const title=document.createElement('strong');title.textContent=tr(event.kind)+(event.tooth?' · '+tr('tooth')+' '+event.tooth:'');li.append(date,title);root.append(li);}
 }
 const iso=(x,y,z=0)=>[235+(x-y)*33,76+(x+y)*17-z*38];
 const polygon=(root,points,attrs)=>svg('polygon',{points:points.map(p=>p.join(',')).join(' '),...attrs},root);
@@ -190,6 +195,10 @@ function boot(){
   $('studio-reset').addEventListener('click',()=>{controls.yaw.value=20;controls.pitch.value=8;controls.zoom.value=100;controls.layer.value='outer';if($('studio-section-toggle'))$('studio-section-toggle').checked=true;renderSelection();drawTooth();anatomyViewer?.setView({yaw:20,pitch:8,zoom:100});syncPreset();anatomyViewer?.setLayer('outer',true);});
   anatomyViewer=installAnatomyViewer({initial:selected,translate:tr});
   renderAnalytics();localize();drawTooth();onLanguageChange(localize);installArtwork();
+  const refreshOs=installDentaOs({getLang,tr,openPanel,selectTooth,
+    setLayer:layer=>{controls.layer.value=layer;controls.layer.dispatchEvent(new Event('change'));},
+    getSelected:()=>selected,renderTimeline});
+  onLanguageChange(refreshOs);
 }
 boot();
 installVisionLab();

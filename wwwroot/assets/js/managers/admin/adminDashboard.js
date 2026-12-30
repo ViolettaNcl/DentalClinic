@@ -615,6 +615,8 @@ class AnalyticsManager {
     // AI-чат «Дента»: сколько вопросов задают и о чём чаще всего спрашивают —
     // прямая подсказка админу какие услуги продвигать активнее.
     async loadChatAnalytics() {
+        const refresh = document.getElementById('os-admin-refresh');
+        if (refresh) {refresh.disabled = true;refresh.onclick = () => this.loadChatAnalytics();}
         try {
             const stats = await apiFetch('/chat/admin/stats?days=30');
             const sessions = await apiFetch('/chat/admin/sessions?take=30');
@@ -627,7 +629,9 @@ class AnalyticsManager {
             console.error('AnalyticsManager loadChatAnalytics error:', err);
             const tbody = document.getElementById('chat-sessions-tbody');
             if (tbody) tbody.innerHTML = '<tr><td colspan="3">Не удалось загрузить данные чата</td></tr>';
-        }
+            const started = document.getElementById('os-admin-started');
+            if (started) started.textContent = 'Не удалось обновить показатели';
+        } finally { if (refresh) refresh.disabled = false; }
     }
 
     _renderChatCards() {
@@ -636,6 +640,7 @@ class AnalyticsManager {
         const elSessions = document.getElementById('an-chat-sessions');
         if (elMsgs) elMsgs.textContent = this._chatStats.totalMessages ?? 0;
         if (elSessions) elSessions.textContent = this._chatStats.totalSessions ?? 0;
+        this._renderDentaCommandCenter();
         const table = document.getElementById('denta-skill-metrics');
         if (table) {
             table.replaceChildren();
@@ -648,9 +653,39 @@ class AnalyticsManager {
                 for (const [skill, count] of Object.entries(counts)) {
                     const row = table.insertRow();
                     row.insertCell().textContent = skill;
-                    row.insertCell().textContent = Number.isSafeInteger(count) ? String(count) : '—';
+                    const value = row.insertCell();
+                    value.textContent = Number.isSafeInteger(count) ? String(count) : '—';
+                    if (Number.isSafeInteger(count) && count > 0) {
+                        const meter = document.createElement('meter');meter.min=0;meter.max=Math.max(1,...Object.values(counts).filter(Number.isSafeInteger));meter.value=count;meter.setAttribute('aria-label',skill);value.append(' ',meter);
+                    }
                 }
             }
+        }
+    }
+
+    _renderDentaCommandCenter() {
+        const stats = this._chatStats;
+        const metrics = stats?.skillMetrics;
+        const set = (id, value) => {const e=document.getElementById(id);if(e)e.textContent=value??'—';};
+        for (const [id,key] of [['total','totalCalls'],['local','localAnswers'],['gemini','geminiAnswers'],['failures','providerFailures'],['latency','averageMs']]) {
+            set('os-admin-'+id, Number.isFinite(metrics?.[key]) ? String(metrics[key]) : '—');
+        }
+        set('os-admin-memory',Number.isFinite(stats?.managedMemoryBytes)?(stats.managedMemoryBytes/1048576).toFixed(1):'—');
+        const started = metrics?.startedAt ? new Date(metrics.startedAt) : null;
+        set('os-admin-started',started && !Number.isNaN(started.getTime())?'С запуска: '+started.toLocaleString():'—');
+        const diagnostics=document.getElementById('os-admin-diagnostics');
+        if(diagnostics){
+            diagnostics.replaceChildren();
+            const cases=Array.isArray(stats?.diagnostics)?stats.diagnostics.slice(0,20):[];
+            for(const check of cases){const item=document.createElement('li');item.textContent=(check.passed===true?'PASS · ':'FAIL · ')+String(check.name);diagnostics.append(item);}
+            if(!cases.length){const item=document.createElement('li');item.textContent='Данные недоступны';diagnostics.append(item);}
+        }
+        const failures=document.getElementById('os-admin-failure-kinds');
+        if(failures){
+            failures.replaceChildren();
+            const entries=Object.entries(metrics?.failureKinds??{});
+            for(const [kind,count] of entries){if(Number.isSafeInteger(count)&&count>0){const item=document.createElement('li');item.textContent=kind+' · '+count;failures.append(item);}}
+            if(!failures.children.length){const item=document.createElement('li');item.textContent=metrics?'Нет зарегистрированных ошибок':'Данные недоступны';failures.append(item);}
         }
     }
 

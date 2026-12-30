@@ -127,6 +127,7 @@ class ChatBot {
             this._tr('chat_quick_4', FALLBACK_QUICK[3]),
             ({ru: 'Свободные слоты', en: 'Available slots', fr: 'Créneaux disponibles', el: 'Διαθέσιμες ώρες', ar: 'أوقات متاحة'})[this.lang],
             'Denta Skills',
+            ({ru:'Открой 3D анатомию',en:'Open 3D anatomy',fr:'Ouvre anatomie 3D',el:'Άνοιξε ανατομία 3D',ar:'افتح تشريح 3D'})[this.lang],
         ];
     }
 

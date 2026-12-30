@@ -6,6 +6,7 @@ import { TabManager } from '../../core/tabManager.js';
 import { t, onLanguageChange, getLang } from '../../core/i18n.js';
 import { translateText } from '../../services/textTranslate.js';
 import { runWhenDomReady } from '../../core/domReady.js';
+import { renderVisitTimeline } from './patientVisitTimeline.js';
 
 class CabinetManager {
     constructor() {
@@ -114,9 +115,12 @@ class CabinetManager {
         try {
             const data = await apiFetch(`/appointmentrequest/patient/${this.patientId}`);
             this._data = data;
-            this._renderAppointments(data);
             this._loaded = true;
+            this._renderAppointments(data);
         } catch (err) {
+            this._data = [];
+            this._loaded = false;
+            this._renderVisitTimeline();
             console.error('loadAppointments error:', err);
             const message = err?.message || t('patient_load_appointments_error', 'Не удалось загрузить ваши записи');
             showError(message);
@@ -140,6 +144,7 @@ class CabinetManager {
         this._renderTable('history-appointments', history, t('patient_history_empty', 'История пуста'), false);
         this._renderHistoryStats(data, history);
         this._renderOverview(data, active, history);
+        this._renderVisitTimeline();
 
         // Автоматический перевод — только для имени врача (запасной вариант,
         // если в базе нет перевода на нужный язык, см. doctorCell выше).
@@ -168,6 +173,13 @@ class CabinetManager {
         }));
 
         this._translateFavoriteDoctor(lang);
+    }
+
+    _renderVisitTimeline() {
+        renderVisitTimeline(document.getElementById('patient-visit-timeline'), this._data, {
+            lang: getLang(), formatDate, formatTime, loaded: this._loaded,
+            statusLabel: status => this.statusMap[status]?.label ?? status
+        });
     }
 
     _renderTable(tbodyId, appointments, emptyMessage, withActions) {

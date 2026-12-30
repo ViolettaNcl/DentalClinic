@@ -25,6 +25,7 @@ public sealed class DentaAssistantService
         string language,
         CancellationToken cancellationToken)
     {
+        var started = System.Diagnostics.Stopwatch.GetTimestamp();
         var direct = await _router.TryAnswerAsync(
             message,
             history,
@@ -35,7 +36,7 @@ public sealed class DentaAssistantService
             ? DentaProviderResult.Ok(direct, model: null)
             : await _ai.GenerateAsync(message, history, language, cancellationToken);
 
-        _metrics?.Record(result);
+        _metrics?.Record(result, System.Diagnostics.Stopwatch.GetElapsedTime(started));
         return result;
     }
 }

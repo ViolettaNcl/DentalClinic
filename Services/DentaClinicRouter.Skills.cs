@@ -33,7 +33,28 @@ public sealed partial class DentaClinicRouter
                 "Η δυσκολία στην αναπνοή ή στην κατάποση απαιτεί επείγουσα ιατρική βοήθεια. Επικοινωνήστε με τις τοπικές υπηρεσίες έκτακτης ανάγκης.",
                 "تتطلب صعوبة التنفس أو البلع مساعدة طبية عاجلة. اتصل بخدمات الطوارئ المحلية ولا تنتظر المحادثة أو موعداً عادياً."));
 
-        if (query is "denta skills" or "навыки денты" or "denta ai skills")
+        if (ContainsAny(query, new[] { "объясни метрики vision", "что такое iou", "что такое dice", "explain vision metrics", "what is iou", "what is dice", "explique les métriques vision", "εξήγησε τις μετρήσεις vision", "اشرح مقاييس vision" }))
+            return SkillReply("dental-studio", T(lang,
+                "В Vision Lab IoU измеряет отношение пересечения двух масок к их объединению, Dice — удвоенное пересечение к сумме размеров масок. Precision и Recall описывают точность и полноту положительных пикселей. Сравнение относится только к синтетическому образцу, не к пациенту. Измените шум и пороги, чтобы увидеть различия.",
+                "In Vision Lab, IoU is intersection over union of two masks; Dice is twice the intersection divided by the combined mask sizes. Precision and recall describe positive pixels. The comparison concerns a synthetic sample, not a patient. Change noise and thresholds to explore the differences.",
+                "Dans Vision Lab, IoU compare l’intersection et l’union des masques ; Dice compare deux fois l’intersection à la somme des tailles. Précision et rappel concernent les pixels positifs. Il s’agit d’un échantillon synthétique, pas d’un patient.",
+                "Στο Vision Lab το IoU είναι η τομή προς την ένωση των μασκών· το Dice η διπλή τομή προς το άθροισμα των μεγεθών. Precision και Recall αφορούν θετικά εικονοστοιχεία σε συνθετικό δείγμα, όχι ασθενή.",
+                "في Vision Lab يقيس IoU تقاطع القناعين على اتحادهما، ويقيس Dice ضعف التقاطع على مجموع حجميهما. الدقة والاسترجاع يتعلقان بالبكسلات الإيجابية في عينة اصطناعية، وليس بمريض."),
+                new DentaLink { Text = "Vision Lab", Url = new DentaStudioCommand("vision").ToUrl() });
+
+        var studioCommand = DentaStudioCommand.Parse(query);
+        if (studioCommand is not null)
+        {
+            return SkillReply("studio-navigation", T(lang,
+                "Я подготовила переход в выбранный учебный модуль. Нажмите кнопку, чтобы открыть его с указанными настройками. Это демонстрация, не диагностика.",
+                "I prepared a link to the selected educational module. Open it to apply the requested settings. This is a demonstration, not diagnosis.",
+                "J’ai préparé un lien vers le module éducatif choisi. Ouvrez-le pour appliquer les paramètres demandés. Il ne s’agit pas d’un diagnostic.",
+                "Ετοίμασα σύνδεσμο προς την εκπαιδευτική ενότητα. Ανοίξτε τον για τις επιλεγμένες ρυθμίσεις. Δεν είναι διάγνωση.",
+                "جهّزت رابطاً إلى الوحدة التعليمية المختارة. افتحه لتطبيق الإعدادات المطلوبة. هذا عرض تعليمي وليس تشخيصاً."),
+                new DentaLink { Text = T(lang, "Открыть модуль", "Open module", "Ouvrir le module", "Άνοιγμα ενότητας", "فتح الوحدة"), Url = studioCommand.ToUrl() });
+        }
+
+        if (query is "denta os" or "denta skills" or "навыки денты" or "denta ai skills")
         {
             var menu = SkillReply("knowledge-search", T(lang,
                 "Я могу искать свободные слоты, врачей по специальности и цены, показывать проверенные материалы, помочь подготовиться к визиту, открыть Dental Studio и личный кабинет.",
@@ -45,12 +66,12 @@ public sealed partial class DentaClinicRouter
             {
                 T(lang, "Свободные слоты", "Available slots", "Créneaux disponibles", "Διαθέσιμες ώρες", "أوقات متاحة"),
                 T(lang, "Как подготовиться к визиту?", "Visit checklist", "Préparer ma visite", "Προετοιμασία επίσκεψης", "الاستعداد للزيارة"),
-                "Dental Studio"
+                T(lang, "Открой 3D анатомию", "Open 3D anatomy", "Ouvre anatomie 3D", "Άνοιξε ανατομία 3D", "افتح تشريح 3D")
             };
             return menu;
         }
 
-        if (ContainsAny(query, new[] { "мои записи", "моя запись", "мой кабинет", "личный кабинет", "my appointments", "my appointment", "patient account", "mes rendez-vous", "mon compte", "τα ραντεβού μου", "λογαριασμός ασθενούς", "مواعيدي", "حسابي" }))
+        if (ContainsAny(query, new[] { "мои записи", "моя запись", "мой паспорт", "мой зубной паспорт", "my dental passport", "mon passeport", "το διαβατήριό μου", "جواز أسناني", "мой кабинет", "личный кабинет", "my appointments", "my appointment", "patient account", "mes rendez-vous", "mon compte", "τα ραντεβού μου", "λογαριασμός ασθενούς", "مواعيدي", "حسابي" }))
             return SkillReply("patient-account", T(lang,
                 "Откройте личный кабинет и войдите в свой аккаунт. Дента не запрашивает и не показывает личные записи в публичном чате.",
                 "Open the patient account and sign in. Denta does not retrieve or show personal appointments in public chat.",
