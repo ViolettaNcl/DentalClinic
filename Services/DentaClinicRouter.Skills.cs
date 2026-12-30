@@ -183,7 +183,8 @@ public sealed partial class DentaClinicRouter
 
         var rows = cards.OrderBy(c => c.Date, StringComparer.Ordinal).ThenBy(c => c.Time, StringComparer.Ordinal)
             .ThenBy(c => c.Doctor, StringComparer.Ordinal).Take(5)
-            .Select(c => new DentaSkillCard(c.Doctor, $"{c.Date} · {c.Time}")).ToList();
+            .Select(c => new DentaSkillCard(c.Doctor, $"{c.Date} · {c.Time}",
+                string.CompareOrdinal(c.Date, _clock.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)) > 0 ? c.Date : null)).ToList();
         var response = SkillReply("appointment", rows.Count == 0
             ? T(lang, "В проверенной части календаря нет подходящего свободного времени. Уточните другие варианты у администратора.",
                 "No matching free time was found in the checked part of the calendar. Ask reception about other options.",
@@ -198,7 +199,7 @@ public sealed partial class DentaClinicRouter
         response.Cards = rows;
         // Include dates in plain text too, for speech and clients without card support.
         if (rows.Count > 0) response.Reply += "\n" + string.Join("\n", rows.Select(r => $"{r.Detail} — {r.Title}"));
-        response.StartBooking = rows.Count > 0;
+        response.StartBooking = rows.Any(r => r.RequestDate is not null);
         return response;
     }
 

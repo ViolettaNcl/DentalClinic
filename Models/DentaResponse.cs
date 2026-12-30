@@ -28,4 +28,4 @@ public sealed class DentaLink
 
 public sealed record DentaTurn(string Role, string Text);
 
-public sealed record DentaSkillCard(string Title, string Detail);
+public sealed record DentaSkillCard(string Title, string Detail, string? RequestDate = null);

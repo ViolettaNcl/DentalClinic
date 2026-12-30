@@ -1042,3 +1042,6 @@ body.chat-is-open:has(#chat-widget[dir="rtl"]) .scroll-to-top {
     overflow-wrap: anywhere;
 }
 .chat-skill-cards span { font-size: .8rem; line-height: 1.4; }
+
+[data-theme="dark"] .chat-skill-cards li { color: #e8f5f3; background: rgba(27,214,186,.08); }
+.chat-skill-cards .chat-suggestion-btn { justify-self: start; white-space: normal; text-align: start; }

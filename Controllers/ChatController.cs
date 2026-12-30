@@ -594,7 +594,7 @@ namespace DentalClinic.Controllers
             response.Cards = response.Cards
                 .Where(card => !string.IsNullOrWhiteSpace(card.Title))
                 .Take(5)
-                .Select(card => new DentaSkillCard(Truncate(card.Title, 160), Truncate(card.Detail, 300)))
+                .Select(card => new DentaSkillCard(Truncate(card.Title, 160), Truncate(card.Detail, 300), card.RequestDate))
                 .ToList();
 
             return response;

@@ -27,3 +27,21 @@ test('cards render attacker-controlled strings as text and never wire actions', 
     assert.equal(list.children[0].children[1].textContent, 'javascript:alert(1)');
     assert.equal(list.children[0].children[0].href, undefined);
 });
+
+test('only valid ISO dates are offered for explicit booking navigation', () => {
+    assert.equal(normalizeSkillCards([{title:'x', detail:'y', requestDate:'2027-02-31'}])[0].requestDate, undefined);
+    const valid = normalizeSkillCards([{title:'x', detail:'y', requestDate:'2027-01-05'}]);
+    assert.equal(valid[0].requestDate, '2027-01-05');
+    const make = tag => ({
+        tag, children: [], append(...children) { this.children.push(...children); },
+        addEventListener(name, fn) { this[name] = fn; }
+    });
+    const container = make('container');
+    container.ownerDocument = { createElement: make };
+    let requested = null;
+    renderSkillCards(container, valid, {label:'Request date', onRequestDate: date => { requested = date; }});
+    assert.equal(requested, null);
+    const button = container.children[0].children[0].children[2];
+    button.click();
+    assert.equal(requested, '2027-01-05');
+});
