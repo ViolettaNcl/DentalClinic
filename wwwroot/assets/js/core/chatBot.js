@@ -7,6 +7,7 @@
 import { onLanguageChange } from './i18n.js';
 import { translateText } from '../services/textTranslate.js';
 import { showError } from '../services/ui.js';
+import { renderSkillCards } from './dentaSkillCards.js';
 
 const I18N_BASE_PATH = '/assets/i18n/';
 const LANG_STORAGE_KEY = 'site_lang';
@@ -124,6 +125,8 @@ class ChatBot {
             this._tr('chat_quick_2', FALLBACK_QUICK[1]),
             this._tr('chat_quick_3', FALLBACK_QUICK[2]),
             this._tr('chat_quick_4', FALLBACK_QUICK[3]),
+            ({ru: 'Свободные слоты', en: 'Available slots', fr: 'Créneaux disponibles', el: 'Διαθέσιμες ώρες', ar: 'أوقات متاحة'})[this.lang],
+            'Denta Skills',
         ];
     }
 
@@ -739,6 +742,7 @@ class ChatBot {
         const wantsBooking = finalData?.startBooking === true
             || suggestions.some(s => this._isBookingIntent(s));
 
+        this._renderSkillCards(finalData?.cards, finalData?.skill);
         this._renderLinksAndSuggestions(links, suggestions);
         this._speak(fullReply);
 
@@ -775,7 +779,7 @@ class ChatBot {
             const wantsBooking = data.startBooking === true
                 || suggestions.some(s => this._isBookingIntent(s));
 
-            this._addBotMessage(reply, suggestions, links);
+            this._addBotMessage(reply, suggestions, links, data.cards, data.skill);
 
             if (wantsBooking && this.booking.step === 'idle') {
                 this._addBookingStartButton();
@@ -790,6 +794,18 @@ class ChatBot {
 
     // Достраивает кнопки-ссылки и кнопки-подсказки под уже напечатанным
     // потоковым сообщением (само сообщение уже в DOM, в отличие от _addBotMessage)
+    _renderSkillCards(cards, skill) {
+        const labels = {ru: 'Запросить эту дату', en: 'Request this date', fr: 'Demander cette date', el: 'Ζητήστε αυτή την ημερομηνία', ar: 'طلب هذا التاريخ'};
+        renderSkillCards(document.getElementById('chat-messages'), cards, skill === 'appointment' ? {
+            label: labels[this.lang] || labels.en,
+            onRequestDate: date => {
+                if (this.isTyping || (this.booking.step !== 'idle' && this.booking.step !== 'done')) return;
+                this._removeSuggestions();
+                this._startBooking(date);
+            }
+        } : null);
+    }
+
     _renderLinksAndSuggestions(links, suggestions) {
         const messages = document.getElementById('chat-messages');
 
@@ -866,7 +882,8 @@ class ChatBot {
         });
     }
 
-    _startBooking() {
+    _startBooking(preferredDate = '') {
+        this._preferredBookingDate = preferredDate;
         const patientId = sessionStorage.getItem('patientId');
         const patientName = sessionStorage.getItem('patientName');
 
@@ -920,7 +937,10 @@ class ChatBot {
             this.booking.phone = text;
             this.booking.step = 'ask_date';
             this._addBotMessage(this._tr('chat_booking_date_ask', 'Отлично! 📞\n\nУкажите удобную дату визита (например: 15 июля или оставьте пустым — мы сами предложим время).'), [], []);
-            document.getElementById('chat-input').placeholder = this._tr('chat_booking_date_placeholder', 'Например: 15 июля, после 14:00');
+            const dateInput = document.getElementById('chat-input');
+            dateInput.placeholder = this._tr('chat_booking_date_placeholder', 'Например: 15 июля, после 14:00');
+            if (this._preferredBookingDate) dateInput.value = this._preferredBookingDate;
+            this._preferredBookingDate = '';
 
         } else if (step === 'ask_date') {
             this.booking.date = text || this._tr('chat_booking_date_empty', 'Не указано');
@@ -995,6 +1015,13 @@ class ChatBot {
             'أكتوبر': 10, 'اكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12,
         };
 
+        // Skill cards use unambiguous ISO dates; validate round-trip before submission.
+        const iso = text.trim().match(/^\d{4}-\d{2}-\d{2}$/);
+        if (iso) {
+            const date = new Date(iso[0] + 'T00:00:00Z');
+            return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso[0]
+                ? null : iso[0] + 'T00:00:00';
+        }
         const now = new Date();
         const year = now.getFullYear();
 
@@ -1098,7 +1125,7 @@ class ChatBot {
         messages.scrollTop = messages.scrollHeight;
     }
 
-    _addBotMessage(text, suggestions = [], links = []) {
+    _addBotMessage(text, suggestions = [], links = [], cards = [], skill = null) {
         const messages = document.getElementById('chat-messages');
 
         const bubble = document.createElement('div');
@@ -1112,6 +1139,7 @@ class ChatBot {
       </div>
       <div class="chat-bubble-time">${this._time()}</div>`;
         messages.appendChild(bubble);
+        this._renderSkillCards(cards, skill);
         this._speak(text);
 
         // Кнопки-ссылки

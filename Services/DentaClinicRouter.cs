@@ -11,11 +11,13 @@ namespace DentalClinic.Services;
 /// doctors, prices, services, contacts and booking facts authoritative and usable
 /// even when Gemini is temporarily unavailable.
 /// </summary>
-public sealed class DentaClinicRouter
+public sealed partial class DentaClinicRouter
 {
     private readonly ApplicationDbContext _db;
     private readonly IConfiguration _config;
     private readonly DentaSiteKnowledgeService? _siteKnowledge;
+    private readonly AppointmentSchedulingService? _scheduling;
+    private readonly ClinicClock? _clock;
 
     private static readonly string[] DoctorWords =
     {
@@ -70,11 +72,15 @@ public sealed class DentaClinicRouter
     public DentaClinicRouter(
         ApplicationDbContext db,
         IConfiguration config,
-        DentaSiteKnowledgeService? siteKnowledge)
+        DentaSiteKnowledgeService? siteKnowledge,
+        AppointmentSchedulingService? scheduling = null,
+        ClinicClock? clock = null)
     {
         _db = db;
         _config = config;
         _siteKnowledge = siteKnowledge;
+        _scheduling = scheduling;
+        _clock = clock;
     }
 
     public async Task<DentaResponse?> TryAnswerAsync(
@@ -89,6 +95,10 @@ public sealed class DentaClinicRouter
         var smallTalk = TrySmallTalk(q, lang);
         if (smallTalk is not null)
             return smallTalk;
+
+        var skillAnswer = await TrySkillAsync(q, history, lang, cancellationToken);
+        if (skillAnswer is not null)
+            return skillAnswer;
 
         if (IsBookingIntent(q))
             return BookingAnswer(lang);
@@ -374,6 +384,8 @@ public sealed class DentaClinicRouter
         return new DentaResponse
         {
             Source = "database",
+            Skill = "doctor-matching",
+            Cards = filtered.Take(5).Select(d => new DentaSkillCard(DisplayDoctorName(d, lang), d.Specialization ?? "")).ToList(),
             Reply = intro + "\n" + string.Join("\n", lines),
             Suggestions = CommonSuggestions(lang, includeBooking: true),
             Links = new() { Link(lang, "doctors", "/pages/doctors.html"), Link(lang, "contact", "/pages/contact.html") }
@@ -452,6 +464,8 @@ public sealed class DentaClinicRouter
         return new DentaResponse
         {
             Source = "database",
+            Skill = "price-estimate",
+            Cards = services.Take(5).Select(s => new DentaSkillCard(s.Name, FormatPrice(s, lang) + (string.IsNullOrWhiteSpace(s.Unit) ? "" : $" / {s.Unit}"))).ToList(),
             Reply = T(lang,
                 "По актуальному прайсу в базе:",
                 "According to the current prices in the clinic database:",
@@ -505,6 +519,7 @@ public sealed class DentaClinicRouter
 
     private static DentaResponse BookingAnswer(string lang) => new()
     {
+        Skill = "appointment",
         Source = "router",
         Reply = T(lang,
             "Конечно. Помогу записаться на приём — нажмите кнопку ниже, и мы по шагам выберем данные для записи.",

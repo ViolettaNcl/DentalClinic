@@ -20,6 +20,7 @@ namespace DentalClinic.Controllers
         private readonly ILogger<ChatController> _logger;
         private readonly ApplicationDbContext _db;
         private readonly DentaAssistantService _denta;
+        private readonly DentaSkillMetrics? _skillMetrics;
 
         // Админская аналитика должна оставаться предсказуемой по памяти даже если
         // чат накопит большой исторический объём. Точные totals/byDay считаются в БД,
@@ -192,13 +193,15 @@ namespace DentalClinic.Controllers
             IHttpClientFactory httpFactory,
             ILogger<ChatController> logger,
             ApplicationDbContext db,
-            DentaAssistantService denta)
+            DentaAssistantService denta,
+            DentaSkillMetrics? skillMetrics = null)
         {
             _config = config;
             _http = httpFactory.CreateClient();
             _logger = logger;
             _db = db;
             _denta = denta;
+            _skillMetrics = skillMetrics;
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -246,7 +249,9 @@ namespace DentalClinic.Controllers
                 reply = response.Reply,
                 suggestions = response.Suggestions,
                 links = response.Links,
-                startBooking = response.StartBooking
+                startBooking = response.StartBooking,
+                cards = response.Cards,
+                skill = response.Skill
             });
         }
 
@@ -324,7 +329,9 @@ namespace DentalClinic.Controllers
                 done = true,
                 suggestions = response.Suggestions,
                 links = response.Links,
-                startBooking = response.StartBooking
+                startBooking = response.StartBooking,
+                cards = response.Cards,
+                skill = response.Skill
             });
 
             await LogExchangeAsync(req, lang, response.Reply);
@@ -517,7 +524,8 @@ namespace DentalClinic.Controllers
                 topics,
                 byDay,
                 analyzedMessages = topicMessages.Count,
-                topicsSampled = totalMessages > topicMessages.Count
+                topicsSampled = totalMessages > topicMessages.Count,
+                skillMetrics = _skillMetrics?.Snapshot()
             });
         }
 
@@ -582,6 +590,12 @@ namespace DentalClinic.Controllers
                     })
                     .ToList();
             }
+
+            response.Cards = response.Cards
+                .Where(card => !string.IsNullOrWhiteSpace(card.Title))
+                .Take(5)
+                .Select(card => new DentaSkillCard(Truncate(card.Title, 160), Truncate(card.Detail, 300), card.RequestDate))
+                .ToList();
 
             return response;
         }
