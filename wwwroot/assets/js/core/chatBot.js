@@ -7,6 +7,7 @@
 import { onLanguageChange } from './i18n.js';
 import { translateText } from '../services/textTranslate.js';
 import { showError } from '../services/ui.js';
+import { renderSkillCards } from './dentaSkillCards.js';
 
 const I18N_BASE_PATH = '/assets/i18n/';
 const LANG_STORAGE_KEY = 'site_lang';
@@ -124,6 +125,8 @@ class ChatBot {
             this._tr('chat_quick_2', FALLBACK_QUICK[1]),
             this._tr('chat_quick_3', FALLBACK_QUICK[2]),
             this._tr('chat_quick_4', FALLBACK_QUICK[3]),
+            ({ru: 'Свободные слоты', en: 'Available slots', fr: 'Créneaux disponibles', el: 'Διαθέσιμες ώρες', ar: 'أوقات متاحة'})[this.lang],
+            'Denta Skills',
         ];
     }
 
@@ -739,6 +742,7 @@ class ChatBot {
         const wantsBooking = finalData?.startBooking === true
             || suggestions.some(s => this._isBookingIntent(s));
 
+        renderSkillCards(document.getElementById('chat-messages'), finalData?.cards);
         this._renderLinksAndSuggestions(links, suggestions);
         this._speak(fullReply);
 
@@ -775,7 +779,7 @@ class ChatBot {
             const wantsBooking = data.startBooking === true
                 || suggestions.some(s => this._isBookingIntent(s));
 
-            this._addBotMessage(reply, suggestions, links);
+            this._addBotMessage(reply, suggestions, links, data.cards);
 
             if (wantsBooking && this.booking.step === 'idle') {
                 this._addBookingStartButton();
@@ -1098,7 +1102,7 @@ class ChatBot {
         messages.scrollTop = messages.scrollHeight;
     }
 
-    _addBotMessage(text, suggestions = [], links = []) {
+    _addBotMessage(text, suggestions = [], links = [], cards = []) {
         const messages = document.getElementById('chat-messages');
 
         const bubble = document.createElement('div');
@@ -1112,6 +1116,7 @@ class ChatBot {
       </div>
       <div class="chat-bubble-time">${this._time()}</div>`;
         messages.appendChild(bubble);
+        renderSkillCards(messages, cards);
         this._speak(text);
 
         // Кнопки-ссылки

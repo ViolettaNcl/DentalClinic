@@ -9,6 +9,12 @@ public sealed class DentaResponse
     public List<DentaLink> Links { get; set; } = new();
     public bool StartBooking { get; set; }
 
+    // Only application-owned skills may produce cards or skill identifiers.
+    [JsonIgnore]
+    public List<DentaSkillCard> Cards { get; set; } = new();
+    [JsonIgnore]
+    public string? Skill { get; set; }
+
     // Internal provenance for logs/tests. Never serialized to the browser.
     [JsonIgnore]
     public string Source { get; set; } = "ai";
@@ -21,3 +27,5 @@ public sealed class DentaLink
 }
 
 public sealed record DentaTurn(string Role, string Text);
+
+public sealed record DentaSkillCard(string Title, string Detail);

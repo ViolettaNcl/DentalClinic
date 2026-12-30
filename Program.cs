@@ -134,6 +134,7 @@ builder.Services.AddScoped<ChatKnowledgeService>();
 builder.Services.AddSingleton<DentaSiteKnowledgeService>();
 builder.Services.AddScoped<DentaClinicRouter>();
 builder.Services.AddScoped<DentaAiService>();
+builder.Services.AddSingleton<DentaSkillMetrics>();
 builder.Services.AddScoped<DentaAssistantService>();
 builder.Services.AddSignalR();
 

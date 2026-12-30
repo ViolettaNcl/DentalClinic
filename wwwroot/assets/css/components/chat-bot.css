@@ -1019,3 +1019,26 @@ body.chat-is-open:has(#chat-widget[dir="rtl"]) .scroll-to-top {
     color: #ccc;
     border-color: rgba(255,255,255,.15);
 }
+
+/* Read-only result cards: no assets or separate requests. */
+.chat-skill-cards {
+    display: grid;
+    gap: .45rem;
+    margin: .25rem 0 .65rem;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+}
+.chat-skill-cards li {
+    display: grid;
+    gap: .2rem;
+    padding: .65rem .8rem;
+    border: 1px solid rgba(19, 179, 155, .36);
+    border-inline-start: 3px solid var(--primary, #13b39b);
+    border-radius: .6rem;
+    background: rgba(19, 179, 155, .07);
+    color: var(--dark, #111);
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
+.chat-skill-cards span { font-size: .8rem; line-height: 1.4; }

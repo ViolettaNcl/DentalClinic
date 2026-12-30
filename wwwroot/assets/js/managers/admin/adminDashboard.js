@@ -636,6 +636,22 @@ class AnalyticsManager {
         const elSessions = document.getElementById('an-chat-sessions');
         if (elMsgs) elMsgs.textContent = this._chatStats.totalMessages ?? 0;
         if (elSessions) elSessions.textContent = this._chatStats.totalSessions ?? 0;
+        const table = document.getElementById('denta-skill-metrics');
+        if (table) {
+            table.replaceChildren();
+            const counts = this._chatStats.skillMetrics?.counts;
+            if (!counts || Object.keys(counts).length === 0) {
+                const cell = table.insertRow().insertCell();
+                cell.colSpan = 2;
+                cell.textContent = 'Данные пока недоступны';
+            } else {
+                for (const [skill, count] of Object.entries(counts)) {
+                    const row = table.insertRow();
+                    row.insertCell().textContent = skill;
+                    row.insertCell().textContent = Number.isSafeInteger(count) ? String(count) : '—';
+                }
+            }
+        }
     }
 
     _renderChatTopicsChart() {
